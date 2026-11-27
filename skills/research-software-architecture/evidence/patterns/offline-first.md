@@ -1,0 +1,29 @@
+# Offline-First Architecture
+
+Treat the local device as the primary data source, guaranteeing application functionality during network unavailability and synchronizing changes with remote services when connectivity resumes.
+
+Also called: Offline-First, Local-First Architecture, Disconnected Operation, Offline-First Design
+
+## Problem
+Applications that depend on constant network connectivity fail users in real-world conditions. Mobile networks drop in transit, tunnels, basements, and rural areas. Even on stable connections, network latency degrades perceived performance and responsiveness.
+
+## How it works
+Introduce a layered data architecture where a repository mediates between a local data source (the canonical client-side source of truth) and a network data source (the authoritative remote state). Reads always come from local storage, providing instant access without network round-trips. Writes persist locally first and queue for remote synchronization. A background sync engine reconciles local and remote state using a configurable conflict resolution strategy.
+
+## Fits when
+- Mobile applications where intermittent connectivity is routine such as transit, field service, or rural use
+- Productivity tools requiring offline editing capabilities such as notes, tasks, and calendars
+- Content consumption apps that pre-load material for offline reading such as news and reference
+- Collaborative applications with moderate conflict frequency such as document editors and project management
+
+## Leave it out when
+- Real-time critical applications requiring sub-100ms data freshness such as stock trading or live monitoring
+- Safety-critical systems where acting on stale data could cause harm
+- Applications requiring strong ACID transactional guarantees across distributed state
+- Large dataset applications where terabytes of data cannot feasibly sync to client devices
+
+## Costs
+- Significant implementation complexity across read, write, and synchronization layers
+- Conflict resolution logic is non-trivial and must be tailored to each domain's correctness needs
+- Client-side storage in browsers is non-persistent and subject to eviction policies
+- Schema migration must be coordinated across potentially millions of independently-updating client installations
