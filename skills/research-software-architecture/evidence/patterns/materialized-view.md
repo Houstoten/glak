@@ -1,0 +1,29 @@
+# Materialized View
+
+Pre-compute and persist query results as read-optimized data structures so that complex joins, aggregations, or cross-service queries resolve instantly without re-executing at read time.
+
+Also called: Read Model Projection, Precomputed View, Query Projection
+
+## Problem
+When data is stored in formats optimized for writes — normalized relational tables, append-only event stores, document aggregates, or separate microservice databases — read queries must perform expensive joins, aggregations, or cross-boundary composition at runtime.
+
+## How it works
+Generate pre-populated, read-optimized views by transforming and denormalizing source records into structures tailored for specific queries or query families. The materialized view is a disposable, rebuildable projection — never updated directly by application code, only refreshed from its source data. Refresh strategies include event-driven (subscribing to domain events or change data capture feeds for near-real-time updates), scheduled (periodic batch rebuild on a timer), and on-commit (triggered synchronously when source data changes).
+
+## Fits when
+- Data is difficult to query directly due to normalization, semi-structured format, or distribution across services
+- Read-heavy workloads where the vast majority of operations are queries not writes
+- Cross-service queries in microservices where direct database joins are impossible
+- Dashboard and reporting scenarios requiring aggregated data from multiple sources
+
+## Leave it out when
+- Source data is simple and easy to query directly without joins or transformations
+- Source data changes very rapidly making refresh overhead exceed the performance benefit
+- Strong consistency is non-negotiable and eventual consistency lag is unacceptable
+- API composition with simple service aggregation is sufficient for the query needs
+
+## Costs
+- Introduces eventual consistency — views may not reflect the most recent writes until the next refresh cycle
+- Adds operational complexity with separate view databases, projection logic, refresh scheduling, and lag monitoring
+- Consumes additional storage for denormalized copies of source data, multiplied by the number of views
+- Refresh overhead can be significant if source data changes rapidly, creating a tension between freshness and cost
