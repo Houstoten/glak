@@ -1,0 +1,29 @@
+# Server-Sent Events
+
+Push real-time updates from server to client over a persistent unidirectional HTTP connection using the browser-native EventSource API and text/event-stream protocol.
+
+Also called: SSE, EventSource, Event Stream, text/event-stream
+
+## Problem
+Traditional HTTP follows a strict request-response cycle where the client must initiate every data exchange. When an application needs to reflect server-side state changes in real time — new notifications arriving, stock prices updating, LLM tokens streaming word by word — the client has limited options.
+
+## How it works
+Server-Sent Events uses a standard HTTP response with Content-Type set to text/event-stream that the server deliberately never closes. The client opens the connection using the browser-native EventSource API, which parses incoming events as they arrive over the wire. Each event is a plain-text block delimited by double newlines, with optional fields for event type (event:), payload (data:), unique identifier (id:), and reconnection interval (retry:). Because SSE operates over standard HTTP, it passes transparently through firewalls, proxies, CDNs, and API gateways.
+
+## Fits when
+- Server-to-client push is the primary data flow — live dashboards, notification feeds, stock tickers, sports scores, progress indicators.
+- LLM token streaming — rendering model output incrementally as it is generated, used by OpenAI, Anthropic, and Google for chat interfaces.
+- HTTP infrastructure compatibility matters more than bidirectional throughput, especially in corporate networks with restrictive proxies.
+- Automatic reconnection and stream resumption are needed without writing custom reconnection logic.
+
+## Leave it out when
+- Bidirectional real-time communication — chat applications, multiplayer games, collaborative editing require WebSockets or WebTransport.
+- Binary data streaming — audio, video, or file transfer where Base64 encoding overhead is unacceptable.
+- High-frequency bidirectional messaging — trading platforms that need order submission and market data in the same channel.
+- Environments with aggressive proxy buffering where guaranteed real-time delivery is critical and HTTPS or HTTP/2 cannot be enforced.
+
+## Costs
+- Unidirectional only — data flows exclusively from server to client, requiring separate HTTP requests for any client-to-server communication.
+- Text-only payloads — SSE transmits UTF-8 text, so binary data must be Base64-encoded, increasing payload size by approximately 33 percent.
+- HTTP/1.1 connection limits — browsers enforce a maximum of six concurrent SSE connections per domain under HTTP/1.1, and opening multiple tabs can exhaust this limit.
+- Proxy buffering risk — intermediate proxies can buffer the chunked transfer-encoding response, delaying event delivery indefinitely until the buffer fills or the connection closes.

@@ -1,0 +1,29 @@
+# API Gateway
+
+Provide a unified entry point that routes, aggregates, and secures client requests to backend microservices, decoupling consumers from internal service topology and protocol details.
+
+Also called: API Gateway Pattern, Edge Gateway, Backend for Frontend Gateway, BFF Gateway
+
+## Problem
+When client applications interact directly with a microservices backend, each consumer must discover and call multiple fine-grained service endpoints, handle disparate protocols, and implement cross-cutting concerns like authentication and rate limiting independently.
+
+## How it works
+Introduce a dedicated reverse-proxy layer — the API Gateway — between external consumers and internal services. The gateway accepts all inbound requests through a single stable URL, applies cross-cutting policies (authentication, TLS termination, throttling, logging), and dispatches each request to the appropriate backend service or fans out across multiple services to aggregate a composite response. Route definitions are declarative so that backend topology changes require only gateway configuration updates, not client changes.
+
+## Fits when
+- Multiple client types (web, mobile, third-party) consuming the same microservices backend
+- Need to aggregate responses from several services into a single client call
+- Cross-cutting concerns (auth, rate limiting, logging) must be enforced uniformly
+- Internal services use non-client-friendly protocols (gRPC, AMQP) requiring translation
+
+## Leave it out when
+- Simple monolithic application with a single client and a single backend
+- Internal service-to-service communication where a service mesh is more appropriate
+- Latency-critical hot paths where even a single additional hop is unacceptable
+- Small team with fewer than three microservices where direct communication suffices
+
+## Costs
+- Introduces an additional network hop adding latency to every request path
+- Creates a potential single point of failure if not deployed with redundancy and health checks
+- Risk of evolving into a monolithic orchestration layer if business logic leaks into the gateway
+- Requires ongoing maintenance of routing rules as services are added or changed
