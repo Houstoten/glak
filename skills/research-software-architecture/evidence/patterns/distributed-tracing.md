@@ -1,0 +1,29 @@
+# Distributed Tracing
+
+Provide end-to-end visibility into request flow across service boundaries by propagating trace context and recording span timing through every hop.
+
+Also called: Distributed Request Tracing, End-to-End Tracing, Request Flow Tracing
+
+## Problem
+In distributed architectures a single user request can traverse dozens of independently deployed services, each producing its own logs and metrics.
+
+## How it works
+Instrument services to participate in a trace propagation protocol. Model each request journey as a trace — a directed acyclic graph of spans — where the trace carries a globally unique 128-bit identifier and each span represents a discrete unit of work (HTTP handler, database query, message publish) with its own identifier, start and end timestamps, attributes, events, and a reference to its parent span.
+
+## Fits when
+- Microservices or service-oriented architectures where a single request traverses three or more services
+- Systems experiencing latency issues that cannot be diagnosed from individual service metrics alone
+- Organizations with multiple teams owning different services who need shared debugging context
+- Production environments where reproducing issues locally is impractical due to distributed state
+
+## Leave it out when
+- Monolithic applications where standard profiling and APM tools provide better value with less overhead
+- Simple two-service architectures where request flow is obvious and centralized logging suffices
+- Batch processing systems where individual request tracing is less meaningful than job-level monitoring
+- Extremely latency-sensitive hot paths where even microsecond per-span overhead is unacceptable
+
+## Costs
+- Requires deploying and operating trace collection, storage, and visualization infrastructure which is non-trivial at scale
+- Adds CPU, memory, and network overhead for span creation, attribute recording, and context propagation on every instrumented request
+- Head-based sampling discards potentially valuable error traces while tail-based sampling requires buffering all spans increasing infrastructure complexity
+- Middleware, load balancers, legacy services, or message queues that do not propagate trace headers create broken traces with orphaned spans
