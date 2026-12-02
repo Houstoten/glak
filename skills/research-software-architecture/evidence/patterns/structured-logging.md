@@ -1,0 +1,29 @@
+# Structured Logging
+
+Emit log events as machine-parsable key-value records with a consistent schema, enabling automated indexing, querying, correlation, and aggregation across distributed services.
+
+Also called: Semantic Logging, JSON Logging, Machine-Readable Logging, Key-Value Logging
+
+## Problem
+Traditional text-based logging produces free-form strings optimized for human reading.
+
+## How it works
+Replace free-form text logging with structured records emitted as JSON objects (or logfmt key-value pairs). Each log entry contains well-defined fields: timestamp in ISO 8601 UTC, severity level, service name, message template with named placeholders, correlation ID, and domain-specific context attributes. A structured logging library (Pino, structlog, Serilog, slog) handles serialization, context propagation through async boundaries, and output formatting — separating the human-readable message from the machine-indexed metadata.
+
+## Fits when
+- Microservices or distributed architectures where requests traverse multiple service boundaries
+- Production systems requiring centralized log aggregation querying and alerting
+- Services exceeding ten thousand daily requests where manual log inspection is infeasible
+- Organizations investing in observability maturity integrating logs with metrics and distributed traces
+
+## Leave it out when
+- Simple CLI tools or one-off scripts where console output suffices for debugging
+- Single-developer prototypes with no aggregation infrastructure
+- Embedded or resource-constrained environments where JSON serialization overhead is prohibitive
+- Systems with extreme storage constraints and no centralized log management platform
+
+## Costs
+- JSON encoding increases log volume approximately 1.5x to 2x compared to equivalent plain-text messages increasing storage and bandwidth costs
+- Synchronous JSON serialization adds 0.1 to 0.5 milliseconds per log entry without asynchronous buffering optimization
+- Requires organizational discipline for consistent field naming conventions across teams and languages
+- Raw JSON output is not human-readable without a pretty-printing tool or log viewer making local development noisier
