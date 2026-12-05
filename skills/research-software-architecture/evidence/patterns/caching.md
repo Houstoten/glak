@@ -1,0 +1,29 @@
+# Caching
+
+Store copies of frequently accessed data in fast-access memory to reduce latency, decrease backend load, and improve throughput for read-heavy workloads.
+
+Also called: Application Caching, Data Caching, Cache Layer, In-Memory Caching
+
+## Problem
+Applications that repeatedly fetch the same data from slow backend stores such as databases, remote APIs, or file systems experience high latency, excessive resource consumption, and poor scalability under load.
+
+## How it works
+Introduce a caching layer between the application and the data store. On read, check the cache first; if the data exists (cache hit), return it immediately. If absent (cache miss), fetch from the origin, store a copy in the cache, and return it. On write, coordinate between the cache and the data store using one of five core strategies. Cache-aside (lazy loading) has the application manage cache explicitly, checking on reads and invalidating on writes. Read-through delegates miss handling to the cache layer itself, abstracting the backing store from the application.
+
+## Fits when
+- Read-heavy workloads where the same data is accessed repeatedly (product catalogs, user profiles, configuration, reference tables)
+- Data that changes infrequently relative to how often it is read
+- Expensive computations whose results can be reused (aggregations, rendered views, serialized responses)
+- High-latency data sources (remote APIs, cross-region database replicas) where local caching reduces round-trip time
+
+## Leave it out when
+- Data that is highly sensitive or security-critical and should not persist outside the primary store
+- Data that changes on every access or is unique per request with no reuse opportunity
+- Random-access patterns over a very large keyspace with no locality where cache miss rate would be very high
+- Write-heavy workloads where the cost of cache invalidation outweighs the benefit of cached reads
+
+## Costs
+- Cached data can become outdated when the source changes, leading to incorrect or inconsistent responses unless invalidation is carefully managed
+- Cache invalidation is fundamentally difficult, requiring careful coordination between data sources and cache entries across all write paths
+- An empty cache after restart or deployment causes a burst of cache misses that can overwhelm the data store (cold start problem)
+- Caching requires additional memory resources; over-caching leads to excessive memory consumption and increased infrastructure costs
