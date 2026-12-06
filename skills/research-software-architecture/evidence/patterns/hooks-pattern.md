@@ -1,0 +1,29 @@
+# Hooks Pattern
+
+Extract and reuse stateful logic in function-based UI components through composable primitives managing state, effects, and lifecycle without class inheritance or wrapper hierarchies.
+
+Also called: Composable Functions, Composition Hooks, Stateful Composables, Custom Hooks
+
+## Problem
+Component frameworks historically relied on class-based inheritance to access lifecycle methods and state management capabilities. Sharing stateful logic across components required structural wrappers such as higher-order components or render props, which produced deeply nested hierarchies that obscured data flow and complicated debugging.
+
+## How it works
+Replace class-based lifecycle and state management with composable function primitives invoked from within function components. Each primitive addresses a single concern such as state declaration, side effect synchronization, context access, or performance optimization. These primitives follow strict invocation rules requiring consistent call order at the top level of a component function, enabling the runtime to associate each call with the correct component instance through positional tracking.
+
+## Fits when
+- Applications built with function-component frameworks such as React, Vue 3 Composition API, SolidJS, or Preact
+- Multiple components sharing identical stateful logic including data fetching, subscriptions, form validation, or animations
+- Replacing higher-order component or render prop patterns that create excessive nesting
+- Organizing complex components by splitting concerns into focused testable units
+
+## Leave it out when
+- Legacy class-component codebases where migration cost exceeds the benefit of hooks adoption
+- Simple static sites with minimal interactivity where hooks add unnecessary abstraction
+- Stateful logic truly unique to a single component where extraction provides no reuse value
+- Teams unfamiliar with closure mechanics and functional composition patterns
+
+## Costs
+- Strict invocation rules requiring top-level calls in consistent order create non-obvious constraints enforced by linters
+- Dependency array management in effect hooks is error-prone with stale closures causing subtle bugs
+- Cascading memoization requirements add complexity that can contradict the initial simplicity promise
+- Overuse of effect hooks for non-side-effect logic is a common anti-pattern that degrades performance
