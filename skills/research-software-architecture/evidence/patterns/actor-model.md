@@ -1,0 +1,29 @@
+# Actor Model
+
+Structure concurrent systems as isolated lightweight actors that communicate exclusively through asynchronous message passing, eliminating shared mutable state.
+
+Also called: Actor Pattern, Actor-Based Concurrency, Message-Passing Concurrency Model
+
+## Problem
+Traditional concurrent programming relies on threads sharing mutable memory protected by locks.
+
+## How it works
+Decompose a system into independent lightweight entities called actors. Each actor encapsulates its own private state and a mailbox (message queue). Communication happens exclusively through asynchronous message passing rather than direct method calls. Each actor processes messages sequentially, one at a time, from its mailbox. This single-threaded-per-actor guarantee eliminates the need for locks because internal state mutations are always safe with no concurrent access.
+
+## Fits when
+- Systems requiring high concurrency with thousands or more independent stateful entities such as chat sessions, game entities, or IoT device twins
+- Distributed systems where components must fail independently and recover automatically
+- Event-driven architectures where asynchronous message processing is the natural communication model
+- Multi-core systems where thread-based concurrency has become unmanageable
+
+## Leave it out when
+- Simple synchronous request-response applications where blocking calls are acceptable
+- Systems requiring frequent cross-entity queries or aggregations optimized for bulk operations
+- Problems where unavoidable blocking I/O would freeze actor processing pipelines
+- Applications where debugging simplicity is paramount and the team lacks actor model experience
+
+## Costs
+- Asynchronous distributed message flows are significantly harder to trace and debug than synchronous call stacks
+- Operations communicate results via reply messages rather than return values, requiring more elaborate coordination
+- Under extreme throughput demands the mailbox queues can become bottlenecks and interfere with CPU cache efficiency
+- Developers accustomed to object-oriented or imperative styles must adopt a fundamentally different mental model

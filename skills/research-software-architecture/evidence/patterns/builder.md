@@ -1,0 +1,29 @@
+# Builder
+
+Separate the construction of a complex object from its representation so that the same step-by-step process can produce different configurations and product types.
+
+Also called: Builder Pattern, Fluent Builder, Step Builder
+
+## Problem
+Complex objects with numerous optional parameters, nested components, or multiple valid configurations resist clean construction. Telescoping constructors — one overload per parameter combination — become unreadable and error-prone as the parameter count grows. Subclassing every configuration leads to combinatorial class explosion.
+
+## How it works
+Extract construction logic into a dedicated Builder object that accumulates configuration through named method calls. The Builder interface declares discrete construction steps that concrete builders implement differently to produce distinct product representations. An optional Director encapsulates common construction sequences, calling builder steps in a defined order. The client retrieves the finished product from the builder only after all necessary steps complete, preventing access to incomplete state.
+
+## Fits when
+- Object has many optional parameters, especially more than four or five of the same type
+- Same construction process must produce different product representations
+- Construction requires specific step ordering or validation between steps
+- Building Composite trees or deeply nested hierarchical structures
+
+## Leave it out when
+- Object has few required parameters and no optional configuration
+- Only one product representation exists with no anticipated variation
+- Construction is trivial with no ordering, validation, or assembly logic
+- Performance-critical tight loops where builder allocation overhead is measurable
+
+## Costs
+- Introduces additional classes — one builder per product variant increases codebase size
+- Overkill for simple objects with few required parameters and no optional configuration
+- Builder interface must anticipate all construction steps across all product variants
+- Mutable builder state requires thread-safety consideration in concurrent contexts

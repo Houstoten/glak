@@ -1,0 +1,29 @@
+# Data Transfer Object
+
+Carry data across process or network boundaries in a single coarse-grained container, reducing remote call overhead and decoupling internal domain models from external API contracts.
+
+Also called: DTO, Transfer Object, Value Object (deprecated J2EE usage)
+
+## Problem
+When clients interact with remote interfaces such as REST APIs, gRPC endpoints, or microservice boundaries, each call incurs significant network overhead from serialization, transmission latency, and connection management.
+
+## How it works
+Create a plain, serializable object that holds all the data needed for a particular interaction. The server populates this object through an assembler or mapper component that translates between domain objects and DTOs, then returns it in a single call. The DTO contains no business logic — only storage, retrieval, and serialization mechanisms. On the client side, the received DTO provides local access to all transferred data without additional remote calls. For updates, the client can modify the DTO and send it back, allowing the server to merge changes through a single coarse-grained method.
+
+## Fits when
+- Any scenario involving network boundaries where each call has latency cost, such as REST APIs, gRPC, GraphQL, or message queues
+- Transferring data between microservices where stable contracts and hidden internal domain models are required
+- Shaping query results into view-specific projections that differ from the write model in CQRS architectures
+- When the client needs a subset or aggregation of data from multiple domain objects
+
+## Leave it out when
+- Between layers within the same process where no network boundary exists, as the mapping cost outweighs the benefits
+- Simple CRUD applications where domain objects closely match the API shape and there is minimal business logic
+- Speculative distribution scenarios where DTOs are added in case you want to distribute later rather than when a remote boundary actually exists
+- When entity objects are already lightweight POJOs and passing them directly between co-located layers carries no security or coupling risk
+
+## Costs
+- Every DTO requires assembler or mapper code to translate to and from domain objects, which is tedious and error-prone
+- Each use case or view may need its own DTO, leading to class proliferation that can bloat the codebase
+- When multiple clients hold copies of a DTO, data can become stale and concurrent modifications require conflict detection
+- Separating data from behavior can encourage an anemic domain model where business logic migrates away from where it belongs

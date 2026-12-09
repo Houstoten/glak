@@ -1,0 +1,29 @@
+# Service Layer
+
+Define an application boundary with a service layer that coordinates use-case responses, manages transactions, and delegates domain logic to domain objects.
+
+Also called: Application Facade, Application Service Layer
+
+## Problem
+Enterprise applications expose their functionality through multiple client types including web interfaces, REST APIs, batch processors, and integration gateways. Each client independently implements transaction management, authorization checks, notification dispatch, and workflow orchestration around the same domain operations.
+
+## How it works
+Introduce a dedicated layer of service classes positioned between presentation and domain layers. Each service method represents a complete application use case with a coarse-grained signature. The service coordinates domain objects to fulfill the use case, manages transaction boundaries, dispatches notifications, enforces authorization, and handles cross-cutting concerns such as audit logging. Domain logic stays within domain objects where it belongs. The service layer acts purely as an orchestrator, keeping itself as thin as possible to avoid creating an anemic domain model.
+
+## Fits when
+- Multiple client types need access to the same business operations such as web UI, REST API, CLI, and batch jobs
+- Use case responses require coordinating multiple transactional resources like database writes plus message queue publishes plus email dispatch
+- Application logic including notifications, integration calls, and workflow steps must be separated from domain logic
+- Controllers have become bloated with business orchestration that should be shared across entry points
+
+## Leave it out when
+- Single client type with simple CRUD operations where the presentation layer can interact directly with repositories
+- Application complexity is low and does not justify the additional abstraction layer
+- Logic naturally fits within domain objects or controllers without cross-cutting coordination needs
+- Transaction Script is sufficient because the domain is not complex enough for a Domain Model
+
+## Costs
+- Adds an architectural layer that may be unnecessary for simple single-client CRUD applications
+- Risk of anemic domain model when developers migrate business logic into services, leaving domain objects as data-only containers
+- Cascading change overhead where adding an operation requires modifications across service interface, implementation, and DTOs
+- Coarse-grained API tempts premature distribution, adding Data Transfer Object complexity before it is needed
