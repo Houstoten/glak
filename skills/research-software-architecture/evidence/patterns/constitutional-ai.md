@@ -1,0 +1,29 @@
+# Constitutional AI
+
+Align LLM behavior by having the model critique and revise its own outputs against explicit natural-language principles, replacing human preference annotation with AI-generated feedback.
+
+Also called: CAI, Principle-Based Alignment, RLAIF, Self-Critique with Principles, Constitutional Self-Revision
+
+## Problem
+Reinforcement learning from human feedback requires tens of thousands of manually annotated preference labels to train reward models, making alignment expensive, slow, and difficult to scale.
+
+## How it works
+Replace opaque human preference labels with a curated set of explicit natural-language principles (a "constitution") and a two-phase training pipeline that uses the model itself to generate both supervised training data and preference labels. In the first phase (supervised self-critique), the model generates responses to prompts, then critiques each response against a randomly sampled constitutional principle, and revises the response to better align with that principle.
+
+## Fits when
+- Training or fine-tuning LLMs that must balance safety with helpfulness and substantive engagement on sensitive topics
+- When human preference annotation is too expensive or slow to scale across multiple safety dimensions, languages, or domains
+- When alignment objectives need to be transparent, auditable, and updatable without re-collecting preference data
+- When building AI systems that must explain their reasoning about safety decisions to users or compliance reviewers
+
+## Leave it out when
+- When ground-truth evaluation criteria exist and deterministic validation is feasible, making self-critique unnecessary
+- For tasks where the base model lacks sufficient capability to perform meaningful self-reflection and critique
+- When adversarial robustness against prompt injection is the primary concern, as external validators provide stronger guarantees
+- In regulatory contexts requiring human-in-the-loop approval for every individual decision
+
+## Costs
+- Synthetic preference data is low-noise but high-bias, as the model's own tendencies systematically influence which responses it prefers during comparison
+- Self-preference bias causes models to favor outputs similar to their own generation distribution during the RLAIF evaluation phase
+- Requires a sufficiently capable base model for effective self-critique, as small or weak models produce critiques that fail to identify genuine safety violations
+- Principle conflicts are difficult to resolve when multiple constitutional rules apply to the same situation with contradictory guidance

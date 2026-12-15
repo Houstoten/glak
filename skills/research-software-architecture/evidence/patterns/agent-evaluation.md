@@ -1,0 +1,29 @@
+# Agent Evaluation
+
+Assess AI agent performance across multi-step trajectories by measuring tool call accuracy, reasoning quality, and task completion to ensure sound intermediate decisions.
+
+Also called: Agent Evals, Trajectory Evaluation, Agentic Evaluation, Agent Testing, Multi-Step Agent Assessment
+
+## Problem
+AI agents operate through sequences of autonomous decisions — selecting tools, constructing parameters, interpreting intermediate results, and adapting plans — rather than producing single-shot responses.
+
+## How it works
+Implement a multi-layer evaluation architecture that assesses agents at three distinct granularity levels. Black-box evaluation treats the agent as an opaque function and scores only the final output against ground truth or LLM-as-judge rubrics, measuring task completion rate. Glass-box trajectory evaluation captures the complete execution trace — every tool invocation, parameter set, intermediate result, and reasoning step — and compares the actual path against expected reference trajectories using subsequence matching, precision, and recall metrics.
+
+## Fits when
+- Agents making multi-step tool call decisions where intermediate reasoning quality matters beyond final answers
+- Production agent systems at scale where manual trace review cannot keep pace with traffic volume
+- CI/CD pipelines gating agent deployments on quality metrics across trajectory and outcome dimensions
+- Debugging agent failures that manifest as subtle reasoning degradation rather than obvious output errors
+
+## Leave it out when
+- Simple single-turn prompt-response systems where traditional output evaluation suffices
+- Agents with trivially deterministic behavior where every run follows the exact same path with no tool selection variance
+- Real-time inline validation requiring sub-hundred-millisecond latency incompatible with evaluation overhead
+- Privacy-sensitive contexts where agent traces cannot be sent to external evaluation services or stored
+
+## Costs
+- Creating trajectory ground truth is labor-intensive because expected tool call sequences must be authored for each test scenario and may not cover all valid alternative paths
+- LLM-as-judge scoring is non-deterministic — identical agent traces can receive different scores across evaluation runs due to sampling variance
+- Agent-as-a-Judge evaluation incurs approximately sixteen times the cost of LLM-as-judge, making it suitable for pre-deployment audits rather than continuous monitoring
+- Overly rigid trajectory matching penalizes creative valid solutions that differ from the reference path but produce correct outcomes
