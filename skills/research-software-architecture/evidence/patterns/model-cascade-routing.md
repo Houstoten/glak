@@ -1,0 +1,29 @@
+# Model Cascade Routing
+
+Send each request to the cheapest model that can handle it; escalate to a stronger model only when a router or post-hoc verifier judges the cheap-model output insufficient.
+
+Also called: LLM Router, LLM Cascade, Model Router, Cost-Aware Model Routing, Tiered Inference Routing, Cascade-and-Escalate
+
+## Problem
+Per-request large language model serving cost scales with the parameter count of the model called, but production traffic is heavily long-tailed in difficulty.
+
+## How it works
+Compose two or more model tiers behind one entry point and decide the serving tier per request, not per route. Two structural variants dominate, plus a hybrid. A router classifies the request before any expensive model is called. A small classifier — a BERT head over a sentence embedding, a matrix-factorization scorer over model-and-query embeddings, a similarity-weighted ranker over preference pairs, or a small causal language model used as a judge — predicts the probability that the strong model would beat the weak model on this query.
+
+## Fits when
+- Monthly aggregate LLM spend is large enough that single-digit-percent cost reductions are worth dedicated engineering, typically once spend crosses several thousand dollars per month
+- Production traffic is mixed in complexity, with a meaningful fraction of structurally easy requests (intent classification, extraction, formatting, short retrieval answers) and a smaller fraction of genuinely hard ones
+- At least two interchangeable model tiers are available behind the same canonical request contract, such as a frontier model and a distilled or small open-weight model accessed through a shared gateway
+- A calibration set of representative production prompts with quality labels (human-rated, judge-scored, or task-grounded by tests) is available or affordable to construct, since the router or scorer needs supervision
+
+## Leave it out when
+- Latency-sensitive single-request critical paths where p99 matters more than the mean, since sequential cascades widen the tail beyond single-model serving
+- Workloads where every request is genuinely hard, since the router will end up routing essentially all traffic to the strong tier and only pay the routing overhead
+- Low traffic volumes where the cost saved per month does not amortize the routing infrastructure, calibration labeling effort, and ongoing recalibration burden
+- Regulated or audit-bound use cases that require provable single-model determinism per user session, since heterogeneous tiers break the auditability story
+
+## Costs
+- Router-classifier and cascade-scorer accuracy is bounded by the calibration distribution; production drift causes silent quality regressions that look like cost wins until users complain, and re-calibration cadence becomes a standing operational burden
+- Cascade verification adds at least one extra forward pass per escalated request, so when the escalation rate rises above roughly thirty to forty percent the verification overhead can erase cheap-tier savings entirely
+- Sequential cascades widen the p99 latency tail because the worst-case path runs the small tier and then the large tier in series; speculative variants flatten the tail only at the cost of doubled memory and redundant compute
+- Per-request model heterogeneity breaks deterministic A-versus-B testing and complicates incident analysis because the same prompt may be served by different models on different days as the threshold or budget is tuned
