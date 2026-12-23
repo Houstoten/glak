@@ -1,0 +1,21 @@
+# SSRF Protection
+
+Let the server call addresses that users supply without letting them reach internal services, by checking the actual address of every connection.
+
+Also called: Server-Side Request Forgery Prevention, Safe Outbound Fetch, Egress Filtering for User-Supplied URLs
+
+## Problem
+Webhooks, link previews, image imports, PDF rendering, "test connection" buttons and agent tools all make the server request a URL that somebody else chose. The server sits inside your network, so the request can reach admin pages, databases and the cloud metadata service that hands out credentials. Checking the text of the URL does not stop this.
+
+## How it works
+First try not to take a URL. If the possible destinations are known, let users choose from a list and build the URL yourself. If any public address must work, send all such requests through one client that enforces the rule when it opens a connection: after name resolution, compare the address that will really be used with the ranges that are not public, and refuse before connecting. Allow only the schemes and ports you need, do not follow redirects or repeat every check for each one, and limit time and size.
+
+## Fits when
+- A user, customer, document, or language model can influence the host of a request made by your server
+- A browser or converter on the server renders content from users
+
+## Leave it out when
+- All destinations are fixed in configuration; keep user input out of the host and encode it in the path and query
+
+## Costs
+- Internal destinations need an exception that only an operator controls

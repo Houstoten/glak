@@ -1,0 +1,15 @@
+{
+  "name": "glak",
+  "description": "The glak plugin.",
+  "owner": {
+    "name": "Ivan Husarov",
+    "url": "https://github.com/Houstoten"
+  },
+  "plugins": [
+    {
+      "name": "glak",
+      "source": "./",
+      "description": "Researches software architecture decisions for building new software and refactoring old code, using linked examples from real open-source projects. Returns a short decision note and changes no files."
+    }
+  ]
+}

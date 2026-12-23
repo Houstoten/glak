@@ -1,0 +1,25 @@
+# Lazy Activation
+
+Register a component from its description only, and start its code when the first event that it declared happens, so that unused components cost almost nothing.
+
+Also called: Lazy Loading, Activation Events, On-Demand Activation, Demand-Started Component
+
+## Problem
+A product with many plugins, modules or local services pays for all of them at start-up, although one user needs only a few. Start-up gets slower with each addition, and idle components hold memory and connections.
+
+## How it works
+Each component declares in static data what it offers and which events need it. At start-up the host reads only this data, shows the commands and menus, and registers a small stand-in for each trigger. The first matching event starts the component. All events that arrive during the start wait for the same attempt, up to a deadline and a queue limit, and are then delivered. Calls go through only after the start has fully succeeded. A failed start is reported to the waiting callers and is not repeated on every event; the next try comes after a delay.
+
+## Fits when
+- Many components are installed, and each user or run needs few of them
+- Start is expensive, and the need for it can be described as an event
+
+## Leave it out when
+- There are few components or they start in milliseconds; start them all and find errors early
+- The component is needed in almost every run, or must observe everything from the beginning, as audit and security do
+- The first request has a strict latency limit; start before traffic, or after start-up in the background
+
+## Costs
+- The first use is slower, and that delay is easy to miss in tests
+- Configuration errors appear later, in front of a user, instead of at start-up
+- Starting under load needs care with races, deadlines and queues

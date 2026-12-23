@@ -1,0 +1,26 @@
+# Parallel Run
+
+Run a new implementation on real requests beside the old one, return only the old result, and record how the two differ.
+
+Also called: Shadow Traffic, Shadow Testing, Shadow Deployment, Traffic Mirroring
+
+## Problem
+A rewrite must behave like a system whose real behaviour nobody fully knows. Tests cover the cases that people thought of, not the strange data and request patterns of production. A canary-deployment shows errors and slowness, but users receive its wrong answers, and a wrong answer with status 200 raises no alarm.
+
+## How it works
+For a sample of real requests, run both implementations. The user gets the old result, in normal time, whatever the new one does. Compare the outcomes, and record matches, mismatches, failures and skipped comparisons for each slice. Fix or explain every kind of mismatch, then let the new result be used. "Run the new path" and "use the new result" are two separate decisions. There are two forms. In-process comparison calls both functions in the application and compares values. Shadow traffic copies requests at a proxy to a second deployment.
+
+## Fits when
+- Replacing an algorithm, query engine, store or service that should give the same results
+- Wrong answers are costly or hard to notice, as in permissions, prices or billing
+
+## Leave it out when
+- The behaviour is meant to change; use canary-deployment or an experiment
+- The operation has effects that cannot be isolated, such as sending mail or charging a card
+- Traffic is too low to cover the cases; replay recorded requests in a test
+- The change is small and well tested; release it behind a feature-toggle
+
+## Costs
+- Double work costs money and can overload shared databases
+- Operations with side effects need isolation, which is often the hardest part
+- Copied requests contain personal data and live credentials, so logs and the shadow system need the same protection

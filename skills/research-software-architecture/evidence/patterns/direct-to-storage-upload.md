@@ -1,0 +1,25 @@
+# Direct-to-Storage Upload
+
+Let clients send file bytes straight to object storage with a short-lived, narrow permission, while the application keeps control of who may upload, what is accepted and when a file becomes usable.
+
+Also called: Presigned URL Upload, Signed URL Upload, Valet Key Upload
+
+## Problem
+When uploads pass through the application, every byte is received and sent again. Large files hold connections and memory, hit the body and time limits of gateways and serverless functions, and make the API scale with file traffic.
+
+## How it works
+Split the upload into three steps. First, the client asks to upload; the application authenticates it, checks its rights, quota and declared size, creates a pending record, picks the object key itself, and returns a signed permission for that one key, for a few minutes, with the size and type fixed in the signature. Second, the client sends the bytes to a private quarantine area in storage. Third, a completion call or a storage event starts verification.
+
+## Fits when
+- Users upload photos, video, documents or datasets
+- The API runs behind a gateway or on serverless functions with request size limits
+
+## Leave it out when
+- Files are small and rare
+- Content must be checked or changed before it is stored anywhere
+- The client is a trusted service with its own storage identity; give it a narrow role instead
+
+## Costs
+- More states to handle, including pending, rejected and abandoned uploads
+- Files are not usable until verification has run
+- Cross-origin and signature errors happen in the browser, unseen by the server

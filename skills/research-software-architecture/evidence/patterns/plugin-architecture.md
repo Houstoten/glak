@@ -1,0 +1,26 @@
+# Plugin Architecture
+
+Keep a small core that defines extension points, and let separately built and released plugins add features through them without changes to the core.
+
+Also called: Microkernel Architecture, Extension Point Architecture, Add-in Architecture
+
+## Problem
+A product must support many variants, such as file formats, providers, checks or commands, and many of them come from other teams or outside companies. If every variant lives in the core, each one needs a core release, the core collects every dependency, and outsiders have to fork it.
+
+## How it works
+Split the system into a core, which owns the workflow, shared state and plugin lifecycle, and plugins, which implement published extension points. An extension point is a narrow, versioned contract: what the core calls, when, with which data, and what it does with the result, including order and errors. Each plugin has a manifest with its identity, the contract versions it supports, what it contributes and which capabilities it needs. The core reads manifests without running plugin code, checks them, and activates a plugin only when it is first needed.
+
+## Fits when
+- Editors, build tools, gateways, CI servers and data tools with an open set of integrations
+- People outside the core team must extend the product
+
+## Leave it out when
+- The variants are few and written by the same team; an interface with strategy or factory is enough
+- The goal is only clean internal boundaries; use modular-monolith
+- Parts must scale or be deployed separately on the network; use microservices
+- No second implementation exists yet, so the contract would be a guess
+
+## Costs
+- The contract is a public API that needs versions, deprecation periods and documentation
+- Each user has a different set of plugins, so no test run covers them all
+- Plugins are third-party code and add a supply-chain risk

@@ -1,0 +1,22 @@
+{
+  "name": "glak",
+  "version": "0.2.0",
+  "description": "Researches software architecture decisions for building new software and refactoring old code, using linked examples from real open-source projects. Returns a short decision note and changes no files.",
+  "author": {
+    "name": "Ivan Husarov",
+    "url": "https://github.com/Houstoten"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "architecture",
+    "research",
+    "refactoring",
+    "patterns"
+  ],
+  "repository": "https://github.com/Houstoten/glak",
+  "homepage": "https://github.com/Houstoten/glak",
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://github.com/Houstoten/glak#readme",
+  "supportUrl": "https://github.com/Houstoten/glak/issues",
+  "privacyPolicyUrl": "https://github.com/Houstoten/glak/blob/main/PRIVACY.md"
+}

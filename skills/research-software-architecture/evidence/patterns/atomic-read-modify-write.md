@@ -1,0 +1,28 @@
+# Atomic Read-Modify-Write
+
+Send the store one operation that reads the current value, decides and writes the result as a single step, so concurrent callers cannot act on the same old value.
+
+Also called: Atomic Update, Atomic Counter, Conditional Update, Server-Side Update
+
+## Problem
+Code reads a value, computes a new one and writes it back. Two callers that read the same value both write a result based on it, and one change is lost, or both pass a limit that only one should pass. The gap also exists between two related writes: a crash after "add one" but before "set expiry" leaves a counter that never resets.
+
+## How it works
+Move the decision to where the data is. Express the change as one statement that the store runs atomically, such as an increment, an UPDATE whose WHERE clause holds the condition, a conditional put, or a short script. Put everything that must change together into it, including the expiry. Let it return what happened, meaning whether the change was made and the resulting value, and decide only from that reply. Do not read again to find out. The guarantee covers one operation on one store. If the reply is lost, the change may have been made, so a retry needs its own protection.
+
+## Fits when
+- Counters, quotas, stock, balances and rate limits that several callers change at once
+- State changes with a condition, such as pending to paid, or "claim this if it is free"
+- A value and its expiry, or a value and its flag, must change together
+
+## Leave it out when
+- The new value needs slow work, a call to another service or a person; use optimistic-concurrency-control
+- The rule reads many rows; use a constraint, pessimistic-locking or a serializable transaction
+- Only one thread in one process uses the value; an ordinary variable is enough
+- The value is derived and may be late; count events afterwards in a batch
+
+## Costs
+- An increment is not idempotent, so a blind retry can count twice
+- A long script blocks other work; in Redis it blocks the whole server
+- Atomic does not mean durable. Redis replicates asynchronously, so a failover can lose confirmed updates; keep stock and money in a database
+- Business rules end up in SQL or scripts, away from the domain code
