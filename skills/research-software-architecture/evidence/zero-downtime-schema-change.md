@@ -51,6 +51,7 @@ For a purely additive change, add the nullable column or table with a short lock
 ## Related pages
 - [Fill or copy a large live table safely](backfill-a-large-table.md)
 - [Take a payment or order and reliably tell other services](pay-and-notify.md)
+- [Generate and deliver scheduled reports written by an LLM](write-scheduled-reports-with-an-llm.md)
 
 ## How it fits together
 Our summary, not evidence.
