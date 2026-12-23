@@ -33,6 +33,13 @@ Decide whether to add an outside dependency, which one, and how you will get rid
 - **Write the small part you need.** Fits when: You need a narrow piece, you already work around the library in many places, and the behaviour is documented well enough to test. Costs: You own bugs, security fixes and new versions. Do not choose this for encryption, password handling, or parsing complex untrusted input.
 - **Fork it or copy it into your repository.** Fits when: You depend on it now, it no longer gets fixes, and you need time to move away. Costs: You maintain code that you did not write. Treat it as a bridge with an owner, not as the end.
 
+## What most teams do
+Most teams use a well-known framework, take its built-in features first, and add a popular, maintained library for the rest. A study found that the choice is often made without a fixed process. Trials with written decisions are less common. They are worth the time when the choice is hard to undo, such as a language, a database layer or a stored format.
+
+**The examples below:** Backstage choosing one standard library per need is close to the usual way. Mastodon writing its own integration, and curl's four-year trial of a second engine, answer needs that few teams have.
+- Selecting Third-Party Libraries: The Practitioners' Perspective (study): "the selection of third-party libraries is still conducted in an ad-hoc manner" A 2020 study with 16 interviews and a survey of 115 developers; it describes what teams do, not what they should do. https://arxiv.org/abs/2005.12574
+- OpenSSF Concise Guide for Evaluating Open Source Software (guide): "Evaluate whether the dependency can be avoided by utilizing existing components." The first check in this shared industry guide is whether you need the new dependency at all. https://best.openssf.org/Concise-Guide-for-Evaluating-Open-Source-Software.html
+
 ## Patterns in it
 - [Adapter](patterns/adapter.md): Puts your own small interface in front of the library, so that fewer files know about it. Use it where leaving would be expensive, not around every package.
 - [Branch by Abstraction](patterns/branch-by-abstraction.md): Lets the old and the new choice exist side by side during a trial or a removal.

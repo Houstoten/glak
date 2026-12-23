@@ -38,6 +38,13 @@ Start a job at set times while several identical servers are running. Each sched
 ## Simpler option
 Look at your framework first. Many can run a scheduled task on one server only with a shared lock, for example Laravel. Others, such as Celery, expect exactly one scheduler process. That is enough for most jobs. For runs that are costly or must not happen twice: Let every server wake up on the same timer and try to insert a row with a unique key of job name plus scheduled time. The server whose insert succeeds runs the job, and the others stop. This needs one table and no leader election. A crash loses that run, and so does a time when all servers are down. Add an expiry to the claim when another server must pick up a lost run.
 
+## What most teams do
+Most teams use the scheduler of their framework or platform. Either exactly one scheduler process runs, as with Celery beat, or every server runs it and a shared lock lets one server start the job, as in Laravel. We are fairly sure of this from the documentation; we found no survey. A run that is missed or repeated now and then is usually accepted. You need saved runs with a unique key when a missed or double run costs money.
+
+**The examples below:** Grafana's small lock in a shared database is closest to the usual way. Kubernetes and Airflow are schedulers for other people's jobs, so they keep much more state. An ordinary team would use one of them, not copy it.
+- Laravel documentation, running tasks on one server (official docs): "The first server to obtain the task will secure an atomic lock on the job to prevent other servers from running the same task at the same time" A common framework solves this with one method call and a shared lock. https://laravel.com/docs/12.x/scheduling
+- Celery documentation, periodic tasks (official docs): "You have to ensure only a single scheduler is running for a schedule at a time, otherwise you'd end up with duplicate tasks." The usual Celery setup is one scheduler process, with no election between servers. https://docs.celeryq.dev/en/stable/userguide/periodic-tasks.html
+
 ## Patterns in it
 - [Scheduled Jobs](patterns/scheduled-jobs.md): Keeps schedules and runs as data, and states what happens to times missed during downtime (skip, run the latest, or run all) and to a run that overlaps the previous one.
 - [Idempotent Operations](patterns/idempotent-operations.md): Gives each run a fixed key (job name plus scheduled time) with a unique constraint, so creating it twice has no effect. The job uses the same key for its own effects, so a run that is taken over does not repeat them.

@@ -38,6 +38,14 @@ Let users sign in through an external identity provider such as Google, Okta or 
 ## Simpler option
 Use a maintained OpenID Connect library with one provider, your framework's server-side sessions, and a table that maps (provider, subject id) to a local user. Create a new account on first sign-in and never join accounts by email.
 
+## What most teams do
+Most teams use the login and session parts of their framework, or a hosted login service. They do not write the protocol. Sessions stored on the server are the default in frameworks such as Django, and we are fairly sure this fits an ordinary web application. You need more when customers bring their own company login or one account can have several login methods.
+
+**The examples below:** Grafana and Zulip support many login providers because other organisations install them. Keycloak is a login provider itself, so an ordinary application should use such a product and not copy it.
+- Django documentation, sessions (official docs): "By default, Django stores sessions in your database" The default of a widely used framework is a session on the server with a cookie in the browser. https://docs.djangoproject.com/en/stable/topics/http/sessions/
+- OpenID Connect Core 1.0, claim stability and uniqueness (standard): "MUST NOT be used as unique identifiers for the End-User" The standard forbids email as the identity key. Use the issuer and subject together. https://openid.net/specs/openid-connect-core-1_0.html
+- RFC 9700, best current practice for OAuth 2.0 security (standard): "For confidential clients, the use of PKCE [RFC7636] is RECOMMENDED" The current standard advice is to use PKCE also in a web application with a secret. https://www.rfc-editor.org/rfc/rfc9700.html
+
 ## Patterns in it
 - [OAuth 2.0 / OpenID Connect](patterns/oauth2-oidc.md): Send the user to the identity provider, tie the reply to the browser that started the login (state), and validate the identity that comes back (signature, issuer, audience and expiry).
 - [Authorization Code Flow with PKCE](patterns/authorization-code-pkce.md): Make a stolen or injected login code useless without a secret held by the browser session that started the login.

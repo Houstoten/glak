@@ -38,6 +38,13 @@ Tell customers' servers about events in your product over HTTP, keep trying thro
 ## Simpler option
 Offer an events API that customers read with a cursor. If you must send, save each delivery in a table and let one scheduled worker send due rows with a signature, a timeout, a few retries and an address check. A hosted or self-hosted webhook service such as Svix is another option.
 
+## What most teams do
+Most teams send webhooks from background jobs with a signature, a timeout and several retries, and show failed deliveries to the customer. The open Standard Webhooks specification recommends the same. Practice still differs, and GitHub, for example, does not retry by itself. An outbox, limits per customer and automatic pausing are worth adding when customers depend on every event, or when one slow customer delays the others.
+
+**The examples below:** Gitea and GitLab, with a job and no real automatic retry, show a simpler form that is still in wide use. Svix is a product whose only job is sending webhooks, so its design is more than most teams should build.
+- Standard Webhooks specification (standard): "It's recommended to retry delivery following a retry schedule spanning multiple days, with an exponential backoff." An open specification recommends long retries, signatures and an event id that stays the same. https://raw.githubusercontent.com/standard-webhooks/standard-webhooks/main/spec/standard-webhooks.md
+- GitHub Docs, handling failed webhook deliveries (official docs): "GitHub does not automatically redeliver failed webhook deliveries" Even a very large sender leaves repeats to the receiver, so automatic retry is not universal. https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries
+
 ## Patterns in it
 - [Outbox Pattern](patterns/outbox.md) (optional): Saves the event in the same transaction as the business change, and later creates one delivery per matching endpoint. Needed when customers depend on every event. Without it, a crash between saving and sending loses the event.
 - [Task Queues](patterns/task-queues.md): Sends from background workers. An unfinished task becomes available again if its worker dies.

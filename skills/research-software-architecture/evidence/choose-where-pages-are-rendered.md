@@ -34,6 +34,14 @@ Decide where the HTML of each kind of page is made. It can be made in the browse
 - **HTML from a server or a build, with small interactive parts.** Fits when: Most of the page is text, and only some parts react to the user. Costs: You must decide for each part whether it needs JavaScript. Parts that share a lot of state are harder to build this way.
 - **Different answers in one product.** Fits when: Public pages and the application behind the login have different needs. This is common, and it avoids one compromise for all pages. Costs: Two builds or two kinds of deployment. Shared code must work in both places.
 
+## What most teams do
+Single-page apps are the most used pattern, and rendering on a server is second. Many developers use both, so this is not one choice for a whole product. React's own documentation recommends starting with a framework, which can also build a plain single-page app. A simple browser-only build is still normal for an application behind a login; you need server or static pages when search, link previews or a fast first visit matter.
+
+**The examples below:** Plane, with single-page apps behind the login and server rendering for published pages, is close to the usual mix. MDN is almost all text, and Discourse's separate version for crawlers is an old special solution.
+- State of JavaScript 2025, usage (survey): "Single Page Application (SPA) 9,467" In 2025, 9,467 of 10,623 people who answered this question had used single-page apps in the last year, and 6,308 server rendering. Several answers were possible. https://2025.stateofjs.com/en-US/usage/
+- React documentation, creating a React app (official docs): "If you want to build a new app or website with React, we recommend starting with a framework." The official advice is a framework, and the page says that these frameworks also support single-page apps without a server. https://react.dev/learn/creating-a-react-app
+- web.dev, rendering on the web (guide): "we encourage developers to consider server-side rendering or static rendering over a full rehydration approach" Google's guide prefers finished HTML and little JavaScript for websites. https://web.dev/articles/rendering-on-the-web
+
 ## Patterns in it
 - [Client-Side Rendering](patterns/client-side-rendering.md): Draws the page in the browser. The server sends files and data.
 - [Server-Side Rendering (SSR)](patterns/server-side-rendering.md): Sends finished HTML for each request.

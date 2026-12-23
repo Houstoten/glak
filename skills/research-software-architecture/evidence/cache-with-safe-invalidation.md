@@ -37,6 +37,14 @@ Serve hot, expensive reads from a cache, and make sure that a write removes the 
 ## Simpler option
 The usual way is an expiry time of some minutes, plus deleting the key after the change is saved. A reader can still put back an old value in a rare moment, and the expiry time limits how long it stays. Most data can live with that. Do not cache what must never be old, such as rights or balances. Other simple ways: Cache with a short TTL and no purging, or put a revision id or updated_at value in the key so that a change produces a new key. The key change helps only if readers already know the current id or timestamp cheaply. Add purging only when the TTL that users would accept is too short to help.
 
+## What most teams do
+Most teams read from the cache first, store the result with an expiry time, and delete the key after the database was changed. This is called cache-aside, and we are sure that it is the usual form. A rare old value until the expiry time is normally accepted. You need the stronger protection on this page when an old value would break access rights or money, or when the cache is filled from a replica that lags.
+
+**The examples below:** None of the examples shows only the simple form. MediaWiki, Sentry and Mattermost added their protections because they run many servers, use replicas or keep values for a long time.
+- Azure Architecture Center, Cache-Aside pattern (official docs): "Update the data store before removing the item from the cache." The normal order is to change the database first and then delete the key. The example on that page also sets an expiry time of five minutes. https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside
+- Django documentation, cache framework (official docs): "This argument defaults to 300 seconds (5 minutes)." A cached value in Django expires after five minutes unless the team chooses another time. https://docs.djangoproject.com/en/5.2/topics/cache/
+- Rails Guides, caching (official docs): "This is a common convention and has the benefit of invalidating the cache whenever the product is updated." Putting the update time of a record in the key is the other common way, and it needs no delete. https://guides.rubyonrails.org/caching_with_rails.html
+
 ## Patterns in it
 - [Cache-Aside](patterns/cache-aside.md): Read the cache first, load from the source on a miss, then store the result with a TTL. The TTL is the backstop for a lost purge.
 - [Cache Invalidation](patterns/cache-invalidation.md): Every write path purges, or moves to a new generation of, each key built from the changed rows, and does so once the change is committed or about to commit. It also stops late fills. Reject or isolate a fill that started from data older than the purge, using a short tombstone, a generation number in the key, or a lease token. Generations and leases order fills against purges, but a fill that starts after the purge must also read a source that has the write.

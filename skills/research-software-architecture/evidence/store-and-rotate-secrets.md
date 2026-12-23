@@ -38,6 +38,14 @@ Keep passwords, API keys and encryption keys out of code, builds and logs. Repla
 ## Simpler option
 Keep secrets in the hosting platform's secret settings and pass them as environment variables or mounted files. Use a different value in each environment, turn on secret scanning in the repository, and write down for each secret who issues it, who uses it and how to replace it. Add a separate secret store when you need access records, frequent changes or many services. Environment variables are the most common way. OWASP advises against them where you can avoid them, because child processes inherit them and crash reports may show them. Prefer mounted files or direct delivery from a store if your platform offers it with the same effort.
 
+## What most teams do
+Most small teams keep secrets in the secret settings of their host or build service, and the application reads them as environment variables. Framework guides show this way, although OWASP advises mounted files or a secret store where possible. Many teams change a secret only after a leak or when a person leaves; this is our judgement. You need a separate secret store when many services share secrets or you must show who read them.
+
+**The examples below:** PostHog reads secrets from environment variables, which is the usual way. Rails with an encrypted file in the repository is a framework default. The encrypted customer credentials in n8n and Airflow are needed only if you must read other people's keys again.
+- Django documentation, deployment checklist (official docs): "Instead of hardcoding the secret key in your settings module, consider loading it from an environment variable" A widely used framework suggests an environment variable or a file, and supports old keys during a change. https://docs.djangoproject.com/en/stable/howto/deployment/checklist/
+- OWASP Secrets Management Cheat Sheet (guide): "Avoid passing secrets through environment variables where feasible" The security guide is stricter than common use. It prefers direct delivery from a store or files in memory. https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
+- Azure Well-Architected Framework, protecting application secrets (official docs): "If possible, avoid creating secrets." A large cloud provider recommends an identity from the platform before any stored secret. https://learn.microsoft.com/en-us/azure/well-architected/security/application-secrets
+
 ## Patterns in it
 - [Secrets Management](patterns/secrets-management.md): Holds each secret outside the code, limits who can read it, and gives it an owner and a way to replace it.
 - [Expand-Contract Migration](patterns/expand-contract-migration.md): Orders the change. First accept old and new, then use only the new one, then remove the old one.

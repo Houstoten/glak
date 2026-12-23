@@ -38,6 +38,14 @@ Charge the customer at most once per request, record the result, and make sure e
 ## Simpler option
 The usual way: use the provider's hosted checkout, complete the order when its signed webhook arrives, store the event id so that a repeat changes nothing, and check unfinished orders with the provider on a schedule. If you call the provider yourself: Use one orders table with a unique idempotency key and a status column, pass the same key to the provider, and run a scheduled job that re-checks unfinished rows with the provider and performs the follow-up work. Add an outbox when a second service needs the result.
 
+## What most teams do
+Most teams let the payment provider host the payment page or form, and complete the order when the provider's webhook arrives. They store the provider's event or payment id, so that a repeated message does nothing, and they send emails from a background job. Stripe's documentation requires the webhook, so we are fairly sure of this part. You need an outbox when a second service of your own must not miss the payment.
+
+**The examples below:** Saleor is closest to an ordinary shop, although it supports many providers. Kill Bill and Hyperswitch are payment platforms, so they handle many providers and unclear results in much more detail.
+- Stripe documentation, fulfill orders (official docs): "You must use webhooks to make sure fulfillment happens for every payment" The usual flow starts the follow-up work from the provider's message, not from the customer's return to the site. https://docs.stripe.com/checkout/fulfillment
+- Stripe documentation, webhook best practices (official docs): "You can guard against duplicated event receipts by logging the event IDs you've processed, and then not processing already-logged events." Saving event ids is the documented simple protection against repeated messages. https://docs.stripe.com/webhooks
+- AWS Prescriptive Guidance, transactional outbox pattern (official docs): "You're building an event-driven application where a database update initiates an event notification" The outbox is advised for applications that send events between services, not for every shop. https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html
+
 ## Patterns in it
 - [Idempotent Operations](patterns/idempotent-operations.md): One key per logical payment, enforced by a unique constraint and sent to the provider. Consumers also skip event ids they have already handled.
 - [Finite State Machine](patterns/finite-state-machine.md): Names every payment status, including "unknown", and allows only valid transitions, so a timeout is not treated as a failure.

@@ -36,6 +36,14 @@ Decide how to divide a mobile app into parts, where the state of a screen lives,
 - **One shared codebase for Android and iOS, such as Flutter or React Native.** Fits when: Both apps do the same things and one team builds them. Costs: Camera, files and background work still need code for each system, and the app depends on the framework's releases.
 - **Native apps, with or without a shared core for difficult logic.** Fits when: The app is deeply tied to the system, or there are people for each platform. Costs: Screens and most fixes are made twice. A shared core adds a second language and build.
 
+## What most teams do
+The usual app has a screen layer and a data layer, repositories in front of the data, and state that flows in one direction. Google strongly recommends these layers for Android, also in small apps. Many separate modules are for larger apps, and a full offline mode is for apps that must work without a network. For React Native, the official advice is to start with a framework such as Expo.
+
+**The examples below:** Bitwarden and Thunderbird use the usual parts of repositories and one-way state, but have more modules than a small team needs. Immich adds a shared Rust core for image work, which an ordinary app does not need.
+- Android Developers, recommendations for Android architecture (official docs): "Create repositories even if they contain only a single data source." The platform's own advice marks a clear data layer as strongly recommended, and allows packages in place of modules in small apps. https://developer.android.com/topic/architecture/recommendations
+- Android Developers, guide to app modularization (official docs): "Going too fine-grained will make the overhead a burden" The official guide says that the number of modules must fit the size of the code. https://developer.android.com/topic/modularization
+- React Native documentation, get started (official docs): "if you're building a new app with React Native, we recommend using a framework" The usual start for shared Android and iOS code in React Native is a framework. https://reactnative.dev/docs/environment-setup
+
 ## Patterns in it
 - [Modular Monolith](patterns/modular-monolith.md): Divides one app into feature modules with a public and a private part.
 - [Unidirectional Data Flow](patterns/unidirectional-data-flow.md): Lets state change in one place only, in answer to actions.

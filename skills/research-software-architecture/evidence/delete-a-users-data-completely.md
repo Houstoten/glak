@@ -37,6 +37,13 @@ Accept one deletion request, hide the user or customer at once, and remove their
 ## Simpler option
 Keep everything about the user in one database with foreign keys that delete child rows. In one transaction, delete the user and insert a row with the user's id, the date and who asked. Remove files with a scheduled job that looks for files without an owner and skips new ones, because an upload may still be running. In the European Union you must answer such a request within one month, so the job needs a date by which it is finished and someone who looks when it is not.
 
+## What most teams do
+An ordinary team usually deletes the account and its rows in the main database with a job or cascading foreign keys, and clears outside services with a written checklist. That is our judgement; we found no survey. In the European Union the answer to the person is normally due within one month, so a slow but complete process is acceptable. You need saved progress for each store when data lives in several stores or the checklist has already missed one.
+
+**The examples below:** No example is as small as an ordinary application. Mastodon is closest, with one main database and files. PostHog and Sentry are special because they keep very large event stores beside it.
+- European Data Protection Board, guide for small businesses (guide): "When data subjects exercise one of their rights, the controller must respond within one month." This gives the normal legal time limit in the European Union. It is a rule and does not show how teams build the deletion. https://www.edpb.europa.eu/sme-data-protection-guide/respect-individuals-rights_en
+- Django documentation, on_delete (official docs): "Cascade deletes. Django emulates the behavior of the SQL constraint ON DELETE CASCADE and also deletes the object containing the ForeignKey." Deleting related rows together with the parent is a standard option of a common framework. https://docs.djangoproject.com/en/5.2/ref/models/fields/
+
 ## Patterns in it
 - [Soft Delete](patterns/soft-delete.md) (optional): Marks the account as deleted at once, so it cannot sign in, be shown or receive new data while the real deletion runs. It is only the first step. Needed when the person may change their mind, or when the deletion takes long. Tell them the final date.
 - [Outbox Pattern](patterns/outbox.md): Saves the deletion request in the same transaction as the mark. Workers start from this saved row, not from a message that can be lost.

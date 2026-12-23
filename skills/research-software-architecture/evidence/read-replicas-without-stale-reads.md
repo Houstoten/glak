@@ -37,6 +37,14 @@ Move read traffic to replicas while making sure that anyone who has just written
 ## Simpler option
 Keep all traffic on the primary and send only named, delay-tolerant queries (reports, counts, exports) to a replica. This needs no session tracking.
 
+## What most teams do
+Most teams use one primary database for all requests, and add a replica first for reports. That is our judgement; we found no survey. When a team sends normal reads to replicas, frameworks usually keep the user on the primary for a short time after a write, for example two seconds in Rails. You need to track the exact log position when replicas often lag for longer than such a window.
+
+**The examples below:** Moodle is closest to what frameworks offer, with a fixed time window, although it protects only one request. MediaWiki's position tracking is special and serves a very large site with several data centres. Mattermost marks reads by hand.
+- Rails Guides, multiple databases (official docs): "By default the delay is set to 2 seconds." Rails sends a user's reads to the primary for a short time after a write. It uses a time window, not a log position. https://guides.rubyonrails.org/active_record_multiple_databases.html
+- Laravel documentation, read and write connections (official docs): "The sticky option is an optional value that can be used to allow the immediate reading of records that have been written to the database during the current request cycle." Laravel protects only the same request, so the next page can still show old data. https://laravel.com/docs/12.x/database
+- Amazon RDS User Guide, read replicas (official docs): "Business reporting or data warehousing scenarios where you might want business reporting queries to run against a read replica, rather than your production DB instance." Reports are one of the standard uses of a replica, and they do not need this protection. https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html
+
 ## Patterns in it
 - [Read Replica](patterns/read-replica.md): Serve reads from asynchronous copies. Writes, locks, transactions and reads that decide a write stay on the primary.
 - [Read-Your-Writes Consistency](patterns/read-your-writes-consistency.md): Remember what a user, request or job has written, then read from the primary or from a replica that has reached that point.

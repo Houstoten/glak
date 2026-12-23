@@ -37,6 +37,13 @@ Keep your service answering when something it calls becomes slow, returns errors
 ## Simpler option
 Set a short timeout and return a fallback or a clear error. Add one retry with jitter for safe operations only. This covers most services. Add a breaker when waiting for timeouts still uses up your capacity.
 
+## What most teams do
+Most teams set a timeout, retry a few times with growing waits, and show an error or a reduced page. They take this from a library or the provider's client, and do not write it. Some libraries also add a circuit breaker by default, as .NET does. A shared retry budget and your own breaker are less common in our judgement, and are worth it when a slow dependency has already blocked unrelated requests.
+
+**The examples below:** Sentry's timeout, breaker and fallback in one application are closest to an ordinary service, but its limits are set for very high traffic. Envoy is a proxy for many services, so its budgets and removal of bad servers matter mostly in a large system.
+- .NET documentation, build resilient HTTP apps (official docs): "The default configuration chains five resilience strategies in the following order" One call adds a concurrency limit, a total timeout, retries, a circuit breaker and a timeout per attempt. https://learn.microsoft.com/en-us/dotnet/core/resilience/http-resilience
+- AWS Well-Architected Framework, control and limit retry calls (official docs): "Use exponential backoff to retry requests at progressively longer intervals between each retry." A large cloud provider recommends growing waits, random delay and a maximum number of retries. https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_limit_retries.html
+
 ## Patterns in it
 - [Timeout](patterns/timeout.md): Bounds each attempt and the whole operation, including retries and backoff. Cancels the work, and passes the time left to the dependency where it can use it.
 - [Retry](patterns/retry.md): Hides short faults with a few attempts, exponential backoff and jitter, for retryable errors only.

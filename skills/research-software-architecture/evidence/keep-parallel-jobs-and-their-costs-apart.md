@@ -36,6 +36,13 @@ Run several jobs for different customers in one process, so that none sees the d
 ## Simpler option
 Create one object per job that holds its data and its cost list, and pass it to every function. Keep only settings and connection pools on shared objects. This needs no library.
 
+## What most teams do
+The usual way in most languages is to pass the data of one request or job as an argument, and to share only settings and connections. Context variables are also common, mainly for ids in logs and traces. We are fairly sure of this for data. For the cost of model calls there is no settled practice yet; saving the token counts of each answer with the customer and job is our judgement. You need more when customers pay for their exact use.
+
+**The examples below:** Both examples are special, because one is a library and the other is a proxy for many teams. An ordinary application can use a simple job object and one table of calls.
+- Go documentation, package context (official docs): "Do not store Contexts inside a struct type; instead, pass a Context explicitly to each function that needs it." The Go rule for request data is to pass it openly and not to keep it on a shared object. https://pkg.go.dev/context
+- Python documentation, contextvars (official docs): "Context managers that have state should use Context Variables instead of threading.local() to prevent their state from bleeding to other code unexpectedly, when used in concurrent code." Python offers context variables as the normal tool when state cannot be passed as an argument. https://docs.python.org/3/library/contextvars.html
+
 ## Patterns in it
 - [Dependency Injection](patterns/dependency-injection.md): Passes the job object explicitly, so that no function has to look for the current job in shared state.
 - [Tenant Isolation](patterns/tenant-isolation.md): Puts the customer into every cache key and checks the owner when shared data is read.

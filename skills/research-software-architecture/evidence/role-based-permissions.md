@@ -39,6 +39,14 @@ Decide on the server whether a user may perform an action on a resource, based o
 ## Simpler option
 Store one role column (admin, member, viewer) and keep one function, can(user, action, resource), with the role table in code. Call it on the server for every action and refuse unknown actions. Only admins may change roles. Move to stored roles when customers need to define their own. A role alone is not enough: also check that this record belongs to the user or their team. Missing this check is the usual way in which people see data of others.
 
+## What most teams do
+Most applications start with a few fixed roles or groups from their framework, plus a check that the user owns the record or belongs to its team. Built-in support in Django and ASP.NET shows how normal this is, but we have no count of teams. OWASP prefers rules based on attributes or relationships, because roles alone do not express access to single records. You need roles that customers can edit when they ask to define their own.
+
+**The examples below:** None of the three examples is an ordinary case. Kubernetes and Keycloak are platforms for managing access, and Grafana lets customers grant detailed rights. Their check against giving away more than you have is useful as soon as non-administrators can assign roles.
+- Django documentation, using the authentication system (official docs): "A user in a group automatically has the permissions granted to that group." A widely used framework includes groups with permissions, which work as roles. https://docs.djangoproject.com/en/stable/topics/auth/default/
+- ASP.NET Core documentation, role-based authorization (official docs): "the user may belong to one or more roles" Another widely used framework has role checks built in. https://learn.microsoft.com/en-us/aspnet/core/security/authorization/roles
+- OWASP Authorization Cheat Sheet (guide): "Prefer Attribute and Relationship Based Access Control over RBAC" The security guide goes against roles as the only model, so add checks on the record itself. https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+
 ## Patterns in it
 - [Role-Based Access Control (RBAC)](patterns/rbac.md): Map users and groups to roles, and roles to allowed actions on a scope. Permissions from several roles add up.
 - [Middleware](patterns/middleware.md): Run the permission check at one shared point before the handler, on the server, for every protected route.

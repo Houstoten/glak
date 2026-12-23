@@ -34,6 +34,13 @@ Decide at which level to test each behaviour. A unit test checks one piece of co
 - **Run only the tests a change can affect, and all tests before merge.** Fits when: The full run is too slow or too expensive for every push. Costs: The selection can miss tests. It needs rules for falling back to the full run, and one full run that nobody can skip.
 - **Run all tests on every change.** Fits when: The full run is fast enough. Start here. Costs: Time and machines grow with the suite.
 
+## What most teams do
+The usual setup is mainly unit and request-level tests, a few browser tests for the main journeys, and a full run on each change. The full run on each change is our judgement. In a 2023 survey, unit tests were the most common type, present in 63 percent of projects. The exact mix differs by framework, and no ratio is a standard. Consider test selection or splitting when people stop waiting for the full run.
+
+**The examples below:** Zulip, with tests through its API and few browser tests, is close to what the Rails guide recommends for ordinary features. PostHog and GitLab need test selection because their suites are very large.
+- TechRepublic report on the JetBrains State of Developer Ecosystem 2023 (survey): "Unit tests still make up the biggest piece of the testing puzzle, reportedly present in 63% of the software projects" In 2023, unit tests were the type that respondents reported most often. https://www.techrepublic.com/article/jetbrains-state-of-developer-ecosystem-2023-automated-testing-wins/
+- Rails Guides, testing (official docs): "For most features, integration tests provide a better balance of coverage and maintainability." Rails recommends browser tests only for important journeys and integration tests for most features. https://guides.rubyonrails.org/testing.html
+
 ## Patterns in it
 - [Dependency Injection](patterns/dependency-injection.md): Passes the clock, database and outside clients into the code, so that more behaviour can be tested at a cheap level.
 - [Consumer-Driven Contract Testing](patterns/consumer-driven-contract-testing.md): Checks the agreement between two services without starting both in one end-to-end test.

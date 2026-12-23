@@ -38,6 +38,14 @@ Let a language model run commands and change files while a person stays in contr
 ## Simpler option
 Do not give the model a shell. Give it a few narrow tools, such as "read file" and "propose patch", in a separate git branch, and let a person apply the result. Add commands, a sandbox and approval rules when this becomes too slow.
 
+## What most teams do
+Most agents in products get a few fixed tools, take a small number of steps and stop for a person. A study of agents in production supports this. Coding agents usually ask before a command or file change, but a sandbox is not always on; it is on by default in Codex and off by default in Claude Code. You need a sandbox and strict rules when the agent runs commands without a person watching, or reads text from strangers.
+
+**The examples below:** Codex, Gemini CLI and Cline are coding agents that must run almost any command, so they need far more protection than an agent with a few business tools. Asking a person before risky steps is the part that is usual everywhere.
+- Measuring Agents in Production, arXiv 2512.04123 (study): "68% execute at most 10 steps before human intervention" A study from December 2025 with people who build agents finds that most agents in production are simple and closely controlled. https://arxiv.org/abs/2512.04123
+- Model Context Protocol specification 2025-11-25, tools (standard): "always be a human in the loop with the ability to deny tool invocations" The common protocol for tools says that a person should be able to refuse a call. https://modelcontextprotocol.io/specification/2025-11-25/server/tools
+- Claude Code documentation, Bash sandboxing overview (official docs): "Sandboxing is off until you turn it on." A widely used coding agent relies on permission questions first, and the sandbox is an extra step. https://code.claude.com/docs/en/sandboxing
+
 ## Patterns in it
 - [Agentic Loop](patterns/agentic-loop.md): Runs the cycle of model answer, tool call and tool result. It belongs to ordinary code, so the checks below cannot be skipped by the model.
 - [Tool Use (Function Calling)](patterns/tool-use.md): Gives every tool a name and typed arguments. The model can only ask for a call; the program decides and runs it.

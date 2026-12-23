@@ -38,6 +38,14 @@ Take a merged change to production automatically. The program is built once, che
 ## Simpler option
 Use one workflow that runs the checks and then deploys the main branch to a platform which keeps old releases. Protect the main branch, give the workflow only the rights it needs, run one test request after the deploy, and practise going back to the previous release once.
 
+## What most teams do
+Most teams use the build service of their code host. It runs checks on each change, builds the main branch, and deploys it with a script or a hosting platform. Automated builds are common, and one stored package for all environments is standard advice, but we have no number for how many teams do that. You need approvals, signing or canary releases when a bad release is expensive or several teams share the pipeline.
+
+**The examples below:** The teacher training service and crates.io are close to the usual way, with tests, a test environment and then production. GOV.UK's plan with separate systems, signed images and strict rights fits a large organisation.
+- Stack Overflow Developer Survey 2024, professional developers (survey): "Automated testing 56.3%" In 2024, 68.6 percent of respondents had continuous integration and delivery at work, and 56.3 percent had automated testing. https://survey.stackoverflow.co/2024/professional-developers
+- DORA, deployment automation (guide): "Use the same packages for every environment." A widely used research programme recommends one package for all environments, with the settings kept apart. https://dora.dev/capabilities/deployment-automation/
+- GitHub Docs, secure use reference for GitHub Actions (official docs): "This is the strongest protection available, and supersedes SHA pinning for repositories that adopt it." GitHub now recommends a lockfile for workflow dependencies first, and a full commit hash where a lockfile is not possible. https://docs.github.com/en/actions/reference/security/secure-use
+
 ## Patterns in it
 - [Rolling Deployment](patterns/rolling-deployment.md): Replaces old copies step by step, so old and new code run at the same time for a while.
 - [Health Check](patterns/health-check.md): Stops the release when new copies do not start or do not answer.

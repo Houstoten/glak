@@ -37,6 +37,14 @@ Produce a report per customer and period with several model calls, and deliver i
 ## Simpler option
 Keep one process and split the function into load, generate, store and deliver. Save the finished text in a table row for customer and period before sending, and let a retry start from that row. A workflow engine is not needed until runs are long or often interrupted.
 
+## What most teams do
+We found no survey of this exact task. In our judgement, most teams start with an ordinary scheduled job that loads the data, makes one or a few model calls, saves the text and sends it. Providers advise the simplest solution first, and a fixed reply shape when code reads the answer. You need separate stages with saved results when a run is long, expensive or has many recipients.
+
+**The examples below:** PostHog's five stages in a workflow engine fit a product that sends reports for many customers. Superset, with a scheduler and a job queue, shows the usual way to send reports, but no model writes its text.
+- Anthropic, building effective agents (guide): "we recommend finding the simplest solution possible, and only increasing complexity when needed" A provider advises a simple design first. It speaks about applications with a model in general, not about reports. https://www.anthropic.com/research/building-effective-agents
+- OpenAI documentation, structured outputs (official docs): "We recommend always using Structured Outputs instead of JSON mode when possible." A fixed reply shape is the provider's normal advice when code reads the answer. https://developers.openai.com/api/docs/guides/structured-outputs
+- Apache Superset documentation, alerts and reports (official docs): "must contain schedule for reports.scheduler" A widely used reporting tool uses an ordinary job scheduler and queue to send reports. https://superset.apache.org/admin-docs/configuration/alerts-reports/
+
 ## Patterns in it
 - [Durable Execution](patterns/durable-execution.md) (optional): Runs the few coarse stages, each with its own timeout and retry rule. A plain job with a saved state per stage also works.
 - [Data Transfer Object](patterns/data-transfer-object.md): Typed input and output for each stage, so that a stage can be tested and replaced alone.

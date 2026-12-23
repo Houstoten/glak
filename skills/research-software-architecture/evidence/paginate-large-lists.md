@@ -37,6 +37,13 @@ Return a long list in small pages that stay fast at any depth, without skipping 
 ## Simpler option
 Use LIMIT and OFFSET with an ORDER BY that ends in a unique column, a maximum page size and a maximum offset. Move to cursors when deep pages become slow or users report repeated or missing items.
 
+## What most teams do
+Page numbers or LIMIT and OFFSET are still the usual start, because frameworks support them directly. Guidelines for large public APIs prefer cursors. We are fairly sure of both points. Move to cursors when deep pages become slow, when rows are added while people read, or when clients read the whole list.
+
+**The examples below:** All three examples use cursors because their lists are very large and change all the time. An admin screen or a small API does not need this.
+- Laravel documentation, pagination (official docs): "The simplest is by using the paginate method on the query builder or an Eloquent query." The first method that Laravel shows uses LIMIT and OFFSET; its cursor method comes later, for large data sets. https://laravel.com/docs/12.x/pagination
+- Zalando RESTful API Guidelines, pagination (guide): "Offset-based pagination is more widely known than cursor-based pagination, so it has more framework support and is easier to use for API clients." The guideline recommends cursors but says that offsets are better known and better supported. https://opensource.zalando.com/restful-api-guidelines/
+
 ## Patterns in it
 - [Cursor-Based Pagination](patterns/cursor-based-pagination.md): Continue from the sort values of the last row returned, with a unique column as the final tiebreaker, instead of counting rows to skip.
 - [Composite Index](patterns/composite-index.md): Provide an index on the filter columns, then the sort columns, then the tiebreaker, so that each page is a short range read. If the list has no filter and is sorted by its unique id, the primary key index already does this.

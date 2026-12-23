@@ -38,6 +38,14 @@ When more work arrives than the server can finish, refuse some of it early and c
 ## Simpler option
 Put one concurrency limit and one short bounded queue in front of the handler. When the queue is full, return 429 or 503 with Retry-After. Add priorities and fairness only when you can name the traffic that must survive. Your web server or framework probably has such a limit already. Check its default first, because it is often much higher than what your database can carry. Measure the limit under load and test it again after larger changes, because a fixed number goes out of date.
 
+## What most teams do
+Most teams rely on the limits of their web server, a fixed number of workers and a queue, plus automatic scaling and a rate limit for each client. Such limits are built into common servers, but their defaults are often too high for a slow application. Priority classes and fair queues are rare in an ordinary application; this is our judgement. You need more when overload still causes timeouts or restarts after you have set these limits.
+
+**The examples below:** All three examples are infrastructure that many clients share. Kubernetes needs classes and fairness, Elasticsearch counts bytes, and Cassandra uses several limits. An ordinary service should copy the simple limit and not the whole design.
+- Google SRE book, addressing cascading failures (guide): "Usually, if the queue is full, the server will reject new requests." A widely used handbook describes a worker pool with a limited queue as the normal server design. https://sre.google/sre-book/addressing-cascading-failures/
+- Apache Tomcat 10.1 documentation, HTTP connector (official docs): "If not specified, this attribute is set to 200." A common web server limits request threads to 200 by default, so a basic limit exists without extra code. https://tomcat.apache.org/tomcat-10.1-doc/config/http.html
+- AWS Well-Architected Framework, fail fast and limit queues (official docs): "do not allow a buildup of long queue backlogs" A large cloud provider recommends a fast refusal and short queues. https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_fail_fast.html
+
 ## Patterns in it
 - [Load Shedding](patterns/load-shedding.md): Refuses work at the door when a measured limit (concurrency, bytes or queue age) is reached. Refuses new, optional work before work that is critical or already partly done.
 - [Bounded Queue](patterns/bounded-queue.md): Absorbs short bursts, with a hard limit on length or bytes and on waiting time.

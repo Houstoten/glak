@@ -38,6 +38,14 @@ Call a language model from an application so that failures, cost and private dat
 ## Simpler option
 Write one function in your code, such as ask_model(feature, input). It uses the provider's own library with the address, model name and key from settings, a time limit, and one log row per call. Many providers accept the OpenAI request format, so changing the address may be enough for plain text. Add a second adapter only when a second provider really behaves differently. Compatible does not mean equal: a provider may offer such an interface only for trying it out, so read its limits before production. The libraries already repeat failed calls, so do not add a second layer of repeats.
 
+## What most teams do
+Most teams can start with one provider's own library behind one function in their code. Anthropic advises to begin with direct calls, and the libraries of OpenAI and Anthropic already retry failed requests. A fixed model version and a small set of saved test cases are standard advice from providers. You need a gateway when several applications share keys, budgets and logs, or when you really use several providers.
+
+**The examples below:** Zulip, with one function and one library, is closest to the usual start. Karakeep's two clients are still small. Discourse supports many providers because every site chooses its own.
+- Anthropic, building effective agents (guide): "We suggest that developers start by using LLM APIs directly" A provider recommends direct calls before a framework. https://www.anthropic.com/research/building-effective-agents
+- OpenAI documentation, rate limits (official docs): "For most applications, you can use the SDK defaults without installing a retry library." The provider's library already repeats temporary failures, so a second retry layer is normally not needed. https://developers.openai.com/api/docs/guides/rate-limits
+- OpenAI documentation, prompt engineering (official docs): "Pinning your production applications to specific model snapshots" The provider strongly recommends a fixed model version and tests that measure the behaviour of prompts. https://developers.openai.com/api/docs/guides/prompt-engineering
+
 ## Patterns in it
 - [Adapter](patterns/adapter.md): Hides the request, reply, error and streaming format of one provider behind your own small interface.
 - [Timeout](patterns/timeout.md): Limits the whole call, including retries, and really stops the request when the user or job has given up.

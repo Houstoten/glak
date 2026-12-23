@@ -36,6 +36,14 @@ Send each committed change to the open tabs of the users who may see it, and bri
 ## Simpler option
 Fetch the data again every 15 to 60 seconds and when the tab gets focus, using an ETag so that unchanged replies are small. If that is too slow, push only "this changed" and let the tab fetch the data. A missed message is then fixed by the next fetch. When you need a push, use the ready part of your framework first, such as SignalR, Action Cable or Laravel broadcasting, or a hosted service. They handle connections and channels. The access check and the reload after a lost connection remain your work.
 
+## What most teams do
+Many pages only fetch data again at intervals and when the tab gets focus, which some query libraries do by default. When a page must change at once, most teams use the live part of their framework, such as SignalR, Action Cable or Laravel broadcasting, or a hosted service. This is our judgement; the sources show the tools and not their share. Numbered events and replay after a lost connection are needed when a missed event is harmful and a full reload is too slow.
+
+**The examples below:** Zulip and Mattermost are chat products, so live updates are their main job and they built their own recovery. An ordinary dashboard or board can send a short message that something changed, and load the data again.
+- TanStack Query documentation, window focus refetching (official docs): "TanStack Query automatically requests fresh data for you in the background" A widely used query library refreshes old data by default when the user returns to the tab. https://tanstack.com/query/latest/docs/framework/react/guides/window-focus-refetching
+- ASP.NET Core documentation, SignalR overview (official docs): "SignalR automatically chooses the best transport method" The framework part handles the connection and falls back from WebSocket to server-sent events and long polling. https://learn.microsoft.com/en-us/aspnet/core/signalr/introduction
+- Laravel documentation, broadcasting (official docs): "WebSockets are used to implement realtime, live-updating user interfaces" Another widely used framework has live events built in. https://laravel.com/docs/12.x/broadcasting
+
 ## Patterns in it
 - [WebSocket](patterns/websocket.md): Keeps a channel open from server to browser. Server-sent events or long polling can fill this role when data flows one way.
 - [Publish-Subscribe](patterns/publish-subscribe.md): Carries each change from the server that saved it to every server that holds an interested connection.

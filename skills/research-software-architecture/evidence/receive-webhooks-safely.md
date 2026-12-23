@@ -37,6 +37,13 @@ Accept HTTP callbacks from an outside provider, prove who sent them, save them b
 ## Simpler option
 Verify the signature, then do the work and insert the provider's event id under a unique constraint in one database transaction. Reply 2xx only after commit and let the provider retry failures. Never skip the signature check. If the work is slow, put it into the job queue you already have and reply 2xx when the queue has stored it. Keep the handled event ids so that a repeat changes nothing. This is what large providers ask of receivers.
 
+## What most teams do
+The usual way is to check the signature, put the work in the job queue that the application already has, reply quickly with 2xx, and ignore event ids that were already handled. We are fairly sure of this, because GitHub and Stripe both advise it. A separate inbox table with timed claims is less common. You need it when a lost event costs money and your queue can lose jobs.
+
+**The examples below:** Medusa, which replies and then works from an event bus, is closest to the usual way. Sentry's stored requests between regions and Hyperswitch's many payment providers are special to their products.
+- GitHub Docs, best practices for using webhooks (official docs): "you may want to set up a queue to process webhook payloads asynchronously" GitHub asks for a reply within 10 seconds and suggests an ordinary job queue for the work. https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks
+- Stripe documentation, webhooks (official docs): "You can guard against duplicated event receipts by logging the event IDs you’ve processed, and then not processing already-logged events." Stripe advises storing processed event ids, quick replies and a queue. https://docs.stripe.com/webhooks
+
 ## Patterns in it
 - [Webhook Signature Verification](patterns/webhook-signature-verification.md): Checks the signature over the exact raw body, compares it in constant time, and rejects old timestamps where the provider signs one.
 - [Inbox](patterns/inbox.md) (optional): Saves the verified request, with its provider event id, before replying 2xx. Processing reads from this table. Needed when your queue can lose jobs. With a durable queue, keeping the handled event ids is enough.

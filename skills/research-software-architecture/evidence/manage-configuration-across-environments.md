@@ -38,6 +38,14 @@ Run the same build in every environment with different settings. Find a wrong or
 ## Simpler option
 Read all environment variables in one file, check their types at start, and stop with a list of problems if something is wrong. Pass the resulting object to the rest of the code. Commit an example file with safe local values. Change a setting by deploying again.
 
+## What most teams do
+The usual way is one build, with environment variables for the values that differ, and a local file that is not committed. Popular frameworks support this directly, so we are fairly sure of it. Checking all settings at start is good and cheap, but often missing in practice; that last point is our experience, not a measured fact. You need settings in a database only when somebody must change them while the application runs.
+
+**The examples below:** Langfuse is closest to the usual way. n8n has hundreds of settings and Discourse a settings page because other people install and run them. PostHog is moving fixed values back to the environment.
+- The Twelve-Factor App, config (guide): "The twelve-factor app stores config in environment variables" A well-known guide that made environment variables the common choice for settings that differ between deploys. https://12factor.net/config
+- Spring Boot reference, externalized configuration (official docs): "Spring Boot lets you externalize your configuration so that you can work with the same application code in different environments." A widely used framework supports the same code with different outside settings by default. https://docs.spring.io/spring-boot/reference/features/external-config.html
+- Next.js documentation, environment variables (official docs): "Next.js comes with built-in support for environment variables" The framework loads local environment files and warns against committing them. https://nextjs.org/docs/app/guides/environment-variables
+
 ## Patterns in it
 - [Twelve-Factor Config](patterns/twelve-factor-config.md): Keeps values that differ between environments outside the code, so one build runs everywhere.
 - [Fail Open or Fail Closed](patterns/fail-open-or-closed.md): Decides for each setting whether a bad value stops the start or uses a safe default.

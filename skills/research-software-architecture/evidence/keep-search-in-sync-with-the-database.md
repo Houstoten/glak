@@ -37,6 +37,13 @@ Copy every committed create, edit and delete from the main database to a search 
 ## Simpler option
 Use the database's built-in search, such as a PostgreSQL generated tsvector column with a GIN index. The index then changes in the same transaction as the row, and there is nothing to synchronise. Move to a separate index only when you need its features. The usual next step is a job that updates the index after the change is saved, plus a regular full rebuild that repairs missed changes. Go further only when a gap until the next rebuild does harm.
 
+## What most teams do
+Most teams can start with the text search of their database, where nothing has to be kept in step. With a separate search engine, the common way is a hook in the application that queues an update after each save, plus a command that rebuilds the whole index. Laravel's search library works like this; we found no survey. You need the outbox and regular comparison on this page when lost updates matter or when other programs also write to the tables.
+
+**The examples below:** Zulip follows the simple way and keeps search inside PostgreSQL. CirrusSearch uses the common jobs after a save, but at the size of Wikipedia. Debezium is a tool for reading database logs, which most applications do not need for search.
+- Laravel documentation, Scout introduction (official docs): "Using model observers, Scout will automatically keep your search indexes in sync with your Eloquent records." A widely used library updates the index from hooks in the application, not from an outbox or the database log. https://laravel.com/docs/12.x/scout
+- Laravel documentation, Scout database engine (official docs): "For many applications, this is the simplest and most practical way to add search - no external service or additional infrastructure required." Search inside the existing database is the recommended start for many applications. https://laravel.com/docs/12.x/scout
+
 ## Patterns in it
 - [Search Index](patterns/search-index.md): Answers searches from a copy that can be deleted and built again. The database stays the only source of truth.
 - [Outbox Pattern](patterns/outbox.md) (optional): Records "record X changed" in the same transaction as the change. A database trigger writing to a log table also works. Needed when a missing update is not acceptable until the next full rebuild.

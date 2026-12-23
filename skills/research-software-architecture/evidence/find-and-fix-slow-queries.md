@@ -38,6 +38,13 @@ Find which database work makes a page slow, fix that cause, and keep it from com
 ## Simpler option
 Turn on the query log for one slow request with realistic data. Count the queries and look for the same query repeated with different ids. Load those rows with one query, and add a test that fixes the number of queries. Often no index, cache or new tool is needed.
 
+## What most teams do
+Most teams look at the queries that one slow page makes, load related rows together instead of one by one, and add a missing index. The documentation of large web frameworks teaches this order, so we are fairly sure of it. You need more, such as query statistics from production or tracing, when the page is fast on a test machine and slow only for some customers.
+
+**The examples below:** All three examples follow the usual way with ordinary Django or Rails tools. Their tests that limit the number of queries are more careful than what many teams have.
+- Django documentation, database access optimization (official docs): "This is a number one priority, after you have determined from profiling what indexes should be added." The usual order is to measure first and then add the indexes that the measurement asks for. https://docs.djangoproject.com/en/5.2/topics/db/optimization/
+- Django documentation, database access optimization, profiling (official docs): "As general programming practice, this goes without saying. Find out what queries you are doing and what they are costing you." Counting and measuring queries is treated as normal practice, not as an advanced step. https://docs.djangoproject.com/en/5.2/topics/db/optimization/
+
 ## Patterns in it
 - [Request Batching](patterns/request-batching.md): Loads related rows for a whole list in one or a few queries, instead of one query for each row.
 - [Composite Index](patterns/composite-index.md): Gives an important query an index that matches its filter and its order. One index on several columns can often replace an index on only the first of them.

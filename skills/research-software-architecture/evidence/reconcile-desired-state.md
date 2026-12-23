@@ -39,6 +39,13 @@ Store what the system should look like, compare it with what really exists, and 
 ## Simpler option
 Run one scheduled job that lists the desired items, lists the real items, and fixes a limited number of differences with idempotent calls. Add change events and a queue only when waiting for the next run is too slow.
 
+## What most teams do
+Most teams use a tool that already works this way, such as Terraform or Kubernetes, and do not write their own loop. For their own data, such as accounts at an outside service, a scheduled job that compares and repairs is the usual simple form. The second part is our judgement. You need a real controller with a queue only when many objects change all the time and waiting for the next run is too slow.
+
+**The examples below:** All three examples are infrastructure systems, so they are special. Argo CD is the one that an ordinary team is most likely to use as it is. None shows the simple scheduled job.
+- Terraform tutorial, manage resource drift (official docs): "By default, Terraform compares your state file to real infrastructure whenever you invoke terraform plan or terraform apply." A widely used tool compares only when somebody runs it. A loop that runs all the time is not the only normal form. https://developer.hashicorp.com/terraform/tutorials/state/resource-drift
+- Kubernetes documentation, operator pattern (official docs): "If there isn't an operator in the ecosystem that implements the behavior you want, you can code your own." The advice is to look for a ready controller first and to write one only if none exists. https://kubernetes.io/docs/concepts/extend-kubernetes/operator/
+
 ## Patterns in it
 - [Reconciliation Loop](patterns/reconciliation-loop.md): Reads the full desired and real state each time, works out the difference and corrects it. Events only say when to look.
 - [Keyed Work Queue](patterns/keyed-work-queue.md): Queues object names, not events. Merges repeats and never gives the same name to two workers of one process at once.

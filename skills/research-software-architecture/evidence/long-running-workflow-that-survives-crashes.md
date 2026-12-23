@@ -39,6 +39,13 @@ Run a process of several steps that takes minutes to months, with waits, retries
 ## Simpler option
 Keep one row per workflow with a state, a version and a next_action_at time. A background job loads the row, does one step, and saves the new state only if the version has not changed. The next_action_at time wakes the workflow again, so no separate queue is needed. Two servers may still run the same step, so give every outside call a key made of workflow id and step. This is enough for a fixed list of steps. When you need branches, parallel steps or many workflow types, use an existing engine instead of building one.
 
+## What most teams do
+Most teams keep a status column on the order or request and let background jobs move it to the next step. That is our judgement; we found no survey. Frameworks now add small helpers for jobs with several steps, and clouds offer ready workflow services. You need a workflow engine when you have many kinds of workflows, waits of days, or branches that nobody can follow in the status column. Use an existing engine and do not write one.
+
+**The examples below:** None of the examples shows the usual status column. Cadence, Conductor and Durable Task are the engines themselves, so their code explains what an engine guarantees, not what an application should contain.
+- Rails Guides, job continuations (official docs): "When using continuations, the job automatically resumes from the last completed step, instead of restarting from the beginning." A common framework now offers saved steps inside a normal background job, without a separate engine. https://guides.rubyonrails.org/active_job_basics.html
+- AWS Step Functions Developer Guide (official docs): "Standard workflows are ideal for long-running, auditable workflows, as they show execution history and visual debugging." Clouds sell the engine as a ready service, so a team seldom needs to build it. https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html
+
 ## Patterns in it
 - [Durable Execution](patterns/durable-execution.md) (optional): Saves every step result and rebuilds the workflow's position from saved data after a crash. Use an existing engine for this, such as Temporal, which began as a fork of Cadence. For a short fixed list of steps, a status column and a job are enough.
 - [Outbox Pattern](patterns/outbox.md): Saves the new state and the next tasks or timers together, so a crash cannot leave one without the other.

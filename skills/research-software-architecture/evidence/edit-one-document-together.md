@@ -38,6 +38,14 @@ Let several people edit the same document at once without losing anybody's chang
 ## Simpler option
 Keep one version number for each document. Send it with every save, and refuse the save if the number has changed. Show the user both versions and let them choose. Save a draft in the browser too. Move to live editing when people often meet this message. For live editing, start with a ready part: the collaboration extension of your editor, a library such as Yjs with its server, or a hosted service. Build your own only when none of them fits. Teams disagree here: some report that Yjs worked badly with their editor or that the history grew too large. Try cursors, undo, comments and a document with a long history in a small test first. For forms, boards and drawings, keeping the last value of each field is often enough.
 
+## What most teams do
+Most business applications do not merge live edits. They check a version number on save, which common database libraries support, or show that another person is editing, as WordPress does. Teams that need live editing usually take a ready library such as Yjs, or the collaboration part of their editor, and do not write the merge themselves. That is our judgement. You need it when people often change the same text at the same moment.
+
+**The examples below:** Nextcloud Text uses the Yjs library, which is the usual way for live text. Etherpad has its own merge code, and Excalidraw can use a simpler rule because a drawing has separate shapes.
+- Ruby on Rails API, optimistic locking (official docs): "Optimistic locking allows multiple users to access the same record for edits, and assumes a minimum of conflicts with the data." A widely used framework has the version check built in. https://api.rubyonrails.org/classes/ActiveRecord/Locking/Optimistic.html
+- WordPress developer reference, wp_check_post_lock (official docs): "Determines whether the post is currently being edited by another user." A widely used publishing system has a lock that tells an editor about another person. https://developer.wordpress.org/reference/functions/wp_check_post_lock/
+- Yjs documentation (official docs): "automatically merge without merge conflicts" A ready library does the merging, so that an application does not have to. https://docs.yjs.dev/
+
 ## Patterns in it
 - [Conflict-Free Replicated Data Type](patterns/crdt.md): Merges edits made at the same time, in any order, into the same result on every device. If one server orders all edits, operational-transformation is an equal substitute.
 - [Operational Transformation](patterns/operational-transformation.md) (optional): The other way to merge. The server puts edits in one order, and each new edit is adjusted to the edits that came before it. Choose this or a CRDT, not both.

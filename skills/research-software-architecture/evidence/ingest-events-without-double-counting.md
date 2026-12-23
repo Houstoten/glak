@@ -37,6 +37,13 @@ Receive a large stream of events, such as page views, usage or clicks, and store
 ## Simpler option
 Have the sender create an event id. Insert each event into a PostgreSQL table with a unique constraint on that id and ignore conflicts. Count with a query. Reply with success only after commit. This is correct without a stream or stored positions.
 
+## What most teams do
+Most teams accept that a message can arrive more than once, give each event an id, and remove repeats when they store or count. This is called at-least-once delivery, and it is the default of Kafka, so we are fairly sure. With a small number of events, one database table with a unique id is enough. You need the position and the output in one transaction when repeats cannot be removed by id or when exact totals are billed at high volume.
+
+**The examples below:** PostHog follows the usual way, because it saves the position after the work and removes repeats by event identity. Druid and Pinot are analytics databases that solve this inside their own storage.
+- Apache Kafka documentation, delivery semantics (official docs): "Otherwise, Kafka guarantees at-least-once delivery by default" The normal setup of the most known event log can deliver an event again, so the reader must handle repeats. https://kafka.apache.org/41/design/design/
+- Apache Kafka documentation, idempotent updates (official docs): "In many cases messages have a primary key and so the updates are idempotent" Writing by a unique key is described as the common way to make a repeated message harmless. https://kafka.apache.org/41/design/design/
+
 ## Patterns in it
 - [Idempotent Operations](patterns/idempotent-operations.md): The sender creates one id per event and reuses it for every resend. Storage keeps one row per id, or readers count distinct ids.
 - [Message Broker](patterns/message-broker.md) (optional): Stores accepted events durably and in order within a partition, so that a worker can read them again after a crash. Needed when the volume is too high to insert each event directly.

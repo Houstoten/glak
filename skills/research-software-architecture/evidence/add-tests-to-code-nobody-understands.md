@@ -38,6 +38,12 @@ Record what unknown code does today, including its odd behaviour, so that a late
 ## Simpler option
 Take 10 to 20 varied inputs. Use a test database and block emails, payments and other outside calls first, because unknown code may do real work. Run the old code, save the results to files, make the change, run it again and compare. Explain each difference, then throw the files away. This is enough for one short change by one person. Keep permanent tests only if the code will change again or several people work on it.
 
+## What most teams do
+Most teams do not first cover old code with tests. They add a few tests around the part that they are about to change, and check the rest by hand. This is our judgement, supported by the advice in Django's tutorial. You need the fuller method when a wrong result costs money or data, or when nobody can say what the correct result is.
+
+**The examples below:** The edX example is closest to normal work, because it added tests just before a planned change. Sentry's large set of stored results and Ruff's comparison on many public projects are special to products that process very varied input.
+- Django tutorial, part 5, on automated testing (official docs): "fruitful to write your first test the next time you make a change, either when you add a new feature or fix a bug" A widely used framework advises projects without tests to start at the next change, not with a separate testing project. https://docs.djangoproject.com/en/5.2/intro/tutorial05/
+
 ## Patterns in it
 - [Dependency Injection](patterns/dependency-injection.md) (optional): Lets a test pass in a fixed clock, fixed random values and a fake sender. This often needs one small, careful change in the old code first.
 - [Adapter](patterns/adapter.md) (optional): Puts one thin layer around an outside service, so the test replaces that layer and not the logic you want to record.

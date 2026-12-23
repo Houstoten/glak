@@ -37,6 +37,13 @@ Follow one request through every service, thread and queue it touches, to see wh
 ## Simpler option
 Create a request id at the edge, pass it in a header on every outgoing call, and put it in every log line. Search the logs by that id. Move to spans when you need timing and parent-child structure. When you do, use OpenTelemetry with the ready instrumentation for your framework. Do not build your own.
 
+## What most teams do
+With one or two services, most teams search logs by a request id. In our judgement that is enough for them. Teams that add tracing usually install OpenTelemetry libraries and send the data to a tracing product; they do not write headers, buffers or exports. The library records every trace by default, so sampling becomes important only when volume or cost grows.
+
+**The examples below:** Both examples make tracing tools and do not just use them. Envoy is a proxy, and SkyWalking has its own agent and header. Use their problems as things to test, and use a ready library in your own application.
+- Grafana Labs Observability Survey 2026 (survey): "half are using it for traces, and 48% are using it for logs" In 2026, half of the respondents used OpenTelemetry for traces. The survey is by a seller and reaches people who already care about this topic, so the real share is probably lower. https://grafana.com/observability-survey/2026/
+- OpenTelemetry documentation, SDK configuration (official docs): "Default value: parentbased_always_on" By default the library follows the caller's decision and otherwise records everything. https://opentelemetry.io/docs/languages/sdk-configuration/general/
+
 ## Patterns in it
 - [Distributed Tracing](patterns/distributed-tracing.md): Records each unit of work as a span with a trace id, a parent, a start, an end and a result.
 - [Correlation ID Propagation](patterns/correlation-id-propagation.md): Carries the trace id, parent span id and sampling flag across every network call, thread and message.

@@ -33,6 +33,13 @@ Decide where the rules of the product live, such as who may close an order and w
 - **A service layer (one function or class per action).** Fits when: One action checks permission, changes several records and then has other effects, or is started from several places such as a page, an API and a job. Costs: One more file and one more call for each action. If every action gets a service, many only pass a call on. Services that call services can hide queries and transactions. Without rules about what may call what, logic is spread again.
 - **The database (constraints, such as unique, not null, foreign key and check).** Fits when: A fact must always be true about stored data, even with two requests at once, a bulk write, a script or a bug. Use this together with any other choice, not instead of it. Costs: A constraint gives a poor message to users, so the application must translate it. Adding one to a large table with bad rows takes several steps. Triggers and stored procedures can hold more logic, but none of our examples shows them as the main place for rules.
 
+## What most teams do
+Most teams follow their framework. Rails and Django put rules in models, while Spring and .NET applications usually have a service layer. For the service layer this is our judgement; the sources cover Rails and Django. Many projects also have rules in controllers, which is fine for a simple save. Add a service when one action changes several records or has a second caller.
+
+**The examples below:** Fizzy follows the Rails default of rich models. Gitea's service layer is also an ordinary choice, but Discourse's own service framework is special to a large, old codebase.
+- Rails Guides, Active Record basics (official docs): "the layer of the system responsible for representing data and business logic" Rails places business logic in the model layer by default. https://guides.rubyonrails.org/active_record_basics.html
+- Django documentation, models (official docs): "This is a valuable technique for keeping business logic in one place – the model." Django recommends model methods for rules about one record. https://docs.djangoproject.com/en/5.2/topics/db/models/
+
 ## Patterns in it
 - [Service Layer](patterns/service-layer.md): Gives each action one entry point that checks permission, sets the transaction and starts later effects.
 - [Domain Model](patterns/domain-model.md): Keeps rules about one record, or a small group of records, next to their data.

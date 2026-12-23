@@ -33,6 +33,14 @@ Get application data to the place where reports run. Reports are fresh enough an
 - **Change data capture (CDC), which reads the database's own change log.** Fits when: You need deletes, every change, or a delay of minutes, and somebody can watch the pipeline each day. Costs: The source keeps its log until the reader confirms it. A stopped reader can fill the source disk, or lose its place and need a new full copy. The warehouse also depends on your internal table structure.
 - **Stream business events that the application publishes.** Fits when: Reports ask what happened, such as "lesson completed", several systems use the same events, or current data is needed all the time. Costs: Each event must be designed, versioned and sent. Events can arrive twice or in the wrong order, and a bug leaves gaps. Data from before the first event needs a separate load.
 
+## What most teams do
+Most teams first run reports on the application database or on a replica. When they add a warehouse, the common start is a scheduled load every hour or night, often with a ready connector instead of their own code. We are fairly sure that scheduled loads are the normal start, but found no survey that counts them. You need change data capture or events when reports must show deletes, every change, or data from the last minutes.
+
+**The examples below:** Cal.com follows the usual first step and keeps reports in PostgreSQL. PostHog is special because moving data is part of its product. Aspects streams learning events because its platform already produces them.
+- BigQuery documentation, loading data (official docs): "If your source data changes infrequently, or you don't need continuously updated results, load jobs can be a less expensive, less resource-intensive way to load your data into BigQuery." A large warehouse recommends scheduled loads when reports do not need current data. https://docs.cloud.google.com/bigquery/docs/loading-data
+- Amazon RDS User Guide, read replicas (official docs): "Business reporting or data warehousing scenarios where you might want business reporting queries to run against a read replica, rather than your production DB instance." Reports on a replica are a standard use, before any warehouse exists. https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html
+- Azure Data Factory documentation, incremental copy (official docs): "The delta loading solution loads the changed data between an old watermark and a new watermark." Loading rows by their last changed time or a growing key is a documented standard method. https://learn.microsoft.com/en-us/azure/data-factory/tutorial-incremental-copy-overview
+
 ## Patterns in it
 - [ETL (Extract-Transform-Load)](patterns/etl.md): Copies data in repeatable steps, with a fixed time range for each run.
 - [Change Data Capture (CDC)](patterns/change-data-capture.md): Reads inserts, updates and deletes from the database log.

@@ -39,6 +39,14 @@ Ship new code switched off, then turn it on for chosen accounts and a growing sh
 ## Simpler option
 Use one on/off setting plus an allowlist of account ids, read through a short cache, with "off" as the answer when the setting is missing or cannot be read. Add percentages once the allowlist becomes a burden.
 
+## What most teams do
+Most ordinary changes go out with a normal deploy, without a flag. For a risky change, a team usually adds an on/off setting or a flag from a library or service, and opens it first to staff or a few customers. This is our judgement; the sources show the recommended method, not how many teams use it. Percentages and comparison of groups are worth the work when you have enough users to see a difference.
+
+**The examples below:** GitLab wraps an existing library, which is the usual start. Sentry's own flag engine and PostHog's flag service exist because of their size or because flags are the product.
+- Azure Well-Architected Framework, safe deployment practices (official docs): "Feature flags can help you control the exposure of new code and quickly roll back deployment if issues arise." A large cloud provider recommends flags as a normal tool for gradual release. https://learn.microsoft.com/en-us/azure/well-architected/operational-excellence/safe-deployments
+- OpenFeature, evaluation API (official docs): "In the case of any error during flag evaluation, the default value will be returned" The open interface for flag tools makes a default value for errors part of every check. https://openfeature.dev/docs/reference/concepts/evaluation-api
+- GitLab development documentation, feature flags (guide): "It is not recommended to use percentage of time rollout, as each call may return inconsistent results." A public team guide prefers a stable user, group or request over a random choice for each call. https://docs.gitlab.com/development/feature_flags/
+
 ## Patterns in it
 - [Feature Toggle](patterns/feature-toggle.md): Chooses the old or new code path at run time, from a named flag that has an owner and a removal date.
 - [Deterministic Bucketing](patterns/deterministic-bucketing.md): Hashes the flag name and a stable id into a fixed bucket, and compares the bucket with the percentage.

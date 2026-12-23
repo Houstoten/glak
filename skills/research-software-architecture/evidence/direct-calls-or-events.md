@@ -27,6 +27,12 @@ Decide how one part of an application asks another part for something, or tells 
 - **Direct calls through a clear interface.** Fits when: The caller needs an answer, or must know that the work succeeded. Costs: The caller depends on the other part.
 - **Events for things that already happened.** Fits when: Other parts react to a change, and the part that made the change should not know about them. Costs: Harder to follow in the code. An event inside one process can be lost in a crash unless it is stored. A stored event can arrive late, twice or out of order.
 
+## What most teams do
+Direct function calls are the usual default inside one application, and we are fairly sure of this. Django's own documentation prefers them to its signals. For slow work after a change, such as an email, most teams start a background job instead of building an event system. Events become useful when several independent parts must react to the same change.
+
+**The examples below:** Grafana follows the usual way by calling directly when it needs an answer. Open edX uses more events than an ordinary application because many separate apps and outside services react to the same facts.
+- Django documentation, signals (official docs): "Where possible you should opt for directly calling the handling code, rather than dispatching via a signal." A widely used framework tells its users to prefer a direct call to its own in-process events. https://docs.djangoproject.com/en/5.2/topics/signals/
+
 ## Patterns in it
 - [Service Layer](patterns/service-layer.md): Gives a part one clear interface that other parts call directly.
 - [Domain Event](patterns/domain-event.md): Describes something that already happened, so other parts can react without the sender knowing them.

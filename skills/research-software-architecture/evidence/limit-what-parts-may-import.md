@@ -29,6 +29,13 @@ Keep parts of one codebase from depending on each other's internals, so that eac
 - **Let other parts use only one public file per part, such as api.py.** Fits when: Parts really need each other, and you want to change their insides freely. Costs: Extra functions that only pass data on. The database models of a part can no longer be used directly elsewhere.
 - **No rule.** Fits when: The codebase is small and one person knows all of it. Costs: Nothing today. Dependencies grow without anyone deciding on them.
 
+## What most teams do
+Most teams rely on folder structure, the language's own private or internal packages, and code review. A 2017 interview study found that many practitioners check their architecture only informally. An import check in the build is a useful extra step, not the norm. It pays off when reviews keep finding the same wrong import, or when many people or agents change the code.
+
+**The examples below:** Both examples go further than most teams. Open edX, with a public api.py and a check for some apps, is a form that an ordinary team can copy, while Kafka's long import list belongs to a very large codebase.
+- Architecture consistency: state of the practice, challenges and requirements (study): "many practitioners apply informal AC approaches as there are barriers for adopting more formal and explicit approaches" Interviews with 19 experienced engineers, published in 2017; AC means keeping the code consistent with the planned architecture. https://bura.brunel.ac.uk/handle/2438/14795
+- Go documentation, organizing a Go module (official docs): "It’s recommended to keep packages in internal as much as possible." Go recommends its built-in folder for private code, and the compiler enforces it without another tool. https://go.dev/doc/modules/layout
+
 ## Patterns in it
 - [Layered Architecture](patterns/layered-architecture.md): Gives the parts an order, so that a rule can say which may import which.
 - [Modular Monolith](patterns/modular-monolith.md): Keeps parts of one program separate, each with its own public interface.

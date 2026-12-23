@@ -38,6 +38,14 @@ Tell people about events by email, push or in the app, on the channels they chos
 ## Simpler option
 Save one notification row per person and event and show it in the app. Run one scheduled job that emails each person a single summary of rows that are still unread and not yet emailed, then marks them as emailed. Add push and per-channel timing when people ask for them.
 
+## What most teams do
+Most teams send each notification from a background job, by email or push, and store a copy for a list inside the product. Frameworks such as Laravel offer this directly. People can turn types on or off, but bundling is often added only later; that order is our judgement. You need bundles and waiting times when one person can get many messages in a few minutes, or when people start to turn everything off.
+
+**The examples below:** Discourse is closest to the usual way, with one job for each notification, a delay and a daily limit. Zulip and Mattermost are chat products with far more messages for each person, so they need bundles earlier.
+- Laravel documentation, notifications (official docs): "Notifications may also be stored in a database so they may be displayed in your web interface." Sending by several channels and keeping a copy for the product is a ready feature of a common framework. https://laravel.com/docs/12.x/notifications
+- Android design guide, notifications (official docs): "For apps that generate multiple notifications of the same type, Android offers notification grouping to avoid overwhelming users." Grouping is the platform's standard answer when an app sends many similar messages. https://developer.android.com/design/ui/mobile/guides/home-screen/notifications
+- Nielsen Norman Group, push notification mistakes (guide): "Receiving many notifications in a short interval can overwhelm and irritate users, causing them to turn off notifications" This describes the sign that single messages are no longer enough. https://www.nngroup.com/articles/push-notification/
+
 ## Patterns in it
 - [Strategy](patterns/strategy.md): One decision step takes the event, the person's settings and their recent activity, and answers for each channel - now, later or not at all. Each channel has its own sender behind it.
 - [Publish After Commit](patterns/publish-after-commit.md): Starts the notification work only after the event is saved, so nobody is told about something that was rolled back.

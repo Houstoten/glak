@@ -35,6 +35,14 @@ Decide where each piece of data in a web frontend is kept, who may change it, an
 - **In a small shared store.** Fits when: Distant parts of the page share state that belongs to the browser, such as the current selection in an editor or a queue of messages. Costs: Everything can read it, so it tends to grow. Without rules it becomes a second copy of server data.
 - **In one global store with all shared data.** Fits when: Many views show the same items and live updates must change them everywhere, as in a social feed or a chat. Costs: You write loading, errors, refreshing and undoing yourself. Moving away later takes many steps.
 
+## What most teams do
+The usual start is state inside components, and a query library for data from the server. A small shared store is added only when distant parts need the same value. Surveys show that Redux was long the most used store and that smaller ones such as Zustand are growing fast. You need one large store when many views change the same items at the same time.
+
+**The examples below:** GitLab's rule to start with component state and Sentry's use of a query cache match the usual way. Mastodon's single Redux store is a special case for new projects, and suits a feed where one post appears in many places.
+- State of React 2025, state management (survey): "Many respondents do not use state management tools at all" In 2025, many React developers managed with the built-in functions. TanStack Query was the most frequent extra answer. https://2025.stateofreact.com/en-US/libraries/state-management/
+- Redux FAQ, general (official docs): "Not all apps need Redux." The makers of a widely used store say that it is not a default for every application. https://redux.js.org/faq/general
+- Redux style guide (official docs): "we recommend using RTK Query as the default approach for data fetching and caching in a Redux app" Even inside Redux, the official advice is a query cache for server data and local state for forms. https://redux.js.org/style-guide/
+
 ## Patterns in it
 - [Unidirectional Data Flow](patterns/unidirectional-data-flow.md): Data goes down to components and changes go up as events, so each value has one owner.
 - [Redux (Centralized Store)](patterns/redux.md): One global store that is changed only through named actions.

@@ -32,6 +32,13 @@ Decide whether similar code in two or more places should become one shared piece
 - **Keep copies, and let a tool keep them equal.** Fits when: Each part must be readable or shippable alone, but the content should stay the same. Costs: You maintain the tool and the check. People must know which copy they may edit.
 - **Split a shared piece that no longer fits.** Fits when: It serves uses with different needs, for example through many flags and special cases, or one use suffers from a feature that only another one needs. Costs: A period with old and new versions together, and a data migration if the shared piece also owns stored data.
 
+## What most teams do
+Most teams merge obvious copies of the same logic into a function in the same codebase, and leave small or uncertain copies alone. The evidence is limited. In a survey with only 34 usable answers, people agreed on simple cases and were divided on others. Keeping copies equal with a tool is unusual. You need more care when the same bug has been fixed in one copy and forgotten in another.
+
+**The examples below:** Sentry's step of taking one use out of a shared model can happen in any application. The tools of Airflow and Transformers that keep copies equal are special to libraries that ship many separate parts.
+- Are There Functionally Similar Code Clones in Practice? (study): "about 80 % of the participants agreed to get rid of the clones" A small 2018 survey; this number is for two simple examples, while about 40 percent wanted to keep both copies in the two harder ones. https://ar5iv.arxiv.org/html/1803.10542
+- Go Proverbs (guide): "A little copying is better than a little dependency." A well-known saying in the Go community, which accepts small copies; it is advice and not a measurement. https://go-proverbs.github.io/
+
 ## Patterns in it
 - [Strategy](patterns/strategy.md): Shares the common steps and passes in the part that differs. Useful when the differences are few and clear.
 - [Bounded Context](patterns/bounded-context.md): Explains why two parts of a business may each keep their own version of a similar concept.

@@ -38,6 +38,13 @@ Move data from an old column or table shape to a new one while old and new versi
 ## Simpler option
 For a purely additive change, add the nullable column or table with a short lock timeout, then deploy the code that uses it. If a short outage is acceptable, stop writers, migrate in one step, and restart.
 
+## What most teams do
+Most teams run the migration tool of their framework once during each deploy, and most changes only add a table or a column. To rename or remove something, the well-known method is expand and contract, also called parallel change. We are fairly sure of the first part; how many teams use the full method with writes to both shapes is not known. You need it when old and new code run at the same time and the old shape is still in use.
+
+**The examples below:** Mastodon is closest to an ordinary team, because it uses normal framework migrations and a second step after the deploy. MediaWiki and Sentry are special because their tables are very large and they cannot stop.
+- Heroku documentation, release phase (official docs): "The release phase enables certain tasks to be run before a new release of an app is deployed." The page lists schema migrations as one of these tasks, so a migration step before the new code starts is a normal part of a deploy. https://devcenter.heroku.com/articles/release-phase
+- Martin Fowler, Parallel Change (guide): "Most database refactorings follow the parallel change pattern, where the migrate phase is the transition period between the original and the new schema" Expand, migrate and contract is the known name and method for a change that is not only an addition. https://martinfowler.com/bliki/ParallelChange.html
+
 ## Patterns in it
 - [Expand-Contract Migration](patterns/expand-contract-migration.md): Split the change into add, migrate and remove steps, each compatible with every application version that may still be running.
 - [Dual Write](patterns/dual-write.md): Write the old and new shapes in one database transaction from before the backfill until rollback to old readers is no longer needed.

@@ -37,6 +37,14 @@ Let many users book limited things and edit shared records at the same time. One
 ## Simpler option
 For one item in fixed slots, add a unique constraint on item and slot, insert the booking, and treat the "duplicate" error as "someone was faster". For forms, add a version column and save only if the version is still the one the user opened. Neither needs a lock server.
 
+## What most teams do
+For edits, the usual way is a version column that the framework checks when it saves, called optimistic locking. For bookings, it is a unique constraint or a short row lock in the database. Common frameworks and PostgreSQL document these ways, so we are fairly sure of them. Many simple forms have no check at all, and the last save wins. You need more, such as holds with an end time, when users pay before the booking is final.
+
+**The examples below:** OpenProject follows the usual way for edits. Cal.diy uses a unique key, which is usual, but it covers only equal times. pretix is special because it sells limited tickets to many buyers at the same moment.
+- Entity Framework Core documentation, concurrency conflicts (official docs): "EF Core implements optimistic concurrency, which assumes that concurrency conflicts are relatively rare." A widely used data library chose version checks, not locks, as its built-in way. https://learn.microsoft.com/en-us/ef/core/saving/concurrency
+- Rails API, optimistic locking (official docs): "Active Record supports optimistic locking if the lock_version field is present." In Rails the team only adds one column to get this check. https://api.rubyonrails.org/classes/ActiveRecord/Locking/Optimistic.html
+- PostgreSQL documentation, range types (official docs): "That constraint will prevent any overlapping values from existing in the table at the same time" PostgreSQL shows a constraint on a reservation table as the way to refuse overlapping times. https://www.postgresql.org/docs/current/rangetypes.html
+
 ## Patterns in it
 - [Pessimistic Locking](patterns/pessimistic-locking.md): Makes others wait while one transaction checks what is free and takes it. Needed when the limit is a count or a sum that no constraint can express.
 - [Optimistic Concurrency Control](patterns/optimistic-concurrency-control.md): Gives each record a version number. A save with an old number is refused, so a slow editor cannot erase a newer change. No lock is held while somebody types.

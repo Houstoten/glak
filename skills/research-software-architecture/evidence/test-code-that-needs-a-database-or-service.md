@@ -39,6 +39,13 @@ Test code that stores data or calls a service you do not control, such as a paym
 ## Simpler option
 Start one real database of the same product and main version as production, in a container. Run the tests one after another, each inside a transaction that is rolled back. Put one small class around each outside service and replace it with a simple fake. Add parallel runs and recorded replies only when you need them.
 
+## What most teams do
+The usual way is a separate test database, a rollback after each test, and a fake or mock for outside services. We are fairly sure of the database part, because Django does this by default. Some teams use SQLite in tests although production uses another database; it is easy to start with but hides differences. Recorded replies and checks against the live service are worth adding when a provider's changes have already broken you.
+
+**The examples below:** Zulip follows the usual way for its database, but its large set of recorded Stripe replies is special. Go CDK is a library for many clouds, and Mattermost's emptying of tables with parallel databases fits a very large suite.
+- Django documentation, testing tools (official docs): "it encloses the test code in a database transaction that is rolled back at the end of the test" The normal Django test class cleans up with a rollback. https://docs.djangoproject.com/en/5.2/topics/testing/tools/
+- Microsoft, EF Core, choosing a testing strategy (official docs): "we recommend either writing your tests against your real database" Microsoft says that many users start with SQLite in tests and advises the real database instead. https://learn.microsoft.com/en-us/ef/core/testing/choosing-a-testing-strategy
+
 ## Patterns in it
 - [Dependency Injection](patterns/dependency-injection.md): Passes the database connection, service client, clock and random source into the code, so that a test can supply its own.
 - [Adapter](patterns/adapter.md): Keeps all calls to one outside service behind a small interface in your own terms. This is the place to swap in a fake and to run contract checks.

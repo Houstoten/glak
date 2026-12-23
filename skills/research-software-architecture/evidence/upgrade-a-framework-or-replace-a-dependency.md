@@ -38,6 +38,13 @@ Move a live application to a new major version of its framework, or away from a 
 ## Simpler option
 Go to the last release of your current major version, fix every deprecation warning (a notice that a feature will be removed), then change the version in one small pull request with all tests, and release it alone. Keep the old settings and data formats in that release and change them later. This is enough for many applications.
 
+## What most teams do
+The usual way is to go up one version at a time, fix deprecation warnings first, run the tests, and release the upgrade in one normal deploy. We are fairly sure of this, because the Django and Rails guides both describe it. Running two framework versions side by side is not usual. Consider it when the upgrade branch lives for weeks, or when stored data must be read by both versions.
+
+**The examples below:** Paperless-ngx is closest to an ordinary team, with one change and a rebuilt index. Discourse and Immich kept two versions or libraries together because of their size and their many outside users, and n8n maintaining its own copy of a library is rare.
+- Upgrading Ruby on Rails (official docs): "it's best to move slowly, one minor version at a time" Rails gives small version steps with tests as the normal upgrade process. https://guides.rubyonrails.org/upgrading_ruby_on_rails.html
+- Django documentation, how to upgrade Django (official docs): "it’s usually easier to upgrade through each feature release incrementally" Django recommends the same step-by-step way and asks you to resolve deprecation warnings first. https://docs.djangoproject.com/en/5.2/howto/upgrade-version/
+
 ## Patterns in it
 - [Branch by Abstraction](patterns/branch-by-abstraction.md): Puts the old and new library behind one place in your code, or makes the code work with both framework versions, so work can be merged in small steps.
 - [Architecture Fitness Function](patterns/architecture-fitness-function.md): Automatic checks that make new deprecation warnings fail the tests and stop new code from using the old library.

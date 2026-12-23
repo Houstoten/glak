@@ -38,6 +38,14 @@ Run several copies of a service, but let only one of them do a certain job at a 
 ## Simpler option
 Run one replica with automatic restart. If you already have a SQL database, hold a row or advisory lock on the same connection and in the same transaction as the writes it protects. Do not write your own consensus protocol. For scheduled jobs, look at your job library first. Many, such as Quartz, already use a lock in the database so that only one server starts a job.
 
+## What most teams do
+Most teams never write a leader election. They run one copy of a scheduler, use the scheduled jobs of their platform, or let a job library take a lock in the database they already have. This is our judgement, supported by libraries that work this way. You need a real election with protection against an old leader only when two active copies could damage data.
+
+**The examples below:** All three examples are distributed systems that must do this themselves. The Kubernetes library is the part that ordinary teams reuse, usually inside a controller. Flink and HBase show problems that an ordinary scheduled job does not have.
+- Quartz Scheduler documentation, clustering with a database (official docs): "the first node to acquire it (by placing a lock on it) is the node that will fire it" A widely used Java scheduler prevents double starts with a database lock for each run, without one permanent leader. https://www.quartz-scheduler.org/documentation/quartz-2.3.0/configuration/ConfigJDBCJobStoreClustering.html
+- Kubernetes documentation, Leases (official docs): "Kubernetes also uses Leases to ensure only one instance of a component is running at any given time." On Kubernetes the ready-made way is a Lease object. https://kubernetes.io/docs/concepts/architecture/leases/
+- PostgreSQL documentation, explicit locking (official docs): "PostgreSQL provides a means for creating locks that have application-defined meanings." A common database already has a lock that an application can use for this. https://www.postgresql.org/docs/current/explicit-locking.html
+
 ## Patterns in it
 - [Leader Election](patterns/leader-election.md): Chooses one candidate through an atomic operation in a consistent store, and tells the others when to try again.
 - [Heartbeat and Lease](patterns/heartbeat-lease.md): Gives leadership an end time, so a dead leader is replaced and a cut-off leader knows when to stop.

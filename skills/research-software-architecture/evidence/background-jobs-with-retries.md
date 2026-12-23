@@ -37,6 +37,14 @@ Move slow or unreliable work out of the request and run it in worker processes. 
 ## Simpler option
 Use the established job library of your language or framework, such as Sidekiq, Celery, Laravel queues or Hangfire. It already claims, repeats and sets aside jobs. Your part is that a job may run twice without harm. Prefer one that can store jobs in your database if losing a job between saving and queueing matters. Only if none fits, build it yourself: Use one jobs table in the database you already have, with status, attempts, run_after and claimed_until columns. Insert the job in the same transaction as the business change. Workers claim rows with SELECT ... FOR UPDATE SKIP LOCKED. Finish a row only if its attempt number still matches. Better still, use an established job library for your language that does this. Add a broker only when the table is a measured bottleneck.
 
+## What most teams do
+Most teams use the job library of their framework, such as Solid Queue, Sidekiq, Celery or Laravel queues, and do not write their own queue. The store is the existing database or Redis. We are sure about using a library, and the defaults of Rails and Laravel now use a database. Check the retry setting, because Rails with Solid Queue and Laravel do not repeat a failed job unless you ask for it, and make jobs safe to repeat. You need a separate broker when the measured load is too high or several services share jobs.
+
+**The examples below:** Neither example is what an ordinary team should build. MediaWiki wrote its own database queue long ago, and Taskbroker serves Sentry's very high load through Kafka.
+- Rails Guides, Active Job, Solid Queue (official docs): "Solid Queue is already configured for production by default." New Rails applications run jobs with a ready library that stores them in a database. https://guides.rubyonrails.org/active_job_basics.html
+- Laravel documentation, queues (official docs): "In new Laravel applications, the database connection is defined as the default queue." Laravel also starts with a database queue, not with a separate broker. https://laravel.com/docs/12.x/queues
+- Laravel documentation, maximum job attempts (official docs): "By default, Laravel will only attempt a job once." Retries are not automatic everywhere, so a team has to set them. https://laravel.com/docs/12.x/queues
+
 ## Patterns in it
 - [Task Queues](patterns/task-queues.md): Stores each job durably before the request reports success, and hands it to a worker later.
 - [Heartbeat and Lease](patterns/heartbeat-lease.md): Makes a worker's claim on a job expire, so a job held by a dead worker returns to the queue. The heartbeat part is needed only when jobs can outlast a short lease.

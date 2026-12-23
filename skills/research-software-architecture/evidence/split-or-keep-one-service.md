@@ -30,6 +30,13 @@ Decide whether parts of a system should be deployed separately or stay in one pr
 - **Split into separate services.** Fits when: Different teams release on their own schedule, or parts need very different scaling, languages or security permissions. Costs: More to deploy, configure and watch. Calls between parts can now fail or be slow.
 - **Build one program that can also run as separate parts.** Fits when: Small and very large installations must both work. Costs: Every part must work both in the same process and over the network.
 
+## What most teams do
+For a new application and one team, one deployable program plus background workers is the usual start, and Microsoft's guide calls it the simplest model. Across existing systems the picture is mixed. In a 2026 survey of Java developers, microservices were named most often, but the survey covers one language and does not separate small teams here. The common sign that you need a split is that teams block each other's releases, or one part needs very different resources or access.
+
+**The examples below:** GitLab's one codebase with named areas is close to the usual way, although far larger. Istio and Loki are infrastructure that other people install, so their reasons only partly apply to a business application.
+- Microsoft, Common web application architectures (official docs): "This approach is the simplest deployment model and serves many internal and smaller public applications very well." Microsoft describes one deployed unit as a good fit for many smaller applications. https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures
+- JRebel, 2026 Java Developer Productivity Report (survey): "Usage fell from 64% in 2025 to 51% in 2026" A 2026 survey by a seller of Java tools: microservices are named most often but less than before, and people could name more than one style. https://www.jrebel.com/resources/java-developer-productivity-report-2026/application-architecture-trends
+
 ## Patterns in it
 - [Modular Monolith](patterns/modular-monolith.md): The choice to keep one service and give it clear parts.
 - [Microservices](patterns/microservices.md): The choice to split into services that are deployed separately.

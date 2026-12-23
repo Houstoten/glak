@@ -30,6 +30,13 @@ Decide whether related projects live in one repository or in several.
 - **Give each project its own repository.** Fits when: Different teams or outside groups own the parts, release them on their own schedule, or replace them with their own versions. Costs: A change across projects needs several pull requests and releases in the right order. Shared dependencies must be kept in step in every repository.
 - **Work in one repository and publish parts of it to others.** Fits when: The parts are developed together, but outside users need to import one part without the rest. Costs: You need a publishing tool, rules about what each part may import, and a way to send contributors to the right repository.
 
+## What most teams do
+A single application with its frontend, backend and jobs usually fits in one repository; this is our judgement. Teams with several services more often use several repositories. In a 2022 survey, 60 percent of the microservice developers who answered did so. Consider joining repositories when one feature often needs pull requests in two of them.
+
+**The examples below:** Open edX, with one repository per application, follows the more common way for separately released parts. Babel is a typical set of small packages in one repository, and Kubernetes publishing parts to other repositories is special.
+- JetBrains, The State of Developer Ecosystem 2022, microservices (survey): "we see an increase of Multiple VCS repositories’ usage from 53% in 2021 to 60% in 2022" In 2022, 60 percent of the surveyed microservice developers used several repositories; the question was not asked of teams with one application. https://www.jetbrains.com/lp/devecosystem-2022/microservices/
+- Advantages and Disadvantages of a Monolithic Codebase, Google Research (study): "In both cases, the related tooling is also a significant factor" A survey of engineers at one large company; it found benefits on both sides and does not show what most teams use. https://research.google/pubs/advantages-and-disadvantages-of-a-monolithic-codebase/
+
 ## Patterns in it
 - [Monorepo](patterns/monorepo.md): The choice to keep several projects in one repository, with shared tools and changes that span projects.
 - [Polyrepo](patterns/polyrepo.md): The choice to give each project its own repository, history and release.

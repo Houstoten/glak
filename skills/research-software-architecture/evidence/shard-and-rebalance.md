@@ -38,6 +38,13 @@ Divide data that no longer fits one server into parts, and move parts between se
 ## Simpler option
 Stay on one server, and use table partitioning for old data. If you must split, start with many logical parts on few servers and a small table that maps each part to a server. Move a part by hand in a short write pause.
 
+## What most teams do
+Most teams never split their data across servers. They use a larger server, better indexes, a replica and perhaps partitions inside one database. This is our judgement, but the guidance of cloud providers points the same way. If one server is really not enough, the usual choice is a database that splits and moves data by itself. You need your own method only when writes or data size pass the largest server and no such database fits.
+
+**The examples below:** None of the examples is an ordinary application. Vitess, Kafka and HBase are the systems that do this work for others, so read them to understand a move, not as something to build.
+- Azure Architecture Center, Sharding pattern (official docs): "Your data volume and throughput fit within a single database instance, even with projected growth." The page names this as a case where sharding might not be suitable, and we think that it describes most ordinary applications. https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding
+- Azure Architecture Center, Sharding pattern, when to use (official docs): "Before you design a custom sharding layer, determine which sharding responsibilities your data platform already handles." The advice is to use what the database offers before writing your own sharding. https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding
+
 ## Patterns in it
 - [Sharding](patterns/sharding.md): Decides which part a key belongs to, and keeps one trusted map from part to server.
 - [Virtual Partitions](patterns/virtual-partitions.md): Uses many more parts than servers, so a part moves whole and most keys stay where they are.

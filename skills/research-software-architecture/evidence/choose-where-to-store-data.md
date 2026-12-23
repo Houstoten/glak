@@ -31,6 +31,13 @@ Decide whether one relational database is enough, or some data needs a different
 - **Keep the main data there, and add a store for one clear need.** Fits when: One kind of data does not fit, such as events that are only added and counted, large files, or temporary data that you can create again. Costs: Another system to run, back up and watch. Data that is copied can be late or different, and each deletion must reach every copy.
 - **Make a column store the main home of one kind of data.** Fits when: The product itself is reports over a very large number of events, and those events rarely change. Costs: Changing or deleting single rows is slow and complicated, and a transaction cannot cover both stores.
 
+## What most teams do
+Most teams keep their main data in one relational database, usually PostgreSQL or MySQL, put uploaded files in object storage, and often add Redis for temporary data. We are sure that relational databases are the most used. That one of them is enough for an ordinary product is our judgement. You need more when a measured query, a table that grows without limit, or a search feature that the database lacks causes a real problem.
+
+**The examples below:** Zulip follows the usual way, with PostgreSQL for lasting data and small helper stores for the rest. GitLab is special because of its size, and PostHog because counting events is its product.
+- Stack Overflow Developer Survey 2025, databases (survey): "PostgreSQL 55.6% MySQL 40.5% SQLite 37.5% Microsoft SQL Server 30.1% Redis 28%" In 2025 the four most used databases were relational, and Redis came next. People could choose several, so this does not show how many teams use only one. https://survey.stackoverflow.co/2025/technology
+- Laravel documentation, Scout (search) (official docs): "For many applications, this is the simplest and most practical way to add search - no external service or additional infrastructure required." A widely used framework recommends search inside the existing relational database for many applications. https://laravel.com/docs/12.x/scout
+
 ## Patterns in it
 - [Polyglot Persistence](patterns/polyglot-persistence.md): The choice to use different kinds of stores for different kinds of data.
 - [Search Index](patterns/search-index.md): Makes text search fast. It can be inside the relational database or in a separate search engine.

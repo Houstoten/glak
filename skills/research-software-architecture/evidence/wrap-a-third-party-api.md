@@ -38,6 +38,13 @@ Call an outside service, such as payments, tax or translation, through one small
 ## Simpler option
 Put all calls in one module, using the provider's official library. Set the API version, timeouts and keys there, and turn its errors into two or three of your own. Let the module return the provider's objects at first. Add your own types when a second provider, a test problem or a painful upgrade gives you a reason.
 
+## What most teams do
+Most teams use the provider's official library, or one small client class, and keep the calls and settings in one place. That part is well supported by framework documentation. Using the provider's own types in the rest of the code is common too; this is our judgement. Add your own types when a second provider arrives, or when the provider's words do not fit yours.
+
+**The examples below:** Zulip and Polar's Stripe code follow the usual way and use Stripe's objects directly. Polar's tax code and Mastodon's translation code have a full interface because each really has two providers.
+- Microsoft, HTTP requests with IHttpClientFactory in ASP.NET Core (official docs): "The ability to define a single location to configure and interact with a particular HttpClient instance." ASP.NET Core offers one client class per outside service as a standard way to keep the calls together. https://learn.microsoft.com/en-us/aspnet/core/fundamentals/http-requests
+- Azure Architecture Center, Anti-corruption Layer pattern (official docs): "The new and legacy systems have no significant semantic differences." Microsoft lists this as a case where a full translation layer might not be suitable. https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer
+
 ## Patterns in it
 - [Anti-Corruption Layer](patterns/anti-corruption-layer.md) (optional): Translates the provider's words, types and errors into yours, in both directions. Most teams start with one client module that returns the provider's objects, and add this when a second provider, tests or an upgrade need it.
 - [Timeout](patterns/timeout.md): Limits how long a call may take, including the total time of a slow answer.

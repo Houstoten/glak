@@ -34,6 +34,13 @@ Decide how clients or other services ask your system for data, give it commands,
 - **Messages through a broker, a server that stores them and passes them on.** Fits when: The sender does not need an answer. Several services react to something that happened, or the receiver may be slow or down. Costs: The other side is up to date only later. You run a broker and workers. Messages can arrive twice, late or out of order, and one can be lost if it is not saved together with the data change.
 - **Two styles over one set of business functions.** Fits when: Two groups of clients really differ, for example your own web app and outside scripts. It works best when both are generated from one definition. Costs: Login, permissions, limits and errors must behave the same on both. Two styles written by hand mean every feature is built twice.
 
+## What most teams do
+REST with JSON over HTTP is the usual default, and we are very sure of this. In a 2023 survey 86 percent used it, and Microsoft's guide also starts there. Many teams add webhooks or a queue for work that needs no answer. Consider GraphQL when several different clients need different parts of connected data, and gRPC when you control both sides and need speed or streams.
+
+**The examples below:** Mattermost follows the usual way after removing GraphQL. Saleor with GraphQL only and Memos with generated Connect and REST are less common, and Open edX uses messages because it runs many separate services.
+- InfoWorld report on the 2023 Postman State of the API survey (survey): "REST remains the most-used API architecture, with 86% using it." The 2023 survey by the maker of an API tool; REST use fell slightly but stayed far ahead. https://www.infoworld.com/article/3700656/ai-is-catching-on-with-api-developers.html
+- Azure Architecture Center, API design for microservices (official docs): "Use REST over HTTP unless you need the performance benefits of a binary protocol." Microsoft gives REST as the default even between services. https://learn.microsoft.com/en-us/azure/architecture/microservices/design/api-design
+
 ## Patterns in it
 - [REST](patterns/rest.md): Gives each kind of data an address and uses normal HTTP methods, status codes and caching.
 - [GraphQL](patterns/graphql.md): Lets the client choose fields and linked objects from one schema.

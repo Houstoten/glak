@@ -39,6 +39,13 @@ Add behaviour to code that is hard to read, or divide a huge function, class or 
 ## Simpler option
 Write the new behaviour as a separate function with explicit inputs and a returned result, and test it alone. Call it from one place in the old code. Extract only the lines that the new call needs. Do not reorganise the rest in the same piece of work. This is often enough, and undoing it means removing one call.
 
+## What most teams do
+The usual way is to add the feature, clean up only the code it touches, and put any larger clean-up in a separate pull request. A study of Java projects supports the first part, because developers there restructured code mainly when requirements changed. How strictly teams separate the two is less certain. A planned split of a whole file is less common, and conflicts in the same file every week are a sign that you need one.
+
+**The examples below:** All three examples are special because of their size. Zulip and PostgreSQL split files of about 9,000 lines or more, and TypeScript kept its file whole for speed; the habit of separate moves is the part that fits any team.
+- Why We Refactor? Confessions of GitHub Contributors (study): "refactoring activity is mainly driven by changes in the requirements and much less by code smells" A 2016 study asked developers of Java projects on GitHub why they had just refactored; new requirements were the main reason. https://arxiv.org/abs/1607.02459
+- Google Engineering Practices, small changes (guide): "best to do refactorings in a separate CL from feature changes or bug fixes" A public review guide of one large company asks for separate changes, but lets small clean-ups stay with the feature. https://google.github.io/eng-practices/review/developer/small-cls.html
+
 ## Patterns in it
 - [Facade](patterns/facade.md) (optional): Keeps the old public names in one place and forwards them to the new files. Needed when callers cannot all change together, such as plugins, other repositories or open branches.
 - [Branch by Abstraction](patterns/branch-by-abstraction.md) (optional): Gives old and new code the same interface when a part must be rewritten and not only moved. Not needed for a pure move.

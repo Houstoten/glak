@@ -37,6 +37,14 @@ Find out what makes a web application slow to open, send less code and data on t
 ## Simpler option
 Look at the network list for a first visit and at a report of what is inside the JavaScript files. Remove or delay the one or two largest things that the first page does not need, turn on compression, and let browsers keep files whose names contain a hash of their content. Do this before you add tools or limits.
 
+## What most teams do
+Most teams use the defaults of their framework, which split code by page, and then remove large libraries, shrink images and delay third-party scripts. The median page still sends much JavaScript, and about half of mobile sites miss Google's targets, so many sites stop at the defaults. An automatic size check is less common in our judgement. Add one when the size has grown back after a clean-up.
+
+**The examples below:** Delaying an editor or a large library, as Grafana and Excalidraw do, is the usual work. Kibana's limits for more than 200 plugins are a result of its size, and Discourse must also handle images from its users.
+- Web Almanac 2025, performance (study): "further improved in 2025 to 48% for mobile websites and 56% for desktop websites" In 2025, a little under half of mobile sites had good results for real users. https://almanac.httparchive.org/en/2025/performance
+- Web Almanac 2025, page weight (study): "632 KB of JavaScript" In 2025, the median mobile home page used 632 KB of JavaScript, which shows how normal large pages are. https://almanac.httparchive.org/en/2025/page-weight
+- Next.js documentation, lazy loading (official docs): "By default, Server Components are automatically code split" A widely used framework splits part of the code without extra work. Large browser parts must still be delayed by hand. https://nextjs.org/docs/app/guides/lazy-loading
+
 ## Patterns in it
 - [Lazy Activation](patterns/lazy-activation.md): Loads the code for a page, dialog or editor only when it is needed.
 - [Caching](patterns/caching.md): Lets the browser keep files with a content hash in their name for a year. The HTML that names them is always checked again.

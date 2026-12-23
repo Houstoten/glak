@@ -38,6 +38,13 @@ Turn every piece of outside data (requests, webhooks, files, partner responses) 
 ## Simpler option
 Use the validation that your web framework already has. Declare one input type per endpoint, with required fields, types and maximum lengths, and return its errors as a 400 or 422 response. Keep unique and not-null constraints in the database. Add separate parsing for webhooks and files only when you receive them. Check what your library does with unknown fields: many drop them without a message, for example Pydantic by default. Refusing or reporting them needs a setting.
 
+## What most teams do
+The usual way is to declare the input fields with the validation of the web framework, return an error with status 400 or 422, and keep the most important rules in the database too. We are very sure of this. Many frameworks and libraries drop unknown fields silently unless you change a setting. You need more when you accept files, webhooks or data from partners.
+
+**The examples below:** Polar follows the usual way with FastAPI and Pydantic. Zulip's report of ignored fields comes from clients of many different ages, and Fizzy's archive import is a special case with untrusted files.
+- OWASP Input Validation Cheat Sheet (guide): "Use your framework's validators or a schema validator to enforce field rules." A security guide used by many teams recommends the validation that the framework already has. https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html
+- Pydantic documentation, configuration (official docs): "Whether to ignore, allow, or forbid extra data during model initialization. Defaults to 'ignore'." The validation library used by FastAPI drops unknown fields unless you ask it to refuse them. https://docs.pydantic.dev/latest/api/config/
+
 ## Patterns in it
 - [Data Transfer Object](patterns/data-transfer-object.md): The typed input object. It describes the allowed shape and limits, and is separate from the database model, so a client cannot set internal fields.
 - [Domain Model](patterns/domain-model.md): Holds the business rules, which need current data or the current user and cannot be decided from the input alone.

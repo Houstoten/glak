@@ -38,6 +38,13 @@ Load extra features written by other teams or customers, give them a stable way 
 ## Simpler option
 Offer an HTTP API and webhooks, so that extensions run on their authors' servers. If code must live inside the product, start with a few named interfaces, implementations compiled into the build, and a setting that turns each one on. For authors you trust, plugins inside the main program with named hooks are the usual way, as in WordPress or Python tools. They are simple and fast, but a faulty one can stop the product, and a hostile one can read everything.
 
+## What most teams do
+Most products never need plugins; webhooks and an API are enough. Where plugins exist, the common form is simple. They are packages that run inside the main program and are called through named hooks, as in WordPress and many Python tools, and the administrator trusts what is installed. Separate processes and package signatures are for products that load code from many unknown authors, or that must survive a plugin crash.
+
+**The examples below:** All three examples are special. VS Code, Mattermost and Grafana run plugins from outside authors for very many users, so they pay for separate processes and restart handling that an ordinary product does not need.
+- WordPress Plugin Handbook, hooks (official docs): "They make up the foundation for how plugins and themes interact with WordPress Core" A very widely used plugin system is built on callback functions at named points. https://developer.wordpress.org/plugins/hooks/
+- Python Packaging User Guide, creating and discovering plugins (guide): "your application or library may want to automatically discover all of the plugins available" The standard Python guide finds installed packages and imports them into the same program; it describes no separate process. https://packaging.python.org/en/latest/guides/creating-and-discovering-plugins/
+
 ## Patterns in it
 - [Plugin Architecture](patterns/plugin-architecture.md): Defines named extension points and a manifest for each plugin. The core calls plugins only through these points.
 - [Process Isolation](patterns/process-isolation.md) (optional): Runs plugin code in another process and talks to it by messages, so that a crash stays outside the core. Limit its memory and CPU too, because the machine is still shared. Needed when you do not know or cannot trust the authors of the plugins.

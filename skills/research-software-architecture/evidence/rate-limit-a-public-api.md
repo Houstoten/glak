@@ -37,6 +37,13 @@ Give each caller of a public API a fair, predictable quota that holds across all
 ## Simpler option
 Use the rate limiter built into your gateway, CDN or web server with an in-memory counter per instance. Set it to the global limit divided by the number of instances and accept the error. Move to a shared store only when that error matters. Widely used frameworks also accept a count that is not exact when calls arrive at the same moment.
 
+## What most teams do
+Most teams use the limiter in their framework, gateway or CDN, with a simple count per user or IP address and status 429. A shared cache such as Redis is the normal step when there are several servers. Many framework limiters are not exact, and this is usually acceptable. You need an exact shared count when the limit is sold to customers or protects something expensive.
+
+**The examples below:** Discourse, with Redis and a check in middleware, is close to the usual way, but its hand-written script is more than most teams need. APISIX is a gateway that you would install, not write.
+- Django REST framework, throttling (official docs): "The built-in throttle implementations are open to race conditions, so under high concurrency they may allow a few extra requests through." A widely used framework accepts a count that is not exact and points this out. https://www.django-rest-framework.org/api-guide/throttling/
+- Rails API, rate_limit (official docs): "Rate limits are by default unique to the ip address making the request" Rails includes a limiter that counts in its cache by IP address and answers with 429. https://api.rubyonrails.org/classes/ActionController/RateLimiting/ClassMethods.html
+
 ## Patterns in it
 - [Rate Limiting](patterns/rate-limiting.md): Defines the quota (key, count, window), decides allow or reject, and returns 429 with the wait time.
 - [Atomic Read-Modify-Write](patterns/atomic-read-modify-write.md) (optional): Checks and updates the counter and its expiry in one indivisible step, for example a Redis Lua script. Without it, a few calls too many pass at the same moment. That is often acceptable for protection against abuse, but not for a paid quota.

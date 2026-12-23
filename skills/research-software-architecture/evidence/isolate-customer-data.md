@@ -39,6 +39,13 @@ Serve many customers from one application and one shared set of tables, while ma
 ## Simpler option
 With few tables and one team, put tenant_id on every table and load every record through one helper that takes the tenant as a mandatory argument, such as get_in_tenant(id, tenant). Add a two-tenant test for each endpoint. Move to automatic scoping when you can no longer review every query by hand.
 
+## What most teams do
+The common start is one database with shared tables, a customer id on every row, and a filter that the data layer adds to each query. We are fairly sure of this for products with many small customers, because it costs least, but we found no survey. Row-level security in the database is a useful second layer. You need separate databases when a contract, a law or a very large customer asks for it.
+
+**The examples below:** Zulip and PostHog follow the usual way with shared tables and an id for the organisation or team. Superset is special, because the people who run it write the row filters themselves.
+- Azure Architecture Center, storage for multitenant solutions (official docs): "This approach provides the highest density of tenants to infrastructure, so it tends to come at the lowest financial cost of any approach." This says why many products start with one shared database. The page also lists its limits. https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/approaches/storage-data
+- OWASP Multi-Tenant Security Cheat Sheet (guide): "For tenant-scoped operations, establish tenant context early in the request lifecycle (middleware/interceptor)." The known guide also sets the customer once at the start of a request, as this page advises. https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html
+
 ## Patterns in it
 - [Tenant Isolation](patterns/tenant-isolation.md): Work out the tenant once from the resource being addressed (URL, host or credential), check that the caller belongs to it, carry it through the request or job, and clear it afterwards. Apply the tenant filter to every read and write in one shared layer instead of in each endpoint.
 - [Row-Level Security](patterns/row-level-security.md) (optional): Let the database apply the tenant filter itself, as a second layer that also covers raw SQL.

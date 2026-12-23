@@ -33,6 +33,13 @@ Decide where a web application and its background work run in production, given 
 - **Kubernetes, a system that places and restarts containers on many machines.** Fits when: Many services or teams share one platform, and named people look after it. Costs: Regular cluster upgrades, extra parts for logs, secrets and network rules, and knowledge that must be available on call.
 - **Serverless functions, which start for a request or event.** Fits when: Work is short, irregular or often zero, and it can be repeated safely. Costs: Slower first requests, a time limit, no work after the answer unless the platform supports it, and a bill that grows with every call.
 
+## What most teams do
+A small team with one web application usually does well with a managed platform or one server with containers. Containers are common, but Kubernetes is used by a minority of developers in the survey below. We found no survey that counts small teams separately, so the first sentence is our judgement. You need more when several teams or many services share one platform and somebody can look after a cluster.
+
+**The examples below:** crates.io on Heroku, with a web process and a worker, is closest to the usual way. PostHog's own Kubernetes setup, the many regions of openstatus, and Zulip's advice for people who install a finished product are special cases.
+- Stack Overflow Developer Survey 2026, technology data (survey): "Kubernetes 26% Microsoft Azure 25%" In 2026, 26 percent of 10,889 respondents to the cloud development question had used Kubernetes, and 59 percent Docker. It counts developers, not applications or teams. https://survey.stackoverflow.co/2026/technology/data
+- Azure Architecture Center, choose an Azure compute service (official docs): "Low: Platform handles infrastructure" The table gives a managed web platform a low operating effort and a Kubernetes service a high one, and links Kubernetes with teams that already know it. https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/compute-decision-tree
+
 ## Patterns in it
 - [Serverless](patterns/serverless.md): Runs short work on demand and costs little when nothing happens.
 - [Task Queues](patterns/task-queues.md): Moves slow work out of the request into a separate worker process.

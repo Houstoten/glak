@@ -38,6 +38,14 @@ Move large files from a user's device to object storage without passing the byte
 ## Simpler option
 Accept the upload in the application with a strict size limit and stream it to storage. When that hits a limit, add one signed URL for a single file, a "pending" row, and a "finish" call that checks the stored object. Add uploads in parts last. Your framework may already have direct uploads, for example Rails Active Storage or a storage package for Django. Use that before you write your own.
 
+## What most teams do
+Most teams send small files through the application with a size limit, and use a signed URL to object storage for large ones. Frameworks such as Rails have this built in, so an ordinary team uses the library and does not write the whole flow. We are fairly sure of this. You need uploads in parts at about 100 MB, and a separate checked copy when other people open files that you do not trust.
+
+**The examples below:** Discourse is closest to the usual way, because browsers send files to S3 with signed URLs. PostHog uploads from a build tool, and GitLab sends files through its own proxy, so both are special.
+- Rails Guides, Active Storage direct uploads (official docs): "Active Storage, with its included JavaScript library, supports uploading directly from the client to the cloud." Direct upload is a ready part of a common framework and does not need to be built. https://guides.rubyonrails.org/active_storage_overview.html
+- Amazon S3 User Guide, multipart upload (official docs): "It's a best practice to use multipart upload for objects that are 100 MB or larger instead of uploading them in a single operation." This gives the usual size at which uploads in parts begin. https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html
+- Rails Guides, purging unattached uploads (official docs): "Using Direct Uploads can sometimes result in a file that uploads, but never attaches to a record. Consider purging unattached uploads." A scheduled clean-up of unused files is a normal part of this way. https://guides.rubyonrails.org/active_storage_overview.html
+
 ## Patterns in it
 - [Direct-to-Storage Upload](patterns/direct-to-storage-upload.md): Gives the client a signed URL that can write one object, at a key chosen by the server, for a short time.
 - [Finite State Machine](patterns/finite-state-machine.md): Saves the upload as pending before the URL is issued, and moves it to ready once, after the checks.

@@ -37,6 +37,14 @@ Let people ask questions in plain language and get answers from your documents, 
 ## Simpler option
 Use your database's full-text search with the normal permission filter, pass the top few passages to the model with numbers, and turn the numbers in the answer into links. Add vectors only when real questions show that word search misses them. If all documents fit into one prompt and every reader may see them, no search is needed. If your database or a ready tool already offers word search and search by meaning together, starting with both is just as good, and large providers recommend it.
 
+## What most teams do
+The common design splits documents into passages, searches them by words and by meaning together, and gives the best ones to the model. This hybrid search is what large providers describe or include in their ready tools. A small team often uses such a tool or an extension of its database; that is our judgement. If all the text fits into one prompt, no search is needed, and you need more when access rights differ between readers.
+
+**The examples below:** Onyx and Dify both use the usual passages, vectors and word search. Onyx is special because it copies access rights from many company systems, and Dify is a platform on which others build applications.
+- Microsoft Learn, retrieval-augmented generation in Azure AI Search (official docs): "Use hybrid queries that combine keyword (nonvector) and vector search for maximum recall." A large cloud provider recommends word and vector search together. https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview
+- OpenAI documentation, file search (official docs): "knowledge base of previously uploaded files through semantic and keyword search" A ready tool does the splitting, storing and combined search for you. https://developers.openai.com/api/docs/guides/tools-file-search
+- Anthropic, contextual retrieval (guide): "If your knowledge base is smaller than 200,000 tokens (about 500 pages of material), you can just include the entire knowledge base in the prompt" A provider says that a small set of documents needs no search system. The number is from 2024, so check the limit of your model. https://www.anthropic.com/research/contextual-retrieval
+
 ## Patterns in it
 - [Retrieval-Augmented Generation](patterns/rag.md): Finds relevant passages for each question and tells the model to answer from them.
 - [Permission-Aware Retrieval](patterns/permission-aware-retrieval.md): Applies the reader's current access inside the search, before any text reaches the model.

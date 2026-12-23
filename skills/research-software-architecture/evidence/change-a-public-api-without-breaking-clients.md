@@ -38,6 +38,13 @@ Change an API that other people's programs use. Programs that work today must ke
 ## Simpler option
 Do not create a new version. Add the new field or endpoint next to the old one, mark the old one as deprecated in the documentation, and log which client still uses it. Remove it after an announced date, when the log shows no use that matters. Add version numbers or per-client options when old and new behaviour cannot exist side by side.
 
+## What most teams do
+The usual way is to add only optional fields and new endpoints, and to avoid breaking changes. Many public APIs also have a major version such as v1 in the address, and create v2 only when a break cannot be avoided. Published guidelines agree on compatible changes but not on version numbers, and we found no count of real APIs. You need the full process when you cannot contact every client.
+
+**The examples below:** Kubernetes follows a strict form of the usual versions and notice periods. Zulip's rising number with client checks is less common, and Envoy keeping every old field forever is special.
+- Zalando RESTful API Guidelines (guide): "When changing your RESTful APIs, do so in a compatible way and avoid generating additional API versions." A public guideline that asks for compatible changes first and a new version only as a last step. https://opensource.zalando.com/restful-api-guidelines/
+- Google AIP-185, API versioning (standard): "must go through a reasonable, well-communicated deprecation period" Google requires a major version in every API and an announced period before an old one is shut down. https://google.aip.dev/185
+
 ## Patterns in it
 - [API Versioning](patterns/api-versioning.md): Lets a client say which form it expects, by a version in the address or by an option that is off by default. A client that says nothing keeps the old form.
 - [Expand-Contract Migration](patterns/expand-contract-migration.md): Sets the order of work. Add the new form, move the clients, and only then remove the old form.

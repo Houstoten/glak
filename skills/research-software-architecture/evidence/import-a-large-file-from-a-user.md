@@ -38,6 +38,13 @@ Take a large file such as a CSV or an export from a user, load it outside the re
 ## Simpler option
 Set a small limit on size and rows. Check the whole file in the request, and load it in one transaction. If any row is bad, change nothing and return the row numbers with the reasons. Move to a background import when real files no longer fit in one request.
 
+## What most teams do
+The common simple way is to limit the file size, show a preview, ask for confirmation, and load everything in one transaction, so that one bad row changes nothing. A popular Django import library has the preview, the confirmation and the single transaction by default. We found no survey, so how common it is elsewhere is our judgement. You need a background job with a state for each row when real files take longer than one request, or when users expect good rows to be kept.
+
+**The examples below:** None of the examples does it all in one request. Medusa is closest in one way, because one bad row rejects the file before loading. Chatwoot and Mastodon keep the state of each row because their users import many contacts or follows.
+- django-import-export documentation, admin integration (official docs): "By default, import is a two step process, though it can be configured to be a single step process" Preview and then confirm is the default flow of a widely used import library. https://django-import-export.readthedocs.io/en/latest/admin_integration.html
+- django-import-export documentation, settings (official docs): "Using transactions makes imports safer as a failure during import won't import only part of the data set." The library loads the file as one unit by default, so a failure leaves no partial import. https://django-import-export.readthedocs.io/en/latest/installation.html
+
 ## Patterns in it
 - [Task Queues](patterns/task-queues.md): Runs the import outside the request, in small batches, so that a deploy interrupts seconds of work and not hours.
 - [ETL (Extract-Transform-Load)](patterns/etl.md): Separates reading, checking and loading. Rows are first copied to a staging table or to chunk files, and real data changes only after the file format was checked.

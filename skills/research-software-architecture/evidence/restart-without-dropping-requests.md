@@ -37,6 +37,13 @@ Replace or restart a server that is handling live traffic. New requests go to a 
 ## Simpler option
 Run two instances behind a load balancer. On SIGTERM, fail the readiness check, wait a few seconds, then call your HTTP server's own graceful shutdown with a time limit. Keep the wait plus that limit below the platform's kill timeout.
 
+## What most teams do
+Most teams let the platform replace copies one after another and use the stop function of their web server. Kubernetes does a rolling update by default and gives a process 30 seconds to stop. We are sure of these defaults, but they do not make every deploy clean, because the application must still handle the stop signal. You need more when deploys cause 502 errors or connections stay open for a long time.
+
+**The examples below:** The order in Kubernetes, which is to report not ready, wait and then stop, is the usual order. Its many options serve a server with long connections. Envoy's handover between two processes on one host is special and rarely needed behind a load balancer.
+- Kubernetes documentation, Deployments (official docs): ""RollingUpdate" is the default value." Replacing copies step by step is the default way to release on Kubernetes. https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+- Kubernetes documentation, Pod lifecycle (official docs): "A Pod is granted a term to terminate gracefully, which defaults to 30 seconds." The platform gives a default time limit, and your own waits must fit into it. https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
+
 ## Patterns in it
 - [Graceful Shutdown](patterns/graceful-shutdown.md): Runs the stop sequence in order. Announce, keep serving, stop accepting, drain, clean up, exit.
 - [Health Check](patterns/health-check.md): Reports "not ready" as soon as stopping begins, and "ready" only when a new instance can really serve.

@@ -37,6 +37,13 @@ Move callers from an old implementation to a new one in small steps, using produ
 ## Simpler option
 Put the new implementation behind the same interface, select it with one feature flag, and enable it for a small share of traffic while watching errors. Skip comparison and dual writes if the module stores no data and a wrong answer is cheap and easy to notice.
 
+## What most teams do
+For a small module, teams usually write the replacement, test it, switch over in one release and keep the old version for going back. For a large or risky system, step-by-step replacement (the strangler fig pattern) is the well-known advice of the large cloud providers. We found no survey that counts how many teams do this. Running old and new code side by side on real requests is less usual, and is worth it when a wrong answer is costly and tests cannot show it.
+
+**The examples below:** Both examples are special. Grafana runs on many servers that it does not control, and Sentry compares two very large data stores; a team that runs one application can often leave out the comparison and the double writing.
+- Azure Architecture Center, Strangler Fig pattern (official docs): "You migrate a small system and replacing the whole system is simple." Microsoft lists this as a case where the gradual pattern might not be suitable. https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig
+- AWS Prescriptive Guidance, strangler fig pattern (official docs): "Large monoliths benefit the most from the strangler fig pattern." AWS recommends the pattern mainly for large systems and says that small ones may be cheaper to rewrite. https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/strangler-fig.html
+
 ## Patterns in it
 - [Branch by Abstraction](patterns/branch-by-abstraction.md): Put old and new implementations behind one interface, so callers do not know which one runs.
 - [Strangler Fig](patterns/strangler-fig.md): Move one slice at a time, such as a resource or call site, and remove each old slice when it is finished.

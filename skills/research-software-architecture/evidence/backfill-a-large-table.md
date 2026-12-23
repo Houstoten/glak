@@ -38,6 +38,13 @@ Populate a new column or a new copy of a table for all existing rows while users
 ## Simpler option
 Run one UPDATE limited to rows that still need the value, in a single short transaction. For somewhat larger tables, loop over primary-key ranges with that same condition and a pause between batches. The condition makes it repeatable, so no stored position is needed.
 
+## What most teams do
+Most teams write a small script or a data migration that updates rows in batches, limited to rows that are still empty, and run it once. Rails and Django both describe this, so we are fairly sure. For a new column in the same table, a stored position and log capture are usually not needed. You need more when the job runs for hours, slows down replicas, or copies rows to another table while they change.
+
+**The examples below:** MediaWiki's script is closest to the usual way, because it walks through the table and fills only empty values. gh-ost and Vitess are general tools for very large MySQL systems, and an ordinary team would use such a tool, not build one.
+- Django documentation, writing migrations (official docs): "Here's an example of a non-atomic data migration that updates a large table in smaller batches" A loop over small batches of empty rows is the documented way to fill a large table. https://docs.djangoproject.com/en/5.2/howto/writing-migrations/
+- Rails Guides, data migrations (official docs): "In Rails, it is generally not advised to perform data migrations using migration files." Rails advises keeping the filling of data apart from schema changes and names a gem for such tasks. Django allows both in migrations, so frameworks differ here. https://guides.rubyonrails.org/active_record_migrations.html
+
 ## Patterns in it
 - [Cursor-Based Pagination](patterns/cursor-based-pagination.md): Walk the table by ranges of an indexed unique key, so each batch is small and no existing row is skipped.
 - [Idempotent Operations](patterns/idempotent-operations.md): Make a repeated batch harmless and stop it from replacing a newer value written by live traffic.
