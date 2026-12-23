@@ -4,6 +4,18 @@ Designate a single root entity as the sole entry point for all mutations within 
 
 Also called: DDD Aggregate, Aggregate, Consistency Boundary Root
 
+## Seen in these pages
+- [Put business logic in controllers, services, models or the database](../where-business-logic-lives.md): The choice "models with behaviour" keeps rules about a small group of records next to their data. An aggregate root is the strict form, with one entry point for the group.
+
+## In a real project: frappe/frappe
+Python web framework under the ERPNext business software.
+
+- What it does: A document such as an order owns the rows of its child tables. The API changes a row by locking and loading the parent, changing the row in it, and saving the parent, so the checks of the parent always run.
+- Limits: The framework does not force this. The method db_set writes one field and skips the validation, with only a warning in its description. The code does not use the name "aggregate root"; that is our reading.
+- The parent is locked, the row is changed inside it, and only the parent is saved. https://github.com/frappe/frappe/blob/b3d482c58b48/frappe/client.py#L742-L761
+- The way around the root that still exists. https://github.com/frappe/frappe/blob/b3d482c58b48/frappe/model/document.py#L2378-L2383
+- 2026-12-03 (pull request, merged): "Update child rows over REST through their parent." Before this change, some API routes saved the row first and the parent afterwards. Our reading is that one missed route is enough to get around the rules of the root. https://github.com/frappe/frappe/pull/48843
+
 ## Problem
 Complex domain models contain interrelated entities whose business rules span multiple objects. When any caller can modify internal state of child entities directly, invariants that depend on coordinated values across several objects cannot be reliably enforced.
 

@@ -5,6 +5,7 @@ Provide end-to-end visibility into request flow across service boundaries by pro
 Also called: Distributed Request Tracing, End-to-End Tracing, Request Flow Tracing
 
 ## Seen in these pages
+- [Find out why a page or query is slow and cut database calls](../find-and-fix-slow-queries.md): Shows for real requests how much time went to each query, so you fix the part that costs most.
 - [Trace a request across services](../trace-a-request-across-services.md): Records each unit of work as a span with a trace id, a parent, a start, an end and a result.
 
 ## Problem

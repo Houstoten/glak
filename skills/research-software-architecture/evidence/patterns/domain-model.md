@@ -4,6 +4,10 @@ Encapsulate business logic within an object model whose classes mirror real-worl
 
 Also called: Rich Domain Model, Object-Oriented Domain Model, DDD Domain Model
 
+## Seen in these pages
+- [Put business logic in controllers, services, models or the database](../where-business-logic-lives.md): Keeps rules about one record, or a small group of records, next to their data.
+- [Check input and data from outside systems](../validate-input-at-the-edges.md): Holds the business rules, which need current data or the current user and cannot be decided from the input alone.
+
 ## Problem
 Enterprise systems accumulate business rules of escalating complexity across validations, calculations, state transitions, and cross-entity interactions. Procedural approaches such as Transaction Script scatter this logic across disconnected procedures, leading to duplication, tangled conditionals, and brittle code that resists change.
 

@@ -4,6 +4,15 @@ Construct training, preference, and evaluation datasets by prompting language mo
 
 Also called: LLM-Generated Training Data, Self-Instruct Data, Evol-Instruct Pipeline, Persona-Driven Data Synthesis, Teacher-Authored Corpus, Synthetic Instruction Tuning Data
 
+## In a real project: instructlab/sdg
+InstructLab SDG, the part of the InstructLab project that makes training data for language models. The repository is now archived.
+
+- What it does: From a document, a model writes questions and answers. Then a model checks three things: does the text support the answer, is it relevant, and is the question good. Rows that fail are removed.
+- Limits: The filter is only as good as the checking model and its prompt. In this file we saw removal of repeated questions, but no check against test data.
+- Generate, remove repeated questions, check against the document, and keep only "YES". https://github.com/instructlab/sdg/blob/faa84eff7f64/src/instructlab/sdg/pipelines/full/knowledge.yaml#L34-L65
+- The last of the three checks. https://github.com/instructlab/sdg/blob/faa84eff7f64/src/instructlab/sdg/pipelines/full/knowledge.yaml#L88-L102
+- 2024-07-13 (commit): "`field: YES` will be parsed to boolean in YAML" YES without quotes in the settings became true and no longer matched the text "YES" from the model. Our advice from this: watch how many rows each filter keeps. https://github.com/instructlab/sdg/commit/2c527702bb8d
+
 ## Problem
 Human-labeled instruction, preference, and evaluation data is the binding constraint on training capable language models.
 

@@ -8,6 +8,7 @@ Also called: FSM, State Machine, Statechart, Automaton
 - [Let other people extend your product without breaking it](../extend-a-product-with-plugins.md): Tracks starting, running, failed and stopped for each plugin. Calls are routed only to running plugins. A simple on and off setting is enough for plugins inside the main program.
 - [Import a large file from a user in the background and report the bad rows](../import-a-large-file-from-a-user.md): Names the states of the import, such as waiting for confirmation, running, finished, finished with errors and failed, and the state of each row.
 - [Take a payment or order and reliably tell other services](../pay-and-notify.md): Names every payment status, including "unknown", and allows only valid transitions, so a timeout is not treated as a failure.
+- [Stop two users from booking the same thing or overwriting each other's changes](../prevent-double-booking-and-lost-edits.md): Lists the allowed changes between held, booked, paid, expired and cancelled, so a late message cannot revive an old booking without a check.
 - [Accept webhooks from another company without losing, faking or repeating them](../receive-webhooks-safely.md): Rejects changes that would move an object backwards when events arrive out of order.
 - [Let users upload large files straight to object storage](../upload-large-files-directly-to-storage.md): Saves the upload as pending before the URL is issued, and moves it to ready once, after the checks.
 

@@ -42,6 +42,7 @@ Decide whether one relational database is enough, or some data needs a different
 
 ## Related pages
 - [Keep a search index in step with the database without losing or reversing changes](keep-search-in-sync-with-the-database.md)
+- [Choose how application data reaches a warehouse for reports](move-app-data-to-a-warehouse.md)
 - [Cache expensive reads without leaving stale data behind after a write](cache-with-safe-invalidation.md)
 
 ## How it fits together

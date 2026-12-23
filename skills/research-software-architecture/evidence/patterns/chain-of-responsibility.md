@@ -4,6 +4,14 @@ Decouple request senders from receivers by passing requests along a chain of han
 
 Also called: CoR, Chain of Command, Responsibility Chain
 
+## In a real project: django/django
+Django, a Python web framework.
+
+- What it does: A login goes through a list of authentication backends in order. A backend returns a user, returns nothing so that the next one is asked, or raises an error that stops the whole chain.
+- Limits: The handlers do not hold a link to the next one, as in the textbook. A loop calls them, which makes the order visible in one setting. If nobody accepts, the login fails and a signal is sent.
+- The three results of a handler: next one, accept, or stop. https://github.com/django/django/blob/bb4be85f88aa/django/contrib/auth/__init__.py#L128-L144
+- 2012-11-17 (commit): "to completely stop the authentication chain" "I do not know" and "no" are different answers. Our reading: without the second one, a user blocked by one backend can still be accepted by a later one. https://github.com/django/django/commit/1520748dac95
+
 ## Problem
 When a system must route incoming requests to one of several potential handlers, hardcoding the dispatching logic ties the sender to specific receiver classes. Adding a new handler forces modification of the existing dispatcher, violating the Open/Closed Principle.
 

@@ -13,6 +13,7 @@ Also called: Dead Letter Channel, DLQ, Dead Letter Topic, Poison Message Queue
 - [Take a payment or order and reliably tell other services](../pay-and-notify.md): Holds events that keep failing, so that a person can inspect and replay them.
 - [Accept webhooks from another company without losing, faking or repeating them](../receive-webhooks-safely.md): Keeps events that ran out of retries, for inspection and replay.
 - [Send webhooks to customers' servers reliably and safely](../send-webhooks-reliably.md): Keeps deliveries that ran out of attempts, visible to the customer and ready to replay.
+- [Check input and data from outside systems](../validate-input-at-the-edges.md): Keeps partner messages that could not be read, so they can be processed after a fix.
 
 ## Problem
 In distributed messaging systems, messages inevitably fail to be delivered or processed. Failures arise from malformed payloads, expired time-to-live windows, exceeded retry thresholds, unavailable downstream services, or schema mismatches between producers and consumers.

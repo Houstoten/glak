@@ -7,6 +7,7 @@ Also called: Retry Pattern, Automatic Retry, Retry with Backoff, Transient Fault
 ## Seen in these pages
 - [Fill or copy a large live table safely](../backfill-a-large-table.md): Repeat a batch after a deadlock or timeout, with a limit, then stop and report.
 - [Run background jobs with retries](../background-jobs-with-retries.md): Runs a failed job again after a growing, randomised delay, up to a fixed number of attempts.
+- [Connect an application to a language model and keep the model replaceable](../connect-an-app-to-language-models.md): Repeats short failures in exactly one layer, with a small limit and growing waits.
 - [Delete everything about a user or customer, in every store, and be able to show it](../delete-a-users-data-completely.md): Repeats a failed step with a delay, and reports it to a person when it keeps failing.
 - [Import a large file from a user in the background and report the bad rows](../import-a-large-file-from-a-user.md): Repeats a row or batch after a temporary fault, such as a lost connection. A row with wrong data is not retried.
 - [Keep a search index in step with the database without losing or reversing changes](../keep-search-in-sync-with-the-database.md): Keeps a change until the index confirms it, and tries again with increasing delays.
@@ -20,6 +21,7 @@ Also called: Retry Pattern, Automatic Retry, Retry with Backoff, Transient Fault
 - [Send webhooks to customers' servers reliably and safely](../send-webhooks-reliably.md): Schedules further attempts over hours or days, with growing delays, random variation and a limit.
 - [Shed load under pressure](../shed-load-under-pressure.md): On the client side, waits for Retry-After with backoff and jitter instead of returning at once.
 - [Survive a failing dependency](../survive-a-failing-dependency.md): Hides short faults with a few attempts, exponential backoff and jitter, for retryable errors only.
+- [Keep an outside API from leaking into the code](../wrap-a-third-party-api.md): Repeats calls that failed for a temporary reason, a few times and with growing, random waits.
 - [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Repeats a failed stage alone. A send whose result is unclear follows your written rule instead.
 
 ## Problem

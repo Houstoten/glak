@@ -49,6 +49,7 @@ The usual way is an expiry time of some minutes, plus deleting the key after the
 ## Related pages
 - [Keep all data in one relational database, or move some of it to a different kind of store](choose-where-to-store-data.md)
 - [Delete everything about a user or customer, in every store, and be able to show it](delete-a-users-data-completely.md)
+- [Choose how application data reaches a warehouse for reports](move-app-data-to-a-warehouse.md)
 - [Take a payment or order and reliably tell other services](pay-and-notify.md)
 
 ## How it fits together

@@ -4,6 +4,15 @@ Continuously monitor an event queue and dispatch each incoming event to its regi
 
 Also called: Reactor Loop, Message Loop, Run Loop, Event Dispatcher Loop
 
+## In a real project: redis/redis
+Redis, an in-memory data store.
+
+- What it does: A small loop written for Redis waits for sockets that are ready and for timers, and calls the handler for each. One main thread runs the commands, so a command needs no locks on the data.
+- Limits: One slow command delays every client. Newer versions can read and write sockets in extra threads, but hand complete commands to the main thread.
+- The loop sleeps until a socket is ready or the next timer is due. https://github.com/redis/redis/blob/a4bb3543834e/src/ae.c#L403-L405
+- With extra threads, a client with a complete query is passed to the main thread. https://github.com/redis/redis/blob/a4bb3543834e/src/iothread.c#L113-L116
+- 2024-12-25 (pull request, merged): "`lookupCommand` in main thread costs much CPU, so we can let IO threads to perform `lookupCommand`." The single thread became the limit, so work that does not touch the data was moved out. To stay safe, the extra threads are paused when the list of commands changes. https://github.com/redis/redis/pull/13696
+
 ## Problem
 Traditional thread-per-connection architectures allocate a dedicated OS thread for each concurrent client.
 

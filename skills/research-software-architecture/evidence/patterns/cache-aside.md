@@ -7,6 +7,7 @@ Also called: Lazy Loading Cache, Look-Aside Cache, Demand-Loaded Cache
 ## Seen in these pages
 - [Keep all data in one relational database, or move some of it to a different kind of store](../choose-where-to-store-data.md): Keeps temporary copies in a fast store. Losing them must be harmless.
 - [Cache expensive reads without leaving stale data behind after a write](../cache-with-safe-invalidation.md): Read the cache first, load from the source on a miss, then store the result with a TTL. The TTL is the backstop for a lost purge.
+- [Find out why a page or query is slow and cut database calls](../find-and-fix-slow-queries.md): Keeps a result that is expensive even with a good query, is read often, and may be a little old.
 - [Keep each customer's data separate in one shared application](../isolate-customer-data.md): If results are cached, build the key from the tenant and every row filter that shaped the result.
 - [Control what each user can do with roles](../role-based-permissions.md): Cache a user's resolved permissions for a short time, and clear them after a grant or removal commits.
 

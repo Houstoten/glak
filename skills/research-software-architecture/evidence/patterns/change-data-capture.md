@@ -6,6 +6,7 @@ Also called: CDC, Log-Based Replication, Transaction Log Tailing, Incremental Da
 
 ## Seen in these pages
 - [Keep all data in one relational database, or move some of it to a different kind of store](../choose-where-to-store-data.md): Copies changes from the main database to a second store, so the application does not have to write twice.
+- [Choose how application data reaches a warehouse for reports](../move-app-data-to-a-warehouse.md): Reads inserts, updates and deletes from the database log.
 - [Fill or copy a large live table safely](../backfill-a-large-table.md): Replay row changes from the database log when you cannot change every writer. It replaces dual-write.
 - [Keep a search index in step with the database without losing or reversing changes](../keep-search-in-sync-with-the-database.md): Replaces the outbox by reading the database's own log. Useful when many programs write to the tables.
 - [Split data across servers and move it safely](../shard-and-rebalance.md): Feeds changes from the old owner to the new one when the storage engine has no replication of its own.

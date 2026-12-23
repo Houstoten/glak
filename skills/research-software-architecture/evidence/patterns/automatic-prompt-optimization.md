@@ -4,6 +4,16 @@ Search the space of candidate instructions and bootstrapped few-shot demos again
 
 Also called: Prompt Compilation, Prompt Program Compiler, Automatic Prompt Engineering, APO, Prompt Search, DSPy Optimization
 
+## In a real project: mlflow/mlflow
+MLflow, a platform to track, test and manage machine learning models and prompts.
+
+- What it does: The function optimize_prompts takes a prompt, example data and scoring functions. An optimizer tries changed prompts, keeps the best one, and MLflow saves it as a new prompt version with the scores before and after.
+- Limits: By default the GEPA optimizer receives only the training examples. So test the new prompt on other examples before you use it.
+- The optimizer runs, and its best prompts are saved as new versions. https://github.com/mlflow/mlflow/blob/8062149146e8/mlflow/genai/optimize/optimize.py#L262-L277
+- The data and the limit on scoring calls that go to the optimizer. https://github.com/mlflow/mlflow/blob/8062149146e8/mlflow/genai/optimize/optimizers/gepa_optimizer.py#L379-L389
+- 2025-10-08 (pull request, merged): "optimize the prompt using your agent's overall inputs and outputs rather than optimizing it solely with raw LLM inputs and outputs." The score should measure the result of the whole application, not one model call. https://github.com/mlflow/mlflow/pull/18183
+- 2026-01-21 (pull request, merged): "Track intermediate candidates and evaluation scores in gepa optimizer" The tried prompts and their scores are saved too, so people can see how the final prompt was found. https://github.com/mlflow/mlflow/pull/20198
+
 ## Problem
 Production LLM applications converge on a familiar dead end: the prompt is a hand-tuned string literal that one engineer believes is locally optimal, no one can prove is globally optimal, and the team is afraid to touch because every edit risks an undocumented regression.
 

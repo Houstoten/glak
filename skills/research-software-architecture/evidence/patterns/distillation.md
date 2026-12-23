@@ -4,6 +4,16 @@ Train a small student model to mimic a larger teacher model's output distributio
 
 Also called: Model Distillation, Knowledge Distillation, Teacher-Student Training, Soft-Target Distillation, Response Distillation, Logit Distillation
 
+## In a real project: zed-industries/zed
+Zed, a code editor. Its edit prediction feature suggests the next change while you type.
+
+- What it does: A command line tool asks a large teacher model for the best edit in each example. A judge can find weak answers and a repair step can fix them. The distill command then saves the teacher's edit as the expected answer for training.
+- Limits: It learns from the teacher's answers, not from its probabilities. The files we read prepare the data; the training program is not among them.
+- A repaired answer is preferred to the first one. The result becomes the expected patch. https://github.com/zed-industries/zed/blob/1cf0a131d1ad/crates/edit_prediction_cli/src/distill.rs#L5-L30
+- Which teacher answers need repair, for example when they undo the user's own edits. https://github.com/zed-industries/zed/blob/1cf0a131d1ad/crates/edit_prediction_cli/src/repair.rs#L210-L224
+- 2026-01-26 (pull request, merged): "Add `ep repair` command to address judge feedback" The teacher also makes mistakes. Zed added a repair step, so that such mistakes are not copied to the student. https://github.com/zed-industries/zed/pull/47646
+- 2026-02-17 (pull request, merged): "This way, we'll have changes in teacher prompt automatically applied to repair without having to explicitly sync them." Two copies of the same rules can drift apart, so both steps now share them. https://github.com/zed-industries/zed/pull/49335
+
 ## Problem
 Large foundation models deliver state-of-the-art quality but impose prohibitive serving costs: GPU memory footprint, per-token latency, and dollar cost per request scale linearly with parameter count.
 

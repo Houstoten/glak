@@ -4,6 +4,15 @@ When a repeatable request is slower than usual, send a second copy to another re
 
 Also called: Speculative Retry, Backup Requests, Request Hedging
 
+## In a real project: grafana/tempo
+Grafana Tempo, a store for distributed traces that reads its data from object storage.
+
+- What it does: If a read of trace data from object storage takes longer than a set time, a second copy is sent and the first answer is used. Writes are not hedged.
+- Limits: It helps when slowness is random. If the whole storage is overloaded, extra copies make it worse, so the start time must be longer than almost all normal requests.
+- The wait time and the largest number of copies are settings, and the copies are counted. https://github.com/grafana/tempo/blob/6c2704842459/tempodb/backend/s3/s3.go#L888-L895
+- A write with a condition is not sent twice, because the second copy would fail. https://github.com/grafana/tempo/blob/6c2704842459/tempodb/backend/s3/s3.go#L668-L670
+- 2021-06-14 (pull request, merged): "p99 from 9.8s -> 2.5s" Measured by the authors in their own system with a wait of 500 ms. They saw almost no extra requests, because 500 ms was above their 99th percentile. https://github.com/grafana/tempo/pull/750
+
 ## Problem
 Some calls are slow for reasons that have nothing to do with the request: a garbage collection pause, a busy disk, a short queue on one server. A single call rarely meets this, but a page that waits for 100 servers, each slow once in 100 calls, is slow 63 percent of the time.
 

@@ -4,6 +4,9 @@ Move a role that only one node may hold to a prepared standby when that node fai
 
 Also called: Active-Passive, Primary-Standby Switch, Automatic Promotion, High Availability Pair
 
+## Seen in these pages
+- [Connect an application to a language model and keep the model replaceable](../connect-an-app-to-language-models.md): Moves to a second model that has passed the same tests.
+
 ## Problem
 The primary database stops at night, and writes fail until somebody wakes up and promotes the replica by hand. A script that promotes the replica when it cannot reach the primary seems to solve this. Then the network between the two breaks for less than a minute.
 

@@ -7,6 +7,22 @@ Also called: Event Choreography, Choreography-Based Saga, Decentralized Workflow
 ## Seen in these pages
 - [Take a payment or order and reliably tell other services](../pay-and-notify.md): Shipping, email and accounting react to the stored payment event, and the payment code does not call them.
 
+## In a real project: openedx/openedx-platform
+Online learning platform, written in Python. Its credentials and exams parts can run as separate services.
+
+- What it does: A rejected exam makes the platform invalidate the certificate and publish "certificate revoked". The credentials service reacts to that. No central process calls the steps.
+- Limits: Sending to the bus is a setting. The event is sent after the save and we saw no outbox here, so a crash between them can lose it.
+- The platform handles an event about an exam and changes only its own certificate. https://github.com/openedx/openedx-platform/blob/95de31d23835/lms/djangoapps/certificates/signals.py#L184-L195
+- After saving the change it publishes the new fact, without naming who will use it. https://github.com/openedx/openedx-platform/blob/95de31d23835/lms/djangoapps/certificates/models.py#L405-L440
+- 2023-09-21 (commit): "There is also work in progress for Credentials to consume these events." The receiver followed a day later, in another repository. https://github.com/openedx/openedx-platform/commit/cc8722d1c0a9
+
+## In a real project: openedx/credentials
+The service of Open edX that keeps the credentials of learners, written in Python.
+
+- What it does: It listens for "certificate created" and "certificate revoked" and updates its own records. If it does not know the learner yet, it creates the user from the event.
+- Limits: If the user cannot be created, the handler only logs an error. The platform does not hear of it, so someone must watch the end result.
+- One handler for both events. https://github.com/openedx/credentials/blob/4852100f36b4/credentials/apps/credentials/signals.py#L18-L50
+
 ## Problem
 A checkout service calls payment, stock, shipping and mail one after another. Each new step means changing and deploying checkout, and when mail is down, orders fail. The team replaces the calls with events, and a new failure appears. An order is paid but never shipped, and nobody notices for days, because no service knows that a step is missing.
 

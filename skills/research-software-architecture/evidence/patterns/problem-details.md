@@ -6,6 +6,7 @@ Also called: RFC 9457, RFC 7807, application/problem+json, Machine-Readable HTTP
 
 ## Seen in these pages
 - [Change a public API without breaking the programs that use it](../change-a-public-api-without-breaking-clients.md): Answers a call to a removed form with a clear error that names the replacement.
+- [Check input and data from outside systems](../validate-input-at-the-edges.md): Gives all errors one format, with a stable code and the field that is wrong.
 
 ## Problem
 A payment is refused because the balance is too low, and the API answers 403 with {"error": "Forbidden"}. The same API answers 403 for a missing permission, so the client cannot tell which screen to show. It starts to search the message for the word "credit". Later somebody improves the wording or translates it, and the check silently stops working.

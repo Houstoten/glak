@@ -4,6 +4,9 @@ Render React components on the server and stream serialized output to the client
 
 Also called: RSC, Server Components, React RSC
 
+## Seen in these pages
+- [Build a single-page app, render pages on a server, or build static pages](../choose-where-pages-are-rendered.md): One way to keep some components on the server and send no code for them. It needs a framework that supports it.
+
 ## Problem
 Client-side React applications ship entire component trees, state management libraries, and data-fetching logic to every browser regardless of whether a given component actually requires interactivity.
 

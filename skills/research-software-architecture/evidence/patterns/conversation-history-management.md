@@ -4,6 +4,16 @@ Manage how prior messages in multi-turn LLM sessions are stored, compressed, and
 
 Also called: Chat History Management, Context Window Management, Conversation Memory, Chat Memory Management, Message History Reduction
 
+## In a real project: onyx-dot-app/onyx
+Onyx, a self-hosted chat and search tool for the documents of a company.
+
+- What it does: For a long chat it sends a summary of the old part, the latest user question and the recent messages. It cuts only at safe places, so a tool call is never separated from its result.
+- Limits: The summary can lose details, and making it is an extra model call. For short chats, sending all messages is simpler.
+- What the model gets after the cut: system messages, summary, the current question and the recent part. https://github.com/onyx-dot-app/onyx/blob/5069d9ee7a9c/backend/onyx/agents/compaction.py#L229-L251
+- The rule for places where a cut is allowed. https://github.com/onyx-dot-app/onyx/blob/5069d9ee7a9c/backend/onyx/agents/compaction.py#L254-L261
+- 2026-11-07 (pull request, merged): "Follow-up questions can use the original evidence instead of receiving a placeholder or repeating the search." Earlier, old search results were replaced by a placeholder. Keeping them helps the next question. https://github.com/onyx-dot-app/onyx/pull/17294
+- 2026-11-07 (pull request, merged): "Cold-cache calculations show why retention is not always cheaper." In the authors' tests, keeping old results was cheaper in long runs, but 4% dearer in one short run. It depends on the prompt cache, so measure your own case. https://github.com/onyx-dot-app/onyx/pull/17294
+
 ## Problem
 Large language models are fundamentally stateless. They retain no memory between API calls, so the application layer must resupply the full conversation history with every request.
 

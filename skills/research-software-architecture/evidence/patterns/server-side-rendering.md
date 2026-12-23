@@ -4,6 +4,9 @@ Generate complete HTML on the server for each request, delivering fully rendered
 
 Also called: SSR, Universal Rendering, Isomorphic Rendering, Server Rendering
 
+## Seen in these pages
+- [Build a single-page app, render pages on a server, or build static pages](../choose-where-pages-are-rendered.md): Sends finished HTML for each request.
+
 ## Problem
 Modern web applications face a fundamental tension between interactivity and initial load performance. Client-side rendering shifts all rendering work to the browser, which creates several cascading problems.
 

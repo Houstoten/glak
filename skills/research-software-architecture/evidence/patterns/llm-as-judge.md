@@ -5,7 +5,17 @@ Employ a capable large language model to assess the quality of outputs produced 
 Also called: LLM-as-a-Judge, LLM Evaluator, AI Judge, Model-Based Evaluation
 
 ## Seen in these pages
+- [Connect an application to a language model and keep the model replaceable](../connect-an-app-to-language-models.md): The Discourse example compares prompts or models on the same cases and lets a model pick the winner.
 - [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Checks quality with a model, after its marks have been compared with those of your experts.
+
+## In a real project: discourse/discourse
+Discourse, a forum with built-in AI features such as summaries.
+
+- What it does: Developers run saved cases against several models or prompts. A judge model marks each result from 1 to 10 against a written rubric with a reason, or picks a winner between candidates.
+- Limits: It is a tool for developers, not a check on live answers. We found no comparison of the judge with human marks in this file. The candidates also carry labels in the prompt, and a label could influence the judge; that is our concern, not a reported problem.
+- Code compares the mark with a pass limit from the test case. https://github.com/discourse/discourse/blob/6693a3b5545d/plugins/discourse-ai/evals/lib/judge.rb#L83-L107
+- The judge gets the rubric, the source input and all candidates with their labels. https://github.com/discourse/discourse/blob/6693a3b5545d/plugins/discourse-ai/evals/lib/judge.rb#L155-L173
+- 2025-11-18 (pull request, merged): "have a judge model declare a winner with per-candidate scores" The authors describe what was added: comparing models or prompts on the same cases. They give no measured accuracy of the judge. https://github.com/discourse/discourse/pull/36027
 
 ## Problem
 Evaluating LLM-generated text is fundamentally difficult because many valid responses exist for any given prompt, and no single reference answer captures the full range of acceptable outputs.

@@ -5,6 +5,7 @@ After a committed change, make every cached copy built from the old data unusabl
 Also called: Cache Purging, Cache Busting, Stale Set Prevention
 
 ## Seen in these pages
+- [Choose where frontend state lives, and whether you need a state library](../choose-where-frontend-state-lives.md): Marks copies as old after a change, so that they are loaded again.
 - [Cache expensive reads without leaving stale data behind after a write](../cache-with-safe-invalidation.md): Every write path purges, or moves to a new generation of, each key built from the changed rows, and does so once the change is committed or about to commit. It also stops late fills. Reject or isolate a fill that started from data older than the purge, using a short tombstone, a generation number in the key, or a lease token. Generations and leases order fills against purges, but a fill that starts after the purge must also read a source that has the write.
 - [Delete everything about a user or customer, in every store, and be able to show it](../delete-a-users-data-completely.md): Removes cached copies of the user's data and of the counters it changed.
 

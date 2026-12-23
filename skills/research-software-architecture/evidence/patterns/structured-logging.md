@@ -7,6 +7,7 @@ Also called: Semantic Logging, JSON Logging, Machine-Readable Logging, Key-Value
 ## Seen in these pages
 - [Change a public API without breaking the programs that use it](../change-a-public-api-without-breaking-clients.md): Records which client still uses which deprecated form. A metric with the same labels also works. The removal decision needs these numbers.
 - [Roll out features gradually](../roll-out-features-gradually.md): Records which flags a request saw and their values, so errors can be compared between the two groups.
+- [Store secrets outside the code and change them without downtime](../store-and-rotate-secrets.md): Gives one place to remove secrets from logs, traces and error reports before they leave the process.
 - [Trace a request across services](../trace-a-request-across-services.md): Adds the trace id to log lines, so you can move from a log to its trace and back.
 
 ## Problem

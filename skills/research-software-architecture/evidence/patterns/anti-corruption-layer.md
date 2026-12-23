@@ -6,6 +6,8 @@ Also called: ACL, Translation Layer, Context Boundary Translator
 
 ## Seen in these pages
 - [Replace a legacy module without a big-bang switch](../replace-a-legacy-module-gradually.md): Translate between the old and new models when their shapes differ, so old concepts do not spread into the new module.
+- [Check input and data from outside systems](../validate-input-at-the-edges.md): Translates a partner's format into your own types in one place, so a change by the partner touches one file.
+- [Keep an outside API from leaking into the code](../wrap-a-third-party-api.md): Translates the provider's words, types and errors into yours, in both directions. Most teams start with one client module that returns the provider's objects, and add this when a second provider, tests or an upgrade need it.
 
 ## Problem
 When systems integrate — during legacy-to-modern migrations, third-party API consumption, or cross-bounded-context communication — the foreign system's data models, naming conventions, and protocols bleed into the host codebase.

@@ -37,7 +37,9 @@ Decide whether related projects live in one repository or in several.
 - [Expand-Contract Migration](patterns/expand-contract-migration.md): Changes something shared across several repositories in safe steps. Add the new form, move each user, then remove the old form.
 
 ## Related pages
+- [Merge duplicated code or leave the copies](merge-or-keep-duplicated-code.md)
 - [Change a public API without breaking the programs that use it](change-a-public-api-without-breaking-clients.md)
+- [Upgrade a major framework version or replace a dead dependency](upgrade-a-framework-or-replace-a-dependency.md)
 
 ## How it fits together
 Our summary, not evidence.

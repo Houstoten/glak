@@ -4,6 +4,15 @@ Allow an object to alter its behavior when its internal state changes by delegat
 
 Also called: Objects for States, State Object
 
+## In a real project: apache/flink
+Apache Flink, a system that processes streams of data.
+
+- What it does: The adaptive scheduler has one class per phase of a job, such as waiting for resources, executing or restarting. It passes each call to the current state object, and only if that state supports the call.
+- Limits: The number of classes and interfaces is large. For three states with little behaviour, an enum and a table of allowed changes is shorter.
+- A late message reaches the state object only if the state has a running job. Otherwise the answer is false. https://github.com/apache/flink/blob/5d8d644064b6/flink-runtime/src/main/java/org/apache/flink/runtime/scheduler/adaptive/AdaptiveScheduler.java#L861-L867
+- One method changes the state. It refuses a change that starts inside another change. https://github.com/apache/flink/blob/5d8d644064b6/flink-runtime/src/main/java/org/apache/flink/runtime/scheduler/adaptive/AdaptiveScheduler.java#L1689-L1712
+- 2021-02-22 (pull request, closed without a merge on GitHub): "Increase robustness by moving the onEnter into the constructor of the states." A state object now does its entry work when it is created, so it cannot exist without it. GitHub shows the request as closed, but commit 85879bf with this change names it. https://github.com/apache/flink/pull/14963
+
 ## Problem
 When an object must exhibit different behaviors depending on its internal state, naive implementations embed all variants inside the class using conditional statements that check the current state in every method. As the number of states grows these conditionals multiply across methods, creating fragile, duplicated, and hard-to-maintain code.
 

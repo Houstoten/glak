@@ -41,6 +41,7 @@ Decide whether parts of a system should be deployed separately or stay in one pr
 
 ## Related pages
 - [Decide which part of the code may use which other part](limit-what-parts-may-import.md)
+- [Merge duplicated code or leave the copies](merge-or-keep-duplicated-code.md)
 
 ## How it fits together
 Our summary, not evidence.

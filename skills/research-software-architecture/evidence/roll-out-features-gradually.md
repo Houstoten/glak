@@ -51,6 +51,8 @@ Use one on/off setting plus an allowlist of account ids, read through a short ca
 
 ## Related pages
 - [Change a public API without breaking the programs that use it](change-a-public-api-without-breaking-clients.md)
+- [Manage settings for development, test and production](manage-configuration-across-environments.md)
+- [Upgrade a major framework version or replace a dead dependency](upgrade-a-framework-or-replace-a-dependency.md)
 
 ## How it fits together
 Our summary, not evidence.

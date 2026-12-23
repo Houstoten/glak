@@ -4,6 +4,15 @@ Align LLM behavior by having the model critique and revise its own outputs again
 
 Also called: CAI, Principle-Based Alignment, RLAIF, Self-Critique with Principles, Constitutional Self-Revision
 
+## In a real project: langchain-ai/langchain
+LangChain, a widely used library for applications with language models.
+
+- What it does: Its ConstitutionalChain checks an answer against a list of written principles. For each principle a model first writes a critique and then, if needed, a new version of the answer.
+- Limits: It only corrects answers while the application runs and does not train a model. The class is deprecated, so take the idea, not the class.
+- Critique and revision, one principle after another. Earlier principles are not checked again. https://github.com/langchain-ai/langchain/blob/eb1711ddbe53/libs/langchain/langchain_classic/chains/constitutional_ai/base.py#L269-L299
+- 2023-08-14 (issue): "ConstitutionalChain may violate earlier principals when given more than one" A later principle can change the answer so that it breaks an earlier one. Our advice: check all principles again at the end, or put them in one check. https://github.com/langchain-ai/langchain/issues/9189
+- 2024-08-12 (pull request, merged): "ConstitutionalChain: deprecate + add langgraph replacement example to API ref" The ready-made class was replaced by an example that users build themselves. https://github.com/langchain-ai/langchain/pull/25310
+
 ## Problem
 Reinforcement learning from human feedback requires tens of thousands of manually annotated preference labels to train reward models, making alignment expensive, slow, and difficult to scale.
 

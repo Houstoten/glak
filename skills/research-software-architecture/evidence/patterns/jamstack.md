@@ -4,6 +4,18 @@ Decouple frontend delivery from backend logic by pre-rendering markup at build t
 
 Also called: JAMstack, JavaScript APIs Markup, JAM Architecture, Decoupled Web Architecture
 
+## Seen in these pages
+- [Build a single-page app, render pages on a server, or build static pages](../choose-where-pages-are-rendered.md): It is the choice "build static pages in advance" together with JavaScript in the browser for the interactive parts.
+
+## In a real project: freeCodeCamp/freeCodeCamp
+freeCodeCamp, a site with free programming courses.
+
+- What it does: Lesson pages are built in advance with Gatsby into a folder of static files. JavaScript in the browser then calls a separate API for the login and the progress of the user.
+- Limits: The build is heavy: the script gives Node about 7 GB of memory. The first HTML knows nothing about the visitor, so personal parts appear later.
+- The browser gets personal data from the API, with the cookie of the user. https://github.com/freeCodeCamp/freeCodeCamp/blob/68cb731a04b8/client/src/utils/ajax.ts#L41-L52
+- The build command and its memory limit. https://github.com/freeCodeCamp/freeCodeCamp/blob/68cb731a04b8/client/package.json#L22
+- 2025-08-25 (pull request, merged): "a white flash still occurs because the page must finish loading and Redux has initialized" Users of the dark theme first saw a white page. The fix sets the theme in a small script that is already in the static HTML. Look for such first-moment effects of every personal setting. https://github.com/freeCodeCamp/freeCodeCamp/pull/61922
+
 ## Problem
 Traditional web architectures tightly couple content management, server-side rendering, and data storage into monolithic systems where every page request triggers database queries, template rendering, and response assembly on a centralized server.
 

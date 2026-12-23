@@ -4,6 +4,9 @@ Intercept network requests via a browser-side programmable proxy to serve cached
 
 Also called: SW Caching, PWA Caching, Service Worker Cache Strategies, Programmable Cache Proxy
 
+## Seen in these pages
+- [Make a web application load faster and keep it fast](../cut-load-time-and-bundle-size.md): Keeps files for offline use. It must not download everything in advance, and it needs its own plan for new versions.
+
 ## Problem
 Web applications depend on network connectivity for every user interaction. When connections are slow, intermittent, or absent, users see loading spinners, broken interfaces, and error pages instead of usable content.
 

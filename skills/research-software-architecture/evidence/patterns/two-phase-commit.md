@@ -4,6 +4,15 @@ Make one transaction commit in several databases or shards, or in none, by askin
 
 Also called: 2PC, Atomic Commitment, XA Transaction, Distributed Transaction
 
+## In a real project: citusdata/citus
+Citus, an extension that spreads PostgreSQL tables over several servers.
+
+- What it does: For a write on several servers, the coordinator first asks every worker to prepare. A record saved together with its own commit is the decision, and a recovery job finishes or cancels what a crash left open.
+- Limits: It works because every participant is PostgreSQL and supports prepared transactions. An HTTP API or a payment provider cannot take part.
+- Before the local commit, all remote transactions are prepared and checked for failures. https://github.com/citusdata/citus/blob/bcb8b96c0335/src/backend/distributed/transaction/transaction_management.c#L559-L569
+- The saved record means "commit". Recovery uses it to decide about transactions that are still prepared. https://github.com/citusdata/citus/blob/bcb8b96c0335/src/backend/distributed/transaction/transaction_recovery.c#L87-L89
+- 2026-03-26 (pull request, merged): "This eliminates the overhead of BEGIN → PREPARE TRANSACTION → COMMIT PREPARED for the common case of single-statement, single-shard procedures." The extra steps cost time even when only one server is written. The authors added a setting, off by default, that skips them for that case. https://github.com/citusdata/citus/pull/8524
+
 ## Problem
 A change touches two databases or two shards. Each can commit on its own, but a crash between the two commits leaves one changed and the other not. Reversing the order only changes which half is missing. Undoing the first commit later is not the same as atomicity, because others may already have acted on it.
 

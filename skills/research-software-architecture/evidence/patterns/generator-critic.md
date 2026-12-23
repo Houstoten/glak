@@ -4,6 +4,15 @@ Separate generation and evaluation into two decoupled LLM roles that iterate thr
 
 Also called: Evaluator-Optimizer, Maker-Checker Loop, Generate-Evaluate-Refine, Dual-Role Critique Loop
 
+## In a real project: assafelovic/gpt-researcher
+GPT Researcher, an agent that searches the web and writes long reports.
+
+- What it does: In its multi-agent mode, one agent writes a section and another reviews it against the user's guidelines. A third rewrites it with the notes, and it goes back to the reviewer.
+- Limits: After too many rounds the draft is accepted, not refused, so the end of the loop does not prove quality. Mark such drafts if quality matters.
+- The three roles and the way back to the reviewer. https://github.com/assafelovic/gpt-researcher/blob/972de01cdb27/multi_agents/agents/editor.py#L136-L147
+- The limit on rounds, three by default. https://github.com/assafelovic/gpt-researcher/blob/972de01cdb27/multi_agents/agents/draft_review.py#L17-L32
+- 2026-08-23 (commit): "nothing caught them, so passing a cap crashed the run instead of ending it" The limit existed, but reaching it stopped the whole run with an error. Decide and test what happens at the limit. https://github.com/assafelovic/gpt-researcher/commit/6fa7e5379d90
+
 ## Problem
 Single-pass LLM generation frequently produces outputs containing subtle errors, missed edge cases, incomplete coverage, or violations of nuanced quality standards.
 

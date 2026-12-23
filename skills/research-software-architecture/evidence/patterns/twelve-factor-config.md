@@ -4,6 +4,10 @@ Externalize all deployment-varying configuration into environment variables, enf
 
 Also called: Environment Variable Configuration, Externalized Configuration, Config in the Environment, Factor III
 
+## Seen in these pages
+- [Choose where to run an application: one server, managed platform, Kubernetes or functions](../choose-where-to-run-an-application.md): Keeps settings outside the program, which makes a later move easier.
+- [Manage settings for development, test and production](../manage-configuration-across-environments.md): Keeps values that differ between environments outside the code, so one build runs everywhere.
+
 ## Problem
 Applications frequently embed configuration values such as database credentials, API keys, service endpoints, and per-deploy hostnames directly into source code or into tracked config files. This coupling creates several cascading problems.
 

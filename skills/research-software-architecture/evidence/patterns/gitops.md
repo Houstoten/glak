@@ -5,6 +5,7 @@ Use Git as the single source of truth for declarative infrastructure and applica
 Also called: Git-Based Operations, Declarative Continuous Delivery, Pull-Based Deployment, Reconciliation-Based Deployment
 
 ## Seen in these pages
+- [Manage settings for development, test and production](../manage-configuration-across-environments.md): Keeps the settings of each environment in a repository, so changes are reviewed and can be undone.
 - [Keep a running system matching its declared state](../reconcile-desired-state.md): Keeps the desired state in version control, with review and history.
 
 ## Problem

@@ -5,6 +5,8 @@ Manage breaking changes in an API contract by introducing explicit version ident
 Also called: API Version Management, REST API Versioning, Contract Versioning, API Lifecycle Management
 
 ## Seen in these pages
+- [Choose an API style: REST, GraphQL, gRPC or messages](../choose-an-api-style.md): Keeps old clients working while the API changes.
+- [Structure a mobile app: modules, state, offline data and shared code](../structure-a-mobile-app.md): Keeps old app versions working while the server changes.
 - [Change a public API without breaking the programs that use it](../change-a-public-api-without-breaking-clients.md): Lets a client say which form it expects, by a version in the address or by an option that is off by default. A client that says nothing keeps the old form.
 - [Let other people extend your product without breaking it](../extend-a-product-with-plugins.md): Lets a plugin state which host versions it supports. The host checks this before starting any plugin code.
 

@@ -4,6 +4,15 @@ Ask for a short code from an authenticator app after the password, so that a sto
 
 Also called: Authenticator App Codes, Time-Based One-Time Password, 2FA with TOTP
 
+## In a real project: go-gitea/gitea
+Self-hosted Git service, written in Go.
+
+- What it does: After the password, the user enters a code from an app. One helper checks the code, allows 5 failed attempts for each account, and marks the code as used with a conditional update.
+- Limits: The count of attempts is kept in a cache. In our reading, someone who knows the password can also block the codes of that account for 15 minutes.
+- A lock covers check, validation and counting. The update changes a row only if this code was not the last one used, so a repeated code fails. https://github.com/go-gitea/gitea/blob/04fa0f038399/models/auth/twofactor.go#L144-L186
+- 2026-11-07 (commit): "so anyone holding an account's password could enumerate the 6-digit code in minutes." A second factor without a limit on attempts gives little protection once the password is known. https://github.com/go-gitea/gitea/commit/c54ec52f0f02
+- 2026-12-13 (commit): "A spent TOTP passcode can no longer be replayed by adding whitespace around it" Validation ignored spaces and the check for used codes did not. Bring the input to one form before both steps. https://github.com/go-gitea/gitea/commit/a5a323cccec7
+
 ## Problem
 Passwords from a leak at another site are tried against yours, and some of them work. The team adds six-digit codes, and the first version has holes. The session is already valid before the code is entered, so calling the API directly skips the second step. A script tries codes without a limit.
 

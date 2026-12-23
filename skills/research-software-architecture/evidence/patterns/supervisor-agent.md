@@ -4,6 +4,15 @@ Maintain persistent oversight of worker agents throughout their lifecycle, manag
 
 Also called: Scheduler-Agent-Supervisor, Agent Supervisor, Supervisor-Worker Agent, Hierarchical Agent Controller
 
+## In a real project: microsoft/autogen
+AutoGen, a Microsoft library for building systems with several agents. Magentic-One is a ready-made team in it. The repository is now archived.
+
+- What it does: After every step, a supervising model fills in a small form: is the task done, is there progress, are we in a loop, who is next. Code counts bad rounds. When there are too many, the supervisor updates the facts and the plan and resets the workers.
+- Limits: Workers act one at a time. The supervisor is a model and judges progress itself, so it can be wrong; only the counters and the limit on rounds are fixed rules.
+- Rounds without progress are counted. At the limit, a new plan is made. https://github.com/microsoft/autogen/blob/8390985108cb/python/packages/autogen-agentchat/src/autogen_agentchat/teams/_group_chat/_magentic_one/_magentic_one_orchestrator.py#L393-L405
+- The questions that the supervisor must answer in each round. https://github.com/microsoft/autogen/blob/8390985108cb/python/packages/autogen-agentchat/src/autogen_agentchat/teams/_group_chat/_magentic_one/_magentic_one_orchestrator.py#L349-L355
+- 2025-01-16 (pull request, merged): "Retry multiple times when M1 selects an invalid agent." The supervisor named workers that do not exist. Check its choice in code. In the version we link, such a name seems to end the retry loop and raise an error; this is our reading of the code. https://github.com/microsoft/autogen/pull/5079
+
 ## Problem
 Multi-agent systems without centralized oversight suffer from compounding failure modes that undermine reliability and cost control. Autonomous agent meshes can enter infinite reasoning loops where agents repeatedly request revisions from each other, burning through API credits without convergence.
 

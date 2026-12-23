@@ -7,6 +7,16 @@ Also called: Advanced Retrieval-Augmented Generation, Enhanced RAG, Production R
 ## Seen in these pages
 - [Answer questions from your own documents, with sources](../answer-questions-from-your-documents.md): Adds keyword search and a second ranking step to the basic document search.
 
+## In a real project: onyx-dot-app/onyx
+Onyx, a self-hosted chat and search tool for the documents of a company.
+
+- What it does: One search call runs several versions of the question, some written for meaning and some for keywords. It joins the result lists by rank, lets a model select the useful sections, and then reads more text around them.
+- Limits: Each added step costs time and model calls. Joining by rank does not read the text, so a good document can still end up low in the list.
+- The reason for joining by rank: scores of different searches cannot be compared directly. https://github.com/onyx-dot-app/onyx/blob/5069d9ee7a9c/backend/onyx/tools/tool_implementations/search/search_tool.py#L14-L18
+- The code that joins the result lists, with a weight for each query. https://github.com/onyx-dot-app/onyx/blob/5069d9ee7a9c/backend/onyx/tools/tool_implementations/search/search_tool.py#L1451-L1455
+- 2026-09-02 (pull request, merged): "RRF fuses probe rankings by rank votes without reading content, so relevant documents regularly land at fused ranks 26–50" The authors name the weak point of joining by rank. Our reading: this is why a step that reads the text should follow it. https://github.com/onyx-dot-app/onyx/pull/14451
+- 2026-11-19 (pull request, merged): "before this change the rejection failed the whole tool call." One query that was too long for the search index made the complete search fail. When you send several queries, let the others succeed. https://github.com/onyx-dot-app/onyx/pull/18191
+
 ## Problem
 Naive RAG follows a rigid linear flow where the user query is embedded, top-K chunks are retrieved via similarity search, and the retrieved context is injected into a prompt for generation in a single pass. This architecture creates several failure modes that compound in production.
 

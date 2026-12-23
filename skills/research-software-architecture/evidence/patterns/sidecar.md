@@ -4,6 +4,23 @@ Deploy auxiliary components as co-located but process-isolated containers alongs
 
 Also called: Sidecar Pattern, Sidekick Pattern, Sidecar Container
 
+## In a real project: thanos-io/thanos
+Thanos, which adds long-term storage and a shared view to Prometheus.
+
+- What it does: A second process runs next to each Prometheus server. It answers queries for that server's data and uploads finished data files to object storage, so Prometheus itself is not changed.
+- Limits: It needs access to the data directory and the address of its Prometheus, so the two are tied together. It is not a general network proxy.
+- The sidecar reads the files that Prometheus writes and uploads new blocks. https://github.com/thanos-io/thanos/blob/36aaab61c162/cmd/thanos/sidecar.go#L423-L429
+- It offers the data of its Prometheus to the rest of Thanos. https://github.com/thanos-io/thanos/blob/36aaab61c162/cmd/thanos/sidecar.go#L316-L321
+- 2024-06-10 (pull request, merged): "This breaks usecases that rely on the config reloader to start prometheus." The sidecar waited for Prometheus, while in some setups Prometheus waited for the sidecar. Neither side should block its whole start on the other. https://github.com/thanos-io/thanos/pull/7403
+
+## In a real project: linkerd/linkerd2
+Linkerd, a service mesh for Kubernetes.
+
+- What it does: The network proxy runs as its own container in each pod. In the native mode Kubernetes knows that it is a helper of the main container.
+- Limits: The native mode needs a Kubernetes version that supports it.
+- This setting marks the proxy as a native sidecar. https://github.com/linkerd/linkerd2/blob/c29a954c69fe/charts/partials/templates/_proxy.tpl#L334-L336
+- 2022-04-03 (issue): "get stuck in a `NotReady` state because their sidecar container never exits" A job finished its work, but its pod did not end because the proxy kept running. Plan how a sidecar stops, not only how it starts. https://github.com/linkerd/linkerd2/issues/8194
+
 ## Problem
 Applications and services frequently require peripheral functionality such as monitoring, logging, configuration management, networking, security enforcement, service discovery, and health checks.
 

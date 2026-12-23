@@ -4,6 +4,18 @@ Name each stored blob by a cryptographic hash of its bytes, so that a name alway
 
 Also called: CAS, Content-Addressed Storage, Hash-Addressed Blobs
 
+## Seen in these pages
+- [Build and release software through a fast and safe pipeline](../build-a-deploy-pipeline.md): The registry stores an image under a hash of its content. The digest names one exact package, so the package that was tested is the one that is released.
+
+## In a real project: containerd/containerd
+containerd, the program that runs containers under Docker and Kubernetes.
+
+- What it does: Image layers and manifests are stored under the digest of their bytes. A blob gets its final name only after the digest is checked, and a blob that already exists is not stored again.
+- Limits: Labels, which can change, are kept outside the blob and guide the cleanup. Names that people use, such as image tags, need a separate table that points to digests.
+- Bytes that do not match the expected digest are refused. https://github.com/containerd/containerd/blob/10bcc4b9eede/plugins/content/local/writer.go#L134-L136
+- If the digest is already stored, the new copy is removed and the caller is told. Otherwise the file is renamed into place. https://github.com/containerd/containerd/blob/10bcc4b9eede/plugins/content/local/writer.go#L148-L158
+- 2018-09-14 (pull request, merged): "This was leading to labels getting stripped allowing a garbage collection while a blob was getting read" The content was never wrong, but writing the same blob twice replaced its labels, so cleanup could delete a blob in use. "Already exists" has to be reported in every case. https://github.com/containerd/containerd/pull/2642
+
 ## Problem
 When a file is named by location, such as a path or "latest", its bytes can change under the name. Caches become stale, a build cannot be repeated exactly, and a reader cannot tell a damaged or replaced file from the right one. Equal content is also stored and sent many times.
 

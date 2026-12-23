@@ -4,6 +4,9 @@ Pre-render pages to static HTML at build time so they can be served from a CDN w
 
 Also called: SSG, Static Rendering, Pre-rendering, Static Export, Build-Time Rendering
 
+## Seen in these pages
+- [Build a single-page app, render pages on a server, or build static pages](../choose-where-pages-are-rendered.md): Makes the HTML once, before anybody asks for it.
+
 ## Problem
 Web applications that render pages dynamically on every request pay a compounding cost as traffic grows. Each page view triggers server-side computation, database queries, template evaluation, and response serialization, consuming CPU and memory proportional to concurrent visitors.
 

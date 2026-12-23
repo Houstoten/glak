@@ -4,6 +4,16 @@ Cache pre-computed attention KV tensors from repeated prompt prefixes so subsequ
 
 Also called: Prompt Caching, KV Cache Reuse, Prefix Caching, LLM Context Cache, Prompt Prefix Caching
 
+## In a real project: Aider-AI/aider
+Aider, a coding assistant for the terminal.
+
+- What it does: It orders the prompt from stable to changing parts: system text, examples, read-only files, repository map, history, then the open files and the new message. It marks the end of the stable parts for the provider's prompt cache.
+- Limits: Any change near the start makes the rest of the cache useless. Aider can also send small requests to keep the cache alive, but each of them costs money.
+- Where the cache marks are placed. https://github.com/Aider-AI/aider/blob/5dc9490bb35f/aider/coders/chat_chunks.py#L28-L41
+- The keep-alive request, sent just before five minutes have passed, with an answer of one token. https://github.com/Aider-AI/aider/blob/5dc9490bb35f/aider/coders/base_coder.py#L1348-L1373
+- 2024-11-29 (issue): "I enabled caching but have more caching writes than reads, which suggests that caching isn't saving a lot of money." A report from a user. Measure cache reads and writes, because writing to the cache can cost more than it saves. https://github.com/Aider-AI/aider/issues/2492
+- 2025-07-21 (issue): "`cache-keepalive-pings` doesn't seem to do anything" A report from a user, still open when we checked. Look at the provider's log to see that the keep-alive requests are really sent. https://github.com/Aider-AI/aider/issues/4372
+
 ## Problem
 Applications that interact with large language models frequently resend identical content across requests. System instructions, few-shot examples, reference documents, tool definitions, and prior conversation turns appear verbatim at the start of every prompt.
 

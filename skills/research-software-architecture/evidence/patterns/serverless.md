@@ -4,6 +4,9 @@ Delegate infrastructure management to cloud providers, running business logic in
 
 Also called: Functions-as-a-Service, FaaS, Backend-as-a-Service
 
+## Seen in these pages
+- [Choose where to run an application: one server, managed platform, Kubernetes or functions](../choose-where-to-run-an-application.md): Runs short work on demand and costs little when nothing happens.
+
 ## Problem
 Organizations building distributed applications must provision, patch, scale, and monitor server infrastructure, consuming engineering effort that delivers no direct business value. Traditional server-based deployments suffer from poor utilization during low-traffic periods and capacity crunches during traffic spikes.
 

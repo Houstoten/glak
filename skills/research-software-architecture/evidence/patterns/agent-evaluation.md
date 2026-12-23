@@ -4,6 +4,9 @@ Assess AI agent performance across multi-step trajectories by measuring tool cal
 
 Also called: Agent Evals, Trajectory Evaluation, Agentic Evaluation, Agent Testing, Multi-Step Agent Assessment
 
+## Seen in these pages
+- [Connect an application to a language model and keep the model replaceable](../connect-an-app-to-language-models.md): Compares models and prompts on your own saved cases before a change is released.
+
 ## Problem
 AI agents operate through sequences of autonomous decisions — selecting tools, constructing parameters, interpreting intermediate results, and adapting plans — rather than producing single-shot responses.
 

@@ -6,6 +6,7 @@ Also called: Atomic Update, Atomic Counter, Conditional Update, Server-Side Upda
 
 ## Seen in these pages
 - [Let several people edit the same document at the same time](../edit-one-document-together.md): Makes sure two saves of the same document cannot both start from the same old state and overwrite each other.
+- [Stop two users from booking the same thing or overwriting each other's changes](../prevent-double-booking-and-lost-edits.md): Takes one from a stock counter in a single statement that also checks that something is left.
 - [Rate-limit a public API](../rate-limit-a-public-api.md): Checks and updates the counter and its expiry in one indivisible step, for example a Redis Lua script. Without it, a few calls too many pass at the same moment. That is often acceptable for protection against abuse, but not for a paid quota.
 
 ## Problem

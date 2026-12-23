@@ -5,7 +5,17 @@ Push real-time updates from server to client over a persistent unidirectional HT
 Also called: SSE, EventSource, Event Stream, text/event-stream
 
 ## Seen in these pages
+- [Choose an API style: REST, GraphQL, gRPC or messages](../choose-an-api-style.md): Advised for streams from server to browser. The Memos example uses it for live updates.
 - [Show changes in open browser tabs at once, without gaps after a lost connection](../push-live-updates-to-browsers.md): The page names it as a way to fill the channel role when data flows only from server to browser.
+
+## In a real project: argoproj/argo-cd
+Tool that keeps Kubernetes clusters equal to configuration in Git. Its web page shows live state.
+
+- What it does: The browser opens an EventSource and receives changes of applications, resource trees and logs. User actions go through normal HTTP requests, so one direction is enough.
+- Limits: EventSource hides the HTTP status when it fails, so the page sends a second request to learn the reason. Over HTTP/1.1 every open stream uses one of the few connections a browser allows for a site.
+- The stream is opened once and closed when the page no longer needs it. The comment explains the connection problem. https://github.com/argoproj/argo-cd/blob/2d664c810985/ui/src/app/shared/services/requests.ts#L76-L124
+- One use: the live tree of resources. https://github.com/argoproj/argo-cd/blob/2d664c810985/ui/src/app/shared/services/applications-service.ts#L176-L180
+- 2026-05-15 (issue): "Argocd hangs the browser tabs after opening more than one application in a new tab" A user met the connection limit. The code comment names the cause: an extra request had doubled the open streams. Serve streams over HTTP/2 or share one between tabs. https://github.com/argoproj/argo-cd/issues/27877
 
 ## Problem
 Traditional HTTP follows a strict request-response cycle where the client must initiate every data exchange. When an application needs to reflect server-side state changes in real time — new notifications arriving, stock prices updating, LLM tokens streaming word by word — the client has limited options.

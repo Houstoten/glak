@@ -4,6 +4,15 @@ Synchronously write every data mutation to both the cache and the backing store 
 
 Also called: Inline Write Cache, Synchronous Write Cache, Store-Through Cache
 
+## In a real project: hashicorp/vault
+HashiCorp Vault, a server that stores secrets. The code is the cache between Vault and its storage.
+
+- What it does: A write goes to the storage first. Only if that succeeds is the value put in the memory cache, and both steps happen under a lock for the key.
+- Limits: The cache belongs to one process, so other nodes must be told when a value changes. A few paths for which this does not work are never cached.
+- Storage first, cache second, under one lock. A failed write leaves the cache as it was. https://github.com/hashicorp/vault/blob/8daa387cc473/sdk/physical/cache.go#L168-L178
+- Data that changes without the cache of another node being told is read from storage every time. https://github.com/hashicorp/vault/blob/8daa387cc473/sdk/physical/cache.go#L46-L52
+- 2016-10-25 (issue): "Subsequent "vault read" commands will return the secret as if the write succeeded." An early version cached the value even when the storage had refused it. The cache must be changed only after a successful write. https://github.com/hashicorp/vault/issues/2028
+
 ## Problem
 Applications that cache data for read performance risk serving stale values when the cache and the persistent store drift apart. Invalidation-based strategies like cache-aside leave windows where a read after a write can miss the cache and hit the database, or worse, return data that was invalidated a moment too late.
 

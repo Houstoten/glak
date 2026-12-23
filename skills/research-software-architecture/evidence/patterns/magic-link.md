@@ -4,6 +4,16 @@ Sign a user in without a password by mailing a short-lived link that works once 
 
 Also called: Email Link Login, Passwordless Email Login, Sign-In Link
 
+## In a real project: TryGhost/Ghost
+Publishing platform with paid memberships, written in JavaScript. Readers sign in through a link sent by email.
+
+- What it does: The link holds a token that is stored in the database and lives for 24 hours. Because mail scanners open links, it may be used up to 7 times, but only within 10 minutes of the first use.
+- Limits: This is looser than a link that works once. The code we read also does not tie the link to the browser that asked for it. A one-time code from the same email is the strict variant.
+- The three limits: total life, life after the first use, and number of uses. https://github.com/TryGhost/Ghost/blob/90ac44432098/ghost/core/server/services/members/api.js#L35-L37
+- The token row is locked, checked and counted in one transaction, so two requests cannot both pass the last allowed use. https://github.com/TryGhost/Ghost/blob/90ac44432098/ghost/core/server/services/members/single-use-token-provider.js#L68-L131
+- 2023-01-04 (commit): "so that in the case of email servers or clients that "visit" links, the token can still be used." The reason for the 10 minutes. The time was first kept by a timer in memory and was lost on restart, so it moved to the database. https://github.com/TryGhost/Ghost/commit/789e2c96c026
+- 2025-10-15 (commit): "OTCs don't need to allow "uses" by email security link clickers" Codes that a person types are not opened by scanners, so they can be truly single-use and are counted separately. https://github.com/TryGhost/Ghost/commit/6998215fea6a
+
 ## Problem
 Users who come twice a year reset their password every time, so the mailbox is already the real key to the account. A team replaces the password with a mailed link and meets new failures. A mail scanner opens the link first, and the user sees "link already used". Someone forwards the mail and the receiver is signed in.
 

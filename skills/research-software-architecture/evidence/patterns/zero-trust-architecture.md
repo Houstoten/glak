@@ -4,6 +4,15 @@ Eliminate implicit network trust by continuously verifying identity, device heal
 
 Also called: ZTA, Zero Trust, Zero Trust Security, Never Trust Always Verify, BeyondCorp
 
+## In a real project: pomerium/pomerium
+Access proxy that stands in front of internal applications, written in Go.
+
+- What it does: The proxy asks an authorization service about every request. That service loads the session and evaluates the policy for the route, which can look at the user, the device and a client certificate. Being on the internal network gives no access by itself.
+- Limits: It covers only traffic that passes the proxy. The applications behind it must refuse direct connections, and calls between them need their own identity check.
+- Each check loads the session again, then evaluates the policy. https://github.com/pomerium/pomerium/blob/6fff45181cec/authorize/grpc.go#L91-L109
+- A deny rule wins over an allow rule, and a request that no rule allows is refused. https://github.com/pomerium/pomerium/blob/6fff45181cec/authorize/check_response.go#L46-L76
+- 2023-07-10 (commit): "regardless of whether the user is authenticated via the identity provider or not." A missing client certificate now ends the request before login. Signing in does not make up for a missing proof about the device. https://github.com/pomerium/pomerium/commit/5459e6940a52
+
 ## Problem
 Traditional perimeter-based security grants broad trust to any entity that has passed the outer boundary. Once an attacker or compromised insider is inside the network, they can move laterally with little resistance because internal traffic is implicitly trusted.
 

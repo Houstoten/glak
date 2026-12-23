@@ -4,6 +4,9 @@ Catch rendering errors in a component subtree and display fallback UI instead of
 
 Also called: Error Boundary Component, Fault Boundary, Error Containment, Error Fallback
 
+## Seen in these pages
+- [Make a web application load faster and keep it fast](../cut-load-time-and-bundle-size.md): Catches a file that cannot be loaded and offers a retry or a reload, so the page does not stay blank.
+
 ## Problem
 A single uncaught JavaScript error thrown during rendering, in a lifecycle method, or in a constructor of any component corrupts the internal state of the entire component tree and causes React to unmount everything, leaving users with a blank screen.
 

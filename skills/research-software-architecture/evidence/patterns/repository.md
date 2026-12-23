@@ -4,6 +4,10 @@ Mediate between the domain and data mapping layers using a collection-like inter
 
 Also called: Repository Pattern, Collection-Oriented Repository, Persistence-Oriented Repository
 
+## Seen in these pages
+- [Structure a mobile app: modules, state, offline data and shared code](../structure-a-mobile-app.md): Stands between the logic and the data sources, so that a database or server call can change without changing screens.
+- [Test code that needs a database or an outside service](../test-code-that-needs-a-database-or-service.md): Collects the queries for one kind of data. Test it on the real database, and give the rest of the code plain data.
+
 ## Problem
 Direct coupling between domain logic and persistence infrastructure scatters query construction across the application, duplicates data access code, and entangles business rules with storage mechanics. Unit testing domain logic becomes impractical when persistence calls are embedded throughout service methods.
 

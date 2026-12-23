@@ -9,6 +9,16 @@ Also called: HTTP Callbacks, Event Callbacks, HTTP Push Notifications
 - [Accept webhooks from another company without losing, faking or repeating them](../receive-webhooks-safely.md): The whole page is the receiving side: check the signature, store the event, answer fast and process once.
 - [Send webhooks to customers' servers reliably and safely](../send-webhooks-reliably.md): The whole page is the sending side: store, sign, send, retry and switch off dead addresses.
 
+## In a real project: svix/svix-webhooks
+Service that sends webhooks for other products, with a server written in Rust.
+
+- What it does: Each event is saved, then sent as an HTTP request to the address a customer registered. The request is signed over id, time and body. A failed attempt is stored with the time of the next one.
+- Limits: The message is saved before it is queued, so a crash between the two can leave it unsent. Receivers can get the same event twice and must check its id.
+- The signature covers id, time and body, so a receiver can refuse changed or old requests. https://github.com/svix/svix-webhooks/blob/bae4cd4092d9/server/svix-server/src/worker.rs#L174-L196
+- The next attempt is stored, then queued with a delay. https://github.com/svix/svix-webhooks/blob/bae4cd4092d9/server/svix-server/src/worker.rs#L600-L646
+- 2022-07-18 (pull request, merged): "avoid flooding the queue with tasks to endpoints which only ever fail" Retries alone let dead addresses use up shared capacity, so an address that fails for too long is switched off. https://github.com/svix/svix-webhooks/pull/566
+- 2022-05-25 (commit): "Disallow redirection from worker's HTTP client" The commit gives no reason. We read it as protection: a redirect could lead the sender to an internal address. https://github.com/svix/svix-webhooks/commit/ca98e6c2619c
+
 ## Problem
 A system needs to know when something changes in a service it does not control, such as a payment that settles hours later. Polling is slow or wasteful, and the two parties do not share a message broker.
 

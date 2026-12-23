@@ -7,6 +7,16 @@ Also called: Consumer Pool, Shared Queue Consumers
 ## Seen in these pages
 - [Run background jobs with retries](../background-jobs-with-retries.md): Lets several workers take different jobs from one queue at the same time. The claim is atomic, so one job goes to one worker.
 
+## In a real project: rails/solid_queue
+Database-backed job queue for Ruby on Rails applications.
+
+- What it does: Many workers read the same table of ready jobs. Each one locks a few rows and skips rows that another worker holds, then moves them to a table of claimed jobs with its process id.
+- Limits: It uses a database table instead of a broker. If the database cannot skip locked rows, the code uses a normal lock and workers wait for each other.
+- Select, claim and delete happen in one transaction, so a job goes to one worker. https://github.com/rails/solid_queue/blob/b9c646a8486e/app/models/solid_queue/ready_execution.rb#L23-L44
+- The lock that lets workers pass each other. https://github.com/rails/solid_queue/blob/b9c646a8486e/app/models/solid_queue/record.rb#L13-L19
+- 2023-12-21 (commit): "leading to slow queries using SELECT ... FOR UPDATE." The skipping lock was sometimes replaced by the normal one without an error. Look at the real SQL to be sure. https://github.com/rails/solid_queue/commit/8bbc757d5d13
+- 2024-06-11 (commit): "Delete ready_executions by PK instead of job_id when claiming" Claiming and inserting jobs blocked each other in MySQL. Deleting by primary key was an attempt to end that deadlock. https://github.com/rails/solid_queue/commit/408b84c4a2d3
+
 ## Problem
 One consumer cannot keep up with a queue, and when it stops, all work stops. Adding a second instance is easy, but it changes what the code may assume. Messages no longer finish in order, a message can be processed by two consumers after a crash or a slow run, and a fast consumer can hold many messages that idle ones could have handled.
 

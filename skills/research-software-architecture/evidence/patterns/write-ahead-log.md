@@ -4,6 +4,18 @@ Make a description of each change durable in an append-only log before changing 
 
 Also called: WAL, Redo Log, Commit Log
 
+## Seen in these pages
+- [Choose how application data reaches a warehouse for reports](../move-app-data-to-a-warehouse.md): Change data capture reads the log of the source database. If the reader is slow, the log grows on the source, so the page buffers changes in files.
+
+## In a real project: prometheus/prometheus
+Prometheus, a monitoring system with its own time series database.
+
+- What it does: New samples are first written to a log on disk and then added to memory. After a crash the log is read again to rebuild the recent data that was only in memory.
+- Limits: Commit writes to the log file but does not force it to disk each time, so a power failure can lose the last samples. That suits metrics, not payments.
+- Commit writes the log first. If that fails, the samples are rolled back and not added. https://github.com/prometheus/prometheus/blob/3633f9285bfd/tsdb/head_append.go#L2023-L2026
+- The forced write to disk happens when a log segment is full, not on every commit. https://github.com/prometheus/prometheus/blob/3633f9285bfd/tsdb/wlog/wlog.go#L550-L556
+- 2026-11-26 (pull request, merged): "Another appender can commit samples for that series first, causing replay to drop them as unknown references." Order inside the log matters too. A record must come after everything it refers to, or it is lost during recovery. https://github.com/prometheus/prometheus/pull/20565
+
 ## Problem
 One logical change often touches several places on disk, and a crash can stop it halfway. The data is then partly old and partly new, and nothing shows which part is wrong. Forcing every changed page to disk before each reply is slow, because the pages are spread over the disk.
 

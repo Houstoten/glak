@@ -4,6 +4,14 @@ Elicit multi-step reasoning from large language models by structuring prompts wi
 
 Also called: CoT Prompting, Step-by-Step Reasoning, Chain-of-Thought Reasoning
 
+## In a real project: google-gemini/gemini-cli
+Gemini CLI, Google's coding agent for the terminal.
+
+- What it does: When it must shorten a long conversation, the prompt tells the model to think through the whole history in a scratchpad first, and only then to write the summary in a fixed format.
+- Limits: The code shown here keeps the complete text of the answer. Our reading: written reasoning can then stay in the new history and use space. Separate it from the result if that matters to you.
+- The instruction to reason first and answer second. https://github.com/google-gemini/gemini-cli/blob/2c4e541ce7e0/packages/core/src/prompts/snippets.ts#L922-L924
+- The whole answer becomes the summary. Nothing here removes the scratchpad. https://github.com/google-gemini/gemini-cli/blob/2c4e541ce7e0/packages/core/src/context/chatCompressionService.ts#L863-L865
+
 ## Problem
 Large language models frequently produce incorrect outputs on tasks that demand multi-step reasoning, such as arithmetic word problems, symbolic manipulation, and multi-hop logical inference.
 

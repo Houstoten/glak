@@ -4,6 +4,9 @@ Wrap a database table row in a domain object that combines data access and busin
 
 Also called: Active Record Pattern, ActiveRecord, Active Row
 
+## Seen in these pages
+- [Put business logic in controllers, services, models or the database](../where-business-logic-lives.md): Lets a model load and save itself. This is what makes the rich model choice short to write.
+
 ## Problem
 Enterprise applications must persist domain objects to relational databases, yet the code that reads and writes rows has to live somewhere. Scattering raw SQL across procedural transaction scripts leads to duplication, inconsistency, and maintenance burden as the application grows.
 

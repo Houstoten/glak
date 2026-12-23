@@ -54,6 +54,7 @@ Use the database's built-in search, such as a PostgreSQL generated tsvector colu
 
 ## Related pages
 - [Take a payment or order and reliably tell other services](pay-and-notify.md)
+- [Choose how application data reaches a warehouse for reports](move-app-data-to-a-warehouse.md)
 - [Delete everything about a user or customer, in every store, and be able to show it](delete-a-users-data-completely.md)
 
 ## How it fits together

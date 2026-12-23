@@ -53,6 +53,7 @@ Keep one version number for each document. Send it with every save, and refuse t
 
 ## Related pages
 - [Show changes in open browser tabs at once, without gaps after a lost connection](push-live-updates-to-browsers.md)
+- [Choose how application data reaches a warehouse for reports](move-app-data-to-a-warehouse.md)
 
 ## How it fits together
 Our summary, not evidence.

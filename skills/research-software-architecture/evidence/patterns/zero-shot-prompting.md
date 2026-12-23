@@ -4,6 +4,19 @@ Instruct a language model to perform a task using only a natural language direct
 
 Also called: Direct Instruction Prompting, No-Example Prompting, Zero-Shot Learning, Instruction-Only Prompting
 
+## Seen in these pages
+- [Connect an application to a language model and keep the model replaceable](../connect-an-app-to-language-models.md): The Karakeep example asks for tags with instructions only and shows why the allowed values must also be checked in code.
+
+## In a real project: karakeep-app/karakeep
+Karakeep, a bookmark application that lets a model suggest tags and write summaries.
+
+- What it does: The tagging prompt has a task, a list of rules, the marked page text and the reply format, but no sample answers. Users can add their own rules in plain words.
+- Limits: It works for a common task where a wrong tag does little harm. Rules in a prompt are requests: code must still check the shape of the reply and any list of allowed values.
+- The whole instruction for text. There is no example of input and output. https://github.com/karakeep-app/karakeep/blob/8be59b31c01e/packages/shared/prompts.ts#L107-L128
+- The summary prompt is even shorter. https://github.com/karakeep-app/karakeep/blob/8be59b31c01e/packages/shared/prompts.ts#L140-L144
+- 2026-08-01 (commit): "loosen the captcha rejection in the prompt a bit" The rules had been made stricter four weeks earlier. The message gives no details; we read it as a rule that rejected too much. Keep saved cases to test each change of words. https://github.com/karakeep-app/karakeep/commit/8550eb09e702
+- 2026-11-11 (issue): "The curated list only reaches the model as a prompt instruction" A user got tags outside the allowed list. The issue was open when we checked. https://github.com/karakeep-app/karakeep/issues/3354
+
 ## Problem
 Language model applications frequently require rapid task deployment across diverse use cases where curating high-quality demonstration examples is either infeasible, time-consuming, or unnecessary.
 

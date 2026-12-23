@@ -4,6 +4,15 @@ Improve LLM outputs through iterative generate-critique-refine cycles, enabling 
 
 Also called: Self-Critique, Self-Refine, Reflexion, Generate-Critique-Refine, Maker-Checker Loop, Evaluator-Optimizer
 
+## In a real project: assafelovic/gpt-researcher
+GPT Researcher, an agent that searches the web and writes long reports.
+
+- What it does: In its multi-agent mode, a reviewer model compares each draft section with written guidelines and returns notes. A reviser model rewrites the draft, and the reviewer looks again until it accepts or the limit is reached.
+- Limits: The review runs only when the task asks to follow guidelines. After too many rounds (by default, more than three) the draft is accepted as it is, so "accepted" does not always mean "good".
+- The loop between reviewer and reviser. https://github.com/assafelovic/gpt-researcher/blob/972de01cdb27/multi_agents/agents/editor.py#L141-L147
+- The forced end of the loop. https://github.com/assafelovic/gpt-researcher/blob/972de01cdb27/multi_agents/agents/editor.py#L163-L164
+- 2026-07-11 (issue): "the draft is published unrevised" The code accepted a draft when the review contained the word "None", so "None of the guideline criteria are met" counted as approval. The loop also had no limit of its own. Both were fixed three days later in pull request 1909. https://github.com/assafelovic/gpt-researcher/issues/1881
+
 ## Problem
 Large language models produce outputs in a single forward pass, committing to an answer without reviewing it. This one-shot generation suffers from several compounding weaknesses. First, the model cannot detect its own errors — hallucinated facts, logical gaps, missed requirements, and stylistic inconsistencies persist unchecked.
 

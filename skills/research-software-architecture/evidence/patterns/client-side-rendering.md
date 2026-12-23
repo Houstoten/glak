@@ -4,6 +4,9 @@ Render UI entirely in the browser by executing JavaScript that builds and update
 
 Also called: CSR, Single Page Application, SPA, Browser-Side Rendering, Client Rendering
 
+## Seen in these pages
+- [Build a single-page app, render pages on a server, or build static pages](../choose-where-pages-are-rendered.md): Draws the page in the browser. The server sends files and data.
+
 ## Problem
 Traditional server-rendered web applications require a full page reload for every user interaction, triggering a round-trip to the server for fresh HTML.
 

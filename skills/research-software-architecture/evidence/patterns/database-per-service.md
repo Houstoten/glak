@@ -7,6 +7,14 @@ Also called: Private Database per Service, Decentralized Data Management, Servic
 ## Seen in these pages
 - [Split a service into several, or keep one with clear parts](../split-or-keep-one-service.md): After a split, only one service writes a table. Without this the parts still cannot change or be released alone.
 
+## In a real project: mozilla/fxa
+Mozilla accounts, the login system for Firefox. One repository holds several services.
+
+- What it does: The profile service has its own MySQL database. It does not share tables with the login service, and learns about deleted accounts through messages.
+- Limits: The rule is not strict. The admin server is configured with direct access to three of the databases, so a change of tables must consider it as well.
+- A message about a deleted account makes the profile service remove its own data. https://github.com/mozilla/fxa/blob/714006d6bdae/packages/fxa-profile-server/lib/events.js#L86-L90
+- Three separate databases, and one tool that is set up to reach all of them. https://github.com/mozilla/fxa/blob/714006d6bdae/packages/fxa-admin-server/src/config/index.ts#L78-L82
+
 ## Problem
 In a microservices architecture, services must be independently developable, deployable, and scalable. When multiple services share a single database, schema coupling emerges — changes to one service's tables can break others, requiring cross-team coordination for every migration.
 

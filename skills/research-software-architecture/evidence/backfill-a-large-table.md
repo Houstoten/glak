@@ -53,6 +53,7 @@ Run one UPDATE limited to rows that still need the value, in a single short tran
 ## Related pages
 - [Accept webhooks from another company without losing, faking or repeating them](receive-webhooks-safely.md)
 - [Change a live database schema without stopping the application](zero-downtime-schema-change.md)
+- [Choose how application data reaches a warehouse for reports](move-app-data-to-a-warehouse.md)
 
 ## How it fits together
 Our summary, not evidence.

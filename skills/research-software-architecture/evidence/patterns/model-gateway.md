@@ -5,6 +5,7 @@ Centralize access to multiple LLM providers behind a unified proxy that enforces
 Also called: LLM Gateway, AI Gateway, LLM Proxy, Model Proxy, GenAI Gateway
 
 ## Seen in these pages
+- [Connect an application to a language model and keep the model replaceable](../connect-an-app-to-language-models.md): Shares keys, budgets and logs between several applications.
 - [Keep parallel jobs, their data and their costs apart](../keep-parallel-jobs-and-their-costs-apart.md): One place that all model calls pass through, so that no attempt is missed. LiteLLM is such a proxy, but one function in your code is enough.
 
 ## Problem

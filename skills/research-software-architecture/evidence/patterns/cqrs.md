@@ -4,6 +4,16 @@ Separate read and write operations into distinct models, allowing each to be opt
 
 Also called: Command Query Responsibility Segregation, Command-Query Separation at Architecture Level
 
+## In a real project: zitadel/zitadel
+ZITADEL, a server for logins and user management.
+
+- What it does: Changes and reads are in two packages. Commands check the rules and save events. Queries read separate tables that are built from those events.
+- Limits: It is combined with event sourcing, which CQRS does not need. The read tables follow with a delay, and some reads ask for an update first.
+- The command saves an event and does not touch the read tables. https://github.com/zitadel/zitadel/blob/3ec2edf97e50/internal/command/user.go#L86-L87
+- The query reads its own table. A caller can ask to bring it up to date first. https://github.com/zitadel/zitadel/blob/3ec2edf97e50/internal/query/user.go#L378-L396
+- 2025-03-21 (issue): "One API call can update an object, but the subsequent "get" request might not have the change applied yet." The authors list this among the problems of their design and propose normal relational tables. The issue was open when we looked. https://github.com/zitadel/zitadel/issues/9599
+- 2026-12-04 (pull request, merged): "concurrent deletes queue behind each other instead of hitting the database" Updating the read tables before a read made deletes wait for each other. The fix reads them without the update where a delay is harmless. https://github.com/zitadel/zitadel/pull/13231
+
 ## Problem
 Systems with significantly different read and write workloads suffer when forced into a single data model. Read-heavy workloads need denormalized, fast-access views while write workloads need normalized, consistent command processing.
 

@@ -1,6 +1,6 @@
 {
   "name": "glak",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Researches software architecture decisions for building new software and refactoring old code, using linked examples from real open-source projects. Returns a short decision note and changes no files.",
   "author": {
     "name": "Ivan Husarov",

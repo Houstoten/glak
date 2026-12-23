@@ -4,6 +4,9 @@ Pre-compute and persist query results as read-optimized data structures so that 
 
 Also called: Read Model Projection, Precomputed View, Query Projection
 
+## Seen in these pages
+- [Find out why a page or query is slow and cut database calls](../find-and-fix-slow-queries.md): Stores the result of a heavy summary and refreshes it on a schedule, when a delay is acceptable.
+
 ## Problem
 When data is stored in formats optimized for writes — normalized relational tables, append-only event stores, document aggregates, or separate microservice databases — read queries must perform expensive joins, aggregations, or cross-boundary composition at runtime.
 

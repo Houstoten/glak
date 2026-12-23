@@ -4,6 +4,16 @@ Steer a language model toward desired output behavior by embedding a small numbe
 
 Also called: In-Context Learning, Multishot Prompting, Example-Based Prompting, k-Shot Prompting
 
+## In a real project: acon96/home-llm
+Home LLM, a Home Assistant integration that controls a house with a local language model. The project also trains its own small models.
+
+- What it does: It can put example requests and tool calls into the prompt. It picks only examples for the kinds of device the user has, and fills in names of real devices and rooms.
+- Limits: The examples are picked at random, not by similarity to the question. They also make every prompt longer.
+- Examples for devices that the house does not have are left out. https://github.com/acon96/home-llm/blob/83531a95fc4b/custom_components/llama_conversation/entity.py#L532-L539
+- Real names replace the placeholders in the example. https://github.com/acon96/home-llm/blob/83531a95fc4b/custom_components/llama_conversation/entity.py#L546-L565
+- 2024-04-19 (issue): "the integration will parse examples from .csv that don't reflect the types of entities actually exposed." A user asked for examples that match the devices in the house. https://github.com/acon96/home-llm/issues/118
+- 2026-05-24 (pull request, closed without a merge on GitHub): "examples are loaded into memory and then silently discarded" Not merged. The author found that the setting has no effect when the prompt template has no place for the examples. Check the final prompt text, not only the setting. https://github.com/acon96/home-llm/pull/374
+
 ## Problem
 Language models operating without task-specific examples frequently produce outputs that lack the desired format, tone, or domain accuracy.
 

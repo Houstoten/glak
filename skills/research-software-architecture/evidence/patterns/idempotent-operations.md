@@ -6,6 +6,8 @@ Also called: Idempotency Key, Safe Retry, Deduplication Key, Idempotent Consumer
 
 ## Seen in these pages
 - [Let parts of one application call each other directly, or through events](../direct-calls-or-events.md): Makes a second delivery of a stored event harmless.
+- [Choose how application data reaches a warehouse for reports](../move-app-data-to-a-warehouse.md): Makes a repeated load give the same rows, by merging on a key and a version.
+- [Structure a mobile app: modules, state, offline data and shared code](../structure-a-mobile-app.md): Makes a queued change safe to send again after a crash.
 - [Answer questions from your own documents, with sources](../answer-questions-from-your-documents.md): Makes indexing a document again replace its old passages. The content hash is saved only after the index write succeeds.
 - [Fill or copy a large live table safely](../backfill-a-large-table.md): Make a repeated batch harmless and stop it from replacing a newer value written by live traffic.
 - [Run background jobs with retries](../background-jobs-with-retries.md): Makes a second or overlapping run of the same job harmless, using a key that stays the same across all attempts.
@@ -18,6 +20,7 @@ Also called: Idempotency Key, Safe Retry, Deduplication Key, Idempotent Consumer
 - [Run a long workflow that survives crashes](../long-running-workflow-that-survives-crashes.md): Makes repeated steps and repeated completion messages harmless, using a key per workflow and step.
 - [Tell people about events without flooding them](../notify-people-without-flooding-them.md): Keeps a record per person, event and channel, and checks it before sending, so a second trigger or a retry does not send again.
 - [Take a payment or order and reliably tell other services](../pay-and-notify.md): One key per logical payment, enforced by a unique constraint and sent to the provider. Consumers also skip event ids they have already handled.
+- [Stop two users from booking the same thing or overwriting each other's changes](../prevent-double-booking-and-lost-edits.md): Makes a double click, a client retry or a repeated payment message return the first result, not a second booking.
 - [Show changes in open browser tabs at once, without gaps after a lost connection](../push-live-updates-to-browsers.md): The browser applies events by record id and version, so an event already included in the loaded state changes nothing.
 - [Accept webhooks from another company without losing, faking or repeating them](../receive-webhooks-safely.md): A unique constraint on provider and event id, plus business changes that are safe to repeat.
 - [Keep a running system matching its declared state](../reconcile-desired-state.md): Makes every correction safe to repeat after a crash or a timeout.
@@ -26,6 +29,7 @@ Also called: Idempotency Key, Safe Retry, Deduplication Key, Idempotent Consumer
 - [Send webhooks to customers' servers reliably and safely](../send-webhooks-reliably.md): Gives each event one id that stays the same on every attempt, so that receivers can ignore repeats.
 - [Survive a failing dependency](../survive-a-failing-dependency.md): Makes a repeated attempt safe when the first one succeeded but its answer was lost.
 - [Let users upload large files straight to object storage](../upload-large-files-directly-to-storage.md): Makes "start" and "finish" safe to repeat, so that a lost response does not lose or duplicate a file.
+- [Keep an outside API from leaking into the code](../wrap-a-third-party-api.md): Gives each write a fixed key, so a repeated call after a lost answer does not charge or record twice.
 - [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): A stored fact for report, period and recipient, so that a repeated run does not send twice.
 - [Change a live database schema without stopping the application](../zero-downtime-schema-change.md): Let the backfill of existing rows run again after a crash without duplicating rows or overwriting newer values.
 

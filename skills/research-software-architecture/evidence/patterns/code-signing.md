@@ -5,6 +5,7 @@ Let a publisher sign a software package, and refuse to run it unless the signatu
 Also called: Package Signing, Artifact Signing, Signature Verification for Plugins
 
 ## Seen in these pages
+- [Build and release software through a fast and safe pipeline](../build-a-deploy-pipeline.md): Lets production check that an image came from your pipeline. It helps only if something refuses unsigned images.
 - [Let other people extend your product without breaking it](../extend-a-product-with-plugins.md): Proves who published the package and that no file changed. Needed when plugins come from outside your own build. Leave it out for plugins of your own team.
 
 ## Problem

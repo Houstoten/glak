@@ -4,6 +4,16 @@ Enable direct peer-to-peer audio, video, and arbitrary data exchange between bro
 
 Also called: Web Real-Time Communication, RTCPeerConnection, Peer-to-Peer Media, WebRTC API
 
+## In a real project: jitsi/lib-jitsi-meet
+The browser library behind the Jitsi Meet video meetings, written in TypeScript.
+
+- What it does: With two people, media goes directly between their browsers. When a third person joins, or a feature needs the server, the call moves to a media server that forwards the streams.
+- Limits: Two connections and the switch between them add much code. For a small product, sending all media through a server is simpler, and direct calls usually show each person the network address of the other.
+- The rule for a direct call: one other person, no transcription, no translation, and no earlier fallback. https://github.com/jitsi/lib-jitsi-meet/blob/5bb26c942cff/JitsiConference.ts#L1483-L1500
+- A direct call that runs through a slow relay is given up if the media server has a better path. https://github.com/jitsi/lib-jitsi-meet/blob/5bb26c942cff/JitsiConference.ts#L1901-L1940
+- 2026-09-17 (commit): "fall back to the JVB when p2p is not fit to carry the call" JVB is the media server. A direct connection is not always the better one, so the client compares both. https://github.com/jitsi/lib-jitsi-meet/commit/0be89f7e966d
+- 2026-09-21 (commit): "require the p2p tcp relay cost to hold before falling back" A few days later the client had to wait for a second bad sample, and a sender that stayed stopped after the switch was fixed. The switch itself is the difficult part. https://github.com/jitsi/lib-jitsi-meet/commit/efdfd83c8ad7
+
 ## Problem
 Real-time communication applications such as video conferencing, voice calls, multiplayer games, and collaborative editing require sub-second latency bidirectional media and data streams that HTTP cannot provide.
 

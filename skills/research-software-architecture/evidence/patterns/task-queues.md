@@ -5,6 +5,8 @@ Decouple work submission from execution by buffering tasks in a persistent queue
 Also called: Job Queue, Work Queue, Background Job Queue, Distributed Task Queue, Async Worker Queue
 
 ## Seen in these pages
+- [Choose where to run an application: one server, managed platform, Kubernetes or functions](../choose-where-to-run-an-application.md): Moves slow work out of the request into a separate worker process.
+- [Put business logic in controllers, services, models or the database](../where-business-logic-lives.md): Runs slow work later. The job loads data and calls the same service or model method that other callers use.
 - [Answer questions from your own documents, with sources](../answer-questions-from-your-documents.md): Reads, splits and indexes documents in the background, with retries and a visible status.
 - [Run background jobs with retries](../background-jobs-with-retries.md): Stores each job durably before the request reports success, and hands it to a worker later.
 - [Import a large file from a user in the background and report the bad rows](../import-a-large-file-from-a-user.md): Runs the import outside the request, in small batches, so that a deploy interrupts seconds of work and not hours.

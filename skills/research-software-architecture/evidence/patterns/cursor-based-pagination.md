@@ -6,6 +6,7 @@ Also called: Keyset Pagination, Seek Pagination, Token-Based Pagination, Relay-S
 
 ## Seen in these pages
 - [Fill or copy a large live table safely](../backfill-a-large-table.md): Walk the table by ranges of an indexed unique key, so each batch is small and no existing row is skipped.
+- [Find out why a page or query is slow and cut database calls](../find-and-fix-slow-queries.md): Continues a long list after the last row seen. Skipping thousands of rows (OFFSET) gets slower on every page.
 - [Let clients page through a large, changing list](../paginate-large-lists.md): Continue from the sort values of the last row returned, with a unique column as the final tiebreaker, instead of counting rows to skip.
 
 ## Problem

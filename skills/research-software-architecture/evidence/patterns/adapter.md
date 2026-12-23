@@ -5,7 +5,12 @@ Convert the interface of an existing class into a different interface that clien
 Also called: Wrapper, Translator
 
 ## Seen in these pages
+- [Adopt a language, framework or library, or write it yourself](../adopt-a-framework-or-library.md): Puts your own small interface in front of the library, so that fewer files know about it. Use it where leaving would be expensive, not around every package.
+- [Add tests to code that nobody understands before changing it](../add-tests-to-code-nobody-understands.md): Puts one thin layer around an outside service, so the test replaces that layer and not the logic you want to record.
 - [Change a public API without breaking the programs that use it](../change-a-public-api-without-breaking-clients.md): Converts between the old form and one internal form at the edge, so the business code exists only once.
+- [Connect an application to a language model and keep the model replaceable](../connect-an-app-to-language-models.md): Hides the request, reply, error and streaming format of one provider behind your own small interface.
+- [Test code that needs a database or an outside service](../test-code-that-needs-a-database-or-service.md): Keeps all calls to one outside service behind a small interface in your own terms. This is the place to swap in a fake and to run contract checks.
+- [Keep an outside API from leaking into the code](../wrap-a-third-party-api.md): One class per provider behind the same interface. Needed when there are really two providers.
 
 ## Problem
 Systems frequently need to integrate components whose interfaces do not align. A third-party library, legacy subsystem, or external service provides the needed functionality but exposes methods, data formats, or calling conventions that differ from what the client code requires.

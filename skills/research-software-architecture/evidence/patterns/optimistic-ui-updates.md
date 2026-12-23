@@ -5,6 +5,7 @@ Reflect user actions in the UI before server confirmation, then reconcile with t
 Also called: Optimistic Updates, Optimistic State, Optimistic UI, Optimistic Rendering
 
 ## Seen in these pages
+- [Choose where frontend state lives, and whether you need a state library](../choose-where-frontend-state-lives.md): Shows a change before the server confirms it, and takes it back if the server refuses.
 - [Let several people edit the same document at the same time](../edit-one-document-together.md): Shows the user's own edit at once and keeps it marked as unsent until the server confirms it.
 
 ## Problem

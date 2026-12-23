@@ -7,6 +7,7 @@ Also called: Modular Component Architecture, Domain-Oriented Monolith, Structure
 ## Seen in these pages
 - [Decide which part of the code may use which other part](../limit-what-parts-may-import.md): Keeps parts of one program separate, each with its own public interface.
 - [Split a service into several, or keep one with clear parts](../split-or-keep-one-service.md): The choice to keep one service and give it clear parts.
+- [Structure a mobile app: modules, state, offline data and shared code](../structure-a-mobile-app.md): Divides one app into feature modules with a public and a private part.
 
 ## Problem
 As monolithic applications grow, code for each business capability scatters across technical layers, making changes slow and risky. Developers take shortcuts under deadline pressure, allowing coupling to seep across domain boundaries that lack physical enforcement.

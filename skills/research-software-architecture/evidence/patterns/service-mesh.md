@@ -4,6 +4,15 @@ Deploy coordinated sidecar proxies alongside microservices to handle discovery, 
 
 Also called: Service Mesh Pattern, Infrastructure Mesh, Sidecar Mesh
 
+## In a real project: linkerd/linkerd2
+Linkerd, a service mesh for Kubernetes. The code is its control plane.
+
+- What it does: When a pod is created, a webhook adds a proxy container to it. All proxies are set up from one place, and the application code does not change.
+- Limits: This is the mesh itself, not an application that uses one. It shows what you take on: a webhook in the path of every new pod, and one more proxy per pod to upgrade.
+- The webhook builds a change that adds the proxy to the pod and records an event about it. https://github.com/linkerd/linkerd2/blob/c29a954c69fe/controller/proxy-injector/webhook.go#L126-L133
+- 2026-05-12 (pull request, merged): "makes them the default injection mode for the proxy" The proxies now use the sidecar support that Kubernetes itself offers. The mesh depends on such features of the platform and on their versions. https://github.com/linkerd/linkerd2/pull/15267
+- 2024-04-26 (pull request, merged): "`Get` Destination API failing in the presence of opaque ports" An earlier step of the same move. A new place for the proxy container broke discovery, the injector and several commands, so a mesh upgrade needs a test of its own. https://github.com/linkerd/linkerd2/pull/12453
+
 ## Problem
 When organizations decompose monoliths into microservices, each service must independently handle service discovery, load balancing, failure recovery, metrics collection, distributed tracing, and mutual authentication. Embedding this logic in application code creates three compounding problems.
 

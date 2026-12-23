@@ -4,6 +4,18 @@ Define the skeleton of an algorithm in a base class method, deferring specific s
 
 Also called: Template Method Pattern, Hollywood Principle Pattern
 
+## Seen in these pages
+- [Connect an application to a language model and keep the model replaceable](../connect-an-app-to-language-models.md): In the Discourse example, a base class handles limits, retries and records, and each provider class fills in steps such as the address and the settings.
+
+## In a real project: home-assistant/core
+Home Assistant, software for home automation with integrations from many authors.
+
+- What it does: The base class Entity fixes the order in which a device is added: internal set-up, the hook for integrations, then the first write of the state. Integrations fill in the hook.
+- Limits: Inheritance does not make a subclass call its parent. Home Assistant has a second, internal hook next to the public one, and marks it as not for integrations.
+- The fixed order, with two separate hooks. https://github.com/home-assistant/core/blob/d55651478b19/homeassistant/helpers/entity.py#L1499-L1504
+- The internal hook is only for base classes in the core. https://github.com/home-assistant/core/blob/d55651478b19/homeassistant/helpers/entity.py#L1612-L1618
+- 2020-08-30 (pull request, merged): "calls the super().async_added_to_hass in case there is multiple inheritance" A shared base class forgot to call its parent, so the set-up of another base class could be skipped. This is the typical weakness of the pattern. https://github.com/home-assistant/core/pull/39416
+
 ## Problem
 When multiple classes implement nearly identical algorithms that differ only in a few steps, developers duplicate shared logic across every implementation. This duplication causes shotgun surgery when common steps change, increases the risk of inconsistent updates, and violates DRY.
 

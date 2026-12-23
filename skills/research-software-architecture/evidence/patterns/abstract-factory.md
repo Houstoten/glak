@@ -4,6 +4,15 @@ Provide an interface for creating families of related objects without specifying
 
 Also called: Kit, Abstract Factory Pattern
 
+## In a real project: django/django
+Django, a Python web framework that supports several databases.
+
+- What it does: Each database has one wrapper class that names a matching set of classes for SQL operations, features, inspection and schema changes. The base class creates them, so parts for PostgreSQL and MySQL are not mixed.
+- Limits: There is no separate factory object with one method per product. The connection itself is the factory, and the family is a list of class attributes.
+- The base class creates the family without knowing the database. https://github.com/django/django/blob/bb4be85f88aa/django/db/backends/base/base.py#L114-L119
+- The family for PostgreSQL in one place. https://github.com/django/django/blob/bb4be85f88aa/django/db/backends/postgresql/base.py#L181-L187
+- 2016-09-08 (commit): "Added DatabaseWrapper class attributes to ease subclassing." With attributes, someone who extends a backend can replace one member of the family and keep the rest. https://github.com/django/django/commit/7ca3b391b611
+
 ## Problem
 When a system must work with multiple families of related products, direct instantiation of concrete classes scatters variant-specific construction calls throughout the codebase. Without a coordinating mechanism, a client may accidentally combine products from different families, producing incoherent or subtly broken results.
 

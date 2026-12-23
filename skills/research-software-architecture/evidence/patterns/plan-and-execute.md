@@ -7,6 +7,16 @@ Also called: Plan-and-Solve Agent, Planning Agent, Plan-Execute-Replan, Planner-
 ## Seen in these pages
 - [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): In the PostHog AI subscriptions, a model plans the queries, code runs them, and a saved plan can be used again for the next report.
 
+## In a real project: google-gemini/gemini-cli
+Gemini CLI, a coding agent for the terminal.
+
+- What it does: In plan mode the agent uses the stronger Pro model to write a plan. After the plan is approved, the program changes to the faster Flash model to carry it out.
+- Limits: The switch works only with automatic model choice and can be turned off. This code changes the model; it does not run the plan step by step or make a new plan after a failed step.
+- While planning, the strong model is chosen by a fixed rule. https://github.com/google-gemini/gemini-cli/blob/2c4e541ce7e0/packages/core/src/routing/strategies/approvalModeStrategy.ts#L61-L65
+- An approved plan is the signal to use the faster model. https://github.com/google-gemini/gemini-cli/blob/2c4e541ce7e0/packages/core/src/routing/strategies/approvalModeStrategy.ts#L80-L97
+- 2026-02-18 (issue): "is often more mechanical, involving specific, bounded edits that are perfectly suited for Flash" The reason for two models: finding the plan is the hard part. https://github.com/google-gemini/gemini-cli/issues/19454
+- 2026-03-26 (pull request, merged): "the agent would remain stuck using a "Pro" model even after exiting Plan Mode" The program remembered the model for a series of calls. The change of phase had to clear that memory. https://github.com/google-gemini/gemini-cli/pull/23885
+
 ## Problem
 Reactive agent architectures that interleave reasoning and action in tight loops consult a large language model after every tool invocation.
 

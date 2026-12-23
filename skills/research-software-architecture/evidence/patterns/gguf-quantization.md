@@ -4,6 +4,15 @@ Package an LLM as a single quantized binary file consumable by llama.cpp-class r
 
 Also called: GGUF, GGML Quantization, k-quants, llama.cpp Quantization, Local LLM Quantization
 
+## In a real project: acon96/home-llm
+Home LLM, a Home Assistant integration that controls a house with a local language model. The project also trains its own small models.
+
+- What it does: A script converts each trained model to a GGUF file and makes eight smaller versions, from about 8 to 3 bits per weight. The integration then downloads the version the user has chosen.
+- Limits: The script does not measure how much quality each version loses. Test the small versions on your own task before you choose.
+- The versions that are made from one model. https://github.com/acon96/home-llm/blob/83531a95fc4b/scripts/convert_and_quantize.sh#L41-L51
+- If the wanted version does not exist, the error lists the versions that do. https://github.com/acon96/home-llm/blob/83531a95fc4b/custom_components/llama_conversation/utils.py#L261-L270
+- 2025-12-13 (commit): "add imatrix quants and k8s training job" An importance matrix records which weights matter most on sample text, to lose less quality. The commit gives no measured result. https://github.com/acon96/home-llm/commit/edc09c40e7bc
+
 ## Problem
 Large language models in their training precision (FP16 or BF16) demand tens to hundreds of gigabytes of memory and datacenter-class GPU interconnects, locking inference into the cloud. A 13B model in FP16 already overflows a 16 GB laptop, and 70B-class models need more than 140 GB for the weights alone.
 

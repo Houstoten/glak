@@ -7,6 +7,15 @@ Also called: Majority Quorum, Read/Write Quorum, Quorum Consensus
 ## Seen in these pages
 - [Elect one leader among several servers](../elect-one-leader.md): Works inside the consistent store that the page asks for, such as etcd. Two sides of a network split cannot both get a majority, so they cannot both record a leader.
 
+## In a real project: etcd-io/raft
+The Raft library that began in etcd. It is used to keep copies of a log equal on several servers.
+
+- What it does: A log entry counts as committed when a majority of the voters has confirmed it. The code sorts the confirmed positions and takes the highest one that a majority has reached.
+- Limits: The library uses majorities, not separate read and write numbers. The application must still store entries durably and send the messages.
+- The committed position is the one that at least n/2+1 voters have confirmed. Voters that have not answered count as zero. https://github.com/etcd-io/raft/blob/2acdff9d79e3/quorum/majority.go#L158-L162
+- The leader moves its commit position only as far as the quorum allows. https://github.com/etcd-io/raft/blob/2acdff9d79e3/raft.go#L772-L779
+- 2019-06-19 (commit): "The quorum package contains logic to reason about committed indexes as well as vote outcomes for both majority and joint quorums." The counting rule was put in one small package that both commits and elections use. A joint quorum needs a majority of the old and of the new group while members change. https://github.com/etcd-io/raft/commit/0b1ee4fc5dcf
+
 ## Problem
 Data is kept on several machines so that one can fail. Waiting for all of them stops the system when one is down. Waiting for one risks losing the write with that machine, and a reader that asks another copy does not see it. When the network splits, both sides may continue and make different decisions.
 

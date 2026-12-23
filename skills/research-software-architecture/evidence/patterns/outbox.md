@@ -5,8 +5,10 @@ Guarantee atomic publication of domain events by writing outbound messages to a 
 Also called: Transactional Outbox, Outbox Table Pattern, Reliable Event Publishing
 
 ## Seen in these pages
+- [Choose an API style: REST, GraphQL, gRPC or messages](../choose-an-api-style.md): Saves a message in the same transaction as the data change, so that a crash does not lose it.
 - [Keep all data in one relational database, or move some of it to a different kind of store](../choose-where-to-store-data.md): Saves the order to change the second store in the same transaction as the change in the main database. PostHog does this for some deletions.
 - [Let parts of one application call each other directly, or through events](../direct-calls-or-events.md): Stores an event together with the change, so that a crash does not lose it.
+- [Choose how application data reaches a warehouse for reports](../move-app-data-to-a-warehouse.md): Saves an event in the same transaction as the data change, so neither exists without the other.
 - [Run background jobs with retries](../background-jobs-with-retries.md): Saves the job with the business change, then forwards it. Required when the queue is outside the business database and the job must not be lost after the change is saved.
 - [Cache expensive reads without leaving stale data behind after a write](../cache-with-safe-invalidation.md): Record the purge in the same transaction as the write, so that a crash after commit cannot lose it. Use it when the TTL is too long to be the only backstop.
 - [Delete everything about a user or customer, in every store, and be able to show it](../delete-a-users-data-completely.md): Saves the deletion request in the same transaction as the mark. Workers start from this saved row, not from a message that can be lost.

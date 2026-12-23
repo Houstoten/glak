@@ -5,6 +5,7 @@ Order several columns in one index to match a query's filter and sort, so that t
 Also called: Multicolumn Index, Compound Index, Concatenated Index
 
 ## Seen in these pages
+- [Find out why a page or query is slow and cut database calls](../find-and-fix-slow-queries.md): Gives an important query an index that matches its filter and its order. One index on several columns can often replace an index on only the first of them.
 - [Let clients page through a large, changing list](../paginate-large-lists.md): Provide an index on the filter columns, then the sort columns, then the tiebreaker, so that each page is a short range read. If the list has no filter and is sorted by its unique id, the primary key index already does this.
 
 ## Problem

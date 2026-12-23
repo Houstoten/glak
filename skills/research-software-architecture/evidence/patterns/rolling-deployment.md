@@ -5,6 +5,7 @@ Replace running instances a few at a time, waiting for each new one to be ready,
 Also called: Rolling Update, Rolling Restart
 
 ## Seen in these pages
+- [Build and release software through a fast and safe pipeline](../build-a-deploy-pipeline.md): Replaces old copies step by step, so old and new code run at the same time for a while.
 - [Restart without dropping requests](../restart-without-dropping-requests.md): Keeps enough ready instances at every moment. On a single host, socket-handoff can take its place.
 
 ## Problem

@@ -4,6 +4,9 @@ Enable high-performance typed service-to-service communication via HTTP/2 and Pr
 
 Also called: Google Remote Procedure Call, gRPC Remote Procedure Call, Protocol Buffers RPC
 
+## Seen in these pages
+- [Choose an API style: REST, GraphQL, gRPC or messages](../choose-an-api-style.md): Defines calls and messages in one file and generates client and server code.
+
 ## Problem
 Modern microservice architectures require frequent, low-latency communication between services written in different programming languages.
 

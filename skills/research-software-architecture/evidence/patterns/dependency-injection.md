@@ -5,8 +5,12 @@ Supply an object's dependencies externally through its constructor or setter rat
 Also called: DI Container, Service Container, Composition Root, DI, Constructor Injection, IoC Container
 
 ## Seen in these pages
+- [Choose a mix of unit, integration and end-to-end tests, and keep it stable and fast](../choose-a-mix-of-tests.md): Passes the clock, database and outside clients into the code, so that more behaviour can be tested at a cheap level.
 - [Let parts of one application call each other directly, or through events](../direct-calls-or-events.md): Gives a part the interfaces it calls directly, so that each dependency is visible. Grafana replaced its request bus with this.
+- [Add a feature to messy code, or split a huge file, without breaking it](../add-a-feature-to-messy-code.md): Passes the clock, database, sender or shared state into an extracted part, so its needs are visible and it can be tested alone.
+- [Add tests to code that nobody understands before changing it](../add-tests-to-code-nobody-understands.md): Lets a test pass in a fixed clock, fixed random values and a fake sender. This often needs one small, careful change in the old code first.
 - [Keep parallel jobs, their data and their costs apart](../keep-parallel-jobs-and-their-costs-apart.md): Passes the job object explicitly, so that no function has to look for the current job in shared state.
+- [Test code that needs a database or an outside service](../test-code-that-needs-a-database-or-service.md): Passes the database connection, service client, clock and random source into the code, so that a test can supply its own.
 
 ## Problem
 When classes directly instantiate their own dependencies using constructors or static factories, the code becomes tightly coupled to specific implementations. Replacing an implementation requires modifying the dependent class. If a dependency has its own dependencies, configuration code scatters across the application.

@@ -4,6 +4,15 @@ Assign a persona to a language model via the system message, steering tone, voca
 
 Also called: Persona Prompting, System Prompting, Role-Play Prompting, Persona-Based Prompting
 
+## In a real project: assafelovic/gpt-researcher
+GPT Researcher, an agent that searches the web and writes long reports.
+
+- What it does: Before the research, a model chooses a role that fits the question, such as finance analyst or travel guide, and writes the role text. That text becomes the system message when the report is written.
+- Limits: It costs one more model call. The role sets the tone and focus; it adds no knowledge and no permission. We found no measurement in the project that shows better reports.
+- The instruction for choosing a role, with the first of its examples. https://github.com/assafelovic/gpt-researcher/blob/972de01cdb27/gpt_researcher/prompts.py#L489-L500
+- The role is sent as the system message. https://github.com/assafelovic/gpt-researcher/blob/972de01cdb27/gpt_researcher/actions/report_generation.py#L296-L299
+- 2026-12-17 (issue): "incorrectly falls back to `Default Agent` when an LLM response contains a complete, valid agent selection object followed by additional JSON metadata" A generated role is one more reply that code has to read. When that fails, a general role is used and the user may not notice. The issue was open when we checked. https://github.com/assafelovic/gpt-researcher/issues/2481
+
 ## Problem
 Language models operating without role context produce generic responses that lack the domain-specific vocabulary, appropriate tone, audience calibration, and reasoning perspective that specialized applications demand.
 

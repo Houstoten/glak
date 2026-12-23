@@ -4,6 +4,15 @@ Provide a surrogate or placeholder for another object to control access, manage 
 
 Also called: Surrogate, Placeholder, Smart Reference
 
+## In a real project: vuejs/core
+Vue, a JavaScript framework for user interfaces.
+
+- What it does: Vue puts a JavaScript Proxy in front of a data object. Reads and writes go through it, so Vue knows which parts of the page to update, and application code uses the object as usual.
+- Limits: The proxy and the real object are not equal. Vue keeps one proxy per object and adds special search methods for arrays, but a comparison with === in your own code can still fail.
+- The same object always gets the same proxy. https://github.com/vuejs/core/blob/82ff51893530/packages/reactivity/src/reactive.ts#L291-L305
+- A search in an array is repeated with the real object if the proxy is not found. https://github.com/vuejs/core/blob/82ff51893530/packages/reactivity/src/arrayInstrumentations.ts#L389-L406
+- 2020-01-23 (commit): "Array methods relying on identity should work with raw values" Searching an array for the original object needed a fix. Every operation that compares objects must be thought through when a proxy is added. https://github.com/vuejs/core/commit/aefb7d282ed7
+
 ## Problem
 Direct access to heavyweight, remote, sensitive, or shared objects forces clients to manage concerns beyond their responsibility.
 

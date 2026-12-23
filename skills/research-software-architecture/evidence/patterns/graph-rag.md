@@ -4,6 +4,15 @@ Augment LLM generation by building knowledge graphs from source documents and tr
 
 Also called: GraphRAG, Knowledge Graph RAG, Graph-Based Retrieval-Augmented Generation, Graph-Enhanced RAG, KG-RAG
 
+## In a real project: infiniflow/ragflow
+RAGFlow, an application for answering questions from a company's documents.
+
+- What it does: Its chat agent has a tool that starts from entities that match the question, follows their relations for two steps, and returns that part of the graph with the source passages. The tool text tells the model to use it for questions about connections, next to normal text search.
+- Limits: This walk answers questions about links between things. We saw no community summaries in it, so it does not cover the "summarise the whole collection" half of the pattern.
+- Each step searches the relations that start or end at the current entities. https://github.com/infiniflow/ragflow/blob/149f74309023/internal/agentic_rag/kg_service.go#L255-L263
+- When the model should use the graph, and what to do when no graph exists. https://github.com/infiniflow/ragflow/blob/149f74309023/internal/agentic_rag/tool_graph_explore.go#L37-L40
+- 2026-10-29 (pull request, merged): "Passages from documents excluded by the chat's metadata filter still reached the model context through these tools" The graph was a second way to reach the text and missed a filter that the search already had. The fix applies the document limit before the graph is read. https://github.com/infiniflow/ragflow/pull/21658
+
 ## Problem
 Standard retrieval-augmented generation operates on a flat index of text chunks matched by vector similarity, creating several critical failure modes for complex queries.
 

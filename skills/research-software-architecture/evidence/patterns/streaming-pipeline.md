@@ -4,6 +4,9 @@ Continuously ingest, transform, and deliver data from distributed sources to dow
 
 Also called: Real-Time Data Pipeline, Stream Processing Pipeline, Data Streaming Architecture
 
+## Seen in these pages
+- [Choose how application data reaches a warehouse for reports](../move-app-data-to-a-warehouse.md): Moves events continuously, with a buffer for times when the warehouse is down.
+
 ## Problem
 Organizations generate continuous flows of data from IoT sensors, application logs, user clickstreams, financial transactions, and operational databases. Traditional batch ETL processes introduce latency measured in hours, rendering data stale by the time it reaches consumers.
 

@@ -4,6 +4,9 @@ For a limited time after a cache entry stops being fresh, return it at once and 
 
 Also called: SWR, Background Cache Refresh, Serve Stale and Refresh
 
+## Seen in these pages
+- [Choose where frontend state lives, and whether you need a state library](../choose-where-frontend-state-lives.md): Shows the saved copy at once and gets a fresh one in the background.
+
 ## Problem
 With one TTL, an entry is either usable or gone. The request that arrives after expiry waits for the full rebuild. A longer TTL makes this rarer but makes all data older. For much content a slightly old answer now is better than a current answer later, but a plain TTL cannot say how old is still acceptable.
 

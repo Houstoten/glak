@@ -49,8 +49,10 @@ Set a short timeout and return a fallback or a clear error. Add one retry with j
 - [Outlier Ejection](patterns/outlier-ejection.md) (optional): Removes a single bad instance from load balancing while healthy ones keep serving.
 
 ## Related pages
+- [Keep an outside API from leaking into the code](wrap-a-third-party-api.md)
 - [Send webhooks to customers' servers reliably and safely](send-webhooks-reliably.md)
 - [Run background jobs with retries](background-jobs-with-retries.md)
+- [Connect an application to a language model and keep the model replaceable](connect-an-app-to-language-models.md)
 
 ## How it fits together
 Our summary, not evidence.

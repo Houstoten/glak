@@ -5,6 +5,7 @@ Treat each prompt as a versioned immutable artifact bundled with its model and s
 Also called: Prompt Registry, Prompt Management, Prompt as Code, Prompt CMS, LLM Prompt Versioning
 
 ## Seen in these pages
+- [Connect an application to a language model and keep the model replaceable](../connect-an-app-to-language-models.md): Gives each prompt a version that is stored with the result, so that a change can be found and undone.
 - [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Keeps prompts in the repository, so that a change is reviewed and can be undone.
 
 ## Problem

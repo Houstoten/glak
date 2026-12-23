@@ -4,6 +4,9 @@ Centralize application state into a single immutable store mutated exclusively t
 
 Also called: Redux Pattern, Centralized State Management, Single Store Architecture, Predictable State Container
 
+## Seen in these pages
+- [Choose where frontend state lives, and whether you need a state library](../choose-where-frontend-state-lives.md): One global store that is changed only through named actions.
+
 ## Problem
 As client-side applications grow in complexity, state becomes scattered across dozens of components each managing their own slice of data. When multiple components depend on and modify the same state, synchronization breaks down.
 

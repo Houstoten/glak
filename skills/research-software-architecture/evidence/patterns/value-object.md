@@ -4,6 +4,9 @@ Model identity-less domain concepts as immutable objects whose equality is deter
 
 Also called: Whole Value, DDD Value Object, Immutable Value
 
+## Seen in these pages
+- [Check input and data from outside systems](../validate-input-at-the-edges.md): Gives a checked value its own type, such as an email address or a money amount, so later code cannot receive an unchecked one by mistake.
+
 ## Problem
 Many domain concepts lack inherent identity. An address, a monetary amount, a date range, or a coordinate pair are defined by what they contain, not by any unique identifier. Without Value Objects, developers scatter primitive types (strings, decimals, integers) across the codebase, a code smell known as primitive obsession.
 

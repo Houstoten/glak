@@ -4,6 +4,15 @@ Explore multiple reasoning paths as a tree of intermediate thoughts, using LLM s
 
 Also called: Tree of Thoughts, ToT, ToT Prompting, Tree-of-Thought Reasoning
 
+## In a real project: promptfoo/promptfoo
+promptfoo, a tool for testing applications that use language models.
+
+- What it does: Its attack test "jailbreak:tree" searches a tree. A model writes several new versions of each attack, another model scores the answers, and only the best versions go to the next level.
+- Limits: The branches are attack prompts tested on a real target, not steps of private reasoning, so this is a close relative of the pattern. It does not return to dropped branches. The default limit is 250 attempts, which shows the cost.
+- Only the versions with the best scores survive a level. https://github.com/promptfoo/promptfoo/blob/456b558ed78a/src/redteam/providers/iterativeTree.ts#L461-L462
+- Limits for attempts, depth, width and lack of progress. https://github.com/promptfoo/promptfoo/blob/456b558ed78a/src/redteam/providers/iterativeTree.ts#L112-L122
+- 2026-12-10 (pull request, merged): "A new high could leave earlier misses in the count, stopping the search early." The rule for "no progress" used two different best scores. It could stop too early or pay for extra calls. Test the stop rule with fixed scores. https://github.com/promptfoo/promptfoo/pull/11963
+
 ## Problem
 Standard large language model inference operates as token-level, left-to-right autoregressive generation. Each token is produced without the ability to explore alternative continuations, backtrack from dead ends, or perform strategic lookahead.
 

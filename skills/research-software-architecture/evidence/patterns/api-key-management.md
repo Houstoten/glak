@@ -4,6 +4,9 @@ Manage the lifecycle of opaque client credentials — generation, validation, ro
 
 Also called: API Key Authentication, API Credential Lifecycle, API Token Management
 
+## Seen in these pages
+- [Store secrets outside the code and change them without downtime](../store-and-rotate-secrets.md): For keys you issue to others. Gives them a recognisable prefix, stores only a hash, and allows several active keys and quick removal.
+
 ## Problem
 APIs exposed to external or internal consumers need a mechanism to identify callers, enforce access policies, and meter usage.
 

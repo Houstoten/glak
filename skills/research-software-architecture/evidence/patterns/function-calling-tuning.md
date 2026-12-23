@@ -4,6 +4,15 @@ Supervised fine-tuning of a small open-weights model on verified tool-call examp
 
 Also called: Tool-Use Fine-Tuning, Function-Calling Fine-Tune, Tool-Call Specialization, Function-Calling SFT
 
+## In a real project: acon96/home-llm
+Home LLM, a Home Assistant integration that controls a house with a local language model. The project also trains its own small models.
+
+- What it does: It generates training conversations in which the model controls devices with tool calls. Some show a call with a wrong device name, the error, and a corrected call. The wrong call is marked so that the model does not learn it.
+- Limits: The data comes from templates for one field, the smart home. Real users speak in more ways, so test with real requests too.
+- The wrong call stays visible as context, but is not a training target. The corrected call is. https://github.com/acon96/home-llm/blob/83531a95fc4b/data/generate_data.py#L530-L552
+- The training settings read this mark. https://github.com/acon96/home-llm/blob/83531a95fc4b/train/configs/functiongemma-270m.yml#L307-L312
+- 2025-12-21 (commit): "add failure and refusal dataset examples" Our reading: a dataset with only perfect calls does not show the model how to recover or when to refuse. https://github.com/acon96/home-llm/commit/eee2a6ed114d
+
 ## Problem
 Generic instruction-tuned models in the 1B-8B range emit malformed JSON, hallucinate function names that were never declared, drop required parameters, and confuse types such as emitting the integer five when the schema demanded the decimal zero point zero five.
 

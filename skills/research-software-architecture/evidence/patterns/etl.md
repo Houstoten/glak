@@ -5,6 +5,7 @@ Move data from heterogeneous sources into a unified destination by extracting ra
 Also called: Extract-Transform-Load, ETL Pipeline, Data Integration Pipeline, Batch Data Pipeline
 
 ## Seen in these pages
+- [Choose how application data reaches a warehouse for reports](../move-app-data-to-a-warehouse.md): Copies data in repeatable steps, with a fixed time range for each run.
 - [Import a large file from a user in the background and report the bad rows](../import-a-large-file-from-a-user.md): Separates reading, checking and loading. Rows are first copied to a staging table or to chunk files, and real data changes only after the file format was checked.
 
 ## Problem

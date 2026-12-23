@@ -5,6 +5,7 @@ Expose dedicated HTTP endpoints that report a service's operational status so or
 Also called: Health Endpoint Monitoring, Health Check API, Liveness and Readiness Probes, Health Probe
 
 ## Seen in these pages
+- [Build and release software through a fast and safe pipeline](../build-a-deploy-pipeline.md): Stops the release when new copies do not start or do not answer.
 - [Elect one leader among several servers](../elect-one-leader.md): Restarts a leader that holds the role but can no longer renew it or make progress.
 - [Let other people extend your product without breaking it](../extend-a-product-with-plugins.md): Finds plugins whose process is alive but no longer answers.
 - [Read from database replicas without hiding a user's own changes](../read-replicas-without-stale-reads.md): Measure reachability and lag, stop using a replica whose lag exceeds the lifetime of a write record, and bring it back when it recovers.

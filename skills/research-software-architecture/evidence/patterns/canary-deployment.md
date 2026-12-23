@@ -5,7 +5,9 @@ Reduce release risk by routing a small percentage of production traffic to the n
 Also called: Canary Release, Incremental Rollout, Phased Rollout, Progressive Delivery
 
 ## Seen in these pages
+- [Build and release software through a fast and safe pipeline](../build-a-deploy-pipeline.md): Sends a small part of the traffic to the new version first. It is useful only with enough traffic and good measurements.
 - [Roll out features gradually](../roll-out-features-gradually.md): Limits the risk of the build itself, which a flag cannot do.
+- [Upgrade a major framework version or replace a dead dependency](../upgrade-a-framework-or-replace-a-dependency.md): Gives the new version to a small part of the traffic first, so problems that tests miss affect few users.
 
 ## Problem
 Deploying a new application version to the entire production fleet at once exposes all users to potential regressions, performance degradation, or unexpected failures simultaneously.

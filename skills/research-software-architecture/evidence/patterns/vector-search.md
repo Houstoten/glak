@@ -7,6 +7,16 @@ Also called: Embedding Search, Semantic Search, Approximate Nearest Neighbor Sea
 ## Seen in these pages
 - [Answer questions from your own documents, with sources](../answer-questions-from-your-documents.md): Finds the passages whose vectors are closest to the question. It needs the same access filter as word search.
 
+## In a real project: immich-app/immich
+Immich, a self-hosted app for storing and searching photos.
+
+- What it does: A text query is turned into a vector and compared with the stored vectors of the photos, inside PostgreSQL. Normal filters such as owner or date are part of the same query.
+- Limits: Results are ordered by distance, so there is always a "nearest" photo, even when nothing fits. The code shown sets no limit on distance.
+- One SQL query joins the filtered photos with their vectors and sorts by distance. https://github.com/immich-app/immich/blob/ca99c08a4eca/server/src/repositories/search.repository.ts#L337-L343
+- The query text is encoded with the configured model, and the name of the model is part of the cache key. https://github.com/immich-app/immich/blob/ca99c08a4eca/server/src/services/search.service.ts#L339-L348
+- 2023-12-08 (pull request, merged): "Remove typesense code" A separate search server was removed when vectors moved into PostgreSQL. The text gives no reason; we read it as one system less to run and keep in sync. https://github.com/immich-app/immich/pull/3605
+- 2025-05-20 (pull request, merged): "the optimal index parameters depend on the number of vectors" An approximate index needs care as the data grows. The app checks at startup whether the settings are far from good. https://github.com/immich-app/immich/pull/18042
+
 ## Problem
 Keyword-based search matches on exact tokens and fails to capture semantic meaning: a query for "automobile" misses documents about "car," synonyms are invisible, and the intent behind ambiguous queries is lost.
 

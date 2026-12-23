@@ -4,6 +4,18 @@ Structure user interfaces as compositions of self-contained, reusable components
 
 Also called: CBA, Component Architecture, Component-Oriented Architecture, UI Component Model
 
+## Seen in these pages
+- [Choose where frontend state lives, and whether you need a state library](../choose-where-frontend-state-lives.md): The first choice on that page keeps state in the component that uses it and passes it down to its children.
+
+## In a real project: WordPress/gutenberg
+Gutenberg, the block editor of WordPress. Its component package is also used by plugins from other authors.
+
+- What it does: Buttons, menus and other parts are shared components with a public set of properties. The team may rewrite the inside of a component, but keeps the outside or makes a second version.
+- Limits: This care is needed because strangers use the components. In one application you can change a component and all its users in one commit.
+- What counts as public, and two ways to rewrite a component: keep the same outside, or add a new one. https://github.com/WordPress/gutenberg/blob/2b3e0d8b1234/packages/components/CONTRIBUTING.md#L739-L762
+- An old property name still works. Even the identity of an object that is passed back turned out to matter to users. https://github.com/WordPress/gutenberg/blob/2b3e0d8b1234/packages/components/src/custom-select-control/index.tsx#L22-L33
+- 2024-02-13 (pull request, merged): "standardize the procedure of introducing a new version of an existing component" Written after the team had made new versions of several components, such as the tooltip and the dropdown menu. https://github.com/WordPress/gutenberg/pull/58789
+
 ## Problem
 Monolithic frontend codebases create tightly coupled interfaces where changes in one area cascade unpredictably through the entire application.
 

@@ -4,6 +4,9 @@ Define a uniform, stateless, resource-oriented interface over HTTP so that distr
 
 Also called: Representational State Transfer, RESTful API, RESTful Architecture, HTTP API
 
+## Seen in these pages
+- [Choose an API style: REST, GraphQL, gRPC or messages](../choose-an-api-style.md): Gives each kind of data an address and uses normal HTTP methods, status codes and caching.
+
 ## Problem
 Distributed systems need a standardized way to expose and consume data and services across organizational, platform, and network boundaries. Without a uniform approach, each service-to-service or client-to-server integration requires bespoke contracts, tightly coupling consumers to provider implementations.
 

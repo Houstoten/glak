@@ -4,6 +4,10 @@ Enforce a single-direction cycle for all state mutations through actions, dispat
 
 Also called: Flux Architecture, One-Way Data Flow, Redux Pattern, Flux/Redux, Single-Direction State Management
 
+## Seen in these pages
+- [Choose where frontend state lives, and whether you need a state library](../choose-where-frontend-state-lives.md): Data goes down to components and changes go up as events, so each value has one owner.
+- [Structure a mobile app: modules, state, offline data and shared code](../structure-a-mobile-app.md): Lets state change in one place only, in answer to actions.
+
 ## Problem
 Client-side applications using bidirectional data binding allow models and views to update each other freely. When one model changes it can trigger a cascade of updates across other models and views, making it extremely difficult to trace the root cause of a specific state change.
 

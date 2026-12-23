@@ -5,6 +5,8 @@ Collect individual data requests within a brief execution window and dispatch th
 Also called: DataLoader, N+1 Queries, Batch Function, DataLoader Pattern, N+1 Query Prevention, Batch Loading
 
 ## Seen in these pages
+- [Choose an API style: REST, GraphQL, gRPC or messages](../choose-an-api-style.md): Loads linked objects and checks permissions for many items at once.
+- [Find out why a page or query is slow and cut database calls](../find-and-fix-slow-queries.md): Loads related rows for a whole list in one or a few queries, instead of one query for each row.
 - [Keep a search index in step with the database without losing or reversing changes](../keep-search-in-sync-with-the-database.md): Sends many documents in one bulk request. Check the result of each item, not only the request.
 - [Control what each user can do with roles](../role-based-permissions.md): Let concurrent requests for the same user share one permission lookup (request coalescing).
 - [Trace a request across services](../trace-a-request-across-services.md): Sends spans in groups by size or time, to reduce export cost.

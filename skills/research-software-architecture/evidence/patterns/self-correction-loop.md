@@ -4,6 +4,19 @@ Enable LLM agents to iteratively detect and fix errors in their own output by gr
 
 Also called: Self-Debugging, Iterative Error Correction, Verify-Fix Loop, Code Self-Repair, Execute-Diagnose-Correct
 
+## Seen in these pages
+- [Connect an application to a language model and keep the model replaceable](../connect-an-app-to-language-models.md): Allows at most one repair call when the reply has the wrong shape.
+
+## In a real project: Aider-AI/aider
+Aider, a coding assistant for the terminal.
+
+- What it does: After an edit it runs a linter and, if switched on, the project's tests. The error text becomes the next message to the model, which then corrects its own edit.
+- Limits: It asks the user before it tries to fix lint or test errors. Tests are off by default. After three rounds it stops, and the code may still be broken.
+- The output of the failed tests is saved as the next message. https://github.com/Aider-AI/aider/blob/5dc9490bb35f/aider/coders/base_coder.py#L1616-L1622
+- The loop and its limit. https://github.com/Aider-AI/aider/blob/5dc9490bb35f/aider/coders/base_coder.py#L932-L944
+- 2024-05-18 (commit): "Add reflection tracking and limit to Coder class." The limit came about a day after the commit "added lint reflection". The message gives no reason; we read it as protection against endless rounds. https://github.com/Aider-AI/aider/commit/8f194c8313be
+- 2025-04-22 (issue): "The `max_reflections` value is hardcoded to 3" A user asks for a setting because hard tasks may need more rounds. It was open when we checked. Make the limit a setting from the start. https://github.com/Aider-AI/aider/issues/3865
+
 ## Problem
 LLM agents frequently produce outputs that contain functional errors — generated code fails to compile, extracted data violates schema constraints, SQL queries return wrong results, and structured outputs miss required fields.
 

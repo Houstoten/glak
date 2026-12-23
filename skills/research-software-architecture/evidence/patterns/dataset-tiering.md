@@ -4,6 +4,15 @@ Stratify ML data into bronze, silver, and gold tiers with explicit promotion gat
 
 Also called: ML Data Tiering, Medallion for ML, Bronze Silver Gold Datasets, Data Quality Stratification, Tiered Training Corpora, Gold Eval Quarantine
 
+## In a real project: common-voice/common-voice
+Common Voice, Mozilla's project that collects recorded speech and publishes it as open datasets.
+
+- What it does: New recordings start as undecided. A clip becomes valid or invalid when one side has at least two votes of volunteers and more votes than the other side. Each release has separate files for validated, invalidated and other clips, and for train, dev and test.
+- Limits: The levels are not called bronze, silver and gold. We did not find a guard here that stops a training program from reading the lower levels. The separate files only make the quality visible.
+- The rule that moves a clip to the valid or invalid level, or leaves it undecided. https://github.com/common-voice/common-voice/blob/a6851911d16d/server/src/lib/model/db.ts#L829-L835
+- The files for each level in a release. https://github.com/common-voice/common-voice/blob/a6851911d16d/bundler/src/infrastructure/corporaCreator.ts#L10-L20
+- 2026-12-09 (pull request, merged): "Give every clip and sentence the state its remaining votes give" When accounts were deleted, their votes disappeared but the level of the clip stayed. If a level depends on evidence, calculate it again when the evidence changes. https://github.com/common-voice/common-voice/pull/5599
+
 ## Problem
 Modern ML pipelines mix data of radically different quality grades in a single corpus: scraped web text, captured agent trajectories, synthetic samples from a teacher model, weakly labeled outputs from heuristics, and small human-curated benchmarks.
 

@@ -5,6 +5,7 @@ Maintain a cache of reusable database connections to eliminate per-request conne
 Also called: Database Connection Pooling, Resource Pooling, Connection Cache
 
 ## Seen in these pages
+- [Choose where to run an application: one server, managed platform, Kubernetes or functions](../choose-where-to-run-an-application.md): Limits database connections when many copies of the application run.
 - [Read from database replicas without hiding a user's own changes](../read-replicas-without-stale-reads.md): Keep separate, bounded pools for the primary and the replicas.
 
 ## Problem

@@ -4,6 +4,9 @@ Track all objects modified during a business transaction, coordinate persisting 
 
 Also called: Unit of Work Pattern, Transaction Coordinator, Change Tracker
 
+## Seen in these pages
+- [Test code that needs a database or an outside service](../test-code-that-needs-a-database-or-service.md): Gives one place that commits. Inner code that commits by itself breaks tests that rely on rollback.
+
 ## Problem
 When domain logic modifies multiple aggregates within a single business transaction, each modification can trigger an immediate database call — fragmenting transactional boundaries, creating excessive round-trips, and making rollback of partial failures nearly impossible.
 

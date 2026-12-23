@@ -4,6 +4,9 @@ Define computing infrastructure through version-controlled source code rather th
 
 Also called: IaC, Programmable Infrastructure, Declarative Infrastructure, Configuration as Code
 
+## Seen in these pages
+- [Choose where to run an application: one server, managed platform, Kubernetes or functions](../choose-where-to-run-an-application.md): Describes the setup in files, so that it can be reviewed and built again.
+
 ## Problem
 Organizations managing infrastructure manually accumulate configuration drift as ad-hoc changes create snowflake servers that no one fully understands or dares to recreate. Provisioning new environments takes days to weeks through error-prone console interactions and undocumented procedures.
 

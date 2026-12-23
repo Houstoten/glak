@@ -49,6 +49,9 @@ Create a request id at the edge, pass it in a header on every outgoing call, and
 - [OpenTelemetry Instrumentation](patterns/opentelemetry.md) (optional): Provides standard headers, span fields and export format, so different languages and vendors fit together.
 - [Graceful Shutdown](patterns/graceful-shutdown.md) (optional): Sends the spans still in the buffer, within a time limit, before a planned exit.
 
+## Related pages
+- [Find out why a page or query is slow and cut database calls](find-and-fix-slow-queries.md)
+
 ## How it fits together
 Our summary, not evidence.
 1. On an incoming request, read the trace header and validate it. Treat it as untrusted input.

@@ -5,8 +5,11 @@ Centralize storage, rotation, and access control of credentials in a vault servi
 Also called: Vault Pattern, Credential Vaulting, Secret Store, Centralized Secrets
 
 ## Seen in these pages
+- [Build and release software through a fast and safe pipeline](../build-a-deploy-pipeline.md): Gives each job short-lived access to one environment instead of a shared permanent key.
 - [Let an AI agent run commands and change files without losing control](../let-an-ai-agent-use-tools-safely.md): Keeps passwords and keys out of the files, variables and prompts that the agent can read.
 - [Sign users in with single sign-on and keep them signed in safely](../login-and-sessions.md): Store client secrets and signing keys outside the code, and allow them to be changed.
+- [Manage settings for development, test and production](../manage-configuration-across-environments.md): Keeps passwords and keys apart from ordinary settings, with their own access rights.
+- [Store secrets outside the code and change them without downtime](../store-and-rotate-secrets.md): Holds each secret outside the code, limits who can read it, and gives it an owner and a way to replace it.
 
 ## Problem
 Applications require credentials to connect to databases, external APIs, cloud providers, and peer services. Without structured management, secrets accumulate in scattered locations — environment variables, plain-text configuration files, version control history, CI/CD pipeline definitions, and developer wikis.

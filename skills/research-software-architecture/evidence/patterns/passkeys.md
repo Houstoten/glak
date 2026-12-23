@@ -4,6 +4,16 @@ Sign users in with a key pair whose private half never reaches your server and t
 
 Also called: WebAuthn Login, FIDO2 Credentials, Discoverable Credentials
 
+## In a real project: go-gitea/gitea
+Self-hosted Git service, written in Go.
+
+- What it does: A user can sign in with a passkey instead of a password. The server keeps the challenge in the session, requires the device to verify the person, and finds the account from the answer.
+- Limits: Passkeys are an extra way to sign in and an administrator can turn them off. While passwords and email recovery remain, those are still the weaker way in.
+- The challenge is created on the server. Verification of the person is required, because the passkey is the only factor. https://github.com/go-gitea/gitea/blob/04fa0f038399/routers/web/auth/webauthn.go#L53-L73
+- The stored challenge is removed after the attempt, whether it succeeds or not. https://github.com/go-gitea/gitea/blob/04fa0f038399/routers/web/auth/webauthn.go#L82-L121
+- 2026-08-06 (pull request, merged): "the authenticator then hid it from the second-factor login, which asked for `discouraged`" Registration did not say how strictly the person must be verified, so some keys later stopped working as a second factor. Set this value for registration and for each kind of login. https://github.com/go-gitea/gitea/pull/38805
+- 2026-10-15 (pull request, merged): "accept unsolicited client extension outputs from WebKit clients" The code comment says that a stricter library version had broken every login from Safari on iOS. Test real browsers when you update the library. https://github.com/go-gitea/gitea/pull/39792
+
 ## Problem
 A user types a password and a six-digit code into a page that looks like yours. The attacker's server passes both on within seconds and gets a session. Longer passwords and more codes do not help, because a person can be made to type any of them into the wrong page.
 

@@ -4,6 +4,15 @@ Separate the construction of a complex object from its representation so that th
 
 Also called: Builder Pattern, Fluent Builder, Step Builder
 
+## In a real project: square/okhttp
+OkHttp, an HTTP client library for Android and the JVM.
+
+- What it does: A client is configured through a builder. An existing client can also give a new builder that starts with its settings, for example to use a shorter timeout for one call.
+- Limits: A new client made this way is not separate. It shares the connection pool and the threads, so shutting those down also affects the first client.
+- The documented way to change one setting and keep the rest. https://github.com/square/okhttp/blob/205db64a3f85/okhttp/src/commonJvmAndroid/kotlin/okhttp3/OkHttpClient.kt#L82-L103
+- The new builder copies the reference to the pool, not the pool. https://github.com/square/okhttp/blob/205db64a3f85/okhttp/src/commonJvmAndroid/kotlin/okhttp3/OkHttpClient.kt#L625-L629
+- 2016-01-01 (commit): "This is a popular API and keeping it working is handy." Right after the change to a builder, the authors brought back the plain constructor for the default case. A builder should not be forced on callers who set nothing. https://github.com/square/okhttp/commit/21d63034188d
+
 ## Problem
 Complex objects with numerous optional parameters, nested components, or multiple valid configurations resist clean construction. Telescoping constructors — one overload per parameter combination — become unreadable and error-prone as the parameter count grows. Subclassing every configuration leads to combinatorial class explosion.
 

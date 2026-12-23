@@ -5,7 +5,11 @@ Replace a module inside a running codebase in small releases by putting old and 
 Also called: Abstraction Layer Migration
 
 ## Seen in these pages
+- [Adopt a language, framework or library, or write it yourself](../adopt-a-framework-or-library.md): Lets the old and the new choice exist side by side during a trial or a removal.
+- [Add a feature to messy code, or split a huge file, without breaking it](../add-a-feature-to-messy-code.md): Gives old and new code the same interface when a part must be rewritten and not only moved. Not needed for a pure move.
+- [Add tests to code that nobody understands before changing it](../add-tests-to-code-nobody-understands.md): Keeps old and new versions callable through the same interface, so one set of tests can check both.
 - [Replace a legacy module without a big-bang switch](../replace-a-legacy-module-gradually.md): Put old and new implementations behind one interface, so callers do not know which one runs.
+- [Upgrade a major framework version or replace a dead dependency](../upgrade-a-framework-or-replace-a-dependency.md): Puts the old and new library behind one place in your code, or makes the code work with both framework versions, so work can be merged in small steps.
 
 ## Problem
 A library, data layer or internal module must be replaced, and many parts of the code call it directly. Changing them all at once is risky. A long-lived version control branch drifts from the main line and ends in a hard merge. If some callers move and others are forgotten, two implementations answer the same question differently.

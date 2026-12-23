@@ -4,6 +4,15 @@ Let both ends of a TLS connection prove who they are with certificates, so that 
 
 Also called: mTLS, Client Certificate Authentication, Two-Way TLS
 
+## In a real project: etcd-io/etcd
+Distributed key-value store used by Kubernetes, written in Go.
+
+- What it does: Servers in a cluster and their clients can prove who they are with certificates. When a trusted authority is set, a listener refuses any connection without a valid client certificate. It can also accept only listed names.
+- Limits: It is optional. Without a list of names, every certificate from the trusted authority is accepted, so use an authority that serves only this cluster.
+- Setting a trusted authority turns on required client certificates. https://github.com/etcd-io/etcd/blob/f85a0b355cd1/client/pkg/transport/listener.go#L564-L578
+- Both sides read their certificate files again for new connections, and a missing file is logged. https://github.com/etcd-io/etcd/blob/f85a0b355cd1/client/pkg/transport/listener.go#L497-L540
+- 2017-04-27 (commit): "Always reloading the certificates allows changing the certificates via an external process without interrupting etcd." Certificates expire, so replacing them without a restart is part of the pattern. Connections that are already open are not checked again, in our reading. https://github.com/etcd-io/etcd/commit/4e21f87e3d01
+
 ## Problem
 Service A calls service B with a shared key in a header. The key is in five configuration files, one build log and the laptop of a former colleague, and B cannot tell who is using it. B also accepts any call from inside the network, so one hacked container can ask it for everything.
 

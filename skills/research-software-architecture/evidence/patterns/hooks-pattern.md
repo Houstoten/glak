@@ -4,6 +4,15 @@ Extract and reuse stateful logic in function-based UI components through composa
 
 Also called: Composable Functions, Composition Hooks, Stateful Composables, Custom Hooks
 
+## In a real project: element-hq/element-web
+Element, a chat application for the Matrix network, written with React.
+
+- What it does: One hook connects a component to an event source: it adds the listener, removes it when the component goes away, and always calls the newest handler. A second hook builds a state value on top of it.
+- Limits: The hook hides timing that is easy to get wrong. One line needs the check for dependencies switched off, because the authors want the effect to run only when the source changes.
+- Adding and removing are written once, next to each other. https://github.com/element-hq/element-web/blob/4825122f0b83/apps/web/src/hooks/useEventEmitter.ts#L31-L47
+- The value is read again when the component gets another source. https://github.com/element-hq/element-web/blob/4825122f0b83/apps/web/src/hooks/useEventEmitter.ts#L77-L87
+- 2021-12-21 (commit): "Space panel should watch spaces for space name changes" This change added the line that reads the value again for a new source. Our reading: before, the old value stayed until the next event. Test a hook with a changed input, not only with the first one. https://github.com/element-hq/element-web/commit/38634f86d190
+
 ## Problem
 Component frameworks historically relied on class-based inheritance to access lifecycle methods and state management capabilities. Sharing stateful logic across components required structural wrappers such as higher-order components or render props, which produced deeply nested hierarchies that obscured data flow and complicated debugging.
 

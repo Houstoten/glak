@@ -7,6 +7,15 @@ Also called: EDA, Event-Based Architecture, Reactive Architecture
 ## Seen in these pages
 - [Let parts of one application call each other directly, or through events](../direct-calls-or-events.md): That page decides when to announce an event and when to call directly.
 
+## In a real project: home-assistant/core
+Home Assistant, software for home automation with integrations from many authors.
+
+- What it does: Parts of the system announce events such as a changed state on one central bus. The recorder listens to all events and stores them, and the senders do not know about it.
+- Limits: The bus lives in the memory of one process and does not store or repeat an event. An error in a listener is only logged, so this is not enough for payments or for several servers.
+- Each listener may have a filter. An error in one listener does not stop the others. https://github.com/home-assistant/core/blob/d55651478b19/homeassistant/core.py#L1730-L1751
+- The recorder subscribes to every event. https://github.com/home-assistant/core/blob/d55651478b19/homeassistant/components/recorder/core.py#L326-L329
+- 2021-02-14 (pull request, merged): "By pre-filtering them we can avoid the overhead of scheduling jobs in the event loop that will do nothing." The author saw that listeners ignored more than half of the events. A bus with very general events makes everybody pay, so filter before the work is started. https://github.com/home-assistant/core/pull/46371
+
 ## Problem
 Distributed systems relying on synchronous request-response communication suffer from temporal coupling (callers block until callees respond), identity coupling (callers must know callee addresses), and failure coupling (callers fail when callees are unavailable).
 

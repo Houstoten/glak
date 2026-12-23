@@ -58,6 +58,7 @@ Keep one process and split the function into load, generate, store and deliver. 
 - [Prompt Chaining](patterns/prompt-chaining.md): Separates planning the queries from writing the text in the PostHog AI subscriptions, with checks in code between them.
 
 ## Related pages
+- [Connect an application to a language model and keep the model replaceable](connect-an-app-to-language-models.md)
 - [Delete everything about a user or customer, in every store, and be able to show it](delete-a-users-data-completely.md)
 
 ## How it fits together

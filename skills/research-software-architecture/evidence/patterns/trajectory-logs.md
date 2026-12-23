@@ -4,6 +4,16 @@ Capture every step of an agent run as a structured, queryable, replayable artifa
 
 Also called: Agent Trajectories, Agent Trace Capture, GenAI Tracing, Agent Run Recording, Production Trace Replay, Trajectory Tracing
 
+## In a real project: SWE-agent/SWE-agent
+SWE-agent, an agent that repairs problems in code repositories.
+
+- What it does: Each run is saved as one file with every step: the exact input of the model, its answer, the action, the result and the time. A command can run the saved actions again without a model, for debugging and for making examples.
+- Limits: It is a JSON file per run, not a searchable store with shared trace ids. It keeps full texts, so secrets and private code can end up in it.
+- The fields that are saved for each step. https://github.com/SWE-agent/SWE-agent/blob/3ea751c087f3/sweagent/agent/agents.py#L1220-L1233
+- What replay does and what it is for. https://github.com/SWE-agent/SWE-agent/blob/3ea751c087f3/sweagent/run/run_replay.py#L5-L11
+- 2026-10-20 (pull request, still open): "The recorded actions then execute wherever the file says they should" A log that can be run again is also a program. The author warns about files from strangers. The change was still open when we checked. https://github.com/SWE-agent/SWE-agent/pull/1613
+- 2026-11-14 (issue): "A failed save can destroy the previous complete `.traj` checkpoint." The file is written in place. Write a new file first and then rename it. The issue was open when we checked. https://github.com/SWE-agent/SWE-agent/issues/1639
+
 ## Problem
 Agents built on language models are non-deterministic, multi-step, and opaque from the outside. A single user request can fan out into a tree of prompt completions, tool invocations, retrieval calls, intermediate reasoning passes, and silent retries that finally collapse into one response.
 

@@ -4,6 +4,16 @@ Tell the browser which scripts a page may run, so that an injected script stays 
 
 Also called: CSP, Strict CSP, Nonce-Based Script Policy
 
+## In a real project: discourse/discourse
+Forum software, written in Ruby on Rails.
+
+- What it does: The policy lists no hosts for scripts. Each page gets a random nonce, and 'strict-dynamic' lets a script with that nonce load further scripts, so themes and tag managers keep working.
+- Limits: A trusted script may load anything, so this does not protect against a bad third-party script. An administrator can also switch the policy off with a site setting.
+- The script rule contains no host list and no 'unsafe-inline'. https://github.com/discourse/discourse/blob/6693a3b5545d/lib/content_security_policy/default.rb#L27-L31
+- Pages that may be cached hold a placeholder. It is replaced by a new nonce in the page and in the header for each response. https://github.com/discourse/discourse/blob/6693a3b5545d/lib/middleware/csp_script_nonce_injector.rb#L12-L30
+- 2024-02-13 (pull request, merged): "Instead of allowlisting paths, we use a per-request nonce to authorize `<script>` tags" The authors say this makes the configuration much simpler, above all for external scripts that load many others. https://github.com/discourse/discourse/pull/25664
+- 2023-07-28 (commit): "SECURITY: Don't reuse CSP nonce between anonymous requests" A page cache can repeat the nonce. In our reading, a repeated nonce can be learned and used by an attacker, so caching and nonces must be designed together. https://github.com/discourse/discourse/commit/0976c8fad697
+
 ## Problem
 One template forgets to escape a value and an attacker's script runs in the page of every visitor. To the browser it looks the same as your own code. Many sites send a policy that would not help: it contains 'unsafe-inline', or it lists large script hosts on which an attacker can find a usable file.
 

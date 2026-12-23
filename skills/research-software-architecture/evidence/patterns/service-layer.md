@@ -5,7 +5,9 @@ Define an application boundary with a service layer that coordinates use-case re
 Also called: Application Facade, Application Service Layer
 
 ## Seen in these pages
+- [Choose an API style: REST, GraphQL, gRPC or messages](../choose-an-api-style.md): Holds the business rules and permission checks once, below every API style.
 - [Let parts of one application call each other directly, or through events](../direct-calls-or-events.md): Gives a part one clear interface that other parts call directly.
+- [Put business logic in controllers, services, models or the database](../where-business-logic-lives.md): Gives each action one entry point that checks permission, sets the transaction and starts later effects.
 
 ## Problem
 Enterprise applications expose their functionality through multiple client types including web interfaces, REST APIs, batch processors, and integration gateways. Each client independently implements transaction management, authorization checks, notification dispatch, and workflow orchestration around the same domain operations.

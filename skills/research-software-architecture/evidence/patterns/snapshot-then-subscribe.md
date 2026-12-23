@@ -5,6 +5,7 @@ Join a full read of the current state to a live stream of changes so that no cha
 Also called: List-Watch, Initial State Plus Live Updates, Buffered Snapshot
 
 ## Seen in these pages
+- [Choose how application data reaches a warehouse for reports](../move-app-data-to-a-warehouse.md): Joins the first full copy and the later changes without a gap.
 - [Let several people edit the same document at the same time](../edit-one-document-together.md): Joins the loaded document and the live edits without a gap when somebody opens the page.
 - [Keep a search index in step with the database without losing or reversing changes](../keep-search-in-sync-with-the-database.md): Joins a rebuild with live changes, so that nothing between the two is missed and a live change wins over an older row.
 - [Show changes in open browser tabs at once, without gaps after a lost connection](../push-live-updates-to-browsers.md): Starts collecting events before reading the first full state, then applies the collected events to that state.

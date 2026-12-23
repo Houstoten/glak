@@ -5,9 +5,13 @@ Decouple feature release from code deployment by wrapping functionality behind r
 Also called: Feature Flag, Feature Switch, Feature Flipper, Feature Bit
 
 ## Seen in these pages
+- [Add a feature to messy code, or split a huge file, without breaking it](../add-a-feature-to-messy-code.md): Turns the new behaviour on separately from the deploy. Use it for the feature, not for moved code, because two copies of moved code soon differ.
+- [Build and release software through a fast and safe pipeline](../build-a-deploy-pipeline.md): Separates putting code on servers from showing it to users, and turns a feature off without a new release.
 - [Change a public API without breaking the programs that use it](../change-a-public-api-without-breaking-clients.md): Turns the old form off by default but lets an operator turn it on again for a limited time.
+- [Manage settings for development, test and production](../manage-configuration-across-environments.md): Turns behaviour on for some users and has an end date. It is a different thing from a setting of the installation.
 - [Replace a legacy module without a big-bang switch](../replace-a-legacy-module-gradually.md): Choose per slice, at run time, whether the new path runs and whether its result is used. These are two separate switches.
 - [Roll out features gradually](../roll-out-features-gradually.md): Chooses the old or new code path at run time, from a named flag that has an owner and a removal date.
+- [Upgrade a major framework version or replace a dead dependency](../upgrade-a-framework-or-replace-a-dependency.md): Chooses the old or the new library at run time. A framework version usually needs a build-time choice instead.
 - [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Switches between the old and new version for a short time.
 - [Change a live database schema without stopping the application](../zero-downtime-schema-change.md): Change read and write stages by configuration instead of by deploy, with separate settings for each.
 

@@ -7,6 +7,15 @@ Also called: MCP, MCP Protocol, AI Tool Integration Protocol
 ## Seen in these pages
 - [Let an AI agent run commands and change files without losing control](../let-an-ai-agent-use-tools-safely.md): In the Cline example, tools from outside servers arrive through this protocol, and the VS Code extension approves them automatically by default.
 
+## In a real project: github/github-mcp-server
+GitHub's official MCP server, which gives AI applications access to GitHub.
+
+- What it does: One server offers GitHub actions as MCP tools, so each AI application does not need its own GitHub integration. Tools are grouped, and only some groups are on by default.
+- Limits: The protocol standardises the connection, not the judgement. The host still has to decide which calls to allow, and every tool description uses space in the model's context.
+- The server tells clients that it has tools, prompts and resources. https://github.com/github/github-mcp-server/blob/66db608f41cb/pkg/github/server.go#L106-L121
+- Groups marked as default. The next one, for Git, has no such mark. https://github.com/github/github-mcp-server/blob/66db608f41cb/pkg/github/tools.go#L33-L50
+- 2025-10-06 (pull request, merged): "102 tools consuming 64.6k tokens by default" All tools were on at first. The authors say that models struggle with too many choices. The new default had 52 tools and 30.3k tokens by their own count. https://github.com/github/github-mcp-server/pull/1159
+
 ## Problem
 LLM-powered applications require access to external tools, databases, APIs, and services to operate effectively in production environments.
 

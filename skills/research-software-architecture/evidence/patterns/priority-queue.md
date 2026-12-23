@@ -7,6 +7,16 @@ Also called: Prioritized Task Queue, Queue per Priority
 ## Seen in these pages
 - [Delete everything about a user or customer, in every store, and be able to show it](../delete-a-users-data-completely.md): The Mastodon example sends delete messages to followers and relays through the normal queue and to all other servers through a low-priority queue.
 
+## In a real project: kubernetes-sigs/controller-runtime
+Go library used to build Kubernetes controllers.
+
+- What it does: After a restart a controller must look at every object again. Its queue gives these unchanged objects a low priority, so new changes by users are handled first.
+- Limits: The order is strict: higher priority first, then oldest first. We saw no aging in the ordering code, so steady urgent work can hold back the rest. The same object is queued only once.
+- The whole ordering rule. https://github.com/kubernetes-sigs/controller-runtime/blob/2d47743cb31c/pkg/controller/priorityqueue/priorityqueue.go#L580-L585
+- Objects from the first listing, and updates without a change, get the low priority. https://github.com/kubernetes-sigs/controller-runtime/blob/2d47743cb31c/pkg/handler/eventhandler.go#L216-L246
+- 2024-12-06 (commit): "de-prioritize events originating from the initial listwatch and from periodic resyncs." The priority follows from where the work comes from. Users of the library do not have to choose a number. https://github.com/kubernetes-sigs/controller-runtime/commit/aea2e32a9365
+- 2026-01-02 (pull request, merged): "items should be ordered by priority first, and by enqueue time (FIFO) within the same priority." The order was not always kept when the priority of a waiting item changed. Test that case. https://github.com/kubernetes-sigs/controller-runtime/pull/3408
+
 ## Problem
 A password reset email waits behind 50,000 newsletter emails because one queue serves them in order of arrival. Adding a priority number seems to solve it, but new problems follow. Low-priority work may never run, urgent work still waits when all workers are busy with long jobs, and soon every team marks its jobs as urgent.
 

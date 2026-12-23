@@ -5,6 +5,7 @@ Force language model outputs to conform to a predefined schema by restricting to
 Also called: Constrained Decoding, Guided Generation, Grammar-Constrained Generation, Schema-Enforced Output
 
 ## Seen in these pages
+- [Connect an application to a language model and keep the model replaceable](../connect-an-app-to-language-models.md): Asks for a fixed shape when code reads the reply. Your code still checks it.
 - [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Lets the model fill only its own fields. Numbers and fixed layout come from code.
 
 ## Problem

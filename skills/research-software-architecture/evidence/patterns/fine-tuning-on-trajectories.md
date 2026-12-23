@@ -4,6 +4,16 @@ Distill logged production agent or LLM trajectories into supervised fine-tuning 
 
 Also called: Trajectory Distillation, Production-Log Distillation, Capture-Then-Distill, Stored-Completion Fine-Tuning, LLM Distillation from Production Traffic, Agent Trajectory Training
 
+## In a real project: NousResearch/hermes-agent
+Hermes Agent, an open-source agent from Nous Research, a lab that trains language models.
+
+- What it does: A batch program runs the agent on many tasks and saves each full run with its tool calls as training data. It leaves out runs without reasoning, broken lines and runs with tool names that do not exist, and it hides secrets.
+- Limits: These files prepare the data and do not train the model. A run with valid tool names can still have a wrong result, so you also need a check of success.
+- Runs without reasoning are not used for training. https://github.com/NousResearch/hermes-agent/blob/383114b6842b/batch_runner.py#L341-L355
+- The last filter, when all files are joined. https://github.com/NousResearch/hermes-agent/blob/383114b6842b/batch_runner.py#L717-L722
+- 2026-11-14 (commit): "redact secrets before trajectory and batch dataset persistence" Tool results can contain keys and passwords. Without this step they go into the dataset. https://github.com/NousResearch/hermes-agent/commit/ba8715c46712
+- 2026-08-24 (issue): "re-run at full token cost on every" Runs that were thrown away left no record, so each restart paid for them again. Now a small marker is saved. https://github.com/NousResearch/hermes-agent/issues/93527
+
 ## Problem
 Teams ship LLM-backed features behind a large frontier model and immediately collide with two limits. Per-token inference cost dominates the unit economics on any high-volume path, and the round-trip latency makes interactive UX feel slow.
 

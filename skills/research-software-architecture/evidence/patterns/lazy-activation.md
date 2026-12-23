@@ -5,6 +5,7 @@ Register a component from its description only, and start its code when the firs
 Also called: Lazy Loading, Activation Events, On-Demand Activation, Demand-Started Component
 
 ## Seen in these pages
+- [Make a web application load faster and keep it fast](../cut-load-time-and-bundle-size.md): Loads the code for a page, dialog or editor only when it is needed.
 - [Let other people extend your product without breaking it](../extend-a-product-with-plugins.md): Starts a plugin only when an event that it declared happens, so that unused plugins cost little.
 
 ## Problem

@@ -4,6 +4,9 @@ Dedicate a separate backend service to each frontend client type, tailoring API 
 
 Also called: BFF, BFF Pattern, Backends for Frontends
 
+## Seen in these pages
+- [Choose an API style: REST, GraphQL, gRPC or messages](../choose-an-api-style.md): Offers one combined call for a screen of one client. Often a smaller answer to "too many requests" than a new API style.
+
 ## Problem
 When multiple client types — web browsers, mobile applications, IoT devices, third-party integrations — consume a shared microservices backend through a single general-purpose API, conflicting requirements accumulate.
 

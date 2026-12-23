@@ -4,6 +4,14 @@ Ensure a class produces exactly one instance throughout the application lifetime
 
 Also called: Singleton Pattern
 
+## In a real project: langfuse/langfuse
+Langfuse, a platform to record and evaluate calls to language models.
+
+- What it does: One manager per process keeps the ClickHouse database clients and gives the same client to callers with the same settings, so that a query does not open its own connection.
+- Limits: It is one per process, not one per system. Ten processes have ten managers, so the total number of connections must still be planned. A changed setting gives another client.
+- The reason in the comment, a private constructor, and one access method. https://github.com/langfuse/langfuse/blob/4d9327a1013c/packages/shared/src/server/clickhouse/client.ts#L65-L89
+- 2025-04-24 (pull request, merged): "perf: refactor clickhouseClient creation to singletons" The title gives speed as the goal. The change also closes all connections in one place at shutdown. The pull request shows no measurement. https://github.com/langfuse/langfuse/pull/6584
+
 ## Problem
 Certain resources — database connection pools, configuration managers, thread pools, logging services — must exist as a single shared instance to avoid inconsistency, resource exhaustion, or conflicting state. Standard constructors always produce new objects, offering no built-in mechanism to enforce uniqueness.
 

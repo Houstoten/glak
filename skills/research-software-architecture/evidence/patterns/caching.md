@@ -5,6 +5,8 @@ Store copies of frequently accessed data in fast-access memory to reduce latency
 Also called: Application Caching, Data Caching, Cache Layer, In-Memory Caching
 
 ## Seen in these pages
+- [Build a single-page app, render pages on a server, or build static pages](../choose-where-pages-are-rendered.md): Lets one rendered page serve many visitors. Personal pages must stay out of a shared cache.
+- [Make a web application load faster and keep it fast](../cut-load-time-and-bundle-size.md): Lets the browser keep files with a content hash in their name for a year. The HTML that names them is always checked again.
 - [Roll out features gradually](../roll-out-features-gradually.md): Keeps flag rules close to the code for a short, known time, so checks do not flood the flag store.
 
 ## Problem

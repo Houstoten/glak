@@ -4,6 +4,16 @@ Organize code into concentric layers with strictly inward-pointing dependencies,
 
 Also called: Uncle Bob's Clean Architecture, Concentric Architecture, The Dependency Rule Architecture
 
+## In a real project: immich-app/immich
+Immich, a photo server that people host themselves, written in TypeScript.
+
+- What it does: The inner part first owned an interface for each repository, and the database classes implemented it. In January and February 2025 the team removed these interfaces. Services now name the concrete classes, and queries still stay in the repositories.
+- Limits: This shows where the full pattern can be more than needed: the interfaces we looked at had one implementation. The project does not use the name "clean architecture"; that is our reading.
+- Before: the service depends on an interface, and the framework supplies the class. https://github.com/immich-app/immich/blob/318dd3236390/server/src/services/base.service.ts#L56
+- Now: the service names the concrete class. https://github.com/immich-app/immich/blob/ca99c08a4eca/server/src/services/base.service.ts#L156-L160
+- 2024-03-21 (commit): "rename domain `repositories` -> `interfaces`" The interfaces came from the part of the code called "domain", as the pattern asks. https://github.com/immich-app/immich/commit/b588a87d4aad
+- 2025-01-21 (pull request, merged): "Migrate `IAccessRepository` to new pattern." One of several small steps that removed the interfaces. The text gives no reason. Do not read it as proof that the pattern failed. https://github.com/immich-app/immich/pull/15490
+
 ## Problem
 Software systems frequently suffer from tight coupling between business logic and infrastructure concerns such as databases, web frameworks, and third-party libraries.
 

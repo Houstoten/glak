@@ -4,6 +4,15 @@ Decompose a monolithic frontend into independently developed, tested, and deploy
 
 Also called: Micro-Frontends, MFE, Frontend Microservices
 
+## In a real project: openshift/console
+The web console of OpenShift, a Kubernetes platform. Operators add their own pages to it.
+
+- What it does: Each plugin is built and released on its own, and the console loads it while it runs. The console supplies one copy of shared libraries such as React and the router.
+- Limits: Separate release does not mean free choice of versions. A plugin must state which console versions it fits, and must not use a newer version of the design library than the console.
+- The goal, and the declared version ranges it needs. https://github.com/openshift/console/blob/6758ab871a82/frontend/packages/console-dynamic-plugin-sdk/README.md#L7-L10
+- Sharing the Redux library had also opened the internal state of the console, so it is being taken away. https://github.com/openshift/console/blob/6758ab871a82/frontend/packages/console-dynamic-plugin-sdk/src/shared-modules/console-shared-modules.ts#L84-L91
+- 2026-11-03 (pull request, merged): "Currently plugins ship with their own copy of both, they should instead be singleton shared modules." Two parts of React were still duplicated in the plugins. Decide the list of shared libraries early, because each entry is a promise to all plugins. https://github.com/openshift/console/pull/17462
+
 ## Problem
 As web applications grow in scope and complexity, the frontend layer becomes a monolithic bottleneck that impedes development velocity. Multiple teams contribute to a single shared codebase, producing merge conflicts, long build times, coordinated release cycles, and fragile coupling between unrelated features.
 

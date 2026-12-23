@@ -4,6 +4,9 @@ Separate an application into Model, View, and Controller components so that data
 
 Also called: MVC, Model View Controller, MV* (family)
 
+## Seen in these pages
+- [Put business logic in controllers, services, models or the database](../where-business-logic-lives.md): Separates web input and output from the rules.
+
 ## Problem
 As applications grow beyond trivial complexity, mixing data management, presentation logic, and user input handling in the same code units produces a tangled system that is difficult to maintain, test, extend, or develop in parallel.
 

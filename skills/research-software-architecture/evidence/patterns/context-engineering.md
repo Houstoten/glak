@@ -4,6 +4,15 @@ Design dynamic systems that curate and deliver the right information, tools, and
 
 Also called: Context Window Management, Context Architecture, Context Curation, LLM Context Design
 
+## In a real project: Aider-AI/aider
+Aider, a coding assistant for the terminal.
+
+- What it does: It does not send the whole repository. It ranks functions and classes by how important they are for the chat, and searches for the largest list that fits a fixed number of tokens. The files being edited are sent in full.
+- Limits: The map is built for source code. It can miss a file that matters, so the user can still add files by hand.
+- The search for the largest map that fits. It accepts a size within 15 percent of the target. https://github.com/Aider-AI/aider/blob/5dc9490bb35f/aider/repomap.py#L676-L703
+- The limit grows when the model does not yet know which files matter. https://github.com/Aider-AI/aider/blob/5dc9490bb35f/aider/repomap.py#L122-L132
+- 2025-03-29 (commit): "feat: boost repomap ranking for files with mentioned path components" Words in the user's message now change what is shown. The commit gives no measured result. https://github.com/Aider-AI/aider/commit/4ac945da706a
+
 ## Problem
 Large language models operate within finite context windows that serve as their sole working memory during inference. As agents tackle complex multi-step tasks, several compounding failure modes emerge.
 

@@ -4,6 +4,15 @@ Adapt a pre-trained foundation model to a specific task or domain by continuing 
 
 Also called: Model Fine-Tuning, LLM Fine-Tuning, Transfer Learning for LLMs, Domain Adaptation, Parameter-Efficient Fine-Tuning, PEFT
 
+## In a real project: blakeblackshear/frigate
+Frigate, a video recorder for security cameras that recognises objects on the user's own computer.
+
+- What it does: Users train a small image classifier for their own case, for example whether a gate is open. Frigate starts from a model that already knows general images, keeps it fixed, and trains only new last layers.
+- Limits: This is a small image model, not a language model. Keeping most layers fixed needs little data and power, but the model can learn less.
+- The ready model stays fixed, and new layers are added on top. https://github.com/blakeblackshear/frigate/blob/c7eb1ccd9b94/frigate/util/classification.py#L249-L266
+- Training images are prepared in the same way as live images. https://github.com/blakeblackshear/frigate/blob/c7eb1ccd9b94/frigate/util/classification.py#L274-L284
+- 2026-11-16 (pull request, merged): "Custom classification models are trained on images resized one way and run on images resized another way." This small difference gave wrong results in real use. Prepare the data for training and for live use with the same code. https://github.com/blakeblackshear/frigate/pull/24988
+
 ## Problem
 General-purpose foundation models are trained on broad internet data and lack the specialized knowledge, terminology, tone, or behavioral patterns required for domain-specific production applications.
 

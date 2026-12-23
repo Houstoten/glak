@@ -4,6 +4,18 @@ Isolate core logic from infrastructure by defining technology-agnostic ports and
 
 Also called: Ports and Adapters, Ports & Adapters, Hexagonal Pattern
 
+## Seen in these pages
+- [Test code that needs a database or an outside service](../test-code-that-needs-a-database-or-service.md): The small interface around one outside service on that page is a single port of this pattern. The page does not ask for the whole structure.
+
+## In a real project: PrestaShop/PrestaShop
+PrestaShop, an online shop system in PHP with a long history.
+
+- What it does: New code in the folder Core defines what the shop can do, as commands and interfaces. Classes in the folder Adapter implement these interfaces with the old model classes, so new pages do not call the old code.
+- Limits: The border is not complete. A code search found about 95 files in Core that import something from Adapter, which is the wrong direction for this pattern.
+- The adapter implements an interface from Core and uses the old class Language. https://github.com/PrestaShop/PrestaShop/blob/bc2b4e80dd31/src/Adapter/Language/CommandHandler/AddLanguageHandler.php#L20-L26
+- The leak: a class in Core imports the adapter for the database. Check the direction of imports in the build. https://github.com/PrestaShop/PrestaShop/blob/bc2b4e80dd31/src/Core/Cart/CartRow.php#L12-L19
+- 2019-01-19 (commit): "implement add language command handler with legacy object model" Interface and adapter came together. Our reading: here the pattern serves to put a new surface around old code, not to change databases. https://github.com/PrestaShop/PrestaShop/commit/242aafacc9ea
+
 ## Problem
 Traditional layered architectures allow business logic to leak into UI controllers, stored procedures, and data-access code, creating tight coupling between domain rules and infrastructure.
 

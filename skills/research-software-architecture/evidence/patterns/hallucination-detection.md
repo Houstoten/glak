@@ -7,6 +7,15 @@ Also called: Faithfulness Verification, Groundedness Checking, LLM Output Fact-C
 ## Seen in these pages
 - [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): The check before storing asks whether each number belongs to the right metric, period and customer. This is a narrow form of the pattern that code can do.
 
+## In a real project: vibrantlabsai/ragas
+Ragas, a widely used library for testing applications that answer from documents.
+
+- What it does: Its faithfulness score splits an answer into single statements, asks a model whether the retrieved text supports each one, and returns the supported share.
+- Limits: It is a score for tests, not a block in front of the user. The checker is a model too, and it compares only with the given text, so a wrong source still counts as support.
+- The whole check: split, judge each statement, calculate the score. https://github.com/vibrantlabsai/ragas/blob/8c63f10d500c/src/ragas/metrics/collections/faithfulness/metric.py#L116-L130
+- The total is the number of verdicts that came back, not the number of statements sent. https://github.com/vibrantlabsai/ragas/blob/8c63f10d500c/src/ragas/metrics/collections/faithfulness/metric.py#L148-L163
+- 2026-12-08 (pull request, still open): "gave 1.0 when the judge returned only the first of five statements as supported" Unchecked statements disappeared from the score. This pull request was still open when we checked. Compare the verdicts with the list you sent. https://github.com/vibrantlabsai/ragas/pull/3208
+
 ## Problem
 Large language models generate fluent, confident text regardless of whether the underlying claims are true or supported by the context provided to them. Hallucinations manifest as fabricated facts, invented citations, incorrect attributions, distorted source material, and entities that do not exist.
 

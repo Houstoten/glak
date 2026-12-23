@@ -5,6 +5,7 @@ Treat the local device as the primary data source, guaranteeing application func
 Also called: Offline-First, Local-First Architecture, Disconnected Operation, Offline-First Design
 
 ## Seen in these pages
+- [Structure a mobile app: modules, state, offline data and shared code](../structure-a-mobile-app.md): Shows local data first and syncs in the background.
 - [Let several people edit the same document at the same time](../edit-one-document-together.md): Stores unsent edits on the device, so that they survive a closed tab and a long time without network.
 
 ## Problem

@@ -5,6 +5,7 @@ Decide in advance which reduced answer to give when an optional dependency fails
 Also called: Fallback Response, Soft Dependency, Degraded Mode
 
 ## Seen in these pages
+- [Connect an application to a language model and keep the model replaceable](../connect-an-app-to-language-models.md): Says what the user sees when no model answers.
 - [Survive a failing dependency](../survive-a-failing-dependency.md): Defines the answer given without the dependency, such as a default, stale data or a fast error.
 
 ## Problem

@@ -6,6 +6,7 @@ Also called: Cron Jobs, Periodic Tasks, Distributed Cron, Job Scheduler
 
 ## Seen in these pages
 - [Tell people about events without flooding them](../notify-people-without-flooding-them.md): Keeps waiting notifications in the database with a due time, and sends everything due for one person together.
+- [Stop two users from booking the same thing or overwriting each other's changes](../prevent-double-booking-and-lost-edits.md): Cleans up expired holds. Correctness must not depend on this job running on time.
 - [Run a scheduled job once when several servers are up](../scheduled-jobs-across-servers.md): Keeps schedules and runs as data, and states what happens to times missed during downtime (skip, run the latest, or run all) and to a run that overlaps the previous one.
 - [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Creates one run for each customer and period, also when several servers or schedulers are up.
 

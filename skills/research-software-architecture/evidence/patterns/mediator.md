@@ -7,6 +7,21 @@ Also called: Controller, Coordinator, Hub
 ## Seen in these pages
 - [Let parts of one application call each other directly, or through events](../direct-calls-or-events.md): The Grafana example on that page is the move away from a central bus that passed on requests.
 
+## In a real project: material-components/material-components-android
+User interface components for Android, by Google.
+
+- What it does: A row of tabs and a swipeable pager must show the same page. A third object listens to both and updates the other one, so neither widget contains code about its partner.
+- Limits: It connects exactly two widgets and has one job. The caller must detach it before the adapter is replaced, or it keeps listening to the old one.
+- All links between the two widgets are made in one method. https://github.com/material-components/material-components-android/blob/3271f491bca4/lib/java/com/google/android/material/tabs/TabLayoutMediator.java#L111-L142
+
+## In a real project: grafana/grafana
+Grafana, a dashboard and observability platform with a Go backend.
+
+- What it does: It used a central bus for requests between services: the caller sent a message, and the bus found the handler by the name of the message type. Grafana removed this and now calls interfaces directly.
+- Limits: This is the removed code. A general bus for all requests is much wider than a mediator for a few known objects. Events for things that already happened stayed.
+- The handler is found at run time. A missing handler is an error during the request, not in the build. https://github.com/grafana/grafana/blob/65e60759fb35/pkg/bus/bus.go#L95-L127
+- 2022-01-17 (issue): "This should increase the type safety of the backend and enable further refactoring." The reason the authors give for replacing the bus with dependency injection and direct method calls. https://github.com/grafana/grafana/issues/44130
+
 ## Problem
 As a system grows, the network of dependencies between collaborating objects becomes increasingly tangled. Each component communicates directly with many peers, producing a dense web of cross-references where the connection count grows quadratically (n*(n-1)/2).
 

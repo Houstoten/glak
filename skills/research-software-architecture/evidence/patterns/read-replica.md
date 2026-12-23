@@ -6,6 +6,7 @@ Also called: Read/Write Splitting, Primary-Replica Reads, Hot Standby Reads
 
 ## Seen in these pages
 - [Keep all data in one relational database, or move some of it to a different kind of store](../choose-where-to-store-data.md): A copy of the same database for reports and heavy reading. Try it before a different kind of store.
+- [Choose how application data reaches a warehouse for reports](../move-app-data-to-a-warehouse.md): Runs reports on a copy, away from user requests.
 - [Cache expensive reads without leaving stale data behind after a write](../cache-with-safe-invalidation.md): If fills read from replicas, their lag decides how long a purge must hold off new values. Otherwise fills must read the primary.
 - [Let clients page through a large, changing list](../paginate-large-lists.md): Runs the count of all rows, which is slow and may be slightly old, away from the main database.
 - [Read from database replicas without hiding a user's own changes](../read-replicas-without-stale-reads.md): Serve reads from asynchronous copies. Writes, locks, transactions and reads that decide a write stay on the primary.

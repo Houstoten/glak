@@ -4,6 +4,16 @@ Attach additional responsibilities to an object dynamically by wrapping it in de
 
 Also called: Wrapper, Smart Proxy
 
+## In a real project: prometheus/client_golang
+The Go library that programs use to offer metrics to Prometheus.
+
+- What it does: It wraps the object that writes an HTTP response, to record the status code and the number of bytes. The handler inside does not notice the wrapper.
+- Limits: A wrapper hides optional abilities of the wrapped object, such as sending data early. The library therefore holds a table of 32 wrapper types, one for each mix of five abilities.
+- The simple part: record something, then pass the call on. https://github.com/prometheus/client_golang/blob/07a649b587de/prometheus/promhttp/delegator.go#L40-L61
+- The cost: one type for each mix of abilities. https://github.com/prometheus/client_golang/blob/07a649b587de/prometheus/promhttp/delegator.go#L241-L260
+- 2017-06-02 (commit): "So I decided to just implement all 32 possible combination of interface upgrades." Guessing the common mixes had not worked. Check which extra abilities callers look for before you wrap an object. https://github.com/prometheus/client_golang/commit/14730c70c036
+- 2024-03-28 (pull request, merged): "This commit implements `Unwrap()` method to simply return the wrapped `ResponseWriter`" Newer Go versions can ask a wrapper for the object inside. If you design the interface, plan such a method early. https://github.com/prometheus/client_golang/pull/1480
+
 ## Problem
 When extending object behavior through inheritance, the class hierarchy suffers from combinatorial explosion. Each new feature combination demands a new subclass, and inheritance is static — set at compile time, applying to entire classes rather than individual instances.
 

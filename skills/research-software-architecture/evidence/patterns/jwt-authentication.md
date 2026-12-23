@@ -7,6 +7,16 @@ Also called: JWT, JSON Web Token, Bearer Token Authentication, Stateless Token A
 ## Seen in these pages
 - [Sign users in with single sign-on and keep them signed in safely](../login-and-sessions.md): The identity token from the login provider is a JWT. The page checks its signature, issuer, audience and expiry before it creates a session.
 
+## In a real project: distribution/distribution
+The open-source container registry server behind many image registries, written in Go.
+
+- What it does: A separate service signs a short-lived token that lists the allowed repositories and actions. The registry checks the signing key, issuer, audience and time by itself, without calling that service for each request.
+- Limits: The check we read has no lookup of withdrawn tokens, so a token works until it expires. This suits machine access with short tokens better than long browser sessions.
+- Key and signature come first, then issuer, audience, end time and start time. https://github.com/distribution/distribution/blob/ab0fcdad9a7f/registry/auth/token/token.go#L122-L166
+- The key named in the token is only used to find a key the registry already trusts. https://github.com/distribution/distribution/blob/ab0fcdad9a7f/registry/auth/token/token.go#L188-L211
+- 2025-02-01 (commit): "but doesn't verify that the actual key material matches." The registry had trusted a key sent inside the token when its id was known. Data in a token header is input from the caller, not proof. https://github.com/distribution/distribution/commit/f4a500caf681
+- 2016-07-19 (commit): "account for clock skew between the registry servers and the" Clocks of two servers differ a little, so the time checks allow 60 seconds of difference. https://github.com/distribution/distribution/commit/db1bf9309813
+
 ## Problem
 In distributed architectures — particularly microservices — multiple independent services must verify who the requester is and what they are allowed to do.
 

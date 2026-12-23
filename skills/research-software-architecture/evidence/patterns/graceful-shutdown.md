@@ -5,6 +5,7 @@ Intercept termination signals, stop accepting new connections, drain in-flight r
 Also called: Graceful Termination, Connection Draining, Zero-Downtime Shutdown, Controlled Termination
 
 ## Seen in these pages
+- [Choose where to run an application: one server, managed platform, Kubernetes or functions](../choose-where-to-run-an-application.md): Finishes or returns work in the time the platform allows before it stops a process.
 - [Run background jobs with retries](../background-jobs-with-retries.md): Stops claiming on deploy and finishes or releases current jobs, so they need not wait for the lease to end.
 - [Elect one leader among several servers](../elect-one-leader.md): Stops the work first and then releases the lease, so a planned restart does not wait for expiry.
 - [Show changes in open browser tabs at once, without gaps after a lost connection](../push-live-updates-to-browsers.md): Closes connections in small groups during a deployment.

@@ -4,6 +4,15 @@ Delay execution of a function until a specified quiet period elapses since the l
 
 Also called: Debouncing, Input Debounce, Call Coalescing, Trailing-Edge Delay
 
+## In a real project: excalidraw/excalidraw
+Excalidraw, a drawing board that runs in the browser.
+
+- What it does: Changes to a drawing are saved in the browser 300 ms after the last change, not on every mouse move. When the page is closed, hidden or loses focus, the waiting save runs at once.
+- Limits: If changes never pause, a plain debounce never saves. A crash of the browser can lose the last moments, which is acceptable for a drawing.
+- The save is wrapped in a debounce, and flushSave runs the waiting call now. https://github.com/excalidraw/excalidraw/blob/c2afe49b0c37/excalidraw-app/data/LocalData.ts#L125-L158
+- Leaving the page or the window triggers the waiting save. https://github.com/excalidraw/excalidraw/blob/c2afe49b0c37/excalidraw-app/App.tsx#L664-L671
+- 2020-01-12 (pull request, merged): "Let's debounce so we don't pay that cost on every mouse move." The author measured about 3 ms for each save, twice per mouse move, before adding the delay. https://github.com/excalidraw/excalidraw/pull/328
+
 ## Problem
 Systems that react to high-frequency events such as user keystrokes, scroll movements, window resizes, or rapid webhook deliveries waste resources by executing expensive operations on every trigger. A search input that fires an API request on each keystroke overwhelms the backend with intermediate queries the user never intended.
 

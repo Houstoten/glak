@@ -47,7 +47,10 @@ Put the new implementation behind the same interface, select it with one feature
 - [Anti-Corruption Layer](patterns/anti-corruption-layer.md) (optional): Translate between the old and new models when their shapes differ, so old concepts do not spread into the new module.
 
 ## Related pages
+- [Upgrade a major framework version or replace a dead dependency](upgrade-a-framework-or-replace-a-dependency.md)
 - [Change a live database schema without stopping the application](zero-downtime-schema-change.md)
+- [Add a feature to messy code, or split a huge file, without breaking it](add-a-feature-to-messy-code.md)
+- [Add tests to code that nobody understands before changing it](add-tests-to-code-nobody-understands.md)
 
 ## How it fits together
 Our summary, not evidence.

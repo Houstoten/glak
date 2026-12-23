@@ -4,6 +4,15 @@ Transfer full conversational control from one AI agent to a specialized peer age
 
 Also called: Agent Delegation, Agent Routing, Agent Triage, Agent Transfer, Swarm Handoff
 
+## In a real project: openai/openai-agents-python
+The OpenAI Agents SDK, a Python library for building agents.
+
+- What it does: Each possible receiver appears to the model as a tool named transfer_to_<agent>. When the model calls it, the runner makes that agent the active one, and by default it sees the whole conversation.
+- Limits: It is a library, so your application chooses the agents and limits. The full history is useful but can also carry private data and old plans to the next agent; an input filter can remove them.
+- A handoff is offered to the model as a normal tool. https://github.com/openai/openai-agents-python/blob/f0a2af858522/src/agents/handoffs/__init__.py#L233-L244
+- What the receiver gets, and where to remove content. https://github.com/openai/openai-agents-python/blob/f0a2af858522/src/agents/handoffs/__init__.py#L160-L176
+- 2026-12-08 (pull request, merged): "A receiving agent can continue the previous agent's plan instead of taking up its own task." The authors added a mode that passes only messages, without old tool calls. It was merged into the v1-alpha branch, not into the main branch that we link. The full history stays the default there. https://github.com/openai/openai-agents-python/pull/6561
+
 ## Problem
 As AI agent systems grow in capability, a single monolithic agent cannot maintain deep expertise across all domains simultaneously.
 

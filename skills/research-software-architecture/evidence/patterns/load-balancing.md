@@ -5,7 +5,18 @@ Spread requests over several interchangeable instances, so that no instance is o
 Also called: Load Balancer, Server Pool, Request Distribution, Client-Side Load Balancing
 
 ## Seen in these pages
+- [Choose an API style: REST, GraphQL, gRPC or messages](../choose-an-api-style.md): With gRPC, connections stay open for long, so calls must be balanced one by one, not per connection.
 - [Restart without dropping requests](../restart-without-dropping-requests.md): Sends new requests only to ready instances. It is needed as soon as more than one instance serves the traffic.
+
+## In a real project: traefik/traefik
+Traefik, a reverse proxy that sends web requests to the services behind it.
+
+- What it does: The "p2c" option picks two healthy servers at random and takes the one with fewer open requests. Servers that are shutting down get no new requests, except from clients with a sticky session.
+- Limits: Each Traefik process counts only its own open requests, so several copies do not see each other's load.
+- Two different healthy servers are chosen, and the one with fewer open requests wins. https://github.com/traefik/traefik/blob/65afa7ef5788/pkg/server/service/loadbalancer/p2c/p2c.go#L217-L237
+- The reason in the code. Our explanation of "herd": balancers that all pick the least busy server send their requests to the same one. https://github.com/traefik/traefik/blob/65afa7ef5788/pkg/server/service/loadbalancer/p2c/p2c.go#L40-L44
+- 2026-09-23 (pull request, merged): "the server following the first pick was twice as likely to become the second candidate" A small error in the random choice gave some servers more work. Test the real distribution, not only that every server is used. https://github.com/traefik/traefik/pull/13644
+- 2026-09-15 (issue): "inflight counters reset on configuration reload, degrading to random selection for long-lived connections" Reported by a user and still open when we looked. Counts of open requests are weak when connections live for days. https://github.com/traefik/traefik/issues/13913
 
 ## Problem
 Ten instances run, but two are at full CPU and time out while the other eight have little to do. Clients keep long HTTP/2 or gRPC connections, and the balancer chose an instance only once, when each connection was opened. New instances added during the peak get almost nothing.

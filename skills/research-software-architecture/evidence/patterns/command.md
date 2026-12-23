@@ -4,6 +4,15 @@ Encapsulate a request as a standalone object binding receiver, action, and argum
 
 Also called: Action, Transaction, Command Object
 
+## In a real project: rails/rails
+Ruby on Rails, a web framework in Ruby.
+
+- What it does: While a database migration is rolled back, each schema change is stored as data (name, arguments, block) and not run. Rails replaces each one with its opposite and reverses the order.
+- Limits: Undo works only if the command holds enough information. Removing a column without its type cannot be reversed, and the undo brings back the column but not its data.
+- A block of commands is collected and its order reversed. https://github.com/rails/rails/blob/0c9ce689a583/activerecord/lib/active_record/migration/command_recorder.rb#L86-L94
+- A command is stored, or its opposite is looked up. Without an opposite, the rollback stops with a clear error. https://github.com/rails/rails/blob/0c9ce689a583/activerecord/lib/active_record/migration/command_recorder.rb#L125-L142
+- 2026-06-13 (commit): "crashing with a cryptic error on rollback instead of raising the clear IrreversibleMigration" The check counted arguments and took an options list for the type. The missing information was noticed only during the rollback. Test the undo of each command, not only the command. https://github.com/rails/rails/commit/39ad8fefb288
+
 ## Problem
 When multiple entry points — buttons, menus, keyboard shortcuts, API endpoints — need to trigger the same business operation, direct coupling between each invoker and the receiver duplicates logic and creates fragile dependencies. Adding a new entry point requires wiring it directly to the receiver, violating the Open/Closed Principle.
 

@@ -4,6 +4,15 @@ Cache the return values of pure functions keyed by their input arguments so repe
 
 Also called: Function Caching, Result Caching, Tabulation, Function Memoization
 
+## In a real project: django/django
+Django, a web framework for Python.
+
+- What it does: Building the table of all URL patterns is slow, so the function that builds it is cached by its argument. Later calls in the same process get the same object.
+- Limits: The cache has no size limit or time limit. That is fine for a few URL configurations, but not for arguments that come from users.
+- The default is filled in first, and only then is the cached function called. https://github.com/django/django/blob/bb4be85f88aa/django/urls/resolvers.py#L108-L116
+- There is one function that clears these caches. The tests need it when settings change. https://github.com/django/django/blob/bb4be85f88aa/django/urls/base.py#L114-L117
+- 2019-07-03 (commit): "should return the same cached object." Calling with no argument and with the default value made two cache entries for the same thing. Bring arguments to one form before the cache. https://github.com/django/django/commit/54dcfbc36780
+
 ## Problem
 Applications frequently invoke computationally expensive functions with the same arguments across request cycles, recursive call trees, or render passes. Each redundant invocation wastes CPU cycles, increases latency, and degrades throughput.
 

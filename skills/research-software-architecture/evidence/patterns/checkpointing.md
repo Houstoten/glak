@@ -5,6 +5,7 @@ Save how far a long scan, stream or computation has got, so that a restart conti
 Also called: Progress Checkpoint, Saved Position, Resumable Processing
 
 ## Seen in these pages
+- [Choose how application data reaches a warehouse for reports](../move-app-data-to-a-warehouse.md): Records progress only after the data is safely stored.
 - [Fill or copy a large live table safely](../backfill-a-large-table.md): Store the last finished position so a restart continues from there. Optional when a rescan is cheap; if used, it must never claim work that is not committed.
 - [Delete everything about a user or customer, in every store, and be able to show it](../delete-a-users-data-completely.md): Records progress for each store and deletes in small batches, so a restart continues instead of starting again or stopping for good.
 - [Import a large file from a user in the background and report the bad rows](../import-a-large-file-from-a-user.md): Saves the result of each row or batch in the same transaction as the data it changed, so a restart continues with the rows that are left.

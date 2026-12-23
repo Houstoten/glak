@@ -46,6 +46,7 @@ Create one object per job that holds its data and its cost list, and pass it to 
 - [Reconciliation](patterns/reconciliation.md) (optional): Compares the recorded cost of a day with the bill of the provider and shows missing records.
 
 ## Related pages
+- [Connect an application to a language model and keep the model replaceable](connect-an-app-to-language-models.md)
 - [Delete everything about a user or customer, in every store, and be able to show it](delete-a-users-data-completely.md)
 
 ## How it fits together

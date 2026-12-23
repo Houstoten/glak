@@ -5,6 +5,7 @@ Run a new implementation on real requests beside the old one, return only the ol
 Also called: Shadow Traffic, Shadow Testing, Shadow Deployment, Traffic Mirroring
 
 ## Seen in these pages
+- [Add tests to code that nobody understands before changing it](../add-tests-to-code-nobody-understands.md): Compares old and new code on real requests when stored inputs are not varied enough. The user still gets the old result. Actions such as payments or emails must not run twice.
 - [Replace a legacy module without a big-bang switch](../replace-a-legacy-module-gradually.md): Run both paths on real requests, return the old result, and record differences, errors and time. A failure of the new path must not reach the user. Needed when a wrong answer is costly or hard to notice. It costs double work and a tool for comparing.
 
 ## Problem

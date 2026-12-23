@@ -7,6 +7,7 @@ Also called: Circuit Breaker Pattern, Fault Tolerance Gate, Stability Pattern
 ## Seen in these pages
 - [Send webhooks to customers' servers reliably and safely](../send-webhooks-reliably.md): Pauses an endpoint that keeps failing, tells its owner, and tests or re-enables it later.
 - [Survive a failing dependency](../survive-a-failing-dependency.md): Stops calls after sustained failure, then tests recovery carefully before allowing full traffic. Needed when waiting for timeouts still uses up your capacity. Take the one of your platform or library before you write your own.
+- [Keep an outside API from leaking into the code](../wrap-a-third-party-api.md): Stops calling a provider that keeps failing, so its problem does not use up your workers.
 
 ## Problem
 When services make synchronous calls to remote dependencies, those calls can fail or hang until a timeout expires. If a downstream service becomes slow or unresponsive, callers accumulate blocked threads waiting on timeouts, exhausting critical resources such as memory, thread pools, and database connections.

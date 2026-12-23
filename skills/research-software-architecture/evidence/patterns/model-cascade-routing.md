@@ -4,6 +4,16 @@ Send each request to the cheapest model that can handle it; escalate to a strong
 
 Also called: LLM Router, LLM Cascade, Model Router, Cost-Aware Model Routing, Tiered Inference Routing, Cascade-and-Escalate
 
+## In a real project: google-gemini/gemini-cli
+Gemini CLI, a coding agent for the terminal.
+
+- What it does: In automatic mode a small model reads the request and recent messages and picks the fast Flash model or the stronger Pro model. Fixed rules, such as a model chosen by the user, come first.
+- Limits: It decides before the answer. We saw no step here that checks a weak answer and tries again with the strong model. If the classifier fails, the next rule decides.
+- The extra model call that makes the choice. https://github.com/google-gemini/gemini-cli/blob/2c4e541ce7e0/packages/core/src/routing/strategies/classifierStrategy.ts#L172-L183
+- The order: fixed rules, then classifiers, then a default. https://github.com/google-gemini/gemini-cli/blob/2c4e541ce7e0/packages/core/src/routing/modelRouterService.ts#L42-L61
+- 2025-09-16 (pull request, merged): "ensuring the routing decision is fast and low-cost" The router itself uses the lightest model, because its cost is added to every routed request. https://github.com/google-gemini/gemini-cli/pull/8455
+- 2026-02-18 (issue): "relying on the classifier during planning might occasionally route to Flash, leading to sub-optimal plans" A known state of the program is a better signal than a guess. Planning now goes to Pro by a fixed rule. https://github.com/google-gemini/gemini-cli/issues/19454
+
 ## Problem
 Per-request large language model serving cost scales with the parameter count of the model called, but production traffic is heavily long-tailed in difficulty.
 

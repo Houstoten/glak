@@ -6,6 +6,7 @@ Also called: OAuth2, OIDC, OpenID Connect, OAuth 2.0 Authorization Framework, Fe
 
 ## Seen in these pages
 - [Sign users in with single sign-on and keep them signed in safely](../login-and-sessions.md): Send the user to the identity provider, tie the reply to the browser that started the login (state), and validate the identity that comes back (signature, issuer, audience and expiry).
+- [Store secrets outside the code and change them without downtime](../store-and-rotate-secrets.md): Lets a build or a server prove who it is and receive a short-lived token, so no long-lived key is stored.
 
 ## Problem
 Applications across different trust domains need to authenticate users and authorize access to resources without directly handling credentials. Credential proliferation forces users to maintain separate passwords for every application, leading to password fatigue, reuse, and security vulnerabilities.

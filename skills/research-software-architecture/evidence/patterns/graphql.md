@@ -4,6 +4,9 @@ Expose a strongly-typed, single-endpoint API that lets clients declaratively req
 
 Also called: GraphQL API, GraphQL Query Language, Schema-First API
 
+## Seen in these pages
+- [Choose an API style: REST, GraphQL, gRPC or messages](../choose-an-api-style.md): Lets the client choose fields and linked objects from one schema.
+
 ## Problem
 Traditional REST APIs expose fixed data structures through multiple endpoints, each returning a predetermined set of fields.
 

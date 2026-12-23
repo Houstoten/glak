@@ -37,6 +37,8 @@ Keep parts of one codebase from depending on each other's internals, so that eac
 
 ## Related pages
 - [Split a service into several, or keep one with clear parts](split-or-keep-one-service.md)
+- [Adopt a language, framework or library, or write it yourself](adopt-a-framework-or-library.md)
+- [Add a feature to messy code, or split a huge file, without breaking it](add-a-feature-to-messy-code.md)
 
 ## How it fits together
 Our summary, not evidence.

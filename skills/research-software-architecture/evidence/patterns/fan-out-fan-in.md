@@ -5,7 +5,24 @@ Distribute independent subtasks to parallel workers and aggregate their results,
 Also called: Scatter-Gather, Map-Reduce, Parallel Dispatch and Aggregate, Concurrent Orchestration, Fork-Join Agent
 
 ## Seen in these pages
+- [Build and release software through a fast and safe pipeline](../build-a-deploy-pipeline.md): Splits the full tests into parallel groups of similar length.
 - [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Gathers facts for several sections in parallel before one writing step.
+
+## In a real project: assafelovic/gpt-researcher
+GPT Researcher, an agent that searches the web and writes long reports.
+
+- What it does: In its multi-agent mode, all sections of a report are researched at the same time. The program waits for all drafts and joins them.
+- Limits: Parallel workers do not see each other's text and can repeat it. Also, one failed section stops the whole step here (our reading of the code).
+- Start all sections, then wait for all of them. https://github.com/assafelovic/gpt-researcher/blob/972de01cdb27/multi_agents/agents/editor.py#L73-L82
+- Each worker gets the titles of the other sections, to avoid repeated text. https://github.com/assafelovic/gpt-researcher/blob/972de01cdb27/multi_agents/agents/editor.py#L189-L191
+- 2026-09-26 (commit): "Keep the sections parallel and pass each writer the titles of the other sections" The fix for issue 1495, where chapters repeated the same content. https://github.com/assafelovic/gpt-researcher/commit/dcb781e40bb7
+
+## In a real project: thanos-io/thanos
+Thanos, a system that queries and stores metrics of many Prometheus servers.
+
+- What it does: One query goes to all stores that may have the data, and the sorted answers are merged. If the caller allows it, a store that cannot be reached gives a warning and not an error.
+- Limits: A partial answer can look complete, so the user must see the warning.
+- The choice between a warning and a failed query. https://github.com/thanos-io/thanos/blob/36aaab61c162/pkg/store/proxy.go#L370-L383
 
 ## Problem
 A single sequential agent or processing pipeline becomes the bottleneck when a task is decomposable into independent subtasks or when multiple perspectives on the same input would produce higher-quality results.

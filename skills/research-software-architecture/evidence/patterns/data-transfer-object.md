@@ -5,6 +5,7 @@ Carry data across process or network boundaries in a single coarse-grained conta
 Also called: DTO, Transfer Object, Value Object (deprecated J2EE usage)
 
 ## Seen in these pages
+- [Check input and data from outside systems](../validate-input-at-the-edges.md): The typed input object. It describes the allowed shape and limits, and is separate from the database model, so a client cannot set internal fields.
 - [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Typed input and output for each stage, so that a stage can be tested and replaced alone.
 
 ## Problem

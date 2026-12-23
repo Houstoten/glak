@@ -5,7 +5,10 @@ Let each consumer of an API record what it really uses, and let the provider che
 Also called: Consumer-Driven Contracts, CDC Testing, Pact Testing
 
 ## Seen in these pages
+- [Choose a mix of unit, integration and end-to-end tests, and keep it stable and fast](../choose-a-mix-of-tests.md): Checks the agreement between two services without starting both in one end-to-end test.
 - [Change a public API without breaking the programs that use it](../change-a-public-api-without-breaking-clients.md): Lets known clients state the requests and fields they rely on, and checks them against each server change. It cannot cover clients you do not know.
+- [Test code that needs a database or an outside service](../test-code-that-needs-a-database-or-service.md): When another team in your company owns the service, checks your expectations against their code. It rarely works with a public provider.
+- [Keep an outside API from leaking into the code](../wrap-a-third-party-api.md): Checks that your idea of the API still matches the real one. For an outside provider, this is usually your own test against its test system.
 
 ## Problem
 The orders team renames a field that looks unused. Its own tests pass. After the deployment the invoice service fails, because it read that field, and nobody on the orders team knew. The invoice service had tests too, but they ran against a hand-written fake that still returned the old name.

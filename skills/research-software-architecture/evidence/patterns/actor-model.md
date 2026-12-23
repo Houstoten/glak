@@ -4,6 +4,15 @@ Structure concurrent systems as isolated lightweight actors that communicate exc
 
 Also called: Actor Pattern, Actor-Based Concurrency, Message-Passing Concurrency Model
 
+## In a real project: livebook-dev/livebook
+Livebook, a web app for interactive notebooks, written in Elixir.
+
+- What it does: Each open notebook is one process that owns its state. Browsers send it messages, it handles them one at a time and tells all clients about each change.
+- Limits: Erlang and Elixir have such processes built in. In other languages you need a library and must build supervision yourself. The state is in memory, so saving it is a separate task.
+- The comment states the design. One process holds the truth and clients send it requests. https://github.com/livebook-dev/livebook/blob/551d97d6c975/lib/livebook/session.ex#L2-L9
+- A message from a client becomes an operation on the state of this one process. https://github.com/livebook-dev/livebook/blob/551d97d6c975/lib/livebook/session.ex#L1232-L1237
+- 2021-01-11 (pull request, merged): "I designed the process, so that it doesn't know about the session/notebook." Running user code got its own process, separate from the notebook. We read this as keeping each process to one task, linked only by messages. https://github.com/livebook-dev/livebook/pull/5
+
 ## Problem
 Traditional concurrent programming relies on threads sharing mutable memory protected by locks.
 

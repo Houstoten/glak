@@ -5,6 +5,7 @@ Route, persist, and deliver messages between decoupled producers and consumers t
 Also called: Message-Oriented Middleware, MOM, Messaging Middleware, Asynchronous Message Broker
 
 ## Seen in these pages
+- [Choose an API style: REST, GraphQL, gRPC or messages](../choose-an-api-style.md): Keeps messages until the receivers have handled them.
 - [Take in a stream of events and count each one once, even after crashes and resends](../ingest-events-without-double-counting.md): Stores accepted events durably and in order within a partition, so that a worker can read them again after a crash. Needed when the volume is too high to insert each event directly.
 
 ## Problem

@@ -9,10 +9,12 @@ Also called: Fail-Closed Defaults, Fail-Safe Defaults, Failure Mode Policy
 - [Let other people extend your product without breaking it](../extend-a-product-with-plugins.md): Decides for each hook what a missing answer means. Make it required if any hook allows or denies an action; such a hook must deny.
 - [Keep each customer's data separate in one shared application](../isolate-customer-data.md): Raise an error when the tenant is unknown, instead of running the query without a filter.
 - [Let an AI agent run commands and change files without losing control](../let-an-ai-agent-use-tools-safely.md): Decides what happens when a check gives no answer. Here an unreadable command, a failed check or a missing person means "do not run".
+- [Manage settings for development, test and production](../manage-configuration-across-environments.md): Decides for each setting whether a bad value stops the start or uses a safe default.
 - [Rate-limit a public API](../rate-limit-a-public-api.md): Makes an explicit choice, per route, to allow or reject when the counter store cannot answer.
 - [Read from database replicas without hiding a user's own changes](../read-replicas-without-stale-reads.md): Decide what a read does when the write record cannot be loaded. Using the primary keeps the promise; using a replica keeps the site up but may show old data.
 - [Control what each user can do with roles](../role-based-permissions.md): Refuse when no rule matches, when the action is unknown, or when the lookup fails.
 - [Roll out features gradually](../roll-out-features-gradually.md): Answers with the known-safe path when the flag is unknown, malformed or cannot be read.
+- [Store secrets outside the code and change them without downtime](../store-and-rotate-secrets.md): Decides what happens when a key is missing, empty or a known default. Production must refuse to start, not store plain text.
 - [Survive a failing dependency](../survive-a-failing-dependency.md): Decides what the breaker does when its own shared state store is unavailable.
 
 ## Problem

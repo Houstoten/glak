@@ -8,6 +8,15 @@ Also called: Outbox Poller, Polling Outbox Relay
 - [Keep a search index in step with the database without losing or reversing changes](../keep-search-in-sync-with-the-database.md): Reads waiting outbox rows at start and on a timer, and removes them only after the index confirms. Needed with an outbox, not with change-data-capture.
 - [Take a payment or order and reliably tell other services](../pay-and-notify.md): The relay reads unsent outbox rows, publishes them, and marks each one sent only after confirmation.
 
+## In a real project: MassTransit/MassTransit
+Messaging library for .NET applications.
+
+- What it does: A background service reads stored messages from the database in order, sends them to the broker, and removes each one after the send worked. When nothing is left, it waits for a signal or the polling delay.
+- Limits: Messages are grouped into outboxes, and order holds only inside one. A message that always fails blocks the later ones in its outbox; there is no dead letter step here.
+- The loop: check that the broker is healthy, deliver, go on at once if something was sent, or else wait. https://github.com/MassTransit/MassTransit/blob/42e28676e303/src/Persistence/MassTransit.EntityFrameworkCoreIntegration/EntityFrameworkCoreIntegration/BusOutboxDeliveryService.cs#L72-L99
+- A row is removed only after the send. A failure stops this batch and keeps the row. https://github.com/MassTransit/MassTransit/blob/42e28676e303/src/Persistence/MassTransit.EntityFrameworkCoreIntegration/EntityFrameworkCoreIntegration/BusOutboxDeliveryService.cs#L253-L309
+- 2026-05-10 (commit): "so the worker re-locked the same outbox and retried the same poison message in a tight loop until process restart" A failed send looked like "more work to do". The loop must tell apart three results: sent, nothing to send, and failed. https://github.com/MassTransit/MassTransit/commit/581d2136e994
+
 ## Problem
 An outbox saves messages safely, but something must send them. A simple loop works in a demo and fails under load: it skips rows whose transactions commit late, sends the same rows from two instances, reverses two changes to one record, forgets rows that the broker refused, or stops completely at one bad row.
 

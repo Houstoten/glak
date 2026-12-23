@@ -6,6 +6,7 @@ Also called: Pub/Sub, Publisher-Subscriber, Pub-Sub Messaging, Fan-Out Messaging
 
 ## Seen in these pages
 - [Cache expensive reads without leaving stale data behind after a write](../cache-with-safe-invalidation.md): Broadcast purges when each server or region holds its own copy.
+- [Manage settings for development, test and production](../manage-configuration-across-environments.md): Tells every running process that a stored setting changed, so it can read the value again.
 - [Take a payment or order and reliably tell other services](../pay-and-notify.md): Delivers one event to several services without the payment code knowing them.
 - [Show changes in open browser tabs at once, without gaps after a lost connection](../push-live-updates-to-browsers.md): Carries each change from the server that saved it to every server that holds an interested connection.
 

@@ -4,6 +4,15 @@ Decompose complex tasks at runtime via a central orchestrator that delegates sub
 
 Also called: Supervisor-Worker, Coordinator-Subagent, Manager-Worker, Master-Worker AI Agent
 
+## In a real project: onyx-dot-app/onyx
+Onyx, a search and chat assistant for company documents.
+
+- What it does: For deep research, the main agent writes a plan and starts up to three researchers at once. Each gets one self-contained task and returns facts with sources. The main agent looks for gaps, may start another round, and writes the report itself.
+- Limits: The limits of three at a time and eight in total are written as instructions to the model. The authors said in December 2026 that code does not enforce them. The step limit and the tool list of a researcher are set in its definition.
+- The rules for the main agent: rounds, limits and when to stop. https://github.com/onyx-dot-app/onyx/blob/5069d9ee7a9c/backend/onyx/skills/builtin/deep-research/skills/run/SKILL.md#L50-L56
+- A worker has three tools and nine steps, so it cannot start more agents. https://github.com/onyx-dot-app/onyx/blob/5069d9ee7a9c/backend/onyx/skills/builtin/deep-research/agents/researcher.md#L2-L8
+- 2026-12-11 (pull request, merged): "A chat subagent got the same model, tools, prompt and step limit as the chat that started it." Workers were copies of the main agent. The change gives them their own smaller role. https://github.com/onyx-dot-app/onyx/pull/19059
+
 ## Problem
 Single-agent systems encounter fundamental throughput and quality ceilings when confronting multi-domain, open-ended tasks. A monolithic agent burdened with dozens of tools and a sprawling system prompt suffers from degraded tool selection accuracy, context window exhaustion, and compounding reasoning errors as task complexity grows.
 

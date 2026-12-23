@@ -7,6 +7,16 @@ Also called: Sequential Pipeline, Sequential Orchestration, Linear Delegation, M
 ## Seen in these pages
 - [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Separates planning the queries from writing the text in the PostHog AI subscriptions, with checks in code between them.
 
+## In a real project: PostHog/posthog
+PostHog, a product analytics platform that can write scheduled reports with a model.
+
+- What it does: The order is fixed in code: one call lists what the user asked for, one writes the queries, and code checks that every item is covered. Code then runs the queries, and a last call writes the report.
+- Limits: The chain has branches: a repair call runs only when something is missing, and the last call is skipped when no query found data or a fixed template is used.
+- Why one call became several, with a check between them. https://github.com/PostHog/posthog/blob/91bf421c3992/products/subscriptions/backend/temporal/ai_subscription/spec_generator.py#L1180-L1182
+- A check in code decides whether the last model call happens at all. https://github.com/PostHog/posthog/blob/91bf421c3992/products/subscriptions/backend/temporal/ai_subscription/report_pipeline.py#L405-L410
+- 2026-11-13 (pull request, merged): "Luna alone drops the previous-period comparison that "what changed" prompts need." A cheaper model missed parts of the task in one call. With several smaller calls, no prompt was worse than with the old model in the authors' test of 10 prompts. Planning took longer. https://github.com/PostHog/posthog/pull/134851
+- 2026-10-22 (pull request, merged): "it fills the gaps with invented figures" An empty result was passed on to the writing step. Check between the steps, not only at the end. https://github.com/PostHog/posthog/pull/121870
+
 ## Problem
 Large language models struggle with complex multi-step tasks when given a single monolithic prompt. Combining extraction, transformation, analysis, and formatting instructions in one request causes the model to drop constraints, hallucinate intermediate reasoning, and produce inconsistent outputs.
 

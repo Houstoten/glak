@@ -5,6 +5,7 @@ Define a family of interchangeable algorithms, encapsulate each behind a common 
 Also called: Policy, Strategy Pattern
 
 ## Seen in these pages
+- [Merge duplicated code or leave the copies](../merge-or-keep-duplicated-code.md): Shares the common steps and passes in the part that differs. Useful when the differences are few and clear.
 - [Tell people about events without flooding them](../notify-people-without-flooding-them.md): One decision step takes the event, the person's settings and their recent activity, and answers for each channel - now, later or not at all. Each channel has its own sender behind it.
 
 ## Problem

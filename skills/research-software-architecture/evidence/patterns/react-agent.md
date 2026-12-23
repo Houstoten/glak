@@ -4,6 +4,15 @@ Interleave explicit reasoning traces with tool-invoked actions in an iterative l
 
 Also called: Reason and Act, Thought-Action-Observation Loop, ReAct Prompting
 
+## In a real project: langgenius/dify
+Dify, a platform for building applications with language models.
+
+- What it does: For models without built-in tool calls, it asks the model to write a thought and an action as text. Code reads the action, runs the tool, and adds the result as an "Observation" before the next call.
+- Limits: If the model supports tool calls, Dify switches to those even when this mode was set. The number of rounds is limited, and tools are removed in the last one.
+- The tool result goes back to the model as text. https://github.com/langgenius/dify/blob/2c39cc49af24/api/core/agent/cot_agent_runner.py#L254-L268
+- Built-in tool calls win when the model has them. https://github.com/langgenius/dify/blob/2c39cc49af24/api/core/app/apps/agent_chat/app_runner.py#L193-L200
+- 2026-11-09 (pull request, merged): "a payload whose string value contains a brace was cut short" A bracket inside normal text broke the reading of the action, so the tool did not run and the user saw raw JSON. We read this as the price of actions written as text. https://github.com/langgenius/dify/pull/45741
+
 ## Problem
 Language models face an inherent tension between reasoning and acting. Chain-of-thought prompting produces step-by-step logic but operates in a closed world — unable to access external information, verify facts, or correct course when intermediate assumptions prove wrong. Hallucinations compound unchecked because no grounding mechanism exists.
 

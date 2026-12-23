@@ -52,6 +52,7 @@ Use a maintained OpenID Connect library with one provider, your framework's serv
 - [Token-Based Authentication (JWT)](patterns/jwt-authentication.md): The identity token from the login provider is a JWT. The page checks its signature, issuer, audience and expiry before it creates a session.
 
 ## Related pages
+- [Store secrets outside the code and change them without downtime](store-and-rotate-secrets.md)
 - [Let an AI agent run commands and change files without losing control](let-an-ai-agent-use-tools-safely.md)
 
 ## How it fits together

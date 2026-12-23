@@ -45,6 +45,9 @@ Use LIMIT and OFFSET with an ORDER BY that ends in a unique column, a maximum pa
 - [Read Replica](patterns/read-replica.md) (optional): Runs the count of all rows, which is slow and may be slightly old, away from the main database.
 - [Iterator](patterns/iterator.md) (optional): Hide the "fetch next page until done" loop inside the client library.
 
+## Related pages
+- [Find out why a page or query is slow and cut database calls](find-and-fix-slow-queries.md)
+
 ## How it fits together
 Our summary, not evidence.
 1. Choose a fixed order that ends in a unique column, for example created_at then id. No column in it may be empty (NULL), because comparisons with NULL silently drop rows.

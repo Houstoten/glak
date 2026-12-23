@@ -4,6 +4,16 @@ Give LLM agents persistent memory across sessions by storing episodic, semantic,
 
 Also called: Persistent Agent Memory, Cross-Session Agent Memory, Agentic Memory, Long-Term Memory Layer, Memory-Augmented Agent
 
+## In a real project: openai/codex
+Codex CLI, OpenAI's coding agent.
+
+- What it does: It builds memory from past sessions in two background steps. First a model extracts notes from each idle session, many in parallel. Then one agent, under a global lock, merges them into files that later sessions can read.
+- Limits: Memory is not updated live: a session must be idle for some time first. It is made for one user on one computer, not for a service with many users.
+- What step one does with each session. Secrets are removed before the notes are stored. https://github.com/openai/codex/blob/46819280253e/codex-rs/memories/README.md#L54-L63
+- Only one process at a time may change the shared memory files. https://github.com/openai/codex/blob/46819280253e/codex-rs/memories/write/src/phase2.rs#L81-L88
+- 2026-02-28 (commit): "tighten Codex memory-read behavior around stale facts and conflicting memory" Saved facts become old. The commit tells the agent when to check a fact again and when to correct the memory file itself, not only the answer. https://github.com/openai/codex/commit/5f7c38baa909
+- 2026-04-28 (commit): "Usage-count or timestamp changes can reshuffle otherwise unchanged memories, making the workspace diff noisy" The merge step looks at what changed since the last run. A changing order looked like new content, so the order had to be stable. https://github.com/openai/codex/commit/fa127be25ff5
+
 ## Problem
 Hosted language models do not retain anything between API calls. Even when an application adds within-session message buffering, the agent forgets the user the moment the session ends, and every new conversation restarts from a blank slate.
 
