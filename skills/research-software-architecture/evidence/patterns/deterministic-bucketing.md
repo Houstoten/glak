@@ -4,6 +4,9 @@ Put each user or account into a fixed numbered bucket by hashing a stable id wit
 
 Also called: Percentage Rollout, Sticky Percentage Rollout, Hash-Based Assignment, Hash and Partition
 
+## Seen in these pages
+- [Roll out features gradually](../roll-out-features-gradually.md): Hashes the flag name and a stable id into a fixed bucket, and compares the bucket with the percentage.
+
 ## Problem
 A rollout to 10 percent needs a rule for who is in it. A random choice on each request makes a feature appear and disappear for the same person. Storing a choice for every user needs a lookup on every check. Using the id itself, for example its last two digits, selects the same people first for every feature.
 
@@ -24,3 +27,9 @@ Join a salt, normally the flag's name, with the id, hash the result with a speci
 - A mistake in id, salt or algorithm is hard to repair without moving users
 - The share is exact only on average, not for few or very unequal units
 - It cannot remember earlier choices when the rules or weights change
+
+## Instead of it
+- [Feature Toggle](feature-toggle.md): Everybody, or a named group, gets it at once.
+
+## Often used together in the pages
+[Human-in-the-Loop (Approval Gate)](human-in-the-loop.md), [LLM as Judge](llm-as-judge.md), [Synthetic Data Generation](synthetic-data-generation.md), [Checkpointing](checkpointing.md), [Reconciliation](reconciliation.md), [Input Validation](input-validation.md)

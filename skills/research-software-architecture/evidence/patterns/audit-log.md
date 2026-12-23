@@ -4,6 +4,15 @@ Record every state-changing operation as an immutable append-only entry capturin
 
 Also called: Audit Trail, Audit Logging, Change Log, Activity Log
 
+## Seen in these pages
+- [Delete everything about a user or customer, in every store, and be able to show it](../delete-a-users-data-completely.md): Keeps who asked, when, and the result for each store, without the deleted personal data.
+- [Keep parallel jobs, their data and their costs apart](../keep-parallel-jobs-and-their-costs-apart.md): One cost record for each model attempt, added and never changed.
+- [Let an AI agent run commands and change files without losing control](../let-an-ai-agent-use-tools-safely.md): Records each call, its arguments, who or what allowed it, and the result.
+- [Sign users in with single sign-on and keep them signed in safely](../login-and-sessions.md): Record sign-ins, failures, account links and session revocations, without logging the tokens.
+- [Control what each user can do with roles](../role-based-permissions.md): Record role changes and refused actions, with the rule or role that decided.
+- [Roll out features gradually](../roll-out-features-gradually.md): Records who changed a flag, when and to what, so an incident can be matched with a change.
+- [Send webhooks to customers' servers reliably and safely](../send-webhooks-reliably.md): Records each attempt with its time, status and shortened response, with secrets removed.
+
 ## Problem
 Systems that maintain only current state lose the history of how they arrived there. When an incident occurs, teams cannot determine who changed which data, when the change happened, or why it was made. Operational application logs are often sampled, rotated, or lack the structured context needed to reconstruct past events.
 
@@ -27,3 +36,11 @@ Capture every state-changing operation as an immutable record in a dedicated app
 - Easy to write but increasingly difficult to query and process as the log grows to billions of entries
 - Storage costs grow without bound for high-throughput systems requiring retention policies and tiered storage strategies
 - Write amplification doubles every business mutation into at least two writes for the entity and the audit entry
+
+## Instead of it
+- [Event Sourcing](event-sourcing.md): The history itself is the source of the current state.
+- [Structured Logging](structured-logging.md): The record helps to find errors, and losing a line does no harm.
+- [Trajectory Logs](trajectory-logs.md): Capture every step of an agent run as a structured, queryable, replayable artifact that drives debugging, evaluation, and downstream model training from a single instrumentation pass.
+
+## Often used together in the pages
+[Fail Open or Fail Closed](fail-open-or-closed.md), [Idempotent Operations](idempotent-operations.md), [Secrets Management](secrets-management.md), [Guardrails](guardrails.md), [Retry](retry.md), [Correlation ID Propagation](correlation-id-propagation.md)

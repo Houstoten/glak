@@ -27,3 +27,14 @@ Treat synthetic data as a pipeline rather than a prompt. The canonical shape is 
 - Naive generation reproduces public benchmark items in paraphrased form, with CodeAlpaca rephrasing 12.8 percent of HumanEval; downstream scores on the contaminated benchmark become uninterpretable
 - Diversity collapses without explicit conditioning, because untuned sampling clusters around a small number of template responses that the generator's RLHF tuning rewarded
 - LLM-as-judge verification has known biases (length, position, self-preference, format), and these biases propagate into the ranking of which synthetic examples survive
+
+## Instead of it
+- [Few-Shot Prompting](few-shot-prompting.md): Take it when a few good examples in the prompt are enough and nothing has to be trained.
+- [Dataset Tiering](dataset-tiering.md): Stratify ML data into bronze, silver, and gold tiers with explicit promotion gates so each pipeline stage draws from data with appropriate quality guarantees and eval-gold cannot leak into training.
+
+## Needs
+- [Structured Output](structured-output.md): Code must be able to separate question, answer and mark.
+- [LLM as Judge](llm-as-judge.md): Employ a capable large language model to assess the quality of outputs produced by another LLM system, using structured rubrics and scoring criteria to approximate human judgment at scale.
+
+## Often used together in the pages
+[Human-in-the-Loop (Approval Gate)](human-in-the-loop.md), [LLM as Judge](llm-as-judge.md), [Checkpointing](checkpointing.md), [Reconciliation](reconciliation.md), [Deterministic Bucketing](deterministic-bucketing.md), [Input Validation](input-validation.md)

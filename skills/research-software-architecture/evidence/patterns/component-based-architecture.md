@@ -27,3 +27,10 @@ Decompose the user interface into a tree of encapsulated components, each respon
 - As the component tree grows, managing data flow through prop drilling, event bubbling, and context becomes complex
 - Deeply nested component trees can cause rendering cascades, unnecessary re-renders, and increased memory usage
 - Choosing among state management approaches introduces architectural decisions with long-term consequences
+
+## Instead of it
+- [Model-View-Controller](model-view-controller.md): Take pages made from server templates when they have little behaviour in the browser.
+- [Layered Architecture](layered-architecture.md): Organize application components into horizontal layers with strict downward dependencies, isolating presentation, business logic, and data access concerns.
+
+## Often used together in the pages
+[Command](command.md), [Optimistic UI Updates](optimistic-ui-updates.md), [Redux (Centralized Store)](redux.md), [Unidirectional Data Flow](unidirectional-data-flow.md), [Cache Invalidation](cache-invalidation.md), [Stale-While-Revalidate](stale-while-revalidate.md)

@@ -4,6 +4,15 @@ Control the frequency of client requests to a service within a time window, prot
 
 Also called: Request Throttling, API Rate Limiting, Request Quota Enforcement
 
+## Seen in these pages
+- [Sign users in with single sign-on and keep them signed in safely](../login-and-sessions.md): Slow down repeated login attempts and token guesses.
+- [Tell people about events without flooding them](../notify-people-without-flooding-them.md): Sets an upper limit of emails per person and day, as protection when another rule fails.
+- [Let clients page through a large, changing list](../paginate-large-lists.md): Limit how fast one client can walk the whole list.
+- [Rate-limit a public API](../rate-limit-a-public-api.md): Defines the quota (key, count, window), decides allow or reject, and returns 429 with the wait time.
+- [Accept webhooks from another company without losing, faking or repeating them](../receive-webhooks-safely.md): Limits unverified or excessive callbacks before they cause expensive work.
+- [Shed load under pressure](../shed-load-under-pressure.md): Adds fixed quotas per caller, which apply even when the server is not overloaded.
+- [Let users upload large files straight to object storage](../upload-large-files-directly-to-storage.md): Limits how many URLs and how much space one user can claim, because the bytes no longer pass through your servers.
+
 ## Problem
 Uncontrolled request traffic from clients can exhaust backend resources, trigger cascading failures across dependent services, and degrade the experience for all consumers.
 
@@ -27,3 +36,11 @@ Enforce per-client or per-tenant request quotas using a rate limiting algorithm 
 - Distributed counter synchronization adds operational complexity and latency
 - Algorithm tuning requires analysis of traffic patterns and burst characteristics
 - Boundary burst problem in fixed window implementations can temporarily double throughput
+
+## Instead of it
+- [Bulkhead](bulkhead.md): One slow dependency or job type must not use up all workers.
+- [Load Shedding](load-shedding.md): The whole system is too busy, whoever is calling.
+- [Fair Queuing](fair-queuing.md): Share scarce capacity between clients by queuing each one separately and serving the queues in turn, so a busy client mostly delays itself.
+
+## Often used together in the pages
+[Timeout](timeout.md), [Retry](retry.md), [Idempotent Operations](idempotent-operations.md), [Task Queues](task-queues.md), [Reverse Proxy](reverse-proxy.md), [API Gateway](api-gateway.md)

@@ -4,6 +4,9 @@ Reflect user actions in the UI before server confirmation, then reconcile with t
 
 Also called: Optimistic Updates, Optimistic State, Optimistic UI, Optimistic Rendering
 
+## Seen in these pages
+- [Let several people edit the same document at the same time](../edit-one-document-together.md): Shows the user's own edit at once and keeps it marked as unsent until the server confirms it.
+
 ## Problem
 Traditional request-response flows force the interface to wait for a full network round-trip before showing feedback. Users perceive any delay beyond roughly 100 milliseconds as sluggish, and the wait creates uncertainty about whether their action registered.
 
@@ -27,3 +30,10 @@ Decouple user-facing feedback from the network round-trip by maintaining two lay
 - Creates a window where displayed state does not match the server truth, confusing users if failure occurs
 - Introduces race conditions when multiple concurrent optimistic mutations target the same data
 - Not suitable for operations where failure consequences are severe or irreversible
+
+## Instead of it
+- [Debounce](debounce.md): Delay execution of a function until a specified quiet period elapses since the last invocation, collapsing bursts of rapid calls into a single effective call.
+- [Throttle](throttle.md): Limit execution of a function or request handler to at most once per fixed time window, ensuring predictable cadence and preventing resource exhaustion from high-frequency event streams.
+
+## Often used together in the pages
+[Offline-First Architecture](offline-first.md), [Conflict-Free Replicated Data Type](crdt.md), [Soft Delete](soft-delete.md), [Idempotent Operations](idempotent-operations.md), [Component-Based Architecture](component-based-architecture.md), [Redux (Centralized Store)](redux.md)

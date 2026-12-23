@@ -23,3 +23,9 @@ Server and app share a random secret. Both compute an HMAC over the number of 30
 ## Costs
 - A copy of the secrets with their key lets an attacker compute all codes until each user enrols again
 - Recovery needs a process that is as strict as the login
+
+## Instead of it
+- [Passkeys](passkeys.md): Take passkeys when false login pages are the main danger, because a passkey does not work on another domain.
+
+## Needs
+- [Atomic Read-Modify-Write](atomic-read-modify-write.md): Accepting a code and marking it as used must be one step, or two requests can use the same code.

@@ -27,3 +27,13 @@ Assign each client a unique, cryptographically random opaque token (the API key)
 - Keys embedded in client-side applications can be extracted via reverse engineering
 - Full lifecycle management (generation, rotation, revocation, audit) adds operational complexity
 - Does not provide delegated authorization — cannot act on behalf of a user like OAuth can
+
+## Instead of it
+- [OAuth 2.0 / OpenID Connect](oauth2-oidc.md): Delegate authentication to a trusted identity provider and authorize scoped access to protected resources via tokens, enabling single sign-on and federated identity across trust boundaries.
+- [Token-Based Authentication (JWT)](jwt-authentication.md): Authenticate and authorize requests across distributed services using signed, self-contained JSON Web Tokens that services verify independently without querying a central session store.
+- [Authorization Code Flow with PKCE](authorization-code-pkce.md): Bind each OAuth 2.0 authorization code to the originating public client via a cryptographic verifier-challenge pair, preventing intercepted codes from being exchanged for tokens.
+- [Session-Based Authentication](session-based-authentication.md): Authenticate users by storing session state server-side and transmitting an opaque session ID via an HTTP cookie, enabling immediate revocation and centralized security policy enforcement.
+- [Mutual TLS](mutual-tls.md): Let both ends of a TLS connection prove who they are with certificates, so that a service knows its caller without a shared password or key in the request.
+
+## Often used together in the pages
+[Audit Log](audit-log.md), [Expand-Contract Migration](expand-contract-migration.md), [Structured Logging](structured-logging.md), [Fail Open or Fail Closed](fail-open-or-closed.md), [OAuth 2.0 / OpenID Connect](oauth2-oidc.md), [Secrets Management](secrets-management.md)

@@ -4,6 +4,9 @@ Register a component from its description only, and start its code when the firs
 
 Also called: Lazy Loading, Activation Events, On-Demand Activation, Demand-Started Component
 
+## Seen in these pages
+- [Let other people extend your product without breaking it](../extend-a-product-with-plugins.md): Starts a plugin only when an event that it declared happens, so that unused plugins cost little.
+
 ## Problem
 A product with many plugins, modules or local services pays for all of them at start-up, although one user needs only a few. Start-up gets slower with each addition, and idle components hold memory and connections.
 
@@ -23,3 +26,9 @@ Each component declares in static data what it offers and which events need it. 
 - The first use is slower, and that delay is easy to miss in tests
 - Configuration errors appear later, in front of a user, instead of at start-up
 - Starting under load needs care with races, deadlines and queues
+
+## Instead of it
+- [Dependency Injection](dependency-injection.md): The part is always needed, and only its creation should be replaceable.
+
+## Often used together in the pages
+[Metrics Collection](metrics-collection.md), [Code Splitting](code-splitting.md), [Image Optimization](image-optimization.md), [Finite State Machine](finite-state-machine.md), [Visual Regression Testing](visual-regression-testing.md), [Pause When Out of View](pause-when-out-of-view.md)

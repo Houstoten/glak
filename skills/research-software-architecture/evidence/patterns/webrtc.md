@@ -27,3 +27,11 @@ WebRTC solves these problems through a layered protocol architecture exposed via
 - NAT traversal infrastructure including STUN and TURN servers must be provisioned and maintained with approximately 20 percent of connections requiring TURN relay
 - Peer-to-peer mesh topology does not scale beyond four to five participants without SFU or MCU server infrastructure
 - Each peer bears the CPU and bandwidth burden of encoding and decoding media streams which strains mobile devices in multi-party calls
+
+## Instead of it
+- [WebSocket](websocket.md): Take that for text and data through your server. It is much simpler if you do not need live audio or video.
+- [gRPC](grpc.md): Enable high-performance typed service-to-service communication via HTTP/2 and Protocol Buffers binary serialization with automatic polyglot code generation from .proto contract definitions.
+- [Server-Sent Events](server-sent-events.md): Push real-time updates from server to client over a persistent unidirectional HTTP connection using the browser-native EventSource API and text/event-stream protocol.
+
+## Often used together in the pages
+[Agent Evaluation](agent-evaluation.md), [Conversation History Management](conversation-history-management.md), [Human-in-the-Loop (Approval Gate)](human-in-the-loop.md), [Tool Use (Function Calling)](tool-use.md), [Turn Detection](turn-detection.md), [Streaming Pipeline](streaming-pipeline.md)

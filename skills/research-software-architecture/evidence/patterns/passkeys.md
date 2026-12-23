@@ -24,3 +24,10 @@ At registration the user's device creates a key pair for your domain, the RP ID,
 ## Costs
 - Needs a second passkey or another recovery path from the first day
 - Password login that stays available can still be phished
+
+## Instead of it
+- [Magic Link](magic-link.md): Take an email link for people who sign in rarely and will not set anything up.
+- [TOTP Two-Factor Authentication](totp-two-factor.md): Take codes from an app when users cannot use passkeys. A false site can still ask for such a code.
+
+## Needs
+- [Single-Use Token](single-use-token.md): The login challenge must be random, short-lived and accepted once.

@@ -4,6 +4,9 @@ Drive autonomous AI agent behavior through an iterative cycle of reasoning about
 
 Also called: Agent Loop, Think-Act-Observe Cycle, Perceive-Reason-Act-Observe Loop, Reasoning Loop, Agent Control Loop
 
+## Seen in these pages
+- [Let an AI agent run commands and change files without losing control](../let-an-ai-agent-use-tools-safely.md): Runs the cycle of model answer, tool call and tool result. It belongs to ordinary code, so the checks below cannot be skipped by the model.
+
 ## Problem
 Single-shot LLM calls and traditional automation pipelines require the complete solution path to be known at design time. When a task involves uncertainty, incomplete information, or multi-step reasoning, a one-pass approach either hallucinates an answer it cannot verify or fails outright when intermediate results deviate from expectations.
 
@@ -27,3 +30,13 @@ Wrap the LLM reasoning engine in a while-loop that repeats three phases until a 
 - Error propagation — an incorrect tool result can mislead subsequent reasoning steps if the agent does not detect the inconsistency
 - Effectiveness is bounded by the underlying model's reasoning capability — weak models produce weak reasoning chains regardless of loop structure
 - Risk of infinite loops or runaway cost without well-tuned termination guards
+
+## Instead of it
+- [Plan-and-Execute](plan-and-execute.md): Decompose complex tasks into an explicit multi-step plan before execution, then delegate each step to a specialized executor, enabling strategic coherence and optional adaptive replanning.
+- [Prompt Chaining](prompt-chaining.md): Decompose a complex task into a fixed sequence of focused LLM calls where each step processes the previous output, trading latency for accuracy, controllability, and auditability.
+
+## Needs
+- [Tool Use (Function Calling)](tool-use.md): Enable LLMs to invoke external functions and APIs at runtime by generating structured tool-call output, separating reasoning from execution through a validated dispatch layer.
+
+## Often used together in the pages
+[Agent Cost Budgeting](agent-cost-budgeting.md), [Guardrails](guardrails.md), [Human-in-the-Loop (Approval Gate)](human-in-the-loop.md), [Model Context Protocol](model-context-protocol.md), [Red Teaming](red-teaming.md), [Tool Use (Function Calling)](tool-use.md)

@@ -22,3 +22,10 @@ Hash the bytes with a strong function such as SHA-256 and use the result, with t
 ## Costs
 - A garbage collector is needed, and it can race with new references
 - A one-byte change stores a whole new blob, unless content is split into chunks
+
+## Instead of it
+- [Snowflake ID](snowflake-id.md): Take a generated id when the content can change under the same name, or when equal content must stay separate records.
+- [Cache Invalidation](cache-invalidation.md): After a committed change, make every cached copy built from the old data unusable, and stop slow cache fills from putting that old data back.
+
+## Often used together in the pages
+[Fan-Out / Fan-In](fan-out-fan-in.md), [Expand-Contract Migration](expand-contract-migration.md), [Automated Rollback](automated-rollback.md), [Canary Deployment](canary-deployment.md), [CI/CD Pipeline](ci-cd-pipeline.md), [Containerization](containerization.md)

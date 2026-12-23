@@ -4,6 +4,11 @@ Isolate components into independent resource pools so that failure or exhaustion
 
 Also called: Bulkhead Pattern, Partition Isolation, Cell-Based Architecture, Resource Compartmentalization
 
+## Seen in these pages
+- [Send webhooks to customers' servers reliably and safely](../send-webhooks-reliably.md): Limits concurrent sends per customer or endpoint, so that one slow endpoint cannot use every worker. Needed when many customers share the same workers. Start with a short timeout and a limit per endpoint.
+- [Shed load under pressure](../shed-load-under-pressure.md): Gives each traffic class its own share of capacity, so one class cannot use it all. Needed when different kinds of work share the same workers.
+- [Survive a failing dependency](../survive-a-failing-dependency.md): Caps concurrent and waiting calls per dependency, so one slow dependency cannot take all capacity. Needed when one slow dependency can use up workers or connections that other work needs. A separate connection pool with a limit is often enough.
+
 ## Problem
 In distributed and cloud-native systems, services share underlying resources such as thread pools, connection pools, memory, and CPU. When one service or consumer experiences excessive load, slow responses, or outright failure, it can exhaust those shared resources.
 
@@ -27,3 +32,12 @@ Partition system resources into isolated compartments called bulkheads so each c
 - Less efficient aggregate resource utilization due to dedicated allocations per partition
 - Communication between bulkheads may introduce additional network latency
 - Maintaining data consistency across isolated compartments adds synchronization challenges
+
+## Instead of it
+- [Rate Limiting](rate-limiting.md): One caller must not send too much.
+
+## Needs
+- [Bounded Queue](bounded-queue.md): Without a limit on waiting work, the separated part only fails later.
+
+## Often used together in the pages
+[Idempotent Operations](idempotent-operations.md), [Timeout](timeout.md), [Retry](retry.md), [Autoscaling](autoscaling.md), [Backpressure](backpressure.md), [Bounded Queue](bounded-queue.md)

@@ -4,6 +4,9 @@ Attach access rules to tables, so the database itself decides which rows each us
 
 Also called: RLS, Row Security Policies, Database Row Policies
 
+## Seen in these pages
+- [Keep each customer's data separate in one shared application](../isolate-customer-data.md): Let the database apply the tenant filter itself, as a second layer that also covers raw SQL.
+
 ## Problem
 Rules such as "authors see their own drafts and what was shared with them" are usually repeated as WHERE conditions in every query. Reports, exports, generated APIs and raw SQL each need the same condition, and one that forgets it returns everything.
 
@@ -24,3 +27,9 @@ Enable row security on the table, which hides all rows by default, and add one p
 - A policy runs for each row, so a slow one can cost far more than the query
 - Policies do not hide columns, and cannot compare old and new values of a row
 - Backups need a role that bypasses the rules
+
+## Special form of
+- [Tenant Isolation](tenant-isolation.md): One way to separate customers: the filter is in the database, so a forgotten condition in a query does not leak rows.
+
+## Often used together in the pages
+[Middleware](middleware.md), [Cache-Aside](cache-aside.md), [Task Queues](task-queues.md), [Fail Open or Fail Closed](fail-open-or-closed.md), [Role-Based Access Control (RBAC)](rbac.md), [Tenant Isolation](tenant-isolation.md)

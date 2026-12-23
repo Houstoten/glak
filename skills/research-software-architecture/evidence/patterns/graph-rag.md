@@ -27,3 +27,14 @@ Replace or supplement flat vector retrieval with a knowledge-graph-based indexin
 - Static community summaries require periodic full reindexing when source data changes, creating a freshness-cost tradeoff that penalizes rapidly evolving corpora
 - Knowledge graph quality directly constrains generation quality because entity extraction errors propagate through community detection and summarization stages
 - Higher architectural complexity compared to vector-only RAG, requiring graph database infrastructure, community detection algorithms, and multiple query routing strategies
+
+## Instead of it
+- [Hybrid Search (Sparse + Dense)](hybrid-search.md): Take it when the answer is in one passage. It needs no extraction of entities.
+- [Advanced RAG](advanced-rag.md): Enhance naive RAG with query optimization, multi-strategy retrieval, and post-retrieval reranking to improve answer accuracy and reduce hallucination in production systems.
+- [Agentic RAG](agentic-rag.md): Embed autonomous agents into the retrieval-augmented generation pipeline to iteratively plan queries, route across heterogeneous sources, validate context, and self-correct before generation.
+
+## Needs
+- [Embeddings](embeddings.md): Map unstructured data to dense numerical vectors where semantic similarity corresponds to geometric proximity, enabling machines to compare meaning through distance operations.
+
+## Special form of
+- [Retrieval-Augmented Generation](rag.md): It is RAG with a graph as the index.

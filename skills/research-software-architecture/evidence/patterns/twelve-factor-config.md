@@ -27,3 +27,9 @@ Store every value that differs between deployments as an operating system enviro
 - Large numbers of env vars become difficult to manage, audit, and document across services
 - No built-in type safety or validation since all values are strings requiring application-level parsing
 - Configuration drift between environments becomes harder to detect without dedicated comparison tooling
+
+## Instead of it
+- [Secrets Management](secrets-management.md): The value gives access and must be protected and changed.
+
+## Often used together in the pages
+[Connection Pooling](connection-pooling.md), [Serverless](serverless.md), [Content Delivery Network (CDN)](cdn.md), [Horizontal Scaling](horizontal-scaling.md), [Scale to Zero](scale-to-zero.md), [Database Backup and Restore](database-backup.md)

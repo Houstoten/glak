@@ -27,3 +27,12 @@ Position the cache as a transparent write-side intermediary between the applicat
 - Cache may accumulate entries that are written but never read wasting memory on infrequently accessed data
 - Database remains the write bottleneck since every cache put maps directly to a synchronous database operation
 - Cache becomes a single point of failure on the write path — cache unavailability blocks writes
+
+## Instead of it
+- [Cache Invalidation](cache-invalidation.md): When several servers write, delete the cached value after the write instead of replacing it, so that two writers cannot leave the older value behind.
+- [Cache-Aside](cache-aside.md): Reduce data store load and read latency by having the application check a cache before querying the persistent store, populating the cache on misses and invalidating it on writes.
+- [Change Data Capture (CDC)](change-data-capture.md): Capture row-level database mutations from the transaction log and propagate them as an ordered event stream to downstream consumers in near real-time, eliminating dual-write hazards and batch ETL latency.
+- [Materialized View](materialized-view.md): Pre-compute and persist query results as read-optimized data structures so that complex joins, aggregations, or cross-service queries resolve instantly without re-executing at read time.
+
+## Special form of
+- [Caching](caching.md): Store copies of frequently accessed data in fast-access memory to reduce latency, decrease backend load, and improve throughput for read-heavy workloads.

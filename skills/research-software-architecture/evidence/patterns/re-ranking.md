@@ -4,6 +4,9 @@ Refine a first-stage candidate set by scoring each query-document pair through a
 
 Also called: Cross-Encoder Re-ranking, Neural Re-ranking, Two-Stage Retrieval, Semantic Re-ranking, Second-Stage Ranking, Passage Re-ranking
 
+## Seen in these pages
+- [Answer questions from your own documents, with sources](../answer-questions-from-your-documents.md): Reorders the candidates with a stronger model. Apply the score limit after this step.
+
 ## Problem
 First-stage retrievers, whether lexical (BM25) or embedding-based (bi-encoder), operate under fundamental accuracy constraints that limit the quality of results delivered to downstream consumers.
 
@@ -27,3 +30,9 @@ Insert a second-stage scoring model between the first-stage retriever and the do
 - Cannot replace first-stage retrieval because cross-encoders do not produce embeddings suitable for indexing or approximate nearest neighbor search
 - GPU or accelerator resources needed at inference time increase operational cost compared to vector similarity alone
 - Creates a recall ceiling where documents not retrieved by the first stage can never appear in the final results regardless of their true relevance
+
+## Instead of it
+- [LLM as Judge](llm-as-judge.md): Employ a capable large language model to assess the quality of outputs produced by another LLM system, using structured rubrics and scoring criteria to approximate human judgment at scale.
+
+## Often used together in the pages
+[Advanced RAG](advanced-rag.md), [Embeddings](embeddings.md), [Guardrails](guardrails.md), [Permission-Aware Retrieval](permission-aware-retrieval.md), [Retrieval-Augmented Generation](rag.md), [Red Teaming](red-teaming.md)

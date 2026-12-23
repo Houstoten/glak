@@ -4,6 +4,9 @@ Decide access with rules over attributes of the user, the resource, the action a
 
 Also called: ABAC, Policy-Based Access Control
 
+## Seen in these pages
+- [Control what each user can do with roles](../role-based-permissions.md): The page names this as the model to use instead when access depends on attributes such as document state or time, because roles alone would multiply.
+
 ## Problem
 "Managers approve expenses of their own department below their limit, but never their own, and not while the period is closed." No role expresses that. With roles only, teams create one role for each department and amount, or they hide the real rule in scattered if statements. The first grows without end, and the second cannot be reviewed.
 
@@ -22,3 +25,9 @@ Collect the facts that matter as named attributes: of the subject (department, c
 ## Costs
 - Listing everything a person can access may need an evaluation for every resource
 - Whoever can edit an attribute can change access, often without knowing it
+
+## Instead of it
+- [Role-Based Access Control (RBAC)](rbac.md): Take roles when a few fixed job functions describe who may do what. They are easier to list and review.
+
+## Often used together in the pages
+[Role-Based Access Control (RBAC)](rbac.md), [Composite Index](composite-index.md), [Expand-Contract Migration](expand-contract-migration.md), [Snowflake ID](snowflake-id.md), [Cursor-Based Pagination](cursor-based-pagination.md), [Middleware](middleware.md)

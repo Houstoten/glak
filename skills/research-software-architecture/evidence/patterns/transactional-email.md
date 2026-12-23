@@ -4,6 +4,9 @@ Send an email that belongs to one user action once in normal operation, and keep
 
 Also called: Triggered Email, Application Email, System Email Delivery
 
+## Seen in these pages
+- [Tell people about events without flooding them](../notify-people-without-flooding-them.md): Builds and sends the email, with a link to change the settings, and stops writing to addresses that bounce.
+
 ## Problem
 A user asks for a password reset and nothing arrives. The log says "email sent", because the provider answered 200. In fact the address bounced a month ago and the provider now drops everything sent to it. Another user gets the same receipt three times, because a request timed out after the provider had accepted it and the job was repeated.
 
@@ -23,3 +26,12 @@ Treat the email as a record with a state, not as a function call. In the transac
 - A queue, a worker, a webhook endpoint and a suppression list must be run and watched
 - Delivered means that the receiving server took the mail. It can still be in the spam folder
 - The table holds personal data and sometimes secret links, so text must be deleted early
+
+## Instead of it
+- [Push Notifications](push-notifications.md): The message is short and useful only now.
+
+## Needs
+- [Task Queues](task-queues.md): Sending is slow and may fail, so it does not belong in the request.
+
+## Often used together in the pages
+[Retry](retry.md), [Pessimistic Locking](pessimistic-locking.md), [Strategy](strategy.md), [Idempotent Operations](idempotent-operations.md), [Outbox Pattern](outbox.md), [Publish After Commit](publish-after-commit.md)

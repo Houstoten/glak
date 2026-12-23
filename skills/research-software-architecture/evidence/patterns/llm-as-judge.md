@@ -4,6 +4,9 @@ Employ a capable large language model to assess the quality of outputs produced 
 
 Also called: LLM-as-a-Judge, LLM Evaluator, AI Judge, Model-Based Evaluation
 
+## Seen in these pages
+- [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Checks quality with a model, after its marks have been compared with those of your experts.
+
 ## Problem
 Evaluating LLM-generated text is fundamentally difficult because many valid responses exist for any given prompt, and no single reference answer captures the full range of acceptable outputs.
 
@@ -27,3 +30,14 @@ Submit the LLM system's output, along with the original input, evaluation criter
 - Verbosity bias producing strong preference for longer responses regardless of quality, with some models favoring verbose outputs over ninety percent of the time
 - Self-enhancement bias where models favor their own outputs, with self-selection rates significantly exceeding human preference baselines
 - Non-determinism from identical inputs producing different scores across runs due to LLM sampling variance
+
+## Instead of it
+- [Human-in-the-Loop (Approval Gate)](human-in-the-loop.md): Take it for decisions with high cost, and to check whether the judge agrees with people.
+- [Hallucination Detection](hallucination-detection.md): Verify that LLM-generated content is faithful to provided source material and factually grounded by decomposing output into atomic claims and evaluating each claim against available evidence.
+- [Re-ranking (Cross-Encoder)](re-ranking.md): Refine a first-stage candidate set by scoring each query-document pair through a cross-attention transformer, promoting the most relevant results to the top.
+
+## Needs
+- [Structured Output](structured-output.md): Code needs the mark in a fixed shape.
+
+## Often used together in the pages
+[Prompt Versioning](prompt-versioning.md), [Human-in-the-Loop (Approval Gate)](human-in-the-loop.md), [Checkpointing](checkpointing.md), [Reconciliation](reconciliation.md), [Agent Evaluation](agent-evaluation.md), [Guardrails](guardrails.md)

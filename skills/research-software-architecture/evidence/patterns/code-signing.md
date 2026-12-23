@@ -4,6 +4,9 @@ Let a publisher sign a software package, and refuse to run it unless the signatu
 
 Also called: Package Signing, Artifact Signing, Signature Verification for Plugins
 
+## Seen in these pages
+- [Let other people extend your product without breaking it](../extend-a-product-with-plugins.md): Proves who published the package and that no file changed. Needed when plugins come from outside your own build. Leave it out for plugins of your own team.
+
 ## Problem
 Packages pass through registries, mirrors, build machines and disks before they run. Anyone who can replace one file on that way gets the rights of the program that loads it. A checksum stored beside the package does not help, because the attacker replaces both. HTTPS protects one download, not the server that it comes from.
 
@@ -24,3 +27,9 @@ The publisher makes a manifest with the package id, version and a hash of every 
 - A stolen signing key makes malicious code look genuine until it is revoked
 - Key storage, rotation, expiry and revocation need continuous work
 - Each exception, such as a developer mode, is a way around the check
+
+## Needs
+- [Secrets Management](secrets-management.md): Whoever has the signing key can sign anything.
+
+## Often used together in the pages
+[Health Check](health-check.md), [Fan-Out / Fan-In](fan-out-fan-in.md), [Content-Addressable Storage](content-addressable-storage.md), [Expand-Contract Migration](expand-contract-migration.md), [Automated Rollback](automated-rollback.md), [Canary Deployment](canary-deployment.md)

@@ -27,3 +27,17 @@ Structure agent behavior as an iterative loop of three interleaved phases. In th
 - Increased latency from multiple sequential LLM inference calls plus network round-trips for each tool invocation
 - Reasoning brittleness — studies show performance improvements may stem more from exemplar-query similarity than genuine reasoning, and minor task variations can cause disproportionate accuracy drops
 - Infinite loop risk — agents can oscillate between actions or repeat failing tool calls without progress, requiring explicit termination guards
+
+## Instead of it
+- [Plan-and-Execute](plan-and-execute.md): Take it when a person should approve the whole route before work starts.
+- [Generator-Critic](generator-critic.md): Separate generation and evaluation into two decoupled LLM roles that iterate through structured feedback until outputs satisfy acceptance criteria or an iteration budget is exhausted.
+- [Prompt Chaining](prompt-chaining.md): Decompose a complex task into a fixed sequence of focused LLM calls where each step processes the previous output, trading latency for accuracy, controllability, and auditability.
+- [Supervisor Agent](supervisor-agent.md): Maintain persistent oversight of worker agents throughout their lifecycle, managing delegation, monitoring execution, and orchestrating recovery for multi-agent workflows.
+- [Tree of Thought](tree-of-thought.md): Explore multiple reasoning paths as a tree of intermediate thoughts, using LLM self-evaluation and classical search algorithms to enable backtracking and deliberate problem solving.
+
+## Needs
+- [Tool Use (Function Calling)](tool-use.md): The action in each round is a call to a tool.
+
+## Special form of
+- [Agentic Loop](agentic-loop.md): It is an agent loop in which the model writes its reasoning before each action.
+- [Chain of Thought](chain-of-thought.md): Elicit multi-step reasoning from large language models by structuring prompts with intermediate derivation steps, decomposing complex problems into auditable sub-computations before the final answer.

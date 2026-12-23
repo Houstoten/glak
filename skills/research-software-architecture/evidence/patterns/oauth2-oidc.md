@@ -4,6 +4,9 @@ Delegate authentication to a trusted identity provider and authorize scoped acce
 
 Also called: OAuth2, OIDC, OpenID Connect, OAuth 2.0 Authorization Framework, Federated Identity with OAuth
 
+## Seen in these pages
+- [Sign users in with single sign-on and keep them signed in safely](../login-and-sessions.md): Send the user to the identity provider, tie the reply to the browser that started the login (state), and validate the identity that comes back (signature, issuer, audience and expiry).
+
 ## Problem
 Applications across different trust domains need to authenticate users and authorize access to resources without directly handling credentials. Credential proliferation forces users to maintain separate passwords for every application, leading to password fatigue, reuse, and security vulnerabilities.
 
@@ -27,3 +30,10 @@ Delegate authentication to a trusted authorization server (identity provider) an
 - Multiple session layers (app session, authorization server session, IdP session) require separate logout mechanisms
 - The authorization server becomes a single point of failure for all dependent applications
 - Strict refresh token rotation can invalidate all tokens during concurrent requests
+
+## Instead of it
+- [API Key Management](api-key-management.md): Manage the lifecycle of opaque client credentials — generation, validation, rotation, and revocation — to authenticate API consumers and enable usage tracking, access control, and quota enforcement.
+- [Session-Based Authentication](session-based-authentication.md): Authenticate users by storing session state server-side and transmitting an opaque session ID via an HTTP cookie, enabling immediate revocation and centralized security policy enforcement.
+
+## Often used together in the pages
+[Secrets Management](secrets-management.md), [Audit Log](audit-log.md), [Bulkhead](bulkhead.md), [Reverse Proxy](reverse-proxy.md), [Database Backup and Restore](database-backup.md), [Containerization](containerization.md)

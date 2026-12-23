@@ -4,6 +4,9 @@ Refuse state-changing requests that another site made a signed-in user's browser
 
 Also called: Cross-Site Request Forgery Prevention, Synchronizer Token, Cross-Origin Request Check
 
+## Seen in these pages
+- [Sign users in with single sign-on and keep them signed in safely](../login-and-sessions.md): A random state value bound to the browser stops another site from finishing a login in it, and the session cookie uses SameSite.
+
 ## Problem
 A user is signed in to your site with a cookie and opens another page. That page submits a hidden form to your "change email" address. The browser adds your cookie by itself, so the request looks exactly like a real one and the account now has the attacker's email. Nothing was stolen and no script ran on your site.
 
@@ -23,3 +26,6 @@ First keep GET, HEAD and OPTIONS free of side effects, because every check below
 ## Costs
 - Routes that really accept cross-origin posts need a written exception and their own authentication
 - Proxies that remove Origin or Sec-Fetch headers can block real users
+
+## Often used together in the pages
+[Rate Limiting](rate-limiting.md), [Audit Log](audit-log.md), [Session-Based Authentication](session-based-authentication.md), [Single-Use Token](single-use-token.md), [Correlation ID Propagation](correlation-id-propagation.md), [Graceful Degradation](graceful-degradation.md)

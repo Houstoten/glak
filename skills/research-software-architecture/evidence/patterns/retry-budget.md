@@ -4,6 +4,9 @@ Cap retries as a small share of all current calls to a dependency, so retries hi
 
 Also called: Retry Throttling, Adaptive Retry, Retry Token Bucket
 
+## Seen in these pages
+- [Survive a failing dependency](../survive-a-failing-dependency.md): Caps retries as a share of current traffic across all requests, not per request. Needed when many callers could repeat at once. Start with one retry in one layer.
+
 ## Problem
 A limit of three attempts per request looks modest, but it applies to every request at once. When a dependency starts to fail, all callers use all their attempts and load on it approaches three times normal, just when it has the least capacity. If three layers each make three attempts, one user call can become 27.
 
@@ -23,3 +26,12 @@ Keep one shared account per dependency in each client process. Every first attem
 ## Costs
 - When the failure rate is above the ratio, some requests fail that another attempt might have saved
 - With many small or short-lived clients, the starting balance and steady allowance add up to a large total
+
+## Instead of it
+- [Circuit Breaker](circuit-breaker.md): Calls should stop completely for a while.
+
+## Special form of
+- [Retry](retry.md): It limits repeats as a share of all calls.
+
+## Often used together in the pages
+[Bulkhead](bulkhead.md), [Circuit Breaker](circuit-breaker.md), [Graceful Degradation](graceful-degradation.md), [Outlier Ejection](outlier-ejection.md), [Retry](retry.md), [Timeout](timeout.md)

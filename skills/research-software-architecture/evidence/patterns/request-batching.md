@@ -4,6 +4,11 @@ Collect individual data requests within a brief execution window and dispatch th
 
 Also called: DataLoader, N+1 Queries, Batch Function, DataLoader Pattern, N+1 Query Prevention, Batch Loading
 
+## Seen in these pages
+- [Keep a search index in step with the database without losing or reversing changes](../keep-search-in-sync-with-the-database.md): Sends many documents in one bulk request. Check the result of each item, not only the request.
+- [Control what each user can do with roles](../role-based-permissions.md): Let concurrent requests for the same user share one permission lookup (request coalescing).
+- [Trace a request across services](../trace-a-request-across-services.md): Sends spans in groups by size or time, to reduce export cost.
+
 ## Problem
 Applications that resolve data through nested or iterative lookups issue one request per item, creating the N+1 query problem. A query returning ten parent entities triggers ten individual child lookups, each requiring a separate network round trip to the data store or downstream service.
 
@@ -27,3 +32,9 @@ Intercept individual data requests and accumulate them within a collection windo
 - Batch function must maintain strict positional key-result mapping; violations cause silent data corruption across unrelated items
 - Per-request scoping confines cache benefits to a single request with no cross-request sharing without an additional caching layer
 - Large batch sizes increase memory consumption and may exceed database parameter limits such as PostgreSQL IN clause bounds
+
+## Instead of it
+- [Debounce](debounce.md): Delay execution of a function until a specified quiet period elapses since the last invocation, collapsing bursts of rapid calls into a single effective call.
+
+## Often used together in the pages
+[Outbox Pattern](outbox.md), [Distributed Tracing](distributed-tracing.md), [Timeout](timeout.md), [Cache-Aside](cache-aside.md), [Middleware](middleware.md), [Load Balancing](load-balancing.md)

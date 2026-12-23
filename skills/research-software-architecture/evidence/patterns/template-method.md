@@ -27,3 +27,11 @@ Extract the invariant algorithm structure into a single method — the template 
 - Risk of violating the Liskov Substitution Principle when subclasses suppress steps via empty overrides
 - Fixed algorithm structure limits runtime flexibility compared to composition-based alternatives like Strategy
 - Increasing step count creates a fragile base class with many implicit contracts subclasses must understand
+
+## Instead of it
+- [Strategy](strategy.md): Take it when the changing step should be passed in as an object or function, so that no subclass is needed.
+- [State](state.md): Allow an object to alter its behavior when its internal state changes by delegating state-specific work to discrete state objects behind a common interface.
+- [Hooks Pattern](hooks-pattern.md): Extract and reuse stateful logic in function-based UI components through composable primitives managing state, effects, and lifecycle without class inheritance or wrapper hierarchies.
+
+## Often used together in the pages
+[Agent Evaluation](agent-evaluation.md), [Guardrails](guardrails.md), [LLM as Judge](llm-as-judge.md), [Model Gateway (LLM Gateway)](model-gateway.md), [Prompt Versioning](prompt-versioning.md), [Self-Correction Loop](self-correction-loop.md)

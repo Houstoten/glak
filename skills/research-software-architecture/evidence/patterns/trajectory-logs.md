@@ -27,3 +27,16 @@ Instrument every agent run to emit a hierarchical trace where a top-level invoke
 - Storage explosion as a single agent run can emit dozens of spans containing multi-kilobyte payloads, pushing production trajectory stores into terabyte ranges within weeks at moderate traffic
 - Per-call instrumentation overhead adds latency on the hot path through span creation, attribute serialization, and exporter contention, even when export itself is asynchronous
 - Cardinality blowup in downstream metrics backends when per-trace attributes such as session id, user id, or trace id are projected onto metric labels without aggregation
+
+## Instead of it
+- [Audit Log](audit-log.md): Take it when you must prove who did what. It keeps fewer details for longer.
+
+## Needs
+- [OpenTelemetry Instrumentation](opentelemetry.md): Instrument applications with the vendor-neutral OpenTelemetry framework to emit correlated traces, metrics, and logs through a unified pipeline decoupled from backend storage.
+
+## Special form of
+- [Structured Logging](structured-logging.md): It is a structured log with one entry per step of an agent.
+- [Distributed Tracing](distributed-tracing.md): Provide end-to-end visibility into request flow across service boundaries by propagating trace context and recording span timing through every hop.
+
+## Often used together in the pages
+[Agent Evaluation](agent-evaluation.md), [Dataset Tiering](dataset-tiering.md), [Human-in-the-Loop (Approval Gate)](human-in-the-loop.md), [LLM as Judge](llm-as-judge.md), [Production Regression Detection](production-regression-detection.md), [Prompt Versioning](prompt-versioning.md)

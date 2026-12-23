@@ -27,3 +27,10 @@ Static Site Generation inverts the rendering timeline by compiling pages to plai
 - Content staleness between builds means changes require a new deployment or ISR interval to propagate, preventing real-time content updates
 - No per-user personalization in pre-rendered output since every visitor receives identical HTML, requiring client-side fetching for user-specific content
 - Dynamic features like search, authentication, comments, and form submission require supplementary API endpoints or serverless functions alongside static files
+
+## Instead of it
+- [Server-Side Rendering (SSR)](server-side-rendering.md): Generate complete HTML on the server for each request, delivering fully rendered pages that are immediately visible, crawlable, and accessible before client-side JavaScript executes.
+- [Client-Side Rendering](client-side-rendering.md): Render UI entirely in the browser by executing JavaScript that builds and updates the DOM dynamically, enabling single-page applications with seamless navigation and rich interactivity.
+
+## Often used together in the pages
+[Server-Side Rendering (SSR)](server-side-rendering.md), [Client-Side Rendering](client-side-rendering.md), [Jamstack](jamstack.md), [React Server Components](react-server-components.md), [Caching](caching.md)

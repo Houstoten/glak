@@ -27,3 +27,13 @@ Encapsulate each processing step in a standalone handler object that implements 
 - Long chains introduce latency proportional to the number of handlers traversed
 - Debugging request flow through multiple handlers is harder than tracing a direct call
 - No compile-time guarantee that a request will be handled by any specific handler
+
+## Instead of it
+- [Decorator](decorator.md): Take it when every layer must run and add something, and none should end the search.
+- [Strategy](strategy.md): Take it when you know before the call which one handler is right.
+- [Handoff](handoff.md): Transfer full conversational control from one AI agent to a specialized peer agent at runtime, enabling dynamic multi-agent routing without a centralized orchestrator retaining ownership.
+- [Observer](observer.md): Define a one-to-many dependency so that when a subject changes state, all registered observers are automatically notified and updated, enabling loose coupling and dynamic subscription.
+- [Finite State Machine](finite-state-machine.md): Model an entity as occupying one of a finite set of named states with well-defined transitions triggered by events, replacing conditional spaghetti with a declarative behavior description.
+
+## Often used together in the pages
+[Audit Log](audit-log.md), [Optimistic Concurrency Control](optimistic-concurrency-control.md), [Factory Method](factory.md), [Finite State Machine](finite-state-machine.md), [Strategy](strategy.md), [Idempotent Operations](idempotent-operations.md)

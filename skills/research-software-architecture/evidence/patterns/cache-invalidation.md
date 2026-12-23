@@ -4,6 +4,10 @@ After a committed change, make every cached copy built from the old data unusabl
 
 Also called: Cache Purging, Cache Busting, Stale Set Prevention
 
+## Seen in these pages
+- [Cache expensive reads without leaving stale data behind after a write](../cache-with-safe-invalidation.md): Every write path purges, or moves to a new generation of, each key built from the changed rows, and does so once the change is committed or about to commit. It also stops late fills. Reject or isolate a fill that started from data older than the purge, using a short tombstone, a generation number in the key, or a lease token. Generations and leases order fills against purges, but a fill that starts after the purge must also read a source that has the write.
+- [Delete everything about a user or customer, in every store, and be able to show it](../delete-a-users-data-completely.md): Removes cached copies of the user's data and of the counters it changed.
+
 ## Problem
 A cache does not know when its source changes. A write path that forgets one derived key leaves a list or a count wrong while the detail page is right. Deleting every key is still not enough. A reader can miss, load the old row and pause; the writer commits and deletes the key; then the reader stores the old row.
 
@@ -22,3 +26,13 @@ Commit the change, then purge every key derived from it, and keep a TTL as the b
 ## Costs
 - Every new write path and every new cached view must be added to the purge rules
 - Readers can still see the old value between commit and purge
+
+## Instead of it
+- [Content-Addressable Storage](content-addressable-storage.md): Name each stored blob by a cryptographic hash of its bytes, so that a name always means the same content, equal content is stored once, and every reader can check it.
+- [Write-Through Cache](write-through-cache.md): Synchronously write every data mutation to both the cache and the backing store so the cache always holds the latest committed state, trading write latency for guaranteed read consistency.
+
+## Needs
+- [Caching](caching.md): Store copies of frequently accessed data in fast-access memory to reduce latency, decrease backend load, and improve throughput for read-heavy workloads.
+
+## Often used together in the pages
+[Outbox Pattern](outbox.md), [Optimistic UI Updates](optimistic-ui-updates.md), [Component-Based Architecture](component-based-architecture.md), [Redux (Centralized Store)](redux.md), [Unidirectional Data Flow](unidirectional-data-flow.md), [Stale-While-Revalidate](stale-while-revalidate.md)

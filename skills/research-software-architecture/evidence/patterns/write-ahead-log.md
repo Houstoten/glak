@@ -24,3 +24,9 @@ Append one record for each change to a log, with a sequence number, a length and
 - Data is written at least twice
 - Checkpoint and recovery code runs rarely and fails quietly
 - The log on one disk does not protect against losing that disk
+
+## Instead of it
+- [Checkpointing](checkpointing.md): Saving the whole state at intervals is simpler when the work since the last save can be repeated or lost.
+
+## Often used together in the pages
+[Read Replica](read-replica.md), [Streaming Pipeline](streaming-pipeline.md), [Change Data Capture (CDC)](change-data-capture.md), [Checkpointing](checkpointing.md), [Data Warehouse](data-warehouse.md), [Denormalization](denormalization.md)

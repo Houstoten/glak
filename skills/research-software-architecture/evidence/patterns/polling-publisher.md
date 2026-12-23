@@ -4,6 +4,10 @@ Move messages from an outbox table to a broker with a loop that reads unsent row
 
 Also called: Outbox Poller, Polling Outbox Relay
 
+## Seen in these pages
+- [Keep a search index in step with the database without losing or reversing changes](../keep-search-in-sync-with-the-database.md): Reads waiting outbox rows at start and on a timer, and removes them only after the index confirms. Needed with an outbox, not with change-data-capture.
+- [Take a payment or order and reliably tell other services](../pay-and-notify.md): The relay reads unsent outbox rows, publishes them, and marks each one sent only after confirmation.
+
 ## Problem
 An outbox saves messages safely, but something must send them. A simple loop works in a demo and fails under load: it skips rows whose transactions commit late, sends the same rows from two instances, reverses two changes to one record, forgets rows that the broker refused, or stops completely at one bad row.
 
@@ -23,3 +27,12 @@ Run a loop that selects unsent rows from the primary database, publishes them, w
 - Adds a delay of up to one polling interval
 - Can send a message more than once
 - Constant inserts and deletes make the table and its indexes grow without regular cleanup
+
+## Instead of it
+- [Change Data Capture (CDC)](change-data-capture.md): Take that when polling loads the database too much or other tables must be followed too.
+
+## Needs
+- [Outbox Pattern](outbox.md): The loop only moves rows. The outbox makes sure that a row exists for each committed change.
+
+## Often used together in the pages
+[Retry](retry.md), [Reconciliation](reconciliation.md), [Dead Letter Queue](dead-letter-queue.md), [Idempotent Operations](idempotent-operations.md), [Outbox Pattern](outbox.md), [Publish After Commit](publish-after-commit.md)

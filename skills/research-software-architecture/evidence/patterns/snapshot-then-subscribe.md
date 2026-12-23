@@ -4,6 +4,11 @@ Join a full read of the current state to a live stream of changes so that no cha
 
 Also called: List-Watch, Initial State Plus Live Updates, Buffered Snapshot
 
+## Seen in these pages
+- [Let several people edit the same document at the same time](../edit-one-document-together.md): Joins the loaded document and the live edits without a gap when somebody opens the page.
+- [Keep a search index in step with the database without losing or reversing changes](../keep-search-in-sync-with-the-database.md): Joins a rebuild with live changes, so that nothing between the two is missed and a live change wins over an older row.
+- [Show changes in open browser tabs at once, without gaps after a lost connection](../push-live-updates-to-browsers.md): Starts collecting events before reading the first full state, then applies the collected events to that state.
+
 ## Problem
 A page loads its data and then opens a live connection. A change saved after the read and published before the subscription started is in neither, so the page stays wrong until the next reload. Opening the connection first is not enough either: events that arrive during the read are applied to nothing, or the slower read then overwrites them.
 
@@ -22,3 +27,9 @@ Despite the name, the snapshot must not be read before events are being collecte
 
 ## Costs
 - Each event type needs code that applies it to loaded state, and that code can differ from the normal read
+
+## Instead of it
+- [Cursor-Based Pagination](cursor-based-pagination.md): The client only needs to read a list once.
+
+## Often used together in the pages
+[Idempotent Operations](idempotent-operations.md), [Outbox Pattern](outbox.md), [Change Data Capture (CDC)](change-data-capture.md), [Checkpointing](checkpointing.md), [Reconciliation](reconciliation.md), [Resumable Event Stream](resumable-event-stream.md)

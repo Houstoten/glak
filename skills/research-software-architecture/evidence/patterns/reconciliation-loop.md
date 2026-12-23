@@ -4,6 +4,10 @@ Keep a system in its declared state by repeatedly comparing what is wanted with 
 
 Also called: Control Loop, Controller Pattern, Desired State Reconciliation, Level-Triggered Control
 
+## Seen in these pages
+- [Run a long workflow that survives crashes](../long-running-workflow-that-survives-crashes.md): Regularly finds workflows with no pending task or timer and queues them again. Required if state and queue cannot be saved together.
+- [Keep a running system matching its declared state](../reconcile-desired-state.md): Reads the full desired and real state each time, works out the difference and corrects it. Events only say when to look.
+
 ## Problem
 Software often manages things it does not fully control: cloud resources, DNS records, subscriptions at a payment provider, copies of data. Code that reacts to each event with a fixed action works until an event is lost, a process dies between two steps, or someone changes the resource by hand.
 
@@ -25,3 +29,14 @@ Store the desired state as data. A controller takes the key of one object, reads
 - The current state does not show how it came about, unless changes are logged
 - A defect in comparison can loop for ever, and a defect in reading can delete healthy resources at scale
 - The full pass puts steady load on external APIs and their rate limits
+
+## Instead of it
+- [Durable Execution](durable-execution.md): Execute long-running multi-step processes as journaled workflows that resume from the last checkpoint after any crash, redeploy, or outage without redoing completed work.
+- [Saga](saga.md): Coordinate distributed transactions across multiple services using a sequence of local transactions with compensating actions to maintain data consistency without two-phase commit.
+- [Reconciliation](reconciliation.md): Compare two records of the same facts, in two stores or in ours and a provider's, and repair or report every difference.
+
+## Needs
+- [Idempotent Operations](idempotent-operations.md): Ensure an operation produces the same result regardless of how many times it executes, enabling safe retries and duplicate message handling in distributed systems.
+
+## Often used together in the pages
+[Optimistic Concurrency Control](optimistic-concurrency-control.md), [Idempotent Operations](idempotent-operations.md), [Distributed Lock](distributed-lock.md), [Durable Execution](durable-execution.md), [Timeout](timeout.md), [Outbox Pattern](outbox.md)

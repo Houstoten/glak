@@ -27,3 +27,11 @@ Include two or more representative input-output demonstration pairs directly in 
 - Increases per-request latency and token cost, which compounds at high throughput scales where every additional token multiplies infrastructure spend
 - Can induce spurious pattern learning where the model latches onto incidental correlations in example distributions such as label frequency bias or positional ordering effects
 - Ineffective alone for complex multi-step reasoning tasks where demonstrations cannot teach the required logical decomposition without explicit chain-of-thought scaffolding
+
+## Instead of it
+- [Fine-Tuning](fine-tuning.md): Take it when the examples needed no longer fit in the prompt.
+- [Zero-Shot Prompting](zero-shot-prompting.md): Try it first. Add examples only when the format or the choice is often wrong.
+- [Structured Output](structured-output.md): Take it when only the format is the problem and the provider can enforce a schema.
+- [Knowledge Distillation](distillation.md): Train a small student model to mimic a larger teacher model's output distribution, transferring task-specific quality into a faster, cheaper model.
+- [Tree of Thought](tree-of-thought.md): Explore multiple reasoning paths as a tree of intermediate thoughts, using LLM self-evaluation and classical search algorithms to enable backtracking and deliberate problem solving.
+- [Fine-Tuning on Trajectories](fine-tuning-on-trajectories.md): Distill logged production agent or LLM trajectories into supervised fine-tuning data, training a smaller student model that matches the teacher on a narrow task at a fraction of the cost.

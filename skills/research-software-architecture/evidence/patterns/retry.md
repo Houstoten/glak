@@ -4,6 +4,24 @@ Transparently re-attempt failed operations caused by transient faults in remote 
 
 Also called: Retry Pattern, Automatic Retry, Retry with Backoff, Transient Fault Handling
 
+## Seen in these pages
+- [Fill or copy a large live table safely](../backfill-a-large-table.md): Repeat a batch after a deadlock or timeout, with a limit, then stop and report.
+- [Run background jobs with retries](../background-jobs-with-retries.md): Runs a failed job again after a growing, randomised delay, up to a fixed number of attempts.
+- [Delete everything about a user or customer, in every store, and be able to show it](../delete-a-users-data-completely.md): Repeats a failed step with a delay, and reports it to a person when it keeps failing.
+- [Import a large file from a user in the background and report the bad rows](../import-a-large-file-from-a-user.md): Repeats a row or batch after a temporary fault, such as a lost connection. A row with wrong data is not retried.
+- [Keep a search index in step with the database without losing or reversing changes](../keep-search-in-sync-with-the-database.md): Keeps a change until the index confirms it, and tries again with increasing delays.
+- [Run a long workflow that survives crashes](../long-running-workflow-that-survives-crashes.md): Runs a failed or timed-out step again after a saved delay, up to a limit.
+- [Tell people about events without flooding them](../notify-people-without-flooding-them.md): Repeats a failed send of one message with a growing delay and a limit, without repeating the messages that already went out.
+- [Take a payment or order and reliably tell other services](../pay-and-notify.md): Republishes events until the broker or receiver confirms them, with backoff. Repeats a charge only with the same key.
+- [Show changes in open browser tabs at once, without gaps after a lost connection](../push-live-updates-to-browsers.md): Reconnects with growing, random delays, so that all tabs do not return at the same moment.
+- [Accept webhooks from another company without losing, faking or repeating them](../receive-webhooks-safely.md): Retries temporary processing failures with backoff and a limit. Does not retry permanent rejections.
+- [Keep a running system matching its declared state](../reconcile-desired-state.md): Tries failed objects again with a growing delay for each object, and resets the delay only after a result that lasts.
+- [Restart without dropping requests](../restart-without-dropping-requests.md): Lets the client or proxy resend a request that was refused before any work was done.
+- [Send webhooks to customers' servers reliably and safely](../send-webhooks-reliably.md): Schedules further attempts over hours or days, with growing delays, random variation and a limit.
+- [Shed load under pressure](../shed-load-under-pressure.md): On the client side, waits for Retry-After with backoff and jitter instead of returning at once.
+- [Survive a failing dependency](../survive-a-failing-dependency.md): Hides short faults with a few attempts, exponential backoff and jitter, for retryable errors only.
+- [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Repeats a failed stage alone. A send whose result is unclear follows your written rule instead.
+
 ## Problem
 Distributed systems depend on remote services, databases, and third-party APIs that are subject to transient failures: momentary network drops, service throttling (HTTP 429), temporary unavailability, and timeouts caused by load spikes. These faults are typically self-correcting within seconds to minutes.
 
@@ -27,3 +45,15 @@ Wrap outbound calls in a retry executor that intercepts failures and re-attempts
 - Non-idempotent operations risk duplicate side effects such as double charges or duplicate writes
 - Uncontrolled retries without backoff or caps can cause retry storms that deepen outages
 - Layered retries across application, SDK, and proxy multiply attempts geometrically
+
+## Instead of it
+- [Circuit Breaker](circuit-breaker.md): The other side is down for longer, and more calls make it worse.
+- [Hedged Requests](hedged-requests.md): When a repeatable request is slower than usual, send a second copy to another replica, use the first good answer and cancel the other.
+
+## Needs
+- [Idempotent Operations](idempotent-operations.md): A call may have worked although the answer was lost.
+- [Timeout](timeout.md): Without a time limit there is no point at which to try again.
+- [Retry Budget](retry-budget.md): Many callers that repeat at once can keep a weak service down.
+
+## Often used together in the pages
+[Idempotent Operations](idempotent-operations.md), [Timeout](timeout.md), [Outbox Pattern](outbox.md), [Dead Letter Queue](dead-letter-queue.md), [Reconciliation](reconciliation.md), [Heartbeat and Lease](heartbeat-lease.md)

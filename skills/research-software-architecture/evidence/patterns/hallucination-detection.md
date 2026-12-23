@@ -4,6 +4,9 @@ Verify that LLM-generated content is faithful to provided source material and fa
 
 Also called: Faithfulness Verification, Groundedness Checking, LLM Output Fact-Checking, Claim Verification Pipeline
 
+## Seen in these pages
+- [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): The check before storing asks whether each number belongs to the right metric, period and customer. This is a narrow form of the pattern that code can do.
+
 ## Problem
 Large language models generate fluent, confident text regardless of whether the underlying claims are true or supported by the context provided to them. Hallucinations manifest as fabricated facts, invented citations, incorrect attributions, distorted source material, and entities that do not exist.
 
@@ -27,3 +30,10 @@ Interpose a post-generation verification layer that decomposes LLM output into a
 - Self-consistency detection multiplies inference cost by the sample count, making it expensive for high-throughput production workloads
 - NLI models have inherent accuracy limitations and may produce false positives on valid paraphrases or false negatives on plausible-sounding fabrications
 - Claim extraction quality directly bounds detection accuracy — poorly segmented claims merge multiple facts into single units that cannot be individually verified
+
+## Instead of it
+- [LLM as Judge](llm-as-judge.md): Take it when you need a general mark for quality and not a check of each fact against a source.
+- [Source Citations](source-citations.md): Take it when a reader can check the source. It is cheaper but proves less.
+
+## Often used together in the pages
+[Fan-Out / Fan-In](fan-out-fan-in.md), [Guardrails](guardrails.md), [LLM as Judge](llm-as-judge.md), [Plan-and-Execute](plan-and-execute.md), [Production Regression Detection](production-regression-detection.md), [Prompt Chaining](prompt-chaining.md)

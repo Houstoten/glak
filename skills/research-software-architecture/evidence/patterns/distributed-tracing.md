@@ -4,6 +4,9 @@ Provide end-to-end visibility into request flow across service boundaries by pro
 
 Also called: Distributed Request Tracing, End-to-End Tracing, Request Flow Tracing
 
+## Seen in these pages
+- [Trace a request across services](../trace-a-request-across-services.md): Records each unit of work as a span with a trace id, a parent, a start, an end and a result.
+
 ## Problem
 In distributed architectures a single user request can traverse dozens of independently deployed services, each producing its own logs and metrics.
 
@@ -27,3 +30,13 @@ Instrument services to participate in a trace propagation protocol. Model each r
 - Adds CPU, memory, and network overhead for span creation, attribute recording, and context propagation on every instrumented request
 - Head-based sampling discards potentially valuable error traces while tail-based sampling requires buffering all spans increasing infrastructure complexity
 - Middleware, load balancers, legacy services, or message queues that do not propagate trace headers create broken traces with orphaned spans
+
+## Instead of it
+- [Correlation ID Propagation](correlation-id-propagation.md): Finding all log lines of one request is enough.
+
+## Needs
+- [Correlation ID Propagation](correlation-id-propagation.md): The parts of a trace are joined by an id that travels with each call.
+- [Trace Sampling](trace-sampling.md): Keeping every trace is too expensive under load.
+
+## Often used together in the pages
+[Timeout](timeout.md), [Correlation ID Propagation](correlation-id-propagation.md), [Centralized Logging](centralized-logging.md), [Metrics Collection](metrics-collection.md), [OpenTelemetry Instrumentation](opentelemetry.md), [Structured Logging](structured-logging.md)

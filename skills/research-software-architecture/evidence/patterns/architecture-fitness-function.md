@@ -4,6 +4,12 @@ Turn an architecture decision into an automatic check that fails when a change b
 
 Also called: Bundle Size Budget, Architecture Test, Architectural Fitness Function, Automated Architecture Check
 
+## Seen in these pages
+- [Decide which part of the code may use which other part](../limit-what-parts-may-import.md): Runs the rule as an automatic check in the build. Kafka uses Checkstyle and Open edX uses import-linter.
+- [Keep related projects in one repository, or in several](../one-repository-or-several.md): An automatic check of what each part may import. It keeps parts separable while they share a repository.
+- [Split a service into several, or keep one with clear parts](../split-or-keep-one-service.md): Checks the lines between parts in the build, so that one service with clear parts stays that way.
+- [Change a public API without breaking the programs that use it](../change-a-public-api-without-breaking-clients.md): Compares every change with the published API in the automated checks, and stops an accidental break before release.
+
 ## Problem
 The diagram says that billing and orders are separate modules. A year later somebody tries to move billing into its own service and finds many places where orders imports billing's database classes. No single change looked wrong. Each one was small, was reviewed, and passed all tests, because tests check behaviour and not structure.
 
@@ -24,3 +30,9 @@ Write the decision as something that can be measured, with a clear pass or fail,
 ## Costs
 - Each check needs an owner who can change or remove it when the decision changes
 - Import analysis does not see connections by reflection, by a shared table or over the network
+
+## Instead of it
+- [Layered Architecture](layered-architecture.md): You are choosing the rule itself.
+
+## Often used together in the pages
+[Bounded Context](bounded-context.md), [Expand-Contract Migration](expand-contract-migration.md), [Dependency Injection](dependency-injection.md), [Branch by Abstraction](branch-by-abstraction.md), [Adapter](adapter.md), [Modular Monolith](modular-monolith.md)

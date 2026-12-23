@@ -4,6 +4,9 @@ Authenticate and authorize requests across distributed services using signed, se
 
 Also called: JWT, JSON Web Token, Bearer Token Authentication, Stateless Token Authentication, JWT Auth
 
+## Seen in these pages
+- [Sign users in with single sign-on and keep them signed in safely](../login-and-sessions.md): The identity token from the login provider is a JWT. The page checks its signature, issuer, audience and expiry before it creates a session.
+
 ## Problem
 In distributed architectures — particularly microservices — multiple independent services must verify who the requester is and what they are allowed to do.
 
@@ -27,3 +30,13 @@ Issue a signed token that encodes claims (identity, roles, permissions, expirati
 - JWT claims are a point-in-time snapshot that becomes stale if user permissions change mid-session
 - Adding fine-grained permissions inflates token size, potentially exceeding practical HTTP header limits (~8 KB) and increasing per-request bandwidth
 - Seven documented attack classes including algorithm confusion, none algorithm bypass, JWK header injection, and KID parameter traversal
+
+## Instead of it
+- [Session-Based Authentication](session-based-authentication.md): Take server-side sessions for people in a browser, when sign-out must work at once.
+- [API Key Management](api-key-management.md): Manage the lifecycle of opaque client credentials — generation, validation, rotation, and revocation — to authenticate API consumers and enable usage tracking, access control, and quota enforcement.
+
+## Special form of
+- [OAuth 2.0 / OpenID Connect](oauth2-oidc.md): Delegate authentication to a trusted identity provider and authorize scoped access to protected resources via tokens, enabling single sign-on and federated identity across trust boundaries.
+
+## Often used together in the pages
+[Audit Log](audit-log.md), [Authorization Code Flow with PKCE](authorization-code-pkce.md), [CSRF Protection](csrf-protection.md), [External Identity Linking](external-identity-linking.md), [OAuth 2.0 / OpenID Connect](oauth2-oidc.md), [Rate Limiting](rate-limiting.md)

@@ -24,3 +24,9 @@ When the user enters an address, set a random secret in a cookie of that browser
 ## Costs
 - When mail delivery fails, nobody can sign in
 - The account is never safer than the mailbox and all devices on which it is open
+
+## Instead of it
+- [Passkeys](passkeys.md): Take passkeys when a person signs in often or a taken-over mailbox must not open the account.
+
+## Needs
+- [Single-Use Token](single-use-token.md): The link is only as safe as its token: random, short-lived and used up in one atomic step.

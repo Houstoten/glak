@@ -4,6 +4,10 @@ Maintain a centralized database of service instance network locations so that cl
 
 Also called: Service Discovery Registry, Service Catalog, Service Directory
 
+## Seen in these pages
+- [Elect one leader among several servers](../elect-one-leader.md): Publishes the address and term of the current leader to clients.
+- [Restart without dropping requests](../restart-without-dropping-requests.md): Removes the instance from discovery when there is no load balancer that polls readiness.
+
 ## Problem
 In distributed and microservices architectures, service instances are ephemeral: they run on dynamically assigned hosts and ports, scale up and down via autoscaling groups, and may be deployed across multiple availability zones or data centers.
 
@@ -27,3 +31,9 @@ Implement a dedicated registry service — a replicated database containing serv
 - Creates a single point of failure risk if the registry is not deployed as a highly available cluster
 - Requires the registry itself to use fixed well-known network addresses creating a bootstrapping challenge
 - Forces a consistency-availability tradeoff — CP registries may become unavailable during partitions while AP registries may serve stale data
+
+## Needs
+- [Health Check](health-check.md): Dead addresses must disappear from the list.
+
+## Often used together in the pages
+[Timeout](timeout.md), [Graceful Shutdown](graceful-shutdown.md), [Health Check](health-check.md), [Idempotent Operations](idempotent-operations.md), [Fencing Token](fencing-token.md), [Heartbeat and Lease](heartbeat-lease.md)

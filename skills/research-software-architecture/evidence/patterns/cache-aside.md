@@ -4,6 +4,12 @@ Reduce data store load and read latency by having the application check a cache 
 
 Also called: Lazy Loading Cache, Look-Aside Cache, Demand-Loaded Cache
 
+## Seen in these pages
+- [Keep all data in one relational database, or move some of it to a different kind of store](../choose-where-to-store-data.md): Keeps temporary copies in a fast store. Losing them must be harmless.
+- [Cache expensive reads without leaving stale data behind after a write](../cache-with-safe-invalidation.md): Read the cache first, load from the source on a miss, then store the result with a TTL. The TTL is the backstop for a lost purge.
+- [Keep each customer's data separate in one shared application](../isolate-customer-data.md): If results are cached, build the key from the tenant and every row filter that shaped the result.
+- [Control what each user can do with roles](../role-based-permissions.md): Cache a user's resolved permissions for a short time, and clear them after a grant or removal commits.
+
 ## Problem
 Applications that repeatedly read the same data from a persistent store suffer from high latency and excessive load on the data store. Every read request hits the origin, creating unnecessary round-trips that degrade response times and limit throughput.
 
@@ -27,3 +33,17 @@ Place the cache alongside the data store rather than inline with it, making the 
 - Exposes the data store to stampede risk when a popular key expires and many concurrent readers miss simultaneously
 - Incurs cold-start latency on the first request for each key because the cache is populated lazily
 - Offers no transactional guarantee across cache and data store so a crash between write and invalidation leaves stale data until TTL expires
+
+## Instead of it
+- [Memoization](memoization.md): Cache the return values of pure functions keyed by their input arguments so repeated calls with identical inputs return instantly without recomputation.
+- [Materialized View](materialized-view.md): Pre-compute and persist query results as read-optimized data structures so that complex joins, aggregations, or cross-service queries resolve instantly without re-executing at read time.
+- [Service Worker Caching](service-worker-caching.md): Intercept network requests via a browser-side programmable proxy to serve cached responses, enabling offline operation, faster load times, and per-resource caching strategies for web applications.
+- [Write-Through Cache](write-through-cache.md): Synchronously write every data mutation to both the cache and the backing store so the cache always holds the latest committed state, trading write latency for guaranteed read consistency.
+- [Read-Through Cache](read-through-cache.md): Delegate data retrieval on cache misses to the cache itself via a loader component, so the application always reads from the cache without managing population logic.
+- [Read Replica](read-replica.md): Serve reads that tolerate some delay from copies of the primary database, while all writes and freshness-critical reads stay on the primary.
+
+## Does not go with
+- [Unit of Work](unit-of-work.md): Track all objects modified during a business transaction, coordinate persisting those changes as a single atomic operation, and detect concurrency conflicts from simultaneous writes.
+
+## Often used together in the pages
+[Read Replica](read-replica.md), [Outbox Pattern](outbox.md), [Request Batching](request-batching.md), [Middleware](middleware.md), [Fail Open or Fail Closed](fail-open-or-closed.md), [Role-Based Access Control (RBAC)](rbac.md)

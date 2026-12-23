@@ -27,3 +27,13 @@ Introduce a schema-first, single-endpoint API layer using the GraphQL query lang
 - Single-endpoint POST model bypasses HTTP-level caching (browser, CDN, proxy), requiring application-layer cache solutions
 - Naive resolver implementations trigger N+1 database queries, requiring DataLoader or batching patterns to mitigate
 - Deeply nested or computationally expensive queries can overwhelm servers without query depth limiting and cost analysis
+
+## Instead of it
+- [Problem Details](problem-details.md): The API is plain HTTP and errors should have one machine-readable form.
+- [Data Transfer Object](data-transfer-object.md): Carry data across process or network boundaries in a single coarse-grained container, reducing remote call overhead and decoupling internal domain models from external API contracts.
+- [Backend for Frontend](backend-for-frontend.md): Dedicate a separate backend service to each frontend client type, tailoring API responses, aggregation logic, and platform optimizations to that client's data and latency needs.
+- [REST](rest.md): Define a uniform, stateless, resource-oriented interface over HTTP so that distributed components communicate via self-descriptive messages without coupling to each other's internals.
+- [gRPC](grpc.md): Enable high-performance typed service-to-service communication via HTTP/2 and Protocol Buffers binary serialization with automatic polyglot code generation from .proto contract definitions.
+
+## Often used together in the pages
+[Load Balancing](load-balancing.md), [Service Layer](service-layer.md), [Backend for Frontend](backend-for-frontend.md), [Correlation ID Propagation](correlation-id-propagation.md), [Graceful Degradation](graceful-degradation.md), [Reverse Proxy](reverse-proxy.md)

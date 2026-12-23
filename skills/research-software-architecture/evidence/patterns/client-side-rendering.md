@@ -27,3 +27,12 @@ Client-side rendering shifts the entire rendering pipeline from the server to th
 - Poor SEO out of the box because search crawlers encounter an empty HTML shell and may not index JavaScript-generated content
 - Complete dependency on JavaScript means users with disabled or failed JS see a blank page with no graceful degradation
 - Increased XSS attack surface because DOM manipulation with unsanitized input enables DOM-based cross-site scripting
+
+## Instead of it
+- [Server-Side Rendering (SSR)](server-side-rendering.md): Generate complete HTML on the server for each request, delivering fully rendered pages that are immediately visible, crawlable, and accessible before client-side JavaScript executes.
+- [Static Site Generation (SSG)](static-site-generation.md): Pre-render pages to static HTML at build time so they can be served from a CDN without per-request server computation, maximizing load performance and scalability.
+- [React Server Components](react-server-components.md): Render React components on the server and stream serialized output to the client without shipping component code, reducing bundles while composing freely with interactive client components.
+- [Jamstack](jamstack.md): Decouple frontend delivery from backend logic by pre-rendering markup at build time and serving it from a CDN, with dynamic functionality provided through JavaScript and APIs.
+
+## Often used together in the pages
+[Server-Side Rendering (SSR)](server-side-rendering.md), [Jamstack](jamstack.md), [React Server Components](react-server-components.md), [Static Site Generation (SSG)](static-site-generation.md), [Caching](caching.md)

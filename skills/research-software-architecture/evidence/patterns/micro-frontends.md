@@ -27,3 +27,12 @@ Decompose the frontend application into multiple smaller applications, each resp
 - Increased operational complexity across repositories, build pipelines, CDN configurations, and monitoring
 - UX inconsistency without strong governance and a shared design system
 - Integration testing difficulty spanning multiple independently deployed applications
+
+## Instead of it
+- [Modular Monolith](modular-monolith.md): Take one frontend, divided into modules with clear borders, when all teams can release together.
+- [Layered Architecture](layered-architecture.md): Organize application components into horizontal layers with strict downward dependencies, isolating presentation, business logic, and data access concerns.
+- [React Server Components](react-server-components.md): Render React components on the server and stream serialized output to the client without shipping component code, reducing bundles while composing freely with interactive client components.
+- [Model-View-Controller](model-view-controller.md): Separate an application into Model, View, and Controller components so that data, presentation, and input handling can evolve and be tested independently.
+
+## Special form of
+- [Microservices](microservices.md): Structure an application as a collection of small, autonomous services organized around business capabilities, each independently deployable, scalable, and owned by a cross-functional team.

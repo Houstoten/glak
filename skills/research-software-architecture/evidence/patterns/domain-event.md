@@ -4,6 +4,9 @@ Capture meaningful state changes within domain aggregates as immutable event obj
 
 Also called: Domain Notification, Aggregate Event, DDD Event
 
+## Seen in these pages
+- [Let parts of one application call each other directly, or through events](../direct-calls-or-events.md): Describes something that already happened, so other parts can react without the sender knowing them.
+
 ## Problem
 When multiple aggregates or services must react to a single state change, embedding side-effect logic directly in the triggering code creates tight coupling and violates the Single Responsibility Principle. Adding a new reaction means modifying the originating aggregate, breaking the Open/Closed Principle.
 
@@ -27,3 +30,13 @@ Organize domain logic around aggregates that emit immutable domain event objects
 - Event-driven logic is harder to trace than direct method calls; developers must understand the dispatch mechanism to follow execution paths
 - The choice between pre-commit and post-commit dispatch has profound implications for consistency, error handling, and compensatory actions
 - Post-commit dispatch and integration events introduce eventual consistency, requiring compensatory actions and tolerance for temporary stale data
+
+## Instead of it
+- [Command](command.md): Encapsulate a request as a standalone object binding receiver, action, and arguments, enabling parameterized invocation, queued execution, undo/redo, and uniform cross-cutting decoration.
+- [Observer](observer.md): Define a one-to-many dependency so that when a subject changes state, all registered observers are automatically notified and updated, enabling loose coupling and dynamic subscription.
+
+## Special form of
+- [Observer](observer.md): Define a one-to-many dependency so that when a subject changes state, all registered observers are automatically notified and updated, enabling loose coupling and dynamic subscription.
+
+## Often used together in the pages
+[Dependency Injection](dependency-injection.md), [Observer](observer.md), [Outbox Pattern](outbox.md), [Event-Driven Architecture](event-driven-architecture.md), [Mediator](mediator.md), [Service Layer](service-layer.md)

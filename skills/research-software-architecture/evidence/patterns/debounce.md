@@ -27,3 +27,10 @@ Wrap the target function in a debounce guard that defers execution until a confi
 - Choosing the correct delay requires empirical tuning — too short defeats the purpose, too long degrades perceived responsiveness
 - Timer-based execution complicates testing, requiring fake timers or clock mocking to verify behavior deterministically
 - Without maxWait, sustained continuous input can defer execution indefinitely, causing unbounded delay
+
+## Instead of it
+- [Throttle](throttle.md): Take throttle when something must happen regularly during a long burst, such as showing a position while the user drags.
+- [Hysteresis](hysteresis.md): A measured value swings around a limit.
+- [Keyed Work Queue](keyed-work-queue.md): Queue the names of things that need attention, merge repeated names, and never give one name to two workers at the same time.
+- [Optimistic UI Updates](optimistic-ui-updates.md): Reflect user actions in the UI before server confirmation, then reconcile with the actual response or roll back on failure, eliminating perceived latency and creating instant responsiveness.
+- [Request Batching](request-batching.md): Collect individual data requests within a brief execution window and dispatch them as a single batched operation, reducing round trips and solving the N+1 query problem.

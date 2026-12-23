@@ -27,3 +27,12 @@ Build an object-oriented model of the business domain where each class represent
 - Over-engineering risk for simple CRUD domains where the mapping layer cost exceeds the benefit
 - Object-relational impedance mismatch requires sophisticated persistence mapping (ORM, Data Mapper)
 - Rich object graphs may introduce latency compared to direct procedural data access paths
+
+## Instead of it
+- [Active Record](active-record.md): Wrap a database table row in a domain object that combines data access and business logic, mapping each class to a table and each instance to a row.
+
+## Needs
+- [Bounded Context](bounded-context.md): Define explicit boundaries around cohesive subdomains so each context owns its ubiquitous language, domain model, and data schema, enabling autonomous evolution and clear integration contracts.
+
+## Often used together in the pages
+[Model-View-Controller](model-view-controller.md), [Active Record](active-record.md), [Aggregate Root](aggregate-root.md), [Service Layer](service-layer.md), [Transaction Script](transaction-script.md), [Task Queues](task-queues.md)

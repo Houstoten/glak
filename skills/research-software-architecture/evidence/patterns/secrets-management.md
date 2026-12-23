@@ -4,6 +4,10 @@ Centralize storage, rotation, and access control of credentials in a vault servi
 
 Also called: Vault Pattern, Credential Vaulting, Secret Store, Centralized Secrets
 
+## Seen in these pages
+- [Let an AI agent run commands and change files without losing control](../let-an-ai-agent-use-tools-safely.md): Keeps passwords and keys out of the files, variables and prompts that the agent can read.
+- [Sign users in with single sign-on and keep them signed in safely](../login-and-sessions.md): Store client secrets and signing keys outside the code, and allow them to be changed.
+
 ## Problem
 Applications require credentials to connect to databases, external APIs, cloud providers, and peer services. Without structured management, secrets accumulate in scattered locations — environment variables, plain-text configuration files, version control history, CI/CD pipeline definitions, and developer wikis.
 
@@ -27,3 +31,9 @@ Deploy a dedicated vault service that acts as the single source of truth for all
 - Operational complexity of running a vault cluster including unsealing, HA consensus, backup, and TLS rotation
 - Dynamic secrets require secret engine configuration per backend and lease renewal logic in consumers
 - Policy language learning curve and risk of misconfigured policies granting overly broad access
+
+## Instead of it
+- [Twelve-Factor Config](twelve-factor-config.md): The value is an ordinary setting.
+
+## Often used together in the pages
+[Least Privilege](least-privilege.md), [Audit Log](audit-log.md), [Fail Open or Fail Closed](fail-open-or-closed.md), [OAuth 2.0 / OpenID Connect](oauth2-oidc.md), [Expand-Contract Migration](expand-contract-migration.md), [Database Backup and Restore](database-backup.md)

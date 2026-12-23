@@ -27,3 +27,9 @@ Constrain all state mutations to a strict unidirectional cycle. Views dispatch A
 - Indirection increases cognitive load since even simple mutations require dispatching an action and defining a reducer case
 - Overkill for local component state such as form field values, toggle visibility, and animation transients that do not need global coordination
 - Global store can become a monolithic state blob without disciplined domain segmentation and slice boundaries
+
+## Instead of it
+- [Model-View-Controller](model-view-controller.md): Separate an application into Model, View, and Controller components so that data, presentation, and input handling can evolve and be tested independently.
+
+## Often used together in the pages
+[Optimistic UI Updates](optimistic-ui-updates.md), [Component-Based Architecture](component-based-architecture.md), [Redux (Centralized Store)](redux.md), [Cache Invalidation](cache-invalidation.md), [Stale-While-Revalidate](stale-while-revalidate.md), [Feature-First Organization](feature-first-organization.md)

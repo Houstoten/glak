@@ -4,6 +4,9 @@ Distribute independent subtasks to parallel workers and aggregate their results,
 
 Also called: Scatter-Gather, Map-Reduce, Parallel Dispatch and Aggregate, Concurrent Orchestration, Fork-Join Agent
 
+## Seen in these pages
+- [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Gathers facts for several sections in parallel before one writing step.
+
 ## Problem
 A single sequential agent or processing pipeline becomes the bottleneck when a task is decomposable into independent subtasks or when multiple perspectives on the same input would produce higher-quality results.
 
@@ -27,3 +30,14 @@ An orchestrator decomposes the incoming task and dispatches independent subtasks
 - Multiple parallel LLM calls multiply API expenses, token consumption, and compute costs in direct proportion to the fan-out degree
 - The fan-in synchronization phase must wait for workers, manage result ordering, and handle late-arriving or missing responses
 - Excessive parallelism can exhaust model quotas, thread pools, or network bandwidth, causing resource contention that degrades overall throughput
+
+## Instead of it
+- [Prompt Chaining](prompt-chaining.md): Take it when a step needs the result of the step before.
+- [Orchestrator-Worker](orchestrator-worker.md): Take it when a model must first decide which parts exist.
+- [Chain of Thought](chain-of-thought.md): Elicit multi-step reasoning from large language models by structuring prompts with intermediate derivation steps, decomposing complex problems into auditable sub-computations before the final answer.
+- [Plan-and-Execute](plan-and-execute.md): Decompose complex tasks into an explicit multi-step plan before execution, then delegate each step to a specialized executor, enabling strategic coherence and optional adaptive replanning.
+- [Generator-Critic](generator-critic.md): Separate generation and evaluation into two decoupled LLM roles that iterate through structured feedback until outputs satisfy acceptance criteria or an iteration budget is exhausted.
+- [Handoff](handoff.md): Transfer full conversational control from one AI agent to a specialized peer agent at runtime, enabling dynamic multi-agent routing without a centralized orchestrator retaining ownership.
+
+## Often used together in the pages
+[Timeout](timeout.md), [Idempotent Operations](idempotent-operations.md), [Feature Toggle](feature-toggle.md), [Health Check](health-check.md), [Retry](retry.md), [Durable Execution](durable-execution.md)

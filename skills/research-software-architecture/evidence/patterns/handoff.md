@@ -27,3 +27,17 @@ Represent agent delegation as tool calls within the LLM action space. Each agent
 - Each handoff adds 100-500ms of serialization, context transfer, and model cold-start overhead — multi-hop chains degrade response time noticeably
 - Incorrect handoffs are immediately visible to users and more disruptive than a mediocre single-agent response — routing errors erode trust quickly
 - Full conversation history transferred across handoffs grows token usage rapidly in multi-hop scenarios, requiring compaction or summarization strategies
+
+## Instead of it
+- [Orchestrator-Worker](orchestrator-worker.md): Take it when one agent must stay responsible and combine the results.
+- [Prompt Chaining](prompt-chaining.md): Take it when the order of the steps is always the same.
+- [Fan-Out / Fan-In](fan-out-fan-in.md): Distribute independent subtasks to parallel workers and aggregate their results, reducing latency and increasing confidence through concurrent multi-perspective or redundant processing.
+- [Plan-and-Execute](plan-and-execute.md): Decompose complex tasks into an explicit multi-step plan before execution, then delegate each step to a specialized executor, enabling strategic coherence and optional adaptive replanning.
+- [Supervisor Agent](supervisor-agent.md): Maintain persistent oversight of worker agents throughout their lifecycle, managing delegation, monitoring execution, and orchestrating recovery for multi-agent workflows.
+- [Chain of Responsibility](chain-of-responsibility.md): Decouple request senders from receivers by passing requests along a chain of handlers, where each handler either processes the request or forwards it to the next.
+
+## Needs
+- [Tool Use (Function Calling)](tool-use.md): The model asks for the transfer with a tool call.
+
+## Special form of
+- [Orchestrator-Worker](orchestrator-worker.md): Decompose complex tasks at runtime via a central orchestrator that delegates subtasks to specialized parallel workers, collects results, and synthesizes a unified output iteratively.

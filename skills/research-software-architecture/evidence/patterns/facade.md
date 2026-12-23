@@ -4,6 +4,9 @@ Provide a unified, simplified interface to a complex subsystem, shielding client
 
 Also called: Wrapper Interface, Simplified Interface
 
+## Seen in these pages
+- [Decide which part of the code may use which other part](../limit-what-parts-may-import.md): The one public file of a part, such as api.py. Other parts use it and never the files behind it.
+
 ## Problem
 Complex subsystems contain numerous interdependent objects that must be initialized in specific sequences, configured with correct parameters, and coordinated carefully. Client code that interacts directly with these subsystem classes becomes tightly coupled to implementation details, making it fragile, hard to test, and expensive to maintain.
 
@@ -27,3 +30,10 @@ Introduce a facade class that wraps the subsystem and exposes only the operation
 - May limit power users who need direct access to granular subsystem capabilities
 - Adds an indirection layer that can obscure which subsystem classes are actually used
 - Multiple facades may be needed as the subsystem grows increasing maintenance overhead
+
+## Instead of it
+- [Adapter](adapter.md): Convert the interface of an existing class into a different interface that clients expect, enabling collaboration between components with incompatible interfaces without modifying their source code.
+- [Mediator](mediator.md): Define an intermediary object that encapsulates how a set of objects interact, promoting loose coupling by preventing direct references between colleagues and centralizing their coordination logic.
+
+## Often used together in the pages
+[Architecture Fitness Function](architecture-fitness-function.md), [Dependency Injection](dependency-injection.md), [Layered Architecture](layered-architecture.md), [Modular Monolith](modular-monolith.md), [Architecture Decision Records](architecture-decision-records.md), [Bounded Context](bounded-context.md)

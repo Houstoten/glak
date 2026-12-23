@@ -27,3 +27,13 @@ React Server Components partition the component tree into two execution environm
 - Server components cannot use React hooks such as useState, useEffect, or useContext, restricting the available API surface
 - Props crossing the server-client boundary must be JSON-serializable, preventing functions, class instances, or complex objects from being passed
 - Deep framework dependency requiring bundler integration that currently limits practical adoption to Next.js and a few emerging frameworks
+
+## Instead of it
+- [Micro Frontends](micro-frontends.md): Decompose a monolithic frontend into independently developed, tested, and deployed units owned by autonomous teams, composed into a unified user experience at runtime or build time.
+- [Client-Side Rendering](client-side-rendering.md): Render UI entirely in the browser by executing JavaScript that builds and updates the DOM dynamically, enabling single-page applications with seamless navigation and rich interactivity.
+
+## Special form of
+- [Server-Side Rendering (SSR)](server-side-rendering.md): Generate complete HTML on the server for each request, delivering fully rendered pages that are immediately visible, crawlable, and accessible before client-side JavaScript executes.
+
+## Often used together in the pages
+[Server-Side Rendering (SSR)](server-side-rendering.md), [Client-Side Rendering](client-side-rendering.md), [Jamstack](jamstack.md), [Static Site Generation (SSG)](static-site-generation.md), [Caching](caching.md)

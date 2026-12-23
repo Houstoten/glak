@@ -4,6 +4,9 @@ Decide in advance which reduced answer to give when an optional dependency fails
 
 Also called: Fallback Response, Soft Dependency, Degraded Mode
 
+## Seen in these pages
+- [Survive a failing dependency](../survive-a-failing-dependency.md): Defines the answer given without the dependency, such as a default, stale data or a fast error.
+
 ## Problem
 A page or an API response is built from many calls, but only a few are essential. If any failure fails the whole response, a broken recommendation service takes down checkout. Timeouts and circuit breakers do not solve this. They turn a slow error into a fast error, and somebody must still decide what the user gets.
 
@@ -20,3 +23,10 @@ With the product owner, sort every dependency of an operation into essential or 
 ## Costs
 - Users may act on stale or missing information if it is not marked
 - A fallback with its own remote calls can spread the outage
+
+## Instead of it
+- [Failover](failover.md): The part is essential and a second copy exists.
+- [Fail Open or Fail Closed](fail-open-or-closed.md): A check or limit cannot answer, and you must decide to allow or refuse.
+
+## Often used together in the pages
+[Timeout](timeout.md), [Agent Evaluation](agent-evaluation.md), [Retry](retry.md), [Idempotent Operations](idempotent-operations.md), [Correlation ID Propagation](correlation-id-propagation.md), [Structured Output](structured-output.md)

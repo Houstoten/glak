@@ -4,6 +4,9 @@ Retrieve semantically similar items from large collections by encoding data as d
 
 Also called: Embedding Search, Semantic Search, Approximate Nearest Neighbor Search, ANN Search, Similarity Search
 
+## Seen in these pages
+- [Answer questions from your own documents, with sources](../answer-questions-from-your-documents.md): Finds the passages whose vectors are closest to the question. It needs the same access filter as word search.
+
 ## Problem
 Keyword-based search matches on exact tokens and fails to capture semantic meaning: a query for "automobile" misses documents about "car," synonyms are invisible, and the intent behind ambiguous queries is lost.
 
@@ -27,3 +30,13 @@ The pattern operates in three phases. First, an embedding model (neural network)
 - Approximate results that do not guarantee finding the absolute nearest neighbors, with a system at 95 percent recall missing 1 in 20 relevant results
 - Retrieval quality is bounded by the embedding model quality, and poor embeddings produce poor search regardless of index sophistication
 - Index build time for large datasets can take hours, with the efConstruction parameter trading build time for recall quality
+
+## Instead of it
+- [Search Index](search-index.md): Take word search when users look for exact names, codes or phrases. It is easier to explain and needs no model.
+- [Hybrid Search (Sparse + Dense)](hybrid-search.md): Combine sparse keyword retrieval and dense vector retrieval into a single query pipeline, fusing their ranked results to achieve both lexical precision and semantic recall.
+
+## Needs
+- [Embeddings](embeddings.md): Map unstructured data to dense numerical vectors where semantic similarity corresponds to geometric proximity, enabling machines to compare meaning through distance operations.
+
+## Often used together in the pages
+[Advanced RAG](advanced-rag.md), [Embeddings](embeddings.md), [Guardrails](guardrails.md), [Permission-Aware Retrieval](permission-aware-retrieval.md), [Retrieval-Augmented Generation](rag.md), [Re-ranking (Cross-Encoder)](re-ranking.md)

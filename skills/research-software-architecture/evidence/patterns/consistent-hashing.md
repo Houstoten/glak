@@ -26,3 +26,7 @@ Choose the owner with a function whose result depends as little as possible on t
 - Callers with different member lists send the same key to different nodes
 - Range scans across keys are lost, because neighbouring keys are scattered
 - In a data store the moved keys still have to be copied, and reads must work during the copy
+
+## Instead of it
+- [Virtual Partitions](virtual-partitions.md): Take a fixed number of partitions with a stored map when you must decide which node holds what, or move data step by step.
+- [Load Balancing](load-balancing.md): Spread requests over several interchangeable instances, so that no instance is overloaded while others are idle and the loss of one is hardly noticed.

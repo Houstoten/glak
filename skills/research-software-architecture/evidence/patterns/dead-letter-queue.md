@@ -4,6 +4,16 @@ Isolate undeliverable or unprocessable messages into a secondary queue so the pr
 
 Also called: Dead Letter Channel, DLQ, Dead Letter Topic, Poison Message Queue
 
+## Seen in these pages
+- [Run background jobs with retries](../background-jobs-with-retries.md): Keeps jobs that ran out of attempts, with the last error, so a person can inspect and replay them. A final "dead" status in the jobs table also does this.
+- [Delete everything about a user or customer, in every store, and be able to show it](../delete-a-users-data-completely.md): Holds steps that failed too many times, so that a person can see and restart them.
+- [Import a large file from a user in the background and report the bad rows](../import-a-large-file-from-a-user.md): Keeps each rejected row with its number, its original values and the reason. The user downloads these rows, corrects them and imports only them. A "failed" status in the staging table is enough.
+- [Take in a stream of events and count each one once, even after crashes and resends](../ingest-events-without-double-counting.md): Keeps events that can never be processed, so that they do not block a partition or disappear.
+- [Keep a search index in step with the database without losing or reversing changes](../keep-search-in-sync-with-the-database.md): Sets aside a document that the index always rejects, so that it does not block others.
+- [Take a payment or order and reliably tell other services](../pay-and-notify.md): Holds events that keep failing, so that a person can inspect and replay them.
+- [Accept webhooks from another company without losing, faking or repeating them](../receive-webhooks-safely.md): Keeps events that ran out of retries, for inspection and replay.
+- [Send webhooks to customers' servers reliably and safely](../send-webhooks-reliably.md): Keeps deliveries that ran out of attempts, visible to the customer and ready to replay.
+
 ## Problem
 In distributed messaging systems, messages inevitably fail to be delivered or processed. Failures arise from malformed payloads, expired time-to-live windows, exceeded retry thresholds, unavailable downstream services, or schema mismatches between producers and consumers.
 
@@ -27,3 +37,9 @@ Introduce a secondary queue (or topic) alongside the primary message queue. The 
 - Introduces additional queues, monitoring dashboards, alerting rules, and reprocessing pipelines that must be maintained alongside the primary messaging infrastructure
 - Messages may sit in the DLQ for extended periods, and by the time they are reprocessed the system state may have changed, making simple replay semantically incorrect
 - In FIFO queue systems, diverting messages to a DLQ breaks strict ordering guarantees because subsequent messages continue processing while the failed message is set aside
+
+## Needs
+- [Publish-Subscribe](publish-subscribe.md): Decouple event producers from consumers by routing messages through a broker that fans out each published message to all interested subscribers asynchronously.
+
+## Often used together in the pages
+[Idempotent Operations](idempotent-operations.md), [Reconciliation](reconciliation.md), [Retry](retry.md), [Outbox Pattern](outbox.md), [At-Least-Once Delivery](at-least-once-delivery.md), [Task Queues](task-queues.md)

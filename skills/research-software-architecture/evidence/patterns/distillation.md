@@ -27,3 +27,17 @@ Use the teacher as a labeling oracle that produces enriched training targets rat
 - Teacher biases, hallucinations, refusals, and safety failures transfer directly into the student and may be amplified during the supervised matching process
 - Forward KL divergence is mode-averaging on generative tasks and produces a student that hedges across all teacher modes; switching to reverse KL requires more complex training infrastructure
 - Generating teacher labels at scale is expensive in both compute and time, with the DeepSeek-R1 distillation set requiring roughly 800 thousand teacher completions and OpenAI distillation recommending hundreds to thousands of stored completions
+
+## Instead of it
+- [GGUF Quantization](gguf-quantization.md): Take it when the model is good but needs too much memory. It needs no training data.
+- [Model Cascade Routing](model-cascade-routing.md): Take it when a small model already handles the easy requests and a large one can take the rest.
+- [Context Caching](context-caching.md): Cache pre-computed attention KV tensors from repeated prompt prefixes so subsequent LLM requests skip redundant computation, reducing API cost and time-to-first-token latency.
+- [Few-Shot Prompting](few-shot-prompting.md): Steer a language model toward desired output behavior by embedding a small number of input-output demonstration pairs directly in the prompt, enabling in-context learning without parameter updates.
+- [Retrieval-Augmented Generation](rag.md): Augment large language model generation with relevant information retrieved from external knowledge sources at inference time, producing factually grounded responses without retraining the model.
+- [Prompt Chaining](prompt-chaining.md): Decompose a complex task into a fixed sequence of focused LLM calls where each step processes the previous output, trading latency for accuracy, controllability, and auditability.
+
+## Special form of
+- [Fine-Tuning](fine-tuning.md): It is fine-tuning in which a larger model writes the expected answers.
+
+## Often used together in the pages
+[Agent Evaluation](agent-evaluation.md), [Dataset Tiering](dataset-tiering.md), [Fine-Tuning](fine-tuning.md), [Human-in-the-Loop (Approval Gate)](human-in-the-loop.md), [LoRA (Low-Rank Adaptation)](lora.md), [Model Cascade Routing](model-cascade-routing.md)

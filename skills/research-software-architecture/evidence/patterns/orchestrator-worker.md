@@ -27,3 +27,18 @@ Introduce a two-tier agent architecture with strict separation of responsibiliti
 - Multi-agent token consumption runs approximately 15x higher than equivalent single-agent interactions, requiring high-value tasks to justify the spend
 - The centralized orchestrator is a single point of failure — poor decomposition quality, orchestrator hallucination, or infrastructure errors propagate to the entire workflow with no peer-level fallback
 - Decomposition quality dependency means vague or overlapping subtask specifications produce duplicate work, coverage gaps, or contradictory outputs that the synthesis step cannot reconcile
+
+## Instead of it
+- [Prompt Chaining](prompt-chaining.md): Take it when each step needs the result of the one before.
+- [Fan-Out / Fan-In](fan-out-fan-in.md): Take it when the parts are known in advance and code can split them.
+- [Handoff](handoff.md): Transfer full conversational control from one AI agent to a specialized peer agent at runtime, enabling dynamic multi-agent routing without a centralized orchestrator retaining ownership.
+- [Plan-and-Execute](plan-and-execute.md): Decompose complex tasks into an explicit multi-step plan before execution, then delegate each step to a specialized executor, enabling strategic coherence and optional adaptive replanning.
+
+## Needs
+- [Tool Use (Function Calling)](tool-use.md): The main agent starts workers with a tool call.
+- [Command](command.md): Encapsulate a request as a standalone object binding receiver, action, and arguments, enabling parameterized invocation, queued execution, undo/redo, and uniform cross-cutting decoration.
+- [Factory Method](factory.md): Define an interface for creating objects in a superclass, allowing subclasses to determine which concrete class to instantiate, decoupling client code from specific product implementations.
+
+## Special form of
+- [Mediator](mediator.md): Define an intermediary object that encapsulates how a set of objects interact, promoting loose coupling by preventing direct references between colleagues and centralizing their coordination logic.
+- [Saga](saga.md): Coordinate distributed transactions across multiple services using a sequence of local transactions with compensating actions to maintain data consistency without two-phase commit.

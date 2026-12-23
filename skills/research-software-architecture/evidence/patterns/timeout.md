@@ -4,6 +4,22 @@ Bound how long a caller waits for an operation, and pass the time left down the 
 
 Also called: Deadline, Deadline Propagation, Request Time Budget
 
+## Seen in these pages
+- [Split a service into several, or keep one with clear parts](../split-or-keep-one-service.md): Limits how long one service waits for another. Calls between parts did not need this in one process.
+- [Run background jobs with retries](../background-jobs-with-retries.md): Limits the total run time of one attempt. Heartbeats alone do not stop a job that hangs while its process is alive.
+- [Elect one leader among several servers](../elect-one-leader.md): Limits every call to the lock store, so a silent store cannot keep the leader waiting past its renewal deadline.
+- [Let other people extend your product without breaking it](../extend-a-product-with-plugins.md): Limits how long the core waits for one plugin call, so that a stuck plugin does not hold the core's own work.
+- [Let an AI agent run commands and change files without losing control](../let-an-ai-agent-use-tools-safely.md): Ends commands that hang, and treats an approval that nobody answers as a refusal.
+- [Run a long workflow that survives crashes](../long-running-workflow-that-survives-crashes.md): Saves a deadline with every step sent to a worker, so a step whose worker died or hangs is noticed.
+- [Take a payment or order and reliably tell other services](../pay-and-notify.md): Limits the wait for the provider. After it, the payment is unknown and not failed.
+- [Rate-limit a public API](../rate-limit-a-public-api.md): Bounds the call to the counter store, so a slow store cannot stall every API request.
+- [Restart without dropping requests](../restart-without-dropping-requests.md): Limits the whole drain, so one stuck request or peer cannot block the restart.
+- [Shed load under pressure](../shed-load-under-pressure.md): Gives each request a deadline measured from arrival, and drops work whose caller has already stopped waiting.
+- [Survive a failing dependency](../survive-a-failing-dependency.md): Bounds each attempt and the whole operation, including retries and backoff. Cancels the work, and passes the time left to the dependency where it can use it.
+- [Trace a request across services](../trace-a-request-across-services.md): Ends an export that gets no answer, so a silent collector does not hold memory or the sender.
+- [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Limits each stage and each model call.
+- [Change a live database schema without stopping the application](../zero-downtime-schema-change.md): Limit how long a schema statement waits for its table lock and how long it may then run, so it fails instead of queueing all traffic behind it.
+
 ## Problem
 A remote call can take far longer than usual or never return. While it waits, the caller holds a thread, a connection, memory and often a lock. A small share of hung calls is enough to use up a pool and fail healthy requests too. Many clients wait forever unless told otherwise: gRPC, for example, sets no deadline by default.
 
@@ -25,3 +41,6 @@ Set a limit on every call that crosses a process boundary. At the entry point, t
 - A limit set too low turns a small latency increase into errors and extra retry load
 - Values drift out of date as latency, payload size and call paths change
 - Cancellation must be supported by every layer, or work goes on in the background
+
+## Often used together in the pages
+[Idempotent Operations](idempotent-operations.md), [Retry](retry.md), [Graceful Shutdown](graceful-shutdown.md), [Outbox Pattern](outbox.md), [Reconciliation](reconciliation.md), [Graceful Degradation](graceful-degradation.md)

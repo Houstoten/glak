@@ -4,6 +4,9 @@ Queue the names of things that need attention, merge repeated names, and never g
 
 Also called: Deduplicating Work Queue, Coalescing Queue, Controller Work Queue
 
+## Seen in these pages
+- [Keep a running system matching its declared state](../reconcile-desired-state.md): Queues object names, not events. Merges repeats and never gives the same name to two workers of one process at once.
+
 ## Problem
 Many events can arrive for one object while workers are busy. A plain queue stores each event, so workers repeat the same work and two of them may change one object at once. Dropping an event because the object is already being handled is worse: the running worker may have read the state before that change, so the change is missed.
 
@@ -25,3 +28,12 @@ Put a key in the queue, not the event. A worker takes a key and reads the curren
 - Needs a way to list all objects, or keys are lost in a restart
 - Gives no exclusion between two processes
 - The handler cannot know which event caused the run
+
+## Instead of it
+- [Task Queues](task-queues.md): Decouple work submission from execution by buffering tasks in a persistent queue and dispatching them to a scalable pool of competing workers that process items asynchronously off the request path.
+- [Debounce](debounce.md): Delay execution of a function until a specified quiet period elapses since the last invocation, collapsing bursts of rapid calls into a single effective call.
+- [Competing Consumers](competing-consumers.md): Let several identical consumers take messages from one queue, so that each message goes to one of them and more consumers give more throughput.
+- [Actor Model](actor-model.md): Structure concurrent systems as isolated lightweight actors that communicate exclusively through asynchronous message passing, eliminating shared mutable state.
+
+## Often used together in the pages
+[Reconciliation Loop](reconciliation-loop.md), [Distributed Lock](distributed-lock.md), [Leader Election](leader-election.md), [Retry](retry.md), [Optimistic Concurrency Control](optimistic-concurrency-control.md), [GitOps](gitops.md)

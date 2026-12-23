@@ -27,3 +27,8 @@ Structure agent behavior as an iterative loop with three distinct phases that mi
 - Sycophantic self-correction risk — without external grounding, the model may change correct answers to incorrect ones because it lacks a reliable internal signal for distinguishing genuine errors from false positives in its own critique
 - Unreliable for pure reasoning tasks — critical evaluations demonstrate that intrinsic self-correction without external feedback tools fails to improve abstract reasoning and logic, and can actively degrade performance
 - Infinite loop potential — overly strict acceptance criteria or vague critique prompts can trap the agent in endless refinement cycles where changes oscillate without convergence
+
+## Instead of it
+- [Self-Correction Loop](self-correction-loop.md): Take it when a test, compiler or schema can decide. That is more reliable than the opinion of a model.
+- [Generator-Critic](generator-critic.md): Separate generation and evaluation into two decoupled LLM roles that iterate through structured feedback until outputs satisfy acceptance criteria or an iteration budget is exhausted.
+- [Human-in-the-Loop (Approval Gate)](human-in-the-loop.md): Insert human approval checkpoints into AI agent workflows at critical decision points, preventing high-risk or irreversible actions from executing without explicit human authorization.

@@ -27,3 +27,17 @@ Split application responsibilities across two complementary abstractions. First,
 - Cold-start latency — functions not recently invoked incur container startup delays of hundreds of milliseconds to seconds
 - Execution time limits — functions constrained to short durations (typically 5-15 minutes) making them unsuitable for long-running processes
 - Statelessness requirement — no persistent in-process state between invocations, all state must be externalized
+
+## Instead of it
+- [Modular Monolith](modular-monolith.md): Organize a single-deployment-unit application into loosely coupled, domain-oriented modules with enforced boundaries and stable facade APIs.
+- [Server-Side Rendering (SSR)](server-side-rendering.md): Generate complete HTML on the server for each request, delivering fully rendered pages that are immediately visible, crawlable, and accessible before client-side JavaScript executes.
+- [Task Queues](task-queues.md): Decouple work submission from execution by buffering tasks in a persistent queue and dispatching them to a scalable pool of competing workers that process items asynchronously off the request path.
+- [Event Loop](event-loop.md): Continuously monitor an event queue and dispatch each incoming event to its registered handler on a single thread, enabling high-concurrency non-blocking I/O without thread-per-connection overhead.
+
+## Does not go with
+- [Service Mesh](service-mesh.md): Deploy coordinated sidecar proxies alongside microservices to handle discovery, load balancing, mTLS, observability, and resiliency as a shared infrastructure layer.
+- [WebSocket](websocket.md): Establish a persistent full-duplex channel over a single TCP connection, enabling bidirectional real-time data exchange between client and server without repeated HTTP overhead.
+- [gRPC](grpc.md): Enable high-performance typed service-to-service communication via HTTP/2 and Protocol Buffers binary serialization with automatic polyglot code generation from .proto contract definitions.
+
+## Often used together in the pages
+[Connection Pooling](connection-pooling.md), [Twelve-Factor Config](twelve-factor-config.md), [Content Delivery Network (CDN)](cdn.md), [Horizontal Scaling](horizontal-scaling.md), [Scale to Zero](scale-to-zero.md), [Database Backup and Restore](database-backup.md)

@@ -27,3 +27,11 @@ Provide a clear, direct natural language instruction describing the task without
 - Output format consistency is unreliable without demonstrations showing the expected structure, requiring post-processing or schema enforcement
 - Heavily dependent on instruction phrasing quality where small wording changes can produce dramatically different results
 - Cannot teach the model novel classification boundaries, formatting conventions, or domain-specific output patterns that are easier to show than describe
+
+## Instead of it
+- [Few-Shot Prompting](few-shot-prompting.md): Take it when the replies vary in form or the rules are hard to put into words.
+- [Fine-Tuning](fine-tuning.md): Take it when there are many labelled cases and instructions no longer improve the result.
+- [Chain of Thought](chain-of-thought.md): Elicit multi-step reasoning from large language models by structuring prompts with intermediate derivation steps, decomposing complex problems into auditable sub-computations before the final answer.
+
+## Often used together in the pages
+[Agent Evaluation](agent-evaluation.md), [Guardrails](guardrails.md), [LLM as Judge](llm-as-judge.md), [Model Gateway (LLM Gateway)](model-gateway.md), [Prompt Versioning](prompt-versioning.md), [Self-Correction Loop](self-correction-loop.md)

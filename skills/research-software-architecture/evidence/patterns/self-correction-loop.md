@@ -27,3 +27,12 @@ Structure the agent as a generate-verify-correct loop where verification is perf
 - Multiplicative latency — each iteration adds a full LLM generation call plus verification execution time, with typical loops requiring 1-4 iterations
 - Verification scope limitation — the loop can only catch errors that the verifier detects; logical correctness issues that pass tests but violate intent remain invisible
 - Context window accumulation — appending error diagnostics from each iteration consumes context, potentially degrading correction quality on later attempts
+
+## Instead of it
+- [Reflection](reflection.md): Take it when no program can check the result, for example for the quality of a text.
+- [Constitutional AI](constitutional-ai.md): Align LLM behavior by having the model critique and revise its own outputs against explicit natural-language principles, replacing human preference annotation with AI-generated feedback.
+- [Generator-Critic](generator-critic.md): Separate generation and evaluation into two decoupled LLM roles that iterate through structured feedback until outputs satisfy acceptance criteria or an iteration budget is exhausted.
+- [Tree of Thought](tree-of-thought.md): Explore multiple reasoning paths as a tree of intermediate thoughts, using LLM self-evaluation and classical search algorithms to enable backtracking and deliberate problem solving.
+
+## Often used together in the pages
+[Prompt Versioning](prompt-versioning.md), [Structured Output](structured-output.md), [Retry](retry.md), [Timeout](timeout.md), [Adapter](adapter.md), [Agent Evaluation](agent-evaluation.md)

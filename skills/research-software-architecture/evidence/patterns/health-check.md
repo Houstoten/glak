@@ -4,6 +4,12 @@ Expose dedicated HTTP endpoints that report a service's operational status so or
 
 Also called: Health Endpoint Monitoring, Health Check API, Liveness and Readiness Probes, Health Probe
 
+## Seen in these pages
+- [Elect one leader among several servers](../elect-one-leader.md): Restarts a leader that holds the role but can no longer renew it or make progress.
+- [Let other people extend your product without breaking it](../extend-a-product-with-plugins.md): Finds plugins whose process is alive but no longer answers.
+- [Read from database replicas without hiding a user's own changes](../read-replicas-without-stale-reads.md): Measure reachability and lag, stop using a replica whose lag exceeds the lifetime of a write record, and bring it back when it recovers.
+- [Restart without dropping requests](../restart-without-dropping-requests.md): Reports "not ready" as soon as stopping begins, and "ready" only when a new instance can really serve.
+
 ## Problem
 A running service instance may appear operational at the process level — port open, PID alive — yet be unable to handle requests. Connection pools exhaust, threads deadlock, caches corrupt, or critical dependencies become unreachable.
 
@@ -27,3 +33,11 @@ Implement graduated health check endpoints at well-known HTTP paths that perform
 - Deep health checks that probe dependencies create additional load on those dependencies during stress
 - False positives from overly aggressive thresholds reduce available capacity unnecessarily
 - Poorly tuned probe timing causes either unnecessary restarts or prolonged degradation windows
+
+## Instead of it
+- [Outlier Ejection](outlier-ejection.md): The server says it is healthy, but real requests to it fail.
+- [Process Supervision](process-supervision.md): A stopped process on one machine must come back.
+- [Heartbeat and Lease](heartbeat-lease.md): Give a process a claim that ends by itself unless the process keeps renewing it, so that work held by a crashed or unreachable process becomes free again.
+
+## Often used together in the pages
+[Timeout](timeout.md), [Idempotent Operations](idempotent-operations.md), [Optimistic Concurrency Control](optimistic-concurrency-control.md), [Fan-Out / Fan-In](fan-out-fan-in.md), [Automated Rollback](automated-rollback.md), [Canary Deployment](canary-deployment.md)

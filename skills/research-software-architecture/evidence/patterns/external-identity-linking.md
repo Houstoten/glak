@@ -4,6 +4,9 @@ Map an identity from an external provider to one local account by the provider a
 
 Also called: Account Linking, Federated Identity Mapping, Social Login Account Matching
 
+## Seen in these pages
+- [Sign users in with single sign-on and keep them signed in safely](../login-and-sessions.md): Find the local account by the provider and its permanent subject id. Join an existing account only after proof of ownership.
+
 ## Problem
 A user returns from Google, GitHub or a company login, and the application must decide which local account this is. The easy answer is to look for the same email address. But an email in a provider's reply is a claim, not proof. Some providers do not verify it, some let a tenant administrator set it, and addresses pass to new people.
 
@@ -21,3 +24,9 @@ Store external identities in their own table with a unique key on issuer and sub
 ## Costs
 - Some users create a second account by accident, and merging is hard
 - Changing the provider or its client registration can change subject ids
+
+## Needs
+- [OAuth 2.0 / OpenID Connect](oauth2-oidc.md): Delegate authentication to a trusted identity provider and authorize scoped access to protected resources via tokens, enabling single sign-on and federated identity across trust boundaries.
+
+## Often used together in the pages
+[Audit Log](audit-log.md), [Authorization Code Flow with PKCE](authorization-code-pkce.md), [CSRF Protection](csrf-protection.md), [Token-Based Authentication (JWT)](jwt-authentication.md), [OAuth 2.0 / OpenID Connect](oauth2-oidc.md), [Rate Limiting](rate-limiting.md)

@@ -4,6 +4,10 @@ Distribute data across multiple storage nodes via horizontal partitioning keyed 
 
 Also called: Horizontal Sharding, Data Partitioning, Database Sharding
 
+## Seen in these pages
+- [Take in a stream of events and count each one once, even after crashes and resends](../ingest-events-without-double-counting.md): Sends events with the same id to the same partition, so that one worker can detect repeats without a shared lookup. Not needed if storage enforces unique ids.
+- [Split data across servers and move it safely](../shard-and-rebalance.md): Decides which part a key belongs to, and keeps one trusted map from part to server.
+
 ## Problem
 A data store hosted on a single server faces hard ceilings in storage capacity, compute throughput, network bandwidth, and geographic proximity to users. Vertical scaling provides only temporary relief at escalating cost.
 
@@ -27,3 +31,9 @@ Divide the data store into horizontal partitions called shards, each holding a d
 - Shard rebalancing involves costly data migration with risk of downtime
 - Referential integrity and joins across shard boundaries are impractical
 - Poor shard key selection causes permanent hotspots or excessive resharding
+
+## Instead of it
+- [Database per Service](database-per-service.md): Assign each microservice its own private data store, ensuring loose coupling, independent deployability, and technology autonomy at the persistence layer.
+
+## Often used together in the pages
+[Reconciliation](reconciliation.md), [Backpressure](backpressure.md), [Checkpointing](checkpointing.md), [Optimistic Concurrency Control](optimistic-concurrency-control.md), [Orphan Cleanup](orphan-cleanup.md), [At-Least-Once Delivery](at-least-once-delivery.md)

@@ -24,3 +24,6 @@ Keep an array of m bits, all 0. To add a key, compute k positions from its hash 
 ## Costs
 - Keys that exist become slightly slower, because the filter is asked as well as the store
 - Deletes and growth need a rebuild, a counting filter or a chain of filters
+
+## Instead of it
+- [Composite Index](composite-index.md): Take a normal index when the data is in a database that can answer the lookup directly, or when you need exact answers or ranges.

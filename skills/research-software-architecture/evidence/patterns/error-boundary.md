@@ -27,3 +27,12 @@ Introduce a dedicated component that implements the getDerivedStateFromError and
 - Cannot catch errors in event handlers which require separate try-catch or useErrorBoundary hook from libraries
 - Cannot catch errors in asynchronous code such as setTimeout or requestAnimationFrame callbacks
 - Cannot catch server-side rendering errors which need separate error handling at the framework level
+
+## Needs
+- [Component-Based Architecture](component-based-architecture.md): Structure user interfaces as compositions of self-contained, reusable components that encapsulate markup, behavior, and styling behind well-defined prop and event interfaces.
+
+## Special form of
+- [Component-Based Architecture](component-based-architecture.md): Structure user interfaces as compositions of self-contained, reusable components that encapsulate markup, behavior, and styling behind well-defined prop and event interfaces.
+
+## Often used together in the pages
+[CI/CD Pipeline](ci-cd-pipeline.md), [Architecture Fitness Function](architecture-fitness-function.md), [Code Splitting](code-splitting.md), [Image Optimization](image-optimization.md), [Service Worker Caching](service-worker-caching.md), [Caching](caching.md)

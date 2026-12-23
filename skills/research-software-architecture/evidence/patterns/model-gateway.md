@@ -4,6 +4,9 @@ Centralize access to multiple LLM providers behind a unified proxy that enforces
 
 Also called: LLM Gateway, AI Gateway, LLM Proxy, Model Proxy, GenAI Gateway
 
+## Seen in these pages
+- [Keep parallel jobs, their data and their costs apart](../keep-parallel-jobs-and-their-costs-apart.md): One place that all model calls pass through, so that no attempt is missed. LiteLLM is such a proxy, but one function in your code is enough.
+
 ## Problem
 Organizations adopting large language models rapidly encounter a multi-provider integration problem. Each provider exposes a distinct API surface with unique authentication schemes, request and response formats, rate limits, and pricing models.
 
@@ -27,3 +30,12 @@ Introduce a dedicated gateway service that intercepts every LLM request from app
 - Adds network latency to every request, typically around three to four milliseconds overhead in optimized implementations
 - Increases operational surface area because the gateway requires its own monitoring, deployment pipelines, scaling, and incident response
 - May lag behind provider-specific features since new model capabilities or streaming protocols require gateway updates before applications can use them
+
+## Instead of it
+- [GGUF Quantization](gguf-quantization.md): Package an LLM as a single quantized binary file consumable by llama.cpp-class runtimes so it fits on CPU, Apple Silicon, and consumer GPUs without losing meaningful quality.
+
+## Special form of
+- [API Gateway](api-gateway.md): Provide a unified entry point that routes, aggregates, and secures client requests to backend microservices, decoupling consumers from internal service topology and protocol details.
+
+## Often used together in the pages
+[Audit Log](audit-log.md), [Agent Evaluation](agent-evaluation.md), [Guardrails](guardrails.md), [LLM as Judge](llm-as-judge.md), [Prompt Versioning](prompt-versioning.md), [Self-Correction Loop](self-correction-loop.md)

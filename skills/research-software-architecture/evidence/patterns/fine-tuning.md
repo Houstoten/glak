@@ -27,3 +27,14 @@ Bridge the gap between general capabilities and domain-specific requirements by 
 - Requires curated, high-quality labeled data which is costly and time-consuming to produce, with data quality directly determining model quality
 - Fine-tuned models become stale as domain knowledge evolves, requiring retraining cycles that take days to weeks unlike retrieval-based approaches that update in real-time
 - Small datasets cause overfitting where the model memorizes training examples rather than learning generalizable patterns
+
+## Instead of it
+- [Few-Shot Prompting](few-shot-prompting.md): Try it first with a language model. It needs no training and is easy to change.
+- [Retrieval-Augmented Generation](rag.md): Take it when the model lacks facts, above all facts that change.
+- [Automatic Prompt Optimization](automatic-prompt-optimization.md): Take it when you have a score and examples, but do not want to run your own model.
+- [Chain of Thought](chain-of-thought.md): Elicit multi-step reasoning from large language models by structuring prompts with intermediate derivation steps, decomposing complex problems into auditable sub-computations before the final answer.
+- [Context Caching](context-caching.md): Cache pre-computed attention KV tensors from repeated prompt prefixes so subsequent LLM requests skip redundant computation, reducing API cost and time-to-first-token latency.
+- [Embeddings](embeddings.md): Map unstructured data to dense numerical vectors where semantic similarity corresponds to geometric proximity, enabling machines to compare meaning through distance operations.
+
+## Often used together in the pages
+[Agent Evaluation](agent-evaluation.md), [Dataset Tiering](dataset-tiering.md), [Knowledge Distillation](distillation.md), [Human-in-the-Loop (Approval Gate)](human-in-the-loop.md), [LoRA (Low-Rank Adaptation)](lora.md), [Model Cascade Routing](model-cascade-routing.md)

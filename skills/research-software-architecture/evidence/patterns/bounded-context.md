@@ -4,6 +4,9 @@ Define explicit boundaries around cohesive subdomains so each context owns its u
 
 Also called: DDD Bounded Context, Linguistic Boundary, Model Boundary
 
+## Seen in these pages
+- [Split a service into several, or keep one with clear parts](../split-or-keep-one-service.md): Decides where a line between parts goes. Each part owns one area of the business, as in GitLab's list of allowed areas.
+
 ## Problem
 Large software systems that attempt a single unified domain model suffer from polysemy — the same terms meaning different things across departments — model bloat as the schema tries to satisfy every stakeholder, team coupling when multiple groups modify the same model, ambiguous ownership with no clear responsibility for consistency, and leaky abstractions when external system schemas contaminate the internal domain.
 
@@ -27,3 +30,9 @@ Explicitly define boundaries around cohesive subdomains. Within each bounded con
 - Cross-context communication adds latency and requires translation or mapping logic
 - Data duplication across contexts increases storage costs and synchronization complexity
 - Refactoring boundaries after initial decomposition is expensive and risky
+
+## Does not go with
+- [Layered Architecture](layered-architecture.md): Organize application components into horizontal layers with strict downward dependencies, isolating presentation, business logic, and data access concerns.
+
+## Often used together in the pages
+[Architecture Fitness Function](architecture-fitness-function.md), [Expand-Contract Migration](expand-contract-migration.md), [Database per Service](database-per-service.md), [Modular Monolith](modular-monolith.md), [Outbox Pattern](outbox.md), [Timeout](timeout.md)

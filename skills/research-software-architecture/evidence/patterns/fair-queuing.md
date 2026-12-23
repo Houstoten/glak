@@ -4,6 +4,9 @@ Share scarce capacity between clients by queuing each one separately and serving
 
 Also called: Fair Scheduling, Flow Queuing, Deficit Round Robin, Noisy Neighbor Protection
 
+## Seen in these pages
+- [Shed load under pressure](../shed-load-under-pressure.md): Shares a class's capacity between clients, so a noisy client mostly delays itself. Needed when one customer can fill the queue for all others.
+
 ## Problem
 In one shared first-in, first-out queue, capacity goes to whoever sends the most. A client in a tight loop, or one tenant importing a million rows, puts thousands of items ahead of everyone else. Quiet clients then see long waits or rejections although they changed nothing. A larger queue makes their wait longer.
 
@@ -21,3 +24,10 @@ Name the flow each item belongs to, such as a tenant, user or API key, using an 
 ## Costs
 - Does not reduce total load; when every client is busy, all of them wait and shedding is still needed
 - A caller that can create many identities gets many shares
+
+## Instead of it
+- [Rate Limiting](rate-limiting.md): Control the frequency of client requests to a service within a time window, protecting infrastructure from overload, abuse, and resource exhaustion while ensuring fair access across consumers.
+- [Priority Queue](priority-queue.md): Start urgent queued work before less urgent work, while keeping a limit on how long the less urgent work can wait.
+
+## Often used together in the pages
+[Autoscaling](autoscaling.md), [Bounded Queue](bounded-queue.md), [Load Shedding](load-shedding.md), [Continuous Batching](continuous-batching.md), [GGUF Quantization](gguf-quantization.md), [Scale to Zero](scale-to-zero.md)

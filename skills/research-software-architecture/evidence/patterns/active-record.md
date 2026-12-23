@@ -27,3 +27,19 @@ Place data access logic directly inside the domain object. Each class maps to a 
 - Unit testing domain logic without a database is nearly impossible because persistence behavior is inherited, not composed
 - Navigating object relationships triggers implicit database queries, creating N+1 query problems under nested iteration
 - Without explicit transaction management, concurrent read-modify-write cycles silently overwrite each other (lost updates)
+
+## Instead of it
+- [Repository](repository.md): Mediate between the domain and data mapping layers using a collection-like interface for accessing and persisting aggregate roots, decoupling domain logic from persistence infrastructure.
+- [Domain Model](domain-model.md): Encapsulate business logic within an object model whose classes mirror real-world domain concepts, distributing behavior and data across interconnected entities.
+- [Data Transfer Object](data-transfer-object.md): Carry data across process or network boundaries in a single coarse-grained container, reducing remote call overhead and decoupling internal domain models from external API contracts.
+- [Service Layer](service-layer.md): Define an application boundary with a service layer that coordinates use-case responses, manages transactions, and delegates domain logic to domain objects.
+- [Aggregate Root](aggregate-root.md): Designate a single root entity as the sole entry point for all mutations within a cluster of related domain objects, enforcing transactional consistency and business invariants atomically.
+
+## Does not go with
+- [Hexagonal Architecture](hexagonal-architecture.md): Isolate core logic from infrastructure by defining technology-agnostic ports and pluggable adapters, enabling the system to be driven equally by users, tests, APIs, or batch scripts.
+- [Clean Architecture](clean-architecture.md): Organize code into concentric layers with strictly inward-pointing dependencies, placing business logic at the center and pushing frameworks, databases, and delivery mechanisms to the periphery.
+- [CQRS](cqrs.md): Separate read and write operations into distinct models, allowing each to be optimized, scaled, and evolved independently.
+- [Database per Service](database-per-service.md): Assign each microservice its own private data store, ensuring loose coupling, independent deployability, and technology autonomy at the persistence layer.
+
+## Often used together in the pages
+[Model-View-Controller](model-view-controller.md), [Aggregate Root](aggregate-root.md), [Domain Model](domain-model.md), [Service Layer](service-layer.md), [Transaction Script](transaction-script.md), [Task Queues](task-queues.md)

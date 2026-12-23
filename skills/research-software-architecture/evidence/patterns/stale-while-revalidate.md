@@ -21,3 +21,9 @@ Give each entry two limits. Until the first, it is fresh and returned as it is. 
 ## Costs
 - The request that discovers staleness still gets the old value; only later ones benefit
 - Entries requested less often than the stale period still cause blocking misses
+
+## Needs
+- [Caching](caching.md): Store copies of frequently accessed data in fast-access memory to reduce latency, decrease backend load, and improve throughput for read-heavy workloads.
+
+## Often used together in the pages
+[Optimistic UI Updates](optimistic-ui-updates.md), [Component-Based Architecture](component-based-architecture.md), [Redux (Centralized Store)](redux.md), [Unidirectional Data Flow](unidirectional-data-flow.md), [Cache Invalidation](cache-invalidation.md)

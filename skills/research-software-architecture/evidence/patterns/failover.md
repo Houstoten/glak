@@ -23,3 +23,11 @@ Keep a standby that copies the primary continuously. Treat failover as five sepa
 ## Costs
 - A standby has to be paid for, watched and tested, because a broken standby is noticed only when it is needed
 - Asynchronous copies lose the last writes, and the business has to accept that in advance
+
+## Instead of it
+- [Graceful Degradation](graceful-degradation.md): The product is still useful without the failed part.
+- [Model Cascade Routing](model-cascade-routing.md): Send each request to the cheapest model that can handle it; escalate to a stronger model only when a router or post-hoc verifier judges the cheap-model output insufficient.
+- [Quorum](quorum.md): Accept an operation only when enough replicas confirm it that any two such groups share a member, so the system works through failures without losing or contradicting decisions.
+
+## Often used together in the pages
+[Agent Evaluation](agent-evaluation.md), [Guardrails](guardrails.md), [LLM as Judge](llm-as-judge.md), [Model Gateway (LLM Gateway)](model-gateway.md), [Prompt Versioning](prompt-versioning.md), [Self-Correction Loop](self-correction-loop.md)

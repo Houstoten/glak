@@ -4,6 +4,9 @@ Store data in a form whose copies can be changed separately and merged in any or
 
 Also called: CRDT, Convergent Replicated Data Type, Commutative Replicated Data Type, Mergeable Data Type
 
+## Seen in these pages
+- [Let several people edit the same document at the same time](../edit-one-document-together.md): Merges edits made at the same time, in any order, into the same result on every device. If one server orders all edits, operational-transformation is an equal substitute.
+
 ## Problem
 Two people edit the same list offline. When both are online again, the later save replaces the whole list, and the first person's items are gone. Merging the two lists by hand brings back items that were deleted, because a list without an item does not say whether the item was removed or was never seen.
 
@@ -24,3 +27,11 @@ Choose a data type with a merge rule that gives the same result for any order an
 ## Costs
 - Metadata takes memory and traffic, and removing it safely needs knowledge of what all copies have seen
 - The data has to be modelled with the available types; later changes to a type must still merge with old copies
+
+## Instead of it
+- [Operational Transformation](operational-transformation.md): Let several people edit one document at once by adjusting each change to the changes accepted before it, in an order that a server decides.
+- [Optimistic Concurrency Control](optimistic-concurrency-control.md): Detect conflicting concurrent modifications at commit time by comparing version markers rather than holding locks, enabling lock-free read access and retrying only when stale writes are discovered.
+- [Quorum](quorum.md): Accept an operation only when enough replicas confirm it that any two such groups share a member, so the system works through failures without losing or contradicting decisions.
+
+## Often used together in the pages
+[Offline-First Architecture](offline-first.md), [Soft Delete](soft-delete.md), [Optimistic UI Updates](optimistic-ui-updates.md), [Idempotent Operations](idempotent-operations.md), [Atomic Read-Modify-Write](atomic-read-modify-write.md), [Operational Transformation](operational-transformation.md)

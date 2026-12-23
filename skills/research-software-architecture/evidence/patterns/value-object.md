@@ -27,3 +27,12 @@ Model identity-less concepts as immutable objects whose equality is based on str
 - Increased class count — introducing a Value Object for each domain concept adds to the overall number of types in the codebase
 - Persistence complexity — ORMs traditionally expect identity-based entities, so Value Objects require special mapping such as owned types, embeddable annotations, or complex types
 - Language limitations — some languages lack built-in support for value equality semantics, requiring manual implementation that external libraries may not honor
+
+## Instead of it
+- [Data Transfer Object](data-transfer-object.md): Carry data across process or network boundaries in a single coarse-grained container, reducing remote call overhead and decoupling internal domain models from external API contracts.
+
+## Does not go with
+- [Active Record](active-record.md): Wrap a database table row in a domain object that combines data access and business logic, mapping each class to a table and each instance to a row.
+
+## Often used together in the pages
+[Timeout](timeout.md), [Expand-Contract Migration](expand-contract-migration.md), [Feature Toggle](feature-toggle.md), [Adapter](adapter.md), [Strategy](strategy.md), [Internationalization](internationalization.md)

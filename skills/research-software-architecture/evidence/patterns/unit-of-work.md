@@ -27,3 +27,15 @@ Introduce a mediating object that records all inserts, updates, and deletes perf
 - Risk of long-lived units holding database connections or locks longer than necessary
 - Identity map can grow unbounded in batch-processing scenarios causing memory pressure
 - Increases coupling between the Unit of Work and the ORM or persistence framework
+
+## Needs
+- [Repository](repository.md): Mediate between the domain and data mapping layers using a collection-like interface for accessing and persisting aggregate roots, decoupling domain logic from persistence infrastructure.
+
+## Does not go with
+- [Database per Service](database-per-service.md): Assign each microservice its own private data store, ensuring loose coupling, independent deployability, and technology autonomy at the persistence layer.
+- [Event Sourcing](event-sourcing.md): Store all changes to application state as an immutable, append-only sequence of domain events, enabling full state reconstruction, temporal queries, and a complete audit trail.
+- [Cache-Aside](cache-aside.md): Reduce data store load and read latency by having the application check a cache before querying the persistent store, populating the cache on misses and invalidating it on writes.
+- [Microservices](microservices.md): Structure an application as a collection of small, autonomous services organized around business capabilities, each independently deployable, scalable, and owned by a cross-functional team.
+
+## Often used together in the pages
+[Event Sourcing](event-sourcing.md), [Correlation ID Propagation](correlation-id-propagation.md), [Audit Log](audit-log.md), [Change Data Capture (CDC)](change-data-capture.md), [Optimistic Concurrency Control](optimistic-concurrency-control.md), [Outbox Pattern](outbox.md)

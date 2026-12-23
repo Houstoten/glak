@@ -27,3 +27,20 @@ Define an explicit boundary — the hexagon — around the application's domain 
 - Mapping overhead between adapter data formats and domain objects
 - Steeper learning curve for teams unfamiliar with dependency inversion
 - Boilerplate adapter code for straightforward CRUD operations
+
+## Instead of it
+- [Layered Architecture](layered-architecture.md): Take plain layers when there are few outside systems and the logic is simple.
+- [Clean Architecture](clean-architecture.md): Organize code into concentric layers with strictly inward-pointing dependencies, placing business logic at the center and pushing frameworks, databases, and delivery mechanisms to the periphery.
+- [Model-View-Controller](model-view-controller.md): Separate an application into Model, View, and Controller components so that data, presentation, and input handling can evolve and be tested independently.
+
+## Needs
+- [Adapter](adapter.md): Each outside system needs one class that translates between it and the interface of the core.
+
+## Special form of
+- [Adapter](adapter.md): Convert the interface of an existing class into a different interface that clients expect, enabling collaboration between components with incompatible interfaces without modifying their source code.
+
+## Does not go with
+- [Active Record](active-record.md): Wrap a database table row in a domain object that combines data access and business logic, mapping each class to a table and each instance to a row.
+
+## Often used together in the pages
+[Repository](repository.md), [Unit of Work](unit-of-work.md), [Containerization](containerization.md), [Adapter](adapter.md), [Dependency Injection](dependency-injection.md), [Consumer-Driven Contract Testing](consumer-driven-contract-testing.md)

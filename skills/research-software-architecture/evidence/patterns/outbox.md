@@ -4,6 +4,19 @@ Guarantee atomic publication of domain events by writing outbound messages to a 
 
 Also called: Transactional Outbox, Outbox Table Pattern, Reliable Event Publishing
 
+## Seen in these pages
+- [Keep all data in one relational database, or move some of it to a different kind of store](../choose-where-to-store-data.md): Saves the order to change the second store in the same transaction as the change in the main database. PostHog does this for some deletions.
+- [Let parts of one application call each other directly, or through events](../direct-calls-or-events.md): Stores an event together with the change, so that a crash does not lose it.
+- [Run background jobs with retries](../background-jobs-with-retries.md): Saves the job with the business change, then forwards it. Required when the queue is outside the business database and the job must not be lost after the change is saved.
+- [Cache expensive reads without leaving stale data behind after a write](../cache-with-safe-invalidation.md): Record the purge in the same transaction as the write, so that a crash after commit cannot lose it. Use it when the TTL is too long to be the only backstop.
+- [Delete everything about a user or customer, in every store, and be able to show it](../delete-a-users-data-completely.md): Saves the deletion request in the same transaction as the mark. Workers start from this saved row, not from a message that can be lost.
+- [Keep a search index in step with the database without losing or reversing changes](../keep-search-in-sync-with-the-database.md): Records "record X changed" in the same transaction as the change. A database trigger writing to a log table also works. Needed when a missing update is not acceptable until the next full rebuild.
+- [Run a long workflow that survives crashes](../long-running-workflow-that-survives-crashes.md): Saves the new state and the next tasks or timers together, so a crash cannot leave one without the other.
+- [Tell people about events without flooding them](../notify-people-without-flooding-them.md): Saves the notification work in the same transaction as the event, for messages that must not be lost in a crash.
+- [Take a payment or order and reliably tell other services](../pay-and-notify.md): Saves the event in the same transaction as the status change. A relay publishes it afterwards. Needed when another service or a message queue must learn of the payment. If the follow-up is a row or a job in the same database, write it in the same transaction.
+- [Show changes in open browser tabs at once, without gaps after a lost connection](../push-live-updates-to-browsers.md): Saves the event in the same transaction as the change, to cover a crash between commit and publish. Without it, such a crash leaves tabs outdated, with no gap in the numbers, until the next full load.
+- [Send webhooks to customers' servers reliably and safely](../send-webhooks-reliably.md): Saves the event in the same transaction as the business change, and later creates one delivery per matching endpoint. Needed when customers depend on every event. Without it, a crash between saving and sending loses the event.
+
 ## Problem
 In distributed systems, a service frequently needs to perform two operations atomically: persist a state change to its local database and notify other services of that change via a message broker. This is the dual-write problem.
 
@@ -27,3 +40,15 @@ The service writes its business entity mutation and a corresponding event record
 - Introduces eventual consistency between source and downstream services
 - CDC relay requires managing Kafka Connect infrastructure, connectors, and consumer lag monitoring
 - Outbox event payloads become part of the service public API, requiring backward-compatible schema evolution
+
+## Instead of it
+- [Dual Write](dual-write.md): Keep an old and a new copy of the same data current during a migration by writing every change to both, while exactly one of them is authoritative.
+- [Two-Phase Commit](two-phase-commit.md): Make one transaction commit in several databases or shards, or in none, by asking each to promise first and then recording one durable decision.
+- [Publish After Commit](publish-after-commit.md): Send an event or start a job only after the database transaction that caused it has committed, so nobody acts on a change that was rolled back or is not visible yet.
+
+## Needs
+- [Publish-Subscribe](publish-subscribe.md): Decouple event producers from consumers by routing messages through a broker that fans out each published message to all interested subscribers asynchronously.
+- [Repository](repository.md): Mediate between the domain and data mapping layers using a collection-like interface for accessing and persisting aggregate roots, decoupling domain logic from persistence infrastructure.
+
+## Often used together in the pages
+[Idempotent Operations](idempotent-operations.md), [Retry](retry.md), [Reconciliation](reconciliation.md), [Dead Letter Queue](dead-letter-queue.md), [Optimistic Concurrency Control](optimistic-concurrency-control.md), [Change Data Capture (CDC)](change-data-capture.md)

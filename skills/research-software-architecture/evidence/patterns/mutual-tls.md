@@ -25,3 +25,6 @@ Run a private certificate authority for this one purpose and give each service i
 ## Costs
 - Issuing, renewing and watching certificates is permanent work
 - Handshake errors are short and hard to read for the team on the other side
+
+## Instead of it
+- [API Key Management](api-key-management.md): Take API keys for outside developers, who cannot easily run a certificate setup.

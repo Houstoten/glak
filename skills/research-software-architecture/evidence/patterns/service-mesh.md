@@ -27,3 +27,16 @@ Deploy a lightweight network proxy as a sidecar alongside each service instance.
 - Each service instance gets a co-deployed proxy container, effectively doubling container count and consuming additional CPU and memory
 - The mesh itself requires configuration, monitoring, upgrading, and high availability management, adding a significant new infrastructure dependency
 - Teams must understand mesh concepts, proxy configuration, control plane APIs, and debugging through proxy-mediated communication
+
+## Instead of it
+- [API Gateway](api-gateway.md): Take a gateway when only traffic from outside needs login, limits and routing, and calls between services are few.
+- [Event-Driven Architecture](event-driven-architecture.md): Decouple system components by routing all inter-service communication through asynchronous events, enabling independent scaling, fault isolation, and real-time responsiveness.
+
+## Needs
+- [Microservices](microservices.md): Structure an application as a collection of small, autonomous services organized around business capabilities, each independently deployable, scalable, and owned by a cross-functional team.
+
+## Special form of
+- [Sidecar](sidecar.md): Deploy auxiliary components as co-located but process-isolated containers alongside the primary application to encapsulate cross-cutting concerns with language independence and shared lifecycle.
+
+## Does not go with
+- [Serverless](serverless.md): Delegate infrastructure management to cloud providers, running business logic in ephemeral event-triggered functions and managed services to eliminate server provisioning.

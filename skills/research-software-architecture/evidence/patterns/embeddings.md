@@ -4,6 +4,9 @@ Map unstructured data to dense numerical vectors where semantic similarity corre
 
 Also called: Vector Embeddings, Dense Vector Representations, Neural Embeddings, Semantic Embeddings
 
+## Seen in these pages
+- [Answer questions from your own documents, with sources](../answer-questions-from-your-documents.md): Finds passages by meaning when word search misses them. Use the same model for passages and questions; a new model needs a new index.
+
 ## Problem
 Machine learning systems and AI applications must process, compare, and retrieve unstructured data such as text documents, images, audio, and code, but computers operate on numbers, not meaning.
 
@@ -27,3 +30,9 @@ Train or deploy a pre-trained neural network that maps input data to fixed-lengt
 - Single-vector representations cannot reliably handle multi-faceted queries requiring simultaneous satisfaction of orthogonal constraints such as color, size, and price
 - All data must be re-embedded when switching models, making embedding model choice a high-switching-cost architectural decision
 - Out-of-vocabulary words are decomposed into subword tokens with potentially unrelated semantic meanings, degrading representation quality for specialized terminology
+
+## Instead of it
+- [Fine-Tuning](fine-tuning.md): Adapt a pre-trained foundation model to a specific task or domain by continuing training on a curated dataset, modifying internal weights for consistently aligned outputs.
+
+## Often used together in the pages
+[Advanced RAG](advanced-rag.md), [Guardrails](guardrails.md), [Permission-Aware Retrieval](permission-aware-retrieval.md), [Retrieval-Augmented Generation](rag.md), [Re-ranking (Cross-Encoder)](re-ranking.md), [Red Teaming](red-teaming.md)

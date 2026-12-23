@@ -4,6 +4,9 @@ Define a family of interchangeable algorithms, encapsulate each behind a common 
 
 Also called: Policy, Strategy Pattern
 
+## Seen in these pages
+- [Tell people about events without flooding them](../notify-people-without-flooding-them.md): One decision step takes the event, the person's settings and their recent activity, and answers for each channel - now, later or not at all. Each channel has its own sender behind it.
+
 ## Problem
 When a class must perform an operation using different algorithms — such as sorting, routing, pricing, or validation — naive implementations embed all variants inside the class using conditional logic. As new variants are added the class becomes bloated, fragile, and hard to test. Each change risks breaking unrelated algorithms.
 
@@ -27,3 +30,13 @@ Extract each algorithm into its own class (a concrete strategy) that implements 
 - Clients must understand the differences between strategies to choose correctly
 - Overkill when only two or three algorithms exist and rarely change
 - Communication overhead when the interface passes data a strategy does not need
+
+## Instead of it
+- [Chain of Responsibility](chain-of-responsibility.md): Decouple request senders from receivers by passing requests along a chain of handlers, where each handler either processes the request or forwards it to the next.
+- [Command](command.md): Encapsulate a request as a standalone object binding receiver, action, and arguments, enabling parameterized invocation, queued execution, undo/redo, and uniform cross-cutting decoration.
+- [Decorator](decorator.md): Attach additional responsibilities to an object dynamically by wrapping it in decorator objects sharing the same interface, providing a flexible alternative to subclassing.
+- [State](state.md): Allow an object to alter its behavior when its internal state changes by delegating state-specific work to discrete state objects behind a common interface.
+- [Template Method](template-method.md): Define the skeleton of an algorithm in a base class method, deferring specific steps to subclasses so they can customize behavior without altering the overall algorithm structure.
+
+## Often used together in the pages
+[Expand-Contract Migration](expand-contract-migration.md), [Idempotent Operations](idempotent-operations.md), [Bounded Context](bounded-context.md), [Architecture Fitness Function](architecture-fitness-function.md), [Retry](retry.md), [Pessimistic Locking](pessimistic-locking.md)

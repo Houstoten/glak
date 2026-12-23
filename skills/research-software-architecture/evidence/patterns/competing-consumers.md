@@ -4,6 +4,9 @@ Let several identical consumers take messages from one queue, so that each messa
 
 Also called: Consumer Pool, Shared Queue Consumers
 
+## Seen in these pages
+- [Run background jobs with retries](../background-jobs-with-retries.md): Lets several workers take different jobs from one queue at the same time. The claim is atomic, so one job goes to one worker.
+
 ## Problem
 One consumer cannot keep up with a queue, and when it stops, all work stops. Adding a second instance is easy, but it changes what the code may assume. Messages no longer finish in order, a message can be processed by two consumers after a crash or a slow run, and a fast consumer can hold many messages that idle ones could have handled.
 
@@ -25,3 +28,13 @@ Start several instances of the same consumer on one queue. The broker gives each
 - Messages finish in a different order from the one in which they arrived
 - The same message can run twice, even at the same time
 - A message that always fails visits every consumer until a limit stops it
+
+## Instead of it
+- [Keyed Work Queue](keyed-work-queue.md): Take that when messages about the same thing must not run at the same time.
+- [Load Balancing](load-balancing.md): Spread requests over several interchangeable instances, so that no instance is overloaded while others are idle and the loss of one is hardly noticed.
+
+## Needs
+- [Idempotent Operations](idempotent-operations.md): A worker can stop after the work and before the confirmation, so the same message can run again.
+
+## Often used together in the pages
+[Fencing Token](fencing-token.md), [Heartbeat and Lease](heartbeat-lease.md), [Retry](retry.md), [Timeout](timeout.md), [Graceful Shutdown](graceful-shutdown.md), [At-Least-Once Delivery](at-least-once-delivery.md)

@@ -4,6 +4,9 @@ Spread requests over several interchangeable instances, so that no instance is o
 
 Also called: Load Balancer, Server Pool, Request Distribution, Client-Side Load Balancing
 
+## Seen in these pages
+- [Restart without dropping requests](../restart-without-dropping-requests.md): Sends new requests only to ready instances. It is needed as soon as more than one instance serves the traffic.
+
 ## Problem
 Ten instances run, but two are at full CPU and time out while the other eight have little to do. Clients keep long HTTP/2 or gRPC connections, and the balancer chose an instance only once, when each connection was opened. New instances added during the peak get almost nothing.
 
@@ -24,3 +27,10 @@ Put a choice in front of the instances and make it for each unit of work. A laye
 ## Costs
 - The balancer is in the path of every request and adds a hop, a timeout and a place to misconfigure
 - An instance that fails fast looks idle and attracts more traffic in every least-loaded method
+
+## Instead of it
+- [Competing Consumers](competing-consumers.md): Let several identical consumers take messages from one queue, so that each message goes to one of them and more consumers give more throughput.
+- [Consistent Hashing](consistent-hashing.md): Map keys to a changing set of nodes so that every client computes the same owner, and adding or removing a node moves only about that node's share of the keys.
+
+## Often used together in the pages
+[Reverse Proxy](reverse-proxy.md), [Timeout](timeout.md), [Service Layer](service-layer.md), [Backend for Frontend](backend-for-frontend.md), [GraphQL](graphql.md), [Correlation ID Propagation](correlation-id-propagation.md)

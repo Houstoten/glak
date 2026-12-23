@@ -4,6 +4,9 @@ Force language model outputs to conform to a predefined schema by restricting to
 
 Also called: Constrained Decoding, Guided Generation, Grammar-Constrained Generation, Schema-Enforced Output
 
+## Seen in these pages
+- [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Lets the model fill only its own fields. Numbers and fixed layout come from code.
+
 ## Problem
 Language models generate text probabilistically, one token at a time, with no inherent awareness of downstream structural requirements. Free-form responses frequently produce malformed JSON with missing closing braces, trailing commas, or unexpected commentary that breaks parsers.
 
@@ -27,3 +30,11 @@ Address output reliability through a hierarchy of increasingly strong enforcemen
 - Designing effective JSON Schemas for complex domains with nested structures, optional fields, and recursive types adds upfront design overhead
 - Long structured outputs can hit token limits, producing truncated and therefore invalid output because the schema guarantee only holds if generation completes
 - Complex schemas incur one-time compilation overhead that can range from seconds to minutes depending on the engine and schema complexity
+
+## Instead of it
+- [Tool Use (Function Calling)](tool-use.md): The model should decide to call something.
+- [Few-Shot Prompting](few-shot-prompting.md): Steer a language model toward desired output behavior by embedding a small number of input-output demonstration pairs directly in the prompt, enabling in-context learning without parameter updates.
+- [Function-Calling Tuning](function-calling-tuning.md): Supervised fine-tuning of a small open-weights model on verified tool-call examples so it emits schema-conformant function calls at frontier-model reliability and a fraction of cost.
+
+## Often used together in the pages
+[Prompt Versioning](prompt-versioning.md), [Retry](retry.md), [Timeout](timeout.md), [Agent Evaluation](agent-evaluation.md), [Guardrails](guardrails.md), [LLM as Judge](llm-as-judge.md)

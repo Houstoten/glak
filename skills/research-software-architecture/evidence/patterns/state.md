@@ -27,3 +27,12 @@ Extract each state's behavior into its own class implementing a common state int
 - May be overkill for state machines with few states or infrequent changes
 - Transition chains can become hard to trace when concrete states reference each other directly
 - Context and state interface must agree on method signatures making interface changes costly
+
+## Instead of it
+- [Strategy](strategy.md): Take it when the caller chooses the behaviour once and the object does not move from one to the next.
+- [Finite State Machine](finite-state-machine.md): Take a table of states and allowed changes when the rules about changes matter more than behaviour per state.
+- [Template Method](template-method.md): Define the skeleton of an algorithm in a base class method, deferring specific steps to subclasses so they can customize behavior without altering the overall algorithm structure.
+- [Redux (Centralized Store)](redux.md): Centralize application state into a single immutable store mutated exclusively through dispatched actions processed by pure reducers, producing predictable and reproducible state transitions.
+
+## Special form of
+- [Strategy](strategy.md): Define a family of interchangeable algorithms, encapsulate each behind a common interface, and allow runtime selection so the algorithm varies independently of the clients that use it.

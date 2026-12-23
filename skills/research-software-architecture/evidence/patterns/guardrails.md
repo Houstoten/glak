@@ -4,6 +4,11 @@ Apply layered validation at LLM input and output boundaries to prevent adversari
 
 Also called: AI Safety Rails, LLM Input/Output Validation, Prompt Safety Pipeline, Content Safety Filters
 
+## Seen in these pages
+- [Answer questions from your own documents, with sources](../answer-questions-from-your-documents.md): Treats document text as untrusted. Make it required if the model can also call tools.
+- [Let an AI agent run commands and change files without losing control](../let-an-ai-agent-use-tools-safely.md): Flags suspicious input or known dangerous commands. It is an extra filter and does not replace the sandbox.
+- [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Treats customer data as untrusted text. Required if the data contains text that other people wrote.
+
 ## Problem
 Large language models process natural language instructions and data together without clear separation, making them inherently susceptible to a wide range of attacks and failure modes.
 
@@ -27,3 +32,11 @@ Interpose a multi-stage validation pipeline around language model calls, operati
 - False positives block legitimate user requests, degrading user experience and reducing the effective utility of the application
 - No single guardrail technique is fully adversary-resistant, as research has demonstrated high bypass rates with sufficient adversarial attempts using techniques like Best-of-N jailbreaking
 - Requires ongoing maintenance as new attack vectors emerge, including encoding obfuscation, typoglycemia, and multimodal injection
+
+## Instead of it
+- [Human-in-the-Loop (Approval Gate)](human-in-the-loop.md): A wrong action is costly or cannot be undone.
+- [Constitutional AI](constitutional-ai.md): Align LLM behavior by having the model critique and revise its own outputs against explicit natural-language principles, replacing human preference annotation with AI-generated feedback.
+- [Red Teaming](red-teaming.md): Systematically probe AI systems with adversarial inputs to discover safety vulnerabilities, jailbreaks, prompt injections, bias, and harmful outputs before deployment.
+
+## Often used together in the pages
+[Red Teaming](red-teaming.md), [Fail Open or Fail Closed](fail-open-or-closed.md), [Timeout](timeout.md), [Audit Log](audit-log.md), [Permission-Aware Retrieval](permission-aware-retrieval.md), [Idempotent Operations](idempotent-operations.md)

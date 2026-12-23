@@ -27,3 +27,6 @@ Codify all infrastructure definitions in version-controlled files that declare t
 - State management complexity with state file corruption, concurrent access conflicts, and state-reality divergence
 - Refactoring IaC resources is harder than application code because changes map to real stateful cloud resources
 - Infrastructure code may inadvertently contain or reference secrets requiring dedicated secrets management
+
+## Often used together in the pages
+[Connection Pooling](connection-pooling.md), [Serverless](serverless.md), [Twelve-Factor Config](twelve-factor-config.md), [Content Delivery Network (CDN)](cdn.md), [Horizontal Scaling](horizontal-scaling.md), [Scale to Zero](scale-to-zero.md)

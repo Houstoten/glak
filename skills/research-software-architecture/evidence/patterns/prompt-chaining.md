@@ -4,6 +4,9 @@ Decompose a complex task into a fixed sequence of focused LLM calls where each s
 
 Also called: Sequential Pipeline, Sequential Orchestration, Linear Delegation, Multi-Step Prompt Pipeline
 
+## Seen in these pages
+- [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Separates planning the queries from writing the text in the PostHog AI subscriptions, with checks in code between them.
+
 ## Problem
 Large language models struggle with complex multi-step tasks when given a single monolithic prompt. Combining extraction, transformation, analysis, and formatting instructions in one request causes the model to drop constraints, hallucinate intermediate reasoning, and produce inconsistent outputs.
 
@@ -27,3 +30,17 @@ Decompose the large task into a linear chain of smaller, focused prompts. Each s
 - Failures or low-quality outputs in early stages cascade through the entire chain, potentially amplifying errors downstream
 - Multiple API calls increase total token consumption and monetary cost per task completion compared to a single prompt
 - Overly rigid chains can break when inputs deviate from expected shapes, and schema validation cannot cover all edge cases
+
+## Instead of it
+- [Agentic Loop](agentic-loop.md): Take it when the steps are not known in advance.
+- [Knowledge Distillation](distillation.md): Train a small student model to mimic a larger teacher model's output distribution, transferring task-specific quality into a faster, cheaper model.
+- [Fan-Out / Fan-In](fan-out-fan-in.md): Distribute independent subtasks to parallel workers and aggregate their results, reducing latency and increasing confidence through concurrent multi-perspective or redundant processing.
+- [Fine-Tuning on Trajectories](fine-tuning-on-trajectories.md): Distill logged production agent or LLM trajectories into supervised fine-tuning data, training a smaller student model that matches the teacher on a narrow task at a fraction of the cost.
+- [Fine-Tuning](fine-tuning.md): Adapt a pre-trained foundation model to a specific task or domain by continuing training on a curated dataset, modifying internal weights for consistently aligned outputs.
+- [Handoff](handoff.md): Transfer full conversational control from one AI agent to a specialized peer agent at runtime, enabling dynamic multi-agent routing without a centralized orchestrator retaining ownership.
+
+## Needs
+- [Structured Output](structured-output.md): Force language model outputs to conform to a predefined schema by restricting token-level generation, guaranteeing machine-parseable, schema-compliant responses.
+
+## Often used together in the pages
+[Structured Output](structured-output.md), [Checkpointing](checkpointing.md), [Idempotent Operations](idempotent-operations.md), [Agent Cost Budgeting](agent-cost-budgeting.md), [Agent Evaluation](agent-evaluation.md), [Human-in-the-Loop (Approval Gate)](human-in-the-loop.md)

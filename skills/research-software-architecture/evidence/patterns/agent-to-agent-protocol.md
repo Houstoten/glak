@@ -27,3 +27,7 @@ Define a standardized communication layer built on established web protocols tha
 - The specification is still evolving rapidly with no stable 1.0 release, creating risk for production systems that depend on interface contracts
 - No built-in mechanism protects sensitive payloads (credentials, PII, payment data) beyond transport-layer encryption, requiring additional application-layer safeguards
 - Agent Card trust relies on proper implementation of authentication and optional signing, leaving spoofing and identity verification as operational concerns
+
+## Instead of it
+- [Model Context Protocol](model-context-protocol.md): Take it when the other side is a tool or a data source, not an agent that plans its own work.
+- [Handoff](handoff.md): Take it when both agents run in the same application, so no network protocol is needed.

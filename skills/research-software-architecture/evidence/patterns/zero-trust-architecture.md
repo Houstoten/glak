@@ -27,3 +27,6 @@ Replace the trusted-network assumption with a resource-centric model built on th
 - Significant upfront investment in identity platforms, ZTNA solutions, monitoring infrastructure, and policy engine tooling
 - Continuous verification and encryption of all traffic introduce latency overhead problematic for ultra-low-latency systems
 - Legacy systems lacking MFA, structured logging, or encrypted communication require proxy or wrapper solutions
+
+## Needs
+- [Fail Open or Fail Closed](fail-open-or-closed.md): A missing rule, session or device state must mean no.

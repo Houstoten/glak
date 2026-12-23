@@ -4,6 +4,13 @@ Intercept termination signals, stop accepting new connections, drain in-flight r
 
 Also called: Graceful Termination, Connection Draining, Zero-Downtime Shutdown, Controlled Termination
 
+## Seen in these pages
+- [Run background jobs with retries](../background-jobs-with-retries.md): Stops claiming on deploy and finishes or releases current jobs, so they need not wait for the lease to end.
+- [Elect one leader among several servers](../elect-one-leader.md): Stops the work first and then releases the lease, so a planned restart does not wait for expiry.
+- [Show changes in open browser tabs at once, without gaps after a lost connection](../push-live-updates-to-browsers.md): Closes connections in small groups during a deployment.
+- [Restart without dropping requests](../restart-without-dropping-requests.md): Runs the stop sequence in order. Announce, keep serving, stop accepting, drain, clean up, exit.
+- [Trace a request across services](../trace-a-request-across-services.md): Sends the spans still in the buffer, within a time limit, before a planned exit.
+
 ## Problem
 When a server process terminates abruptly — whether from a crash, an uncaught exception, a kill signal, or container eviction — several failure modes converge. In-flight requests drop mid-processing, returning connection-reset errors to clients.
 
@@ -27,3 +34,9 @@ Implement a multi-phase shutdown handler triggered by operating-system signals. 
 - Keep-alive and long-lived connections require special handling such as idle socket tracking
 - Container entrypoint must run the application as PID 1 or use an init process to forward signals
 - Grace period tuning is application-specific — too short drops requests, too long slows deployments
+
+## Needs
+- [Health Check](health-check.md): New traffic must stop before the process stops.
+
+## Often used together in the pages
+[Timeout](timeout.md), [Idempotent Operations](idempotent-operations.md), [Heartbeat and Lease](heartbeat-lease.md), [Retry](retry.md), [Task Queues](task-queues.md), [Fencing Token](fencing-token.md)

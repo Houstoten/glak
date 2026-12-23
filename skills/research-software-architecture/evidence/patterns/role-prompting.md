@@ -27,3 +27,8 @@ Embed a concise role definition in the system message or instruction prefix that
 - Can reinforce stereotypes and biased behaviors because models learn role representations from datasets containing societal biases, with gendered roles showing measurable performance disparities
 - Effectiveness diminishes with more capable frontier models where baseline performance already matches persona-prompted performance on structured tasks
 - Tone and format are easier to steer than truth, allowing the model to convincingly adopt expert vocabulary while still hallucinating domain-specific claims
+
+## Instead of it
+- [Fine-Tuning](fine-tuning.md): Take it when a role text cannot keep the behaviour stable over many requests.
+- [Few-Shot Prompting](few-shot-prompting.md): Take it when the format or style is easier to show than to describe.
+- [Fine-Tuning on Trajectories](fine-tuning-on-trajectories.md): Distill logged production agent or LLM trajectories into supervised fine-tuning data, training a smaller student model that matches the teacher on a narrow task at a fraction of the cost.

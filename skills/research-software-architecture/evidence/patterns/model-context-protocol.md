@@ -4,6 +4,9 @@ Standardize communication between AI applications and external tools via a unive
 
 Also called: MCP, MCP Protocol, AI Tool Integration Protocol
 
+## Seen in these pages
+- [Let an AI agent run commands and change files without losing control](../let-an-ai-agent-use-tools-safely.md): In the Cline example, tools from outside servers arrive through this protocol, and the VS Code extension approves them automatically by default.
+
 ## Problem
 LLM-powered applications require access to external tools, databases, APIs, and services to operate effectively in production environments.
 
@@ -27,3 +30,10 @@ Define a client-server architecture with a standardized JSON-RPC 2.0 protocol la
 - Introduces non-deterministic behavior because LLM-driven tool selection means the model may call wrong tools, miss relevant ones, or chain them in unexpected sequences
 - Expands the security attack surface through prompt injection via tool descriptions, confused deputy attacks on proxy servers, over-permissioned servers, and symlink bypass vulnerabilities
 - Suffers from immature authentication ecosystem where many deployed servers lack proper auth despite the specification including OAuth 2.1 support
+
+## Instead of it
+- [Tool Use (Function Calling)](tool-use.md): Take plain tool calls when one application uses a few of its own functions. A separate protocol adds nothing there.
+- [Agent-to-Agent Protocol](agent-to-agent-protocol.md): Standardize how autonomous AI agents discover capabilities, delegate tasks, and exchange multimodal messages across vendor and framework boundaries via an open JSON-RPC 2.0 protocol.
+
+## Often used together in the pages
+[Tool Use (Function Calling)](tool-use.md), [Least Privilege](least-privilege.md), [Agent Evaluation](agent-evaluation.md), [Context Engineering](context-engineering.md), [Plugin Architecture](plugin-architecture.md), [Semantic Versioning](semantic-versioning.md)

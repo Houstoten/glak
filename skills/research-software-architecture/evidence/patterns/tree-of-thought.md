@@ -27,3 +27,17 @@ Structure the problem-solving process as a tree search over coherent intermediat
 - Increased latency from sequential tree traversal, especially depth-first search with backtracking, making the pattern unsuitable for real-time interactive applications
 - Significant task-specific prompt engineering required for decomposition strategy, generation prompts, evaluation prompts, and hyperparameter tuning with no universal plug-and-play configuration
 - Evaluation reliability depends entirely on the LLM's self-assessment capability, and unreliable evaluations can misdirect the entire search toward suboptimal branches
+
+## Instead of it
+- [Chain of Thought](chain-of-thought.md): Take it first. One line of reasoning is much cheaper and often enough.
+- [Self-Correction Loop](self-correction-loop.md): Take it when one attempt plus a clear error message leads to the solution.
+- [Few-Shot Prompting](few-shot-prompting.md): Steer a language model toward desired output behavior by embedding a small number of input-output demonstration pairs directly in the prompt, enabling in-context learning without parameter updates.
+- [Generator-Critic](generator-critic.md): Separate generation and evaluation into two decoupled LLM roles that iterate through structured feedback until outputs satisfy acceptance criteria or an iteration budget is exhausted.
+- [Prompt Chaining](prompt-chaining.md): Decompose a complex task into a fixed sequence of focused LLM calls where each step processes the previous output, trading latency for accuracy, controllability, and auditability.
+- [ReAct Agent](react-agent.md): Interleave explicit reasoning traces with tool-invoked actions in an iterative loop, enabling an LLM agent to plan, gather external data, and adapt its strategy from observed results.
+
+## Needs
+- [LLM as Judge](llm-as-judge.md): A model scores each branch, unless code can score it.
+
+## Special form of
+- [Chain of Thought](chain-of-thought.md): Elicit multi-step reasoning from large language models by structuring prompts with intermediate derivation steps, decomposing complex problems into auditable sub-computations before the final answer.

@@ -4,6 +4,9 @@ Move one part of the data to another server while it is in use, so that every ac
 
 Also called: Online Resharding, Shard Handoff, Live Partition Move
 
+## Seen in these pages
+- [Split data across servers and move it safely](../shard-and-rebalance.md): Copies a part, follows new changes, stops old writes, waits for the copy to catch up and then switches the owner.
+
 ## Problem
 A part of the data must leave its server because the server is full, busy or being replaced. Copying takes minutes or hours, and users keep writing. A plain copy misses those writes. Changing the route first sends users to missing data.
 
@@ -21,3 +24,9 @@ Copy while the old owner serves, then hand over in a strict order. Note the chan
 
 ## Costs
 - Two copies need space, and the busy source does extra work during the move
+
+## Needs
+- [Fencing Token](fencing-token.md): Number each period of ownership, and have the protected resource refuse requests from an earlier period, so a former owner cannot change data after it was replaced.
+
+## Often used together in the pages
+[Durable Execution](durable-execution.md), [Distributed Lock](distributed-lock.md), [Fencing Token](fencing-token.md), [Heartbeat and Lease](heartbeat-lease.md), [Leader Election](leader-election.md), [Change Data Capture (CDC)](change-data-capture.md)

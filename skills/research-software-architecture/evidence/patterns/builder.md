@@ -27,3 +27,7 @@ Extract construction logic into a dedicated Builder object that accumulates conf
 - Overkill for simple objects with few required parameters and no optional configuration
 - Builder interface must anticipate all construction steps across all product variants
 - Mutable builder state requires thread-safety consideration in concurrent contexts
+
+## Instead of it
+- [Factory Method](factory.md): Take it when the caller only says which kind of object is needed and sets no options.
+- [Abstract Factory](abstract-factory.md): Provide an interface for creating families of related objects without specifying their concrete classes, ensuring that products created together are compatible.

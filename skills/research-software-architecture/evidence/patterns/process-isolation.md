@@ -4,6 +4,10 @@ Run code that may crash, hang or leak in its own operating system process and ta
 
 Also called: Out-of-Process Execution, Multi-Process Architecture, Subprocess Plugins
 
+## Seen in these pages
+- [Let other people extend your product without breaking it](../extend-a-product-with-plugins.md): Runs plugin code in another process and talks to it by messages, so that a crash stays outside the core. Limit its memory and CPU too, because the machine is still shared. Needed when you do not know or cannot trust the authors of the plugins.
+- [Let an AI agent run commands and change files without losing control](../let-an-ai-agent-use-tools-safely.md): Runs each command in its own process. For this job the process also needs operating system limits on the files and network it can reach.
+
 ## Problem
 Code in the same process shares everything. A crash in a native library, an exit call, a memory leak or an endless loop in one plugin, parser or converter stops all other work, and an exception handler catches only some of these. The code can also read every secret in memory and change global state.
 
@@ -25,3 +29,10 @@ Start the risky code as a separate process. Send it requests over a pipe or loca
 - Calls are slower than function calls, and objects cannot be shared
 - Partial failure appears inside what used to be one program
 - Worker processes, pipes and temporary files must be cleaned up on every path
+
+## Instead of it
+- [Plugin Architecture](plugin-architecture.md): The extensions are trusted and need speed or deep access.
+- [Event Loop](event-loop.md): Continuously monitor an event queue and dispatch each incoming event to its registered handler on a single thread, enabling high-concurrency non-blocking I/O without thread-per-connection overhead.
+
+## Often used together in the pages
+[Timeout](timeout.md), [Fail Open or Fail Closed](fail-open-or-closed.md), [Input Validation](input-validation.md), [Process Supervision](process-supervision.md), [Lazy Activation](lazy-activation.md), [Guardrails](guardrails.md)

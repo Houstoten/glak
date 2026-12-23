@@ -4,6 +4,11 @@ Tell another organisation's system about an event by sending a signed HTTP reque
 
 Also called: HTTP Callbacks, Event Callbacks, HTTP Push Notifications
 
+## Seen in these pages
+- [Take a payment or order and reliably tell other services](../pay-and-notify.md): Tells systems outside your own about the result over HTTP, with saved retries. Saleor and Hyperswitch notify other systems this way.
+- [Accept webhooks from another company without losing, faking or repeating them](../receive-webhooks-safely.md): The whole page is the receiving side: check the signature, store the event, answer fast and process once.
+- [Send webhooks to customers' servers reliably and safely](../send-webhooks-reliably.md): The whole page is the sending side: store, sign, send, retry and switch off dead addresses.
+
 ## Problem
 A system needs to know when something changes in a service it does not control, such as a payment that settles hours later. Polling is slow or wasteful, and the two parties do not share a message broker.
 
@@ -23,3 +28,16 @@ The receiver registers an HTTPS URL and gets a signing secret. The sender stores
 - Every handler must cope with duplicates and disorder
 - Retries end at some point, so events can still be lost
 - The sender must run a delivery system with logs and replay
+
+## Instead of it
+- [Message Broker](message-broker.md): Take a broker when both sides belong to the same organisation and can share it.
+- [Publish-Subscribe](publish-subscribe.md): Decouple event producers from consumers by routing messages through a broker that fans out each published message to all interested subscribers asynchronously.
+- [Server-Sent Events](server-sent-events.md): Push real-time updates from server to client over a persistent unidirectional HTTP connection using the browser-native EventSource API and text/event-stream protocol.
+- [WebSocket](websocket.md): Establish a persistent full-duplex channel over a single TCP connection, enabling bidirectional real-time data exchange between client and server without repeated HTTP overhead.
+
+## Needs
+- [Idempotent Operations](idempotent-operations.md): A lost answer leads to a second delivery, so the receiver must recognise the event id.
+- [Webhook Signature Verification](webhook-signature-verification.md): The address is public, so the receiver needs proof of who sent the request.
+
+## Often used together in the pages
+[Retry](retry.md), [Dead Letter Queue](dead-letter-queue.md), [Idempotent Operations](idempotent-operations.md), [Webhook Signature Verification](webhook-signature-verification.md), [Pessimistic Locking](pessimistic-locking.md), [Reconciliation](reconciliation.md)

@@ -27,3 +27,11 @@ Use recursive composition instead of inheritance. Define a Component interface s
 - Decorator execution order may affect observed behavior leading to subtle bugs
 - Many small similar wrapper objects can complicate debugging and configuration
 - Type identity is lost as a decorated object is not type-identical to the original
+
+## Instead of it
+- [Proxy](proxy.md): Take it when the wrapper decides whether or when the real object is used, and does not only add to it.
+- [Middleware](middleware.md): Take the chain that your web framework already offers when the extra work is per request.
+- [Adapter](adapter.md): Convert the interface of an existing class into a different interface that clients expect, enabling collaboration between components with incompatible interfaces without modifying their source code.
+- [Chain of Responsibility](chain-of-responsibility.md): Decouple request senders from receivers by passing requests along a chain of handlers, where each handler either processes the request or forwards it to the next.
+- [Hooks Pattern](hooks-pattern.md): Extract and reuse stateful logic in function-based UI components through composable primitives managing state, effects, and lifecycle without class inheritance or wrapper hierarchies.
+- [Strategy](strategy.md): Define a family of interchangeable algorithms, encapsulate each behind a common interface, and allow runtime selection so the algorithm varies independently of the clients that use it.

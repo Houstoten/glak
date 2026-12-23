@@ -4,6 +4,10 @@ Thread a unique identifier through every service call, message, and log entry in
 
 Also called: Correlation Identifier, Request Correlation, Transaction ID Propagation, Conversation Identifier
 
+## Seen in these pages
+- [Keep parallel jobs, their data and their costs apart](../keep-parallel-jobs-and-their-costs-apart.md): Carries the job id into logs and into work in other threads and processes.
+- [Trace a request across services](../trace-a-request-across-services.md): Carries the trace id, parent span id and sampling flag across every network call, thread and message.
+
 ## Problem
 In distributed and microservices architectures a single user-facing operation may traverse many independently deployed services, each writing its own logs and metrics to separate stores. Without a shared identifier linking these disparate records, operators cannot reconstruct the end-to-end transaction flow.
 
@@ -27,3 +31,9 @@ Generate a unique identifier at the earliest external entry point, typically the
 - Intermediaries such as message routers load balancers and legacy adapters may strip or rewrite correlation headers breaking the propagation chain
 - Thread-local or MDC-based propagation breaks when crossing async boundaries including thread pools reactive streams and coroutines unless explicitly bridged
 - Adds overhead to every request for ID generation header injection context extraction and log enrichment though the cost is typically sub-millisecond
+
+## Instead of it
+- [Distributed Tracing](distributed-tracing.md): You need to see where the time goes between services.
+
+## Often used together in the pages
+[Timeout](timeout.md), [Audit Log](audit-log.md), [Structured Logging](structured-logging.md), [Graceful Degradation](graceful-degradation.md), [Distributed Tracing](distributed-tracing.md), [Centralized Logging](centralized-logging.md)

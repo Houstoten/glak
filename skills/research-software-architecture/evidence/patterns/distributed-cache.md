@@ -4,6 +4,10 @@ Store frequently accessed data in memory across multiple networked nodes to redu
 
 Also called: Distributed Caching Layer, Shared Cache Cluster, Remote Cache, Multi-Node Cache
 
+## Seen in these pages
+- [Cache expensive reads without leaving stale data behind after a write](../cache-with-safe-invalidation.md): Hold one shared copy, so that a purge reaches all servers at once.
+- [Rate-limit a public API](../rate-limit-a-public-api.md): Holds the counters in one fast store that every instance shares, with expiry so idle keys disappear. Size it so that live counters are not evicted. Needed when several instances must share one limit.
+
 ## Problem
 Applications at scale face a fundamental bottleneck when every read request hits the primary data store. Database queries that take 20-50ms individually become devastating when multiplied across millions of concurrent requests, consuming connection pools, CPU, and I/O bandwidth on the database server.
 
@@ -27,3 +31,12 @@ Deploy a cluster of cache servers that hold key-value pairs in memory, partition
 - Creates eventual consistency windows where stale data may be served until TTL expiry or explicit invalidation
 - Hot keys concentrate load on specific nodes creating bottlenecks even in a distributed system
 - Requires operational overhead for monitoring, capacity planning, failure detection, and rebalancing
+
+## Instead of it
+- [Memoization](memoization.md): Cache the return values of pure functions keyed by their input arguments so repeated calls with identical inputs return instantly without recomputation.
+
+## Special form of
+- [Caching](caching.md): It is shared by several servers.
+
+## Often used together in the pages
+[Cache-Aside](cache-aside.md), [Read Replica](read-replica.md), [Outbox Pattern](outbox.md), [Publish-Subscribe](publish-subscribe.md), [Cache Invalidation](cache-invalidation.md), [Cache Stampede Prevention](cache-stampede-prevention.md)

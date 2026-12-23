@@ -4,6 +4,9 @@ Maintain a cache of reusable database connections to eliminate per-request conne
 
 Also called: Database Connection Pooling, Resource Pooling, Connection Cache
 
+## Seen in these pages
+- [Read from database replicas without hiding a user's own changes](../read-replicas-without-stale-reads.md): Keep separate, bounded pools for the primary and the replicas.
+
 ## Problem
 Establishing a database connection is a multi-step, resource-intensive operation involving TCP handshake, TLS negotiation, authentication, and server-side memory allocation. In PostgreSQL, each connection forks a new OS process via the postmaster. This overhead ranges from 20-50ms on local networks to 200ms+ for remote databases.
 
@@ -27,3 +30,9 @@ Pre-create a configurable number of database connections at application startup 
 - Incorrect pool sizing causes either bottlenecks (too small) or database overload (too large), requiring empirical tuning
 - Connections may become stale between return and next borrow due to network partitions or database restarts
 - Implicit resource contention under high load creates invisible bottlenecks that are difficult to diagnose without pool metrics
+
+## Needs
+- [Timeout](timeout.md): A full pool must refuse after a while and not wait for ever.
+
+## Often used together in the pages
+[Task Queues](task-queues.md), [Serverless](serverless.md), [Twelve-Factor Config](twelve-factor-config.md), [Content Delivery Network (CDN)](cdn.md), [Horizontal Scaling](horizontal-scaling.md), [Scale to Zero](scale-to-zero.md)

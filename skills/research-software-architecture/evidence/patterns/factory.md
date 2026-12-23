@@ -27,3 +27,10 @@ Replace direct object construction with a call to a factory method declared in a
 - May be overkill for simple object creation with no anticipated product variation
 - Indirection through the factory method adds cognitive load when tracing object creation
 - Static factory method variants lose the inheritance-based extensibility advantage
+
+## Instead of it
+- [Builder](builder.md): Take it when the difficulty is many options for one class, not the choice of class.
+- [Dependency Injection](dependency-injection.md): Take it when the class is chosen once at start-up and not per call.
+
+## Often used together in the pages
+[Audit Log](audit-log.md), [Agent Evaluation](agent-evaluation.md), [Guardrails](guardrails.md), [LLM as Judge](llm-as-judge.md), [Model Gateway (LLM Gateway)](model-gateway.md), [Prompt Versioning](prompt-versioning.md)

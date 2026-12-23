@@ -27,3 +27,9 @@ Define a repository interface in the domain layer for each aggregate root, expos
 - Risk of bloated interfaces when many specialized query methods accumulate
 - Can become a pass-through layer over an ORM that already provides adequate abstraction
 - Generic repository implementations may expose methods that violate aggregate API constraints
+
+## Instead of it
+- [Active Record](active-record.md): Wrap a database table row in a domain object that combines data access and business logic, mapping each class to a table and each instance to a row.
+
+## Often used together in the pages
+[Feature-First Organization](feature-first-organization.md), [Modular Monolith](modular-monolith.md), [Model-View-ViewModel](mvvm.md), [Offline-First Architecture](offline-first.md), [Unidirectional Data Flow](unidirectional-data-flow.md), [API Versioning](api-versioning.md)

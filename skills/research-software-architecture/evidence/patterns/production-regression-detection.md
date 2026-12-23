@@ -4,6 +4,9 @@ Continuously replay a frozen canary set of production-representative inputs agai
 
 Also called: Continuous Production Evals, Online Regression Detection, Canary Eval Loop, Post-Deploy Quality Monitoring, Live Eval Campaign
 
+## Seen in these pages
+- [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Tests prompt and model changes on past cases, and watches real reports afterwards.
+
 ## Problem
 Agent and LLM quality degrades silently after model swaps, prompt edits, upstream API revisions, or retrieval-corpus updates.
 
@@ -27,3 +30,9 @@ Maintain a frozen, versioned canary dataset of fifty to several hundred producti
 - Frozen canary sets gradually diverge from live traffic distribution, requiring scheduled refresh that reintroduces baseline-instability risk on every version bump
 - Continuous judge calls accumulate API cost proportional to canary size times replay frequency times scored model count
 - Per-category threshold tuning requires upfront calibration where overly tight bounds produce alert fatigue and overly loose bounds miss meaningful regressions
+
+## Needs
+- [Trajectory Logs](trajectory-logs.md): Capture every step of an agent run as a structured, queryable, replayable artifact that drives debugging, evaluation, and downstream model training from a single instrumentation pass.
+
+## Often used together in the pages
+[Agent Evaluation](agent-evaluation.md), [Dataset Tiering](dataset-tiering.md), [Human-in-the-Loop (Approval Gate)](human-in-the-loop.md), [LLM as Judge](llm-as-judge.md), [Prompt Versioning](prompt-versioning.md), [Knowledge Distillation](distillation.md)

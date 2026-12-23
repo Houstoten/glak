@@ -27,3 +27,12 @@ SSR inverts the rendering location by executing application logic, fetching data
 - Slower Time to First Byte in traditional SSR because the server must complete all data fetching and rendering before sending the first byte
 - Hydration uncanny valley where the page appears complete but is not yet interactive, and users may click buttons that do not respond until hydration completes
 - Codebase complexity from universal JavaScript requiring careful separation of server-only and client-only code paths with browser APIs unavailable on the server
+
+## Instead of it
+- [Serverless](serverless.md): Delegate infrastructure management to cloud providers, running business logic in ephemeral event-triggered functions and managed services to eliminate server provisioning.
+- [Static Site Generation (SSG)](static-site-generation.md): Pre-render pages to static HTML at build time so they can be served from a CDN without per-request server computation, maximizing load performance and scalability.
+- [Client-Side Rendering](client-side-rendering.md): Render UI entirely in the browser by executing JavaScript that builds and updates the DOM dynamically, enabling single-page applications with seamless navigation and rich interactivity.
+- [Jamstack](jamstack.md): Decouple frontend delivery from backend logic by pre-rendering markup at build time and serving it from a CDN, with dynamic functionality provided through JavaScript and APIs.
+
+## Often used together in the pages
+[Client-Side Rendering](client-side-rendering.md), [Jamstack](jamstack.md), [React Server Components](react-server-components.md), [Static Site Generation (SSG)](static-site-generation.md), [Caching](caching.md)

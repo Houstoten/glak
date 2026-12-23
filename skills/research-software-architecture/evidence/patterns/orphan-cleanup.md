@@ -4,6 +4,12 @@ Find stored things that no live record needs, such as abandoned uploads, and del
 
 Also called: Orphan Garbage Collection, Abandoned Resource Cleanup, Orphan Sweeper
 
+## Seen in these pages
+- [Delete everything about a user or customer, in every store, and be able to show it](../delete-a-users-data-completely.md): Finds rows and files whose owner no longer exists, for example those left by an older version of the deletion code.
+- [Import a large file from a user in the background and report the bad rows](../import-a-large-file-from-a-user.md): Deletes old files, staged rows and imports that nobody confirmed. They often hold personal data.
+- [Take in a stream of events and count each one once, even after crashes and resends](../ingest-events-without-double-counting.md): Removes output files that were written but never published. It checks first that they are not in use.
+- [Let users upload large files straight to object storage](../upload-large-files-directly-to-storage.md): Deletes objects and unfinished parts that never became a ready file, after the signed URL has expired and running transfers had time to end.
+
 ## Problem
 Data and its record often live in different systems, such as a file in object storage and a row in a database. No transaction covers both. A client leaves, a process crashes between two steps, or a delete fails halfway, and an object remains that nothing refers to. Users see nothing, but cost grows and private data stays longer than promised.
 
@@ -23,3 +29,9 @@ Save a pending record with an expiry time before creating the external object, s
 - A background job with the right to delete is itself a risk
 - Orphans remain until the wait has passed
 - Every new kind of reference must be added to the check, or used data is deleted
+
+## Instead of it
+- [Soft Delete](soft-delete.md): People delete things and may want them back.
+
+## Often used together in the pages
+[Idempotent Operations](idempotent-operations.md), [Retry](retry.md), [Direct-to-Storage Upload](direct-to-storage-upload.md), [Task Queues](task-queues.md), [Checkpointing](checkpointing.md), [Dead Letter Queue](dead-letter-queue.md)

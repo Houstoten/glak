@@ -4,6 +4,31 @@ Ensure an operation produces the same result regardless of how many times it exe
 
 Also called: Idempotency Key, Safe Retry, Deduplication Key, Idempotent Consumer, Idempotent Receiver, Idempotency Key Pattern
 
+## Seen in these pages
+- [Let parts of one application call each other directly, or through events](../direct-calls-or-events.md): Makes a second delivery of a stored event harmless.
+- [Answer questions from your own documents, with sources](../answer-questions-from-your-documents.md): Makes indexing a document again replace its old passages. The content hash is saved only after the index write succeeds.
+- [Fill or copy a large live table safely](../backfill-a-large-table.md): Make a repeated batch harmless and stop it from replacing a newer value written by live traffic.
+- [Run background jobs with retries](../background-jobs-with-retries.md): Makes a second or overlapping run of the same job harmless, using a key that stays the same across all attempts.
+- [Delete everything about a user or customer, in every store, and be able to show it](../delete-a-users-data-completely.md): Allows one open request per account, and makes "already gone" count as success when a step runs twice.
+- [Let several people edit the same document at the same time](../edit-one-document-together.md): Lets a client send an edit again after a lost answer without applying it twice.
+- [Elect one leader among several servers](../elect-one-leader.md): Lets a new leader repeat a step that the old leader may or may not have finished.
+- [Import a large file from a user in the background and report the bad rows](../import-a-large-file-from-a-user.md): Gives each row a fixed identity, such as import id and row number, and matches existing records by a natural key, so a repeated step changes nothing.
+- [Take in a stream of events and count each one once, even after crashes and resends](../ingest-events-without-double-counting.md): The sender creates one id per event and reuses it for every resend. Storage keeps one row per id, or readers count distinct ids.
+- [Keep a search index in step with the database without losing or reversing changes](../keep-search-in-sync-with-the-database.md): Treats a change as "refresh record X". The worker reads the current row and writes the whole document under the record's id, or deletes it.
+- [Run a long workflow that survives crashes](../long-running-workflow-that-survives-crashes.md): Makes repeated steps and repeated completion messages harmless, using a key per workflow and step.
+- [Tell people about events without flooding them](../notify-people-without-flooding-them.md): Keeps a record per person, event and channel, and checks it before sending, so a second trigger or a retry does not send again.
+- [Take a payment or order and reliably tell other services](../pay-and-notify.md): One key per logical payment, enforced by a unique constraint and sent to the provider. Consumers also skip event ids they have already handled.
+- [Show changes in open browser tabs at once, without gaps after a lost connection](../push-live-updates-to-browsers.md): The browser applies events by record id and version, so an event already included in the loaded state changes nothing.
+- [Accept webhooks from another company without losing, faking or repeating them](../receive-webhooks-safely.md): A unique constraint on provider and event id, plus business changes that are safe to repeat.
+- [Keep a running system matching its declared state](../reconcile-desired-state.md): Makes every correction safe to repeat after a crash or a timeout.
+- [Restart without dropping requests](../restart-without-dropping-requests.md): Makes it safe to resend a request that was cut off after it may have run.
+- [Run a scheduled job once when several servers are up](../scheduled-jobs-across-servers.md): Gives each run a fixed key (job name plus scheduled time) with a unique constraint, so creating it twice has no effect. The job uses the same key for its own effects, so a run that is taken over does not repeat them.
+- [Send webhooks to customers' servers reliably and safely](../send-webhooks-reliably.md): Gives each event one id that stays the same on every attempt, so that receivers can ignore repeats.
+- [Survive a failing dependency](../survive-a-failing-dependency.md): Makes a repeated attempt safe when the first one succeeded but its answer was lost.
+- [Let users upload large files straight to object storage](../upload-large-files-directly-to-storage.md): Makes "start" and "finish" safe to repeat, so that a lost response does not lose or duplicate a file.
+- [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): A stored fact for report, period and recipient, so that a repeated run does not send twice.
+- [Change a live database schema without stopping the application](../zero-downtime-schema-change.md): Let the backfill of existing rows run again after a crash without duplicating rows or overwriting newer values.
+
 ## Problem
 In distributed systems, communication between services is inherently unreliable.
 
@@ -27,3 +52,10 @@ Design operations so that executing them multiple times with the same input prod
 - Every request must check for duplicates before processing, adding a lookup step that increases latency
 - Some operations such as incrementing counters or appending to lists are inherently non-idempotent and require restructuring to use absolute values or conditional writes
 - Clients must generate and manage idempotency keys correctly because reusing keys across different logical operations causes incorrect behavior
+
+## Instead of it
+- [Inbox](inbox.md): Processing has effects that cannot be repeated safely, so handled messages are remembered.
+- [Two-Phase Commit](two-phase-commit.md): Make one transaction commit in several databases or shards, or in none, by asking each to promise first and then recording one durable decision.
+
+## Often used together in the pages
+[Retry](retry.md), [Reconciliation](reconciliation.md), [Outbox Pattern](outbox.md), [Timeout](timeout.md), [Dead Letter Queue](dead-letter-queue.md), [Heartbeat and Lease](heartbeat-lease.md)

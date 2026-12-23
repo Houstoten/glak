@@ -27,3 +27,13 @@ Apply a set of architectural constraints that together yield the scalability, si
 - Chatty interfaces requiring many HTTP round trips for complex data retrieval each incurring network latency
 - No built-in real-time support — request-response only, requiring WebSockets or polling for push-based delivery
 - Versioning complexity where breaking changes demand URI, header, or media-type versioning strategies with competing trade-offs
+
+## Instead of it
+- [Event-Driven Architecture](event-driven-architecture.md): Decouple system components by routing all inter-service communication through asynchronous events, enabling independent scaling, fault isolation, and real-time responsiveness.
+- [GraphQL](graphql.md): Expose a strongly-typed, single-endpoint API that lets clients declaratively request exactly the data they need, eliminating over-fetching and under-fetching across diverse consumers.
+- [gRPC](grpc.md): Enable high-performance typed service-to-service communication via HTTP/2 and Protocol Buffers binary serialization with automatic polyglot code generation from .proto contract definitions.
+- [Message Broker](message-broker.md): Route, persist, and deliver messages between decoupled producers and consumers through a centralized intermediary that handles queuing, topic-based fan-out, delivery guarantees, and backpressure.
+- [WebSocket](websocket.md): Establish a persistent full-duplex channel over a single TCP connection, enabling bidirectional real-time data exchange between client and server without repeated HTTP overhead.
+
+## Often used together in the pages
+[API Versioning](api-versioning.md), [OpenAPI Contract](openapi-contract.md), [Load Balancing](load-balancing.md), [Service Layer](service-layer.md), [Backend for Frontend](backend-for-frontend.md), [GraphQL](graphql.md)

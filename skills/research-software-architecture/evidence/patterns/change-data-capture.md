@@ -4,6 +4,12 @@ Capture row-level database mutations from the transaction log and propagate them
 
 Also called: CDC, Log-Based Replication, Transaction Log Tailing, Incremental Data Capture
 
+## Seen in these pages
+- [Keep all data in one relational database, or move some of it to a different kind of store](../choose-where-to-store-data.md): Copies changes from the main database to a second store, so the application does not have to write twice.
+- [Fill or copy a large live table safely](../backfill-a-large-table.md): Replay row changes from the database log when you cannot change every writer. It replaces dual-write.
+- [Keep a search index in step with the database without losing or reversing changes](../keep-search-in-sync-with-the-database.md): Replaces the outbox by reading the database's own log. Useful when many programs write to the tables.
+- [Split data across servers and move it safely](../shard-and-rebalance.md): Feeds changes from the old owner to the new one when the storage engine has no replication of its own.
+
 ## Problem
 In distributed architectures, multiple systems need synchronized access to the same data -- analytics platforms, search indexes, caches, read replicas, and peer microservices.
 
@@ -27,3 +33,13 @@ Read changes directly from the database's internal transaction log (WAL, binlog,
 - Infrastructure complexity requiring a source connector, streaming platform, schema registry, monitoring, and dead-letter queue handling
 - Database-specific coupling because transaction log formats differ across engines requiring vendor-specific connectors
 - Schema evolution risk where source column renames or type changes can break downstream consumers without registry enforcement
+
+## Instead of it
+- [Event Sourcing](event-sourcing.md): Store all changes to application state as an immutable, append-only sequence of domain events, enabling full state reconstruction, temporal queries, and a complete audit trail.
+- [ETL (Extract-Transform-Load)](etl.md): Move data from heterogeneous sources into a unified destination by extracting raw data, transforming it in an intermediate layer, and loading curated results into an analytical store.
+- [Write-Through Cache](write-through-cache.md): Synchronously write every data mutation to both the cache and the backing store so the cache always holds the latest committed state, trading write latency for guaranteed read consistency.
+- [Dual Write](dual-write.md): Keep an old and a new copy of the same data current during a migration by writing every change to both, while exactly one of them is authoritative.
+- [Polling Publisher](polling-publisher.md): Move messages from an outbox table to a broker with a loop that reads unsent rows, sends them, and removes each row only after the broker has confirmed it.
+
+## Often used together in the pages
+[Reconciliation](reconciliation.md), [Outbox Pattern](outbox.md), [Idempotent Operations](idempotent-operations.md), [Read Replica](read-replica.md), [Search Index](search-index.md), [Checkpointing](checkpointing.md)

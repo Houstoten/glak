@@ -4,6 +4,12 @@ Change a schema or shared interface without downtime by adding the new form, mov
 
 Also called: Key Rotation With Overlap, Parallel Change, Expand and Contract, Zero-Downtime Schema Migration
 
+## Seen in these pages
+- [Keep related projects in one repository, or in several](../one-repository-or-several.md): Changes something shared across several repositories in safe steps. Add the new form, move each user, then remove the old form.
+- [Change a public API without breaking the programs that use it](../change-a-public-api-without-breaking-clients.md): Sets the order of work. Add the new form, move the clients, and only then remove the old form.
+- [Roll out features gradually](../roll-out-features-gradually.md): Keeps stored data readable by both code paths when the new path changes what is written, so turning the flag off stays safe.
+- [Change a live database schema without stopping the application](../zero-downtime-schema-change.md): Split the change into add, migrate and remove steps, each compatible with every application version that may still be running.
+
 ## Problem
 During a rolling deployment, old and new application versions use the same database. Renaming or dropping a column, changing its type or adding a required one in a single step breaks whichever version does not match. Some of these changes also scan or rewrite the table while holding a lock that blocks traffic.
 
@@ -26,3 +32,9 @@ Split the change into releases that each work with the version before and after.
 - Double writes add load and a new way for data to diverge
 - Unfinished migrations leave duplicate columns and branches that later developers misread
 - Consumers outside the application, such as reports and exports, must be found and moved too
+
+## Instead of it
+- [API Versioning](api-versioning.md): Old and new clients must be served for a long time.
+
+## Often used together in the pages
+[Feature Toggle](feature-toggle.md), [Architecture Fitness Function](architecture-fitness-function.md), [Structured Logging](structured-logging.md), [Canary Deployment](canary-deployment.md), [Secrets Management](secrets-management.md), [Metrics Collection](metrics-collection.md)

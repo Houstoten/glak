@@ -4,6 +4,9 @@ Split documents into variable-length segments by detecting topical transitions t
 
 Also called: Embedding-Based Chunking, Meaning-Aware Text Splitting, Semantic Text Segmentation, Content-Aware Chunking
 
+## Seen in these pages
+- [Answer questions from your own documents, with sources](../answer-questions-from-your-documents.md): Splits documents at natural borders. Simple fixed-size splitting is a fair start.
+
 ## Problem
 Document preprocessing pipelines for retrieval-augmented generation and large language model applications must partition long texts into chunks small enough to fit token limits and focused enough to produce meaningful embeddings.
 
@@ -27,3 +30,9 @@ Replace static splitting rules with an embedding-driven algorithm that detects n
 - Higher engineering effort for threshold tuning, sentence tokenization edge cases, and handling of non-prose content like tables and code blocks
 - Recent peer-reviewed research demonstrates that fixed 200-word chunks match or beat semantic chunking across multiple retrieval and generation benchmarks, questioning consistent performance gains
 - Threshold sensitivity creates non-deterministic behavior where small changes to percentile or standard deviation parameters produce dramatically different chunk counts and sizes
+
+## Needs
+- [Embeddings](embeddings.md): Map unstructured data to dense numerical vectors where semantic similarity corresponds to geometric proximity, enabling machines to compare meaning through distance operations.
+
+## Often used together in the pages
+[Advanced RAG](advanced-rag.md), [Embeddings](embeddings.md), [Guardrails](guardrails.md), [Permission-Aware Retrieval](permission-aware-retrieval.md), [Retrieval-Augmented Generation](rag.md), [Re-ranking (Cross-Encoder)](re-ranking.md)

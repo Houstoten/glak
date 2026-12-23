@@ -4,6 +4,9 @@ Limit execution of a function or request handler to at most once per fixed time 
 
 Also called: Throttling, Rate Throttle, Execution Throttle, Function Throttle
 
+## Seen in these pages
+- [Split data across servers and move it safely](../shard-and-rebalance.md): Limits how many parts move at once and how fast, so moves do not take capacity from users.
+
 ## Problem
 High-frequency events such as scroll, resize, mouse-move, or rapid API polling trigger callback functions far more often than the system can meaningfully process. A scroll event may fire hundreds of times per second, and a resize handler may recalculate layout on every pixel change.
 
@@ -27,3 +30,10 @@ Introduce a throttle wrapper that gates execution so the underlying function run
 - Choosing an appropriate interval requires empirical tuning; too long feels sluggish, too short provides minimal benefit
 - Trailing-edge execution adds a delay equal to the window duration before the final result is processed
 - Adds closure-based state management and timer lifecycle concerns that increase debugging complexity
+
+## Instead of it
+- [Optimistic UI Updates](optimistic-ui-updates.md): Reflect user actions in the UI before server confirmation, then reconcile with the actual response or roll back on failure, eliminating perceived latency and creating instant responsiveness.
+- [Debounce](debounce.md): Delay execution of a function until a specified quiet period elapses since the last invocation, collapsing bursts of rapid calls into a single effective call.
+
+## Often used together in the pages
+[Fixed Time Step](fixed-time-step.md), [Metrics Collection](metrics-collection.md), [Seeded Randomness](seeded-randomness.md), [Lazy Activation](lazy-activation.md), [Heartbeat and Lease](heartbeat-lease.md), [Event Loop](event-loop.md)

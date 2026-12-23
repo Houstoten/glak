@@ -4,6 +4,9 @@ House multiple projects and shared libraries in a single version-controlled repo
 
 Also called: Mono-Repository, Single Repository, Unified Repository
 
+## Seen in these pages
+- [Keep related projects in one repository, or in several](../one-repository-or-several.md): The choice to keep several projects in one repository, with shared tools and changes that span projects.
+
 ## Problem
 As organizations grow, codebases fragment across dozens or hundreds of repositories.
 
@@ -27,3 +30,9 @@ Consolidate all related projects into a single repository with a structured dire
 - Naive build-everything CI pipelines become prohibitively slow without affected detection and caching
 - High-traffic shared code paths create frequent merge conflicts across teams
 - Requires significant upfront investment in build orchestration and CI optimization tooling
+
+## Instead of it
+- [Polyrepo](polyrepo.md): Teams release separately and need separate access rights.
+
+## Often used together in the pages
+[Expand-Contract Migration](expand-contract-migration.md), [Architecture Fitness Function](architecture-fitness-function.md), [Polyrepo](polyrepo.md)

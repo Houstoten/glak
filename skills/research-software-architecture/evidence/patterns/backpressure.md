@@ -4,6 +4,13 @@ Let a slower consumer limit how fast its producer sends, so work in progress sta
 
 Also called: Flow Control, Credit-Based Flow Control, Bounded Buffering
 
+## Seen in these pages
+- [Fill or copy a large live table safely](../backfill-a-large-table.md): Check replica lag and database load between batches, and pause until they recover.
+- [Take in a stream of events and count each one once, even after crashes and resends](../ingest-events-without-double-counting.md): Limits batches in progress when storage is slow, so that workers do not run out of memory.
+- [Show changes in open browser tabs at once, without gaps after a lost connection](../push-live-updates-to-browsers.md): Limits the events waiting for each connection. When the limit is reached, closes that connection instead of slowing the others. Needed when messages are large or frequent, or many clients are slow.
+- [Shed load under pressure](../shed-load-under-pressure.md): Slows senders on long-lived connections by not reading, instead of rejecting.
+- [Change a live database schema without stopping the application](../zero-downtime-schema-change.md): Pause the backfill when replicas lag or the database is overloaded. Needed for large tables.
+
 ## Problem
 When a producer is faster than its consumer, the difference has to go somewhere. With no signal between them it goes into a buffer: a queue, a socket, a list of pending promises. An unbounded buffer hides the mismatch until memory runs out, and long before that each item waits so long that its result is stale.
 
@@ -25,3 +32,9 @@ Give each boundary between producer and consumer a fixed limit and a signal that
 - Cycles between bounded stages can deadlock when each waits for room in the other
 - One slow consumer can hold up others that share the connection, partition or thread
 - One unbounded buffer anywhere in the chain defeats the limit
+
+## Instead of it
+- [Load Shedding](load-shedding.md): Reject excess work early and cheaply when a server nears its capacity, so the work it accepts still finishes in time to be useful.
+
+## Often used together in the pages
+[Idempotent Operations](idempotent-operations.md), [Reconciliation](reconciliation.md), [Retry](retry.md), [Autoscaling](autoscaling.md), [Bounded Queue](bounded-queue.md), [Bulkhead](bulkhead.md)

@@ -4,6 +4,9 @@ Push real-time updates from server to client over a persistent unidirectional HT
 
 Also called: SSE, EventSource, Event Stream, text/event-stream
 
+## Seen in these pages
+- [Show changes in open browser tabs at once, without gaps after a lost connection](../push-live-updates-to-browsers.md): The page names it as a way to fill the channel role when data flows only from server to browser.
+
 ## Problem
 Traditional HTTP follows a strict request-response cycle where the client must initiate every data exchange. When an application needs to reflect server-side state changes in real time — new notifications arriving, stock prices updating, LLM tokens streaming word by word — the client has limited options.
 
@@ -27,3 +30,16 @@ Server-Sent Events uses a standard HTTP response with Content-Type set to text/e
 - Text-only payloads — SSE transmits UTF-8 text, so binary data must be Base64-encoded, increasing payload size by approximately 33 percent.
 - HTTP/1.1 connection limits — browsers enforce a maximum of six concurrent SSE connections per domain under HTTP/1.1, and opening multiple tabs can exhaust this limit.
 - Proxy buffering risk — intermediate proxies can buffer the chunked transfer-encoding response, delaying event delivery indefinitely until the buffer fills or the connection closes.
+
+## Instead of it
+- [WebSocket](websocket.md): Take that when the browser also sends many small messages, as in shared editing.
+- [gRPC](grpc.md): Enable high-performance typed service-to-service communication via HTTP/2 and Protocol Buffers binary serialization with automatic polyglot code generation from .proto contract definitions.
+- [Message Broker](message-broker.md): Route, persist, and deliver messages between decoupled producers and consumers through a centralized intermediary that handles queuing, topic-based fan-out, delivery guarantees, and backpressure.
+- [WebRTC](webrtc.md): Enable direct peer-to-peer audio, video, and arbitrary data exchange between browsers using standardized APIs with built-in NAT traversal and encryption.
+- [Webhooks](webhooks.md): Tell another organisation's system about an event by sending a signed HTTP request to a URL it registered, and retry until it confirms receipt.
+
+## Special form of
+- [Publish-Subscribe](publish-subscribe.md): Decouple event producers from consumers by routing messages through a broker that fans out each published message to all interested subscribers asynchronously.
+
+## Often used together in the pages
+[Outbox Pattern](outbox.md), [Load Balancing](load-balancing.md), [Service Layer](service-layer.md), [API Versioning](api-versioning.md), [Backend for Frontend](backend-for-frontend.md), [GraphQL](graphql.md)

@@ -27,3 +27,17 @@ Adopt gRPC as the interservice communication protocol, combining Protocol Buffer
 - Both client and server require identical proto definitions, creating deployment coordination requirements absent in schema-optional REST
 - Binary payloads cannot be inspected with standard HTTP debugging tools like curl or browser dev tools, requiring specialized tooling such as grpcurl or server reflection
 - HTTP/2 binary framing and multiplexing make intermediary caching (CDNs, reverse proxies) significantly harder than REST's cache-friendly GET semantics
+
+## Instead of it
+- [GraphQL](graphql.md): Expose a strongly-typed, single-endpoint API that lets clients declaratively request exactly the data they need, eliminating over-fetching and under-fetching across diverse consumers.
+- [REST](rest.md): Define a uniform, stateless, resource-oriented interface over HTTP so that distributed components communicate via self-descriptive messages without coupling to each other's internals.
+- [WebSocket](websocket.md): Establish a persistent full-duplex channel over a single TCP connection, enabling bidirectional real-time data exchange between client and server without repeated HTTP overhead.
+- [Server-Sent Events](server-sent-events.md): Push real-time updates from server to client over a persistent unidirectional HTTP connection using the browser-native EventSource API and text/event-stream protocol.
+- [Message Broker](message-broker.md): Route, persist, and deliver messages between decoupled producers and consumers through a centralized intermediary that handles queuing, topic-based fan-out, delivery guarantees, and backpressure.
+- [WebRTC](webrtc.md): Enable direct peer-to-peer audio, video, and arbitrary data exchange between browsers using standardized APIs with built-in NAT traversal and encryption.
+
+## Does not go with
+- [Serverless](serverless.md): Delegate infrastructure management to cloud providers, running business logic in ephemeral event-triggered functions and managed services to eliminate server provisioning.
+
+## Often used together in the pages
+[Load Balancing](load-balancing.md), [Service Layer](service-layer.md), [API Versioning](api-versioning.md), [Backend for Frontend](backend-for-frontend.md), [GraphQL](graphql.md), [Message Broker](message-broker.md)

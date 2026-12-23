@@ -4,6 +4,9 @@ Provide a unified entry point that routes, aggregates, and secures client reques
 
 Also called: API Gateway Pattern, Edge Gateway, Backend for Frontend Gateway, BFF Gateway
 
+## Seen in these pages
+- [Rate-limit a public API](../rate-limit-a-public-api.md): Gives the check one home when many services share the same quota.
+
 ## Problem
 When client applications interact directly with a microservices backend, each consumer must discover and call multiple fine-grained service endpoints, handle disparate protocols, and implement cross-cutting concerns like authentication and rate limiting independently.
 
@@ -27,3 +30,12 @@ Introduce a dedicated reverse-proxy layer — the API Gateway — between extern
 - Creates a potential single point of failure if not deployed with redundancy and health checks
 - Risk of evolving into a monolithic orchestration layer if business logic leaks into the gateway
 - Requires ongoing maintenance of routing rules as services are added or changed
+
+## Instead of it
+- [Service Mesh](service-mesh.md): Deploy coordinated sidecar proxies alongside microservices to handle discovery, load balancing, mTLS, observability, and resiliency as a shared infrastructure layer.
+
+## Needs
+- [Rate Limiting](rate-limiting.md): Control the frequency of client requests to a service within a time window, protecting infrastructure from overload, abuse, and resource exhaustion while ensuring fair access across consumers.
+
+## Often used together in the pages
+[Reverse Proxy](reverse-proxy.md), [Timeout](timeout.md), [Rate Limiting](rate-limiting.md), [Correlation ID Propagation](correlation-id-propagation.md), [Graceful Degradation](graceful-degradation.md), [Load Balancing](load-balancing.md)

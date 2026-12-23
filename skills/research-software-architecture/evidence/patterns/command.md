@@ -27,3 +27,11 @@ Extract each operation into a concrete command class that implements a shared Co
 - Each operation becomes a separate class, increasing the total class count
 - Undo history stack consumes memory proportional to the number of stored commands
 - Overkill for simple direct calls with no need for queuing, undo, or decoration
+
+## Instead of it
+- [Event Sourcing](event-sourcing.md): Take it when you must store what happened for good and rebuild state from it. A command is a request and can still fail.
+- [Strategy](strategy.md): Define a family of interchangeable algorithms, encapsulate each behind a common interface, and allow runtime selection so the algorithm varies independently of the clients that use it.
+- [Domain Event](domain-event.md): Capture meaningful state changes within domain aggregates as immutable event objects, enabling decoupled side-effect handling and cross-boundary communication.
+
+## Often used together in the pages
+[Fixed Time Step](fixed-time-step.md), [Seeded Randomness](seeded-randomness.md), [Component-Based Architecture](component-based-architecture.md), [Entity Component System](entity-component-system.md), [Layered Architecture](layered-architecture.md), [Plugin Architecture](plugin-architecture.md)

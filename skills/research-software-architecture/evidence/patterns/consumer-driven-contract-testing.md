@@ -4,6 +4,9 @@ Let each consumer of an API record what it really uses, and let the provider che
 
 Also called: Consumer-Driven Contracts, CDC Testing, Pact Testing
 
+## Seen in these pages
+- [Change a public API without breaking the programs that use it](../change-a-public-api-without-breaking-clients.md): Lets known clients state the requests and fields they rely on, and checks them against each server change. It cannot cover clients you do not know.
+
 ## Problem
 The orders team renames a field that looks unused. Its own tests pass. After the deployment the invoice service fails, because it read that field, and nobody on the orders team knew. The invoice service had tests too, but they ran against a hand-written fake that still returned the old name.
 
@@ -25,3 +28,9 @@ Split one integration test into two halves that share a file. In the consumer's 
 - The broker, the pipeline steps and the provider's test data must be maintained
 - The contract covers the form of messages. Whether the provider calculates correctly needs its own tests
 - A consumer without a contract is invisible, and the provider can still break it
+
+## Instead of it
+- [API Versioning](api-versioning.md): Consumers are unknown or outside your control.
+
+## Often used together in the pages
+[Adapter](adapter.md), [Dependency Injection](dependency-injection.md), [Architecture Fitness Function](architecture-fitness-function.md), [Integration Testing](integration-testing.md), [End-to-End Testing](end-to-end-testing.md), [Test-Driven Development](test-driven-development.md)

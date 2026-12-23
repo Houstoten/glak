@@ -4,6 +4,10 @@ Mark database records as logically deleted via a flag or timestamp instead of ph
 
 Also called: Logical Delete, Logical Deletion, Soft Deletion, Tombstone Flag
 
+## Seen in these pages
+- [Delete everything about a user or customer, in every store, and be able to show it](../delete-a-users-data-completely.md): Marks the account as deleted at once, so it cannot sign in, be shown or receive new data while the real deletion runs. It is only the first step. Needed when the person may change their mind, or when the deletion takes long. Tell them the final date.
+- [Let several people edit the same document at the same time](../edit-one-document-together.md): Keeps a marker for a deleted item, so that an older copy from another device does not bring it back.
+
 ## Problem
 Physical deletion of database records is irreversible without costly backup restoration procedures. Foreign key relationships referencing deleted rows break or cascade uncontrollably, damaging referential integrity across the schema. Audit trails lose critical historical context when underlying records cease to exist.
 
@@ -27,3 +31,10 @@ Instead of executing DELETE statements, the system marks records as deleted by s
 - Degrades query performance when indexes include deleted rows, forcing key lookups on covering indexes
 - Unique constraints conflict with soft-deleted rows unless partial or filtered indexes are configured
 - Every query must include the deletion filter predicate — omitting it exposes deleted data as application bugs
+
+## Instead of it
+- [Orphan Cleanup](orphan-cleanup.md): Leftovers come from work that stopped halfway.
+- [Event Sourcing](event-sourcing.md): Store all changes to application state as an immutable, append-only sequence of domain events, enabling full state reconstruction, temporal queries, and a complete audit trail.
+
+## Often used together in the pages
+[Retry](retry.md), [Reconciliation](reconciliation.md), [Idempotent Operations](idempotent-operations.md), [Outbox Pattern](outbox.md), [Orphan Cleanup](orphan-cleanup.md), [Checkpointing](checkpointing.md)

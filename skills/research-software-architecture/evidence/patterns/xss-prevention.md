@@ -4,6 +4,9 @@ Make sure that data from outside is always shown as data and never run as code i
 
 Also called: Cross-Site Scripting Prevention, Contextual Output Encoding, HTML Sanitization
 
+## Seen in these pages
+- [Let users upload large files straight to object storage](../upload-large-files-directly-to-storage.md): Stops an uploaded HTML or SVG file from running as a page of your site. Needed when other people can open the files.
+
 ## Problem
 A customer enters a display name that contains HTML with an onerror attribute. The public profile escapes it, but the support tool builds a table row with innerHTML. When a support agent opens the ticket, the attacker's script runs with the agent's session and can do whatever the agent can do.
 
@@ -23,3 +26,6 @@ Decide at output, not at input, because the right treatment depends on where the
 ## Costs
 - The sanitizer is security code and must be updated quickly when a bypass is published
 - Old widgets that expect HTML strings have to be wrapped or replaced
+
+## Often used together in the pages
+[Guardrails](guardrails.md), [Human-in-the-Loop (Approval Gate)](human-in-the-loop.md), [Permission-Aware Retrieval](permission-aware-retrieval.md), [Red Teaming](red-teaming.md), [Process Isolation](process-isolation.md), [Audit Log](audit-log.md)

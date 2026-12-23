@@ -4,6 +4,9 @@ Start an automatic action at one level and stop it at a clearly different one, s
 
 Also called: Two-Threshold Switching, Dead Band, Flap Prevention
 
+## Seen in these pages
+- [Split data across servers and move it safely](../shard-and-rebalance.md): Starts a rebalance only when the imbalance is clearly above a threshold, so parts do not move back and forth.
+
 ## Problem
 Automation often compares a number with one threshold: add a server above 70% load, move data above a certain imbalance, mark a host unhealthy after an error. When the value stays near the threshold, small noise crosses it many times. The action itself also changes the value.
 
@@ -24,3 +27,9 @@ Remember the current state and use a different limit for each direction. Switch 
 - Two limits and perhaps two durations must be tuned, and the right gap can change with system size
 - The system can rest anywhere inside the gap, so it is not always at its best point
 - It does not correct a bad measurement or a wrong target
+
+## Instead of it
+- [Debounce](debounce.md): Many events arrive in a short time and only the last one counts.
+
+## Often used together in the pages
+[Durable Execution](durable-execution.md), [Distributed Lock](distributed-lock.md), [Fencing Token](fencing-token.md), [Heartbeat and Lease](heartbeat-lease.md), [Leader Election](leader-election.md), [Change Data Capture (CDC)](change-data-capture.md)

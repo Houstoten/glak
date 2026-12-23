@@ -4,6 +4,9 @@ Carry data across process or network boundaries in a single coarse-grained conta
 
 Also called: DTO, Transfer Object, Value Object (deprecated J2EE usage)
 
+## Seen in these pages
+- [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Typed input and output for each stage, so that a stage can be tested and replaced alone.
+
 ## Problem
 When clients interact with remote interfaces such as REST APIs, gRPC endpoints, or microservice boundaries, each call incurs significant network overhead from serialization, transmission latency, and connection management.
 
@@ -27,3 +30,11 @@ Create a plain, serializable object that holds all the data needed for a particu
 - Each use case or view may need its own DTO, leading to class proliferation that can bloat the codebase
 - When multiple clients hold copies of a DTO, data can become stale and concurrent modifications require conflict detection
 - Separating data from behavior can encourage an anemic domain model where business logic migrates away from where it belongs
+
+## Instead of it
+- [Active Record](active-record.md): Wrap a database table row in a domain object that combines data access and business logic, mapping each class to a table and each instance to a row.
+- [GraphQL](graphql.md): Expose a strongly-typed, single-endpoint API that lets clients declaratively request exactly the data they need, eliminating over-fetching and under-fetching across diverse consumers.
+- [Value Object](value-object.md): Model identity-less domain concepts as immutable objects whose equality is determined entirely by the values of their constituent properties, eliminating aliasing bugs and primitive obsession.
+
+## Often used together in the pages
+[Adapter](adapter.md), [Architecture Fitness Function](architecture-fitness-function.md), [Prompt Versioning](prompt-versioning.md), [Structured Output](structured-output.md), [Retry](retry.md), [Timeout](timeout.md)

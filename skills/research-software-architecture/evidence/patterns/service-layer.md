@@ -4,6 +4,9 @@ Define an application boundary with a service layer that coordinates use-case re
 
 Also called: Application Facade, Application Service Layer
 
+## Seen in these pages
+- [Let parts of one application call each other directly, or through events](../direct-calls-or-events.md): Gives a part one clear interface that other parts call directly.
+
 ## Problem
 Enterprise applications expose their functionality through multiple client types including web interfaces, REST APIs, batch processors, and integration gateways. Each client independently implements transaction management, authorization checks, notification dispatch, and workflow orchestration around the same domain operations.
 
@@ -27,3 +30,14 @@ Introduce a dedicated layer of service classes positioned between presentation a
 - Risk of anemic domain model when developers migrate business logic into services, leaving domain objects as data-only containers
 - Cascading change overhead where adding an operation requires modifications across service interface, implementation, and DTOs
 - Coarse-grained API tempts premature distribution, adding Data Transfer Object complexity before it is needed
+
+## Instead of it
+- [Active Record](active-record.md): Wrap a database table row in a domain object that combines data access and business logic, mapping each class to a table and each instance to a row.
+- [Event-Driven Architecture](event-driven-architecture.md): Decouple system components by routing all inter-service communication through asynchronous events, enabling independent scaling, fault isolation, and real-time responsiveness.
+
+## Special form of
+- [Layered Architecture](layered-architecture.md): Organize application components into horizontal layers with strict downward dependencies, isolating presentation, business logic, and data access concerns.
+- [Facade](facade.md): Provide a unified, simplified interface to a complex subsystem, shielding clients from internal dependencies and reducing coupling between consumers and the subsystem's many classes.
+
+## Often used together in the pages
+[Load Balancing](load-balancing.md), [Backend for Frontend](backend-for-frontend.md), [GraphQL](graphql.md), [Outbox Pattern](outbox.md), [Correlation ID Propagation](correlation-id-propagation.md), [Graceful Degradation](graceful-degradation.md)

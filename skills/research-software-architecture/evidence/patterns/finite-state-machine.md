@@ -4,6 +4,13 @@ Model an entity as occupying one of a finite set of named states with well-defin
 
 Also called: FSM, State Machine, Statechart, Automaton
 
+## Seen in these pages
+- [Let other people extend your product without breaking it](../extend-a-product-with-plugins.md): Tracks starting, running, failed and stopped for each plugin. Calls are routed only to running plugins. A simple on and off setting is enough for plugins inside the main program.
+- [Import a large file from a user in the background and report the bad rows](../import-a-large-file-from-a-user.md): Names the states of the import, such as waiting for confirmation, running, finished, finished with errors and failed, and the state of each row.
+- [Take a payment or order and reliably tell other services](../pay-and-notify.md): Names every payment status, including "unknown", and allows only valid transitions, so a timeout is not treated as a failure.
+- [Accept webhooks from another company without losing, faking or repeating them](../receive-webhooks-safely.md): Rejects changes that would move an object backwards when events arrive out of order.
+- [Let users upload large files straight to object storage](../upload-large-files-directly-to-storage.md): Saves the upload as pending before the URL is issued, and moves it to ready once, after the checks.
+
 ## Problem
 When an entity's behavior depends on its internal state, developers typically reach for boolean flags and nested conditionals. As states multiply, the number of flag combinations grows combinatorially, producing invalid states such as simultaneously loading and errored, duplicated transition logic, and error-prone maintenance.
 
@@ -27,3 +34,11 @@ Replace scattered conditionals with an explicit model consisting of a finite set
 - Flat FSMs have no concept of history and cannot remember the previous state without extensions
 - Orthogonal behavior dimensions multiply state count combinatorially unless hierarchical or parallel regions are used
 - Introduces additional classes or configuration per state increasing file count and indirection
+
+## Instead of it
+- [Chain of Responsibility](chain-of-responsibility.md): Decouple request senders from receivers by passing requests along a chain of handlers, where each handler either processes the request or forwards it to the next.
+- [Redux (Centralized Store)](redux.md): Centralize application state into a single immutable store mutated exclusively through dispatched actions processed by pure reducers, producing predictable and reproducible state transitions.
+- [State](state.md): Allow an object to alter its behavior when its internal state changes by delegating state-specific work to discrete state objects behind a common interface.
+
+## Often used together in the pages
+[Idempotent Operations](idempotent-operations.md), [Timeout](timeout.md), [Dead Letter Queue](dead-letter-queue.md), [Reconciliation](reconciliation.md), [Retry](retry.md), [Task Queues](task-queues.md)

@@ -4,6 +4,9 @@ Reject excess work early and cheaply when a server nears its capacity, so the wo
 
 Also called: Overload Protection, Admission Control, Prioritized Load Shedding
 
+## Seen in these pages
+- [Shed load under pressure](../shed-load-under-pressure.md): Refuses work at the door when a measured limit (concurrency, bytes or queue age) is reached. Refuses new, optional work before work that is critical or already partly done.
+
 ## Problem
 A server given more work than it can do does not simply answer the first part and ignore the rest. All requests slow down together. Once latency passes the clients' timeout, the server spends its capacity on answers nobody is waiting for, clients retry, and the offered load grows.
 
@@ -26,3 +29,10 @@ Put an admission check in front of the expensive work. Compare a local signal of
 - Low-priority work can starve during long overload
 - Limits need new load tests when code, hardware or traffic mix changes
 - Shedding can keep CPU below the autoscaling target and so prevent the scaling that would end the overload
+
+## Instead of it
+- [Rate Limiting](rate-limiting.md): Each caller gets a known share.
+- [Backpressure](backpressure.md): Let a slower consumer limit how fast its producer sends, so work in progress stays within a fixed bound instead of piling up in buffers.
+
+## Often used together in the pages
+[Autoscaling](autoscaling.md), [Bounded Queue](bounded-queue.md), [Fair Queuing](fair-queuing.md), [Continuous Batching](continuous-batching.md), [GGUF Quantization](gguf-quantization.md), [Scale to Zero](scale-to-zero.md)

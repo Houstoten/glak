@@ -27,3 +27,16 @@ Generate pre-populated, read-optimized views by transforming and denormalizing s
 - Adds operational complexity with separate view databases, projection logic, refresh scheduling, and lag monitoring
 - Consumes additional storage for denormalized copies of source data, multiplied by the number of views
 - Refresh overhead can be significant if source data changes rapidly, creating a tension between freshness and cost
+
+## Instead of it
+- [Cache-Aside](cache-aside.md): Reduce data store load and read latency by having the application check a cache before querying the persistent store, populating the cache on misses and invalidating it on writes.
+- [ETL (Extract-Transform-Load)](etl.md): Move data from heterogeneous sources into a unified destination by extracting raw data, transforming it in an intermediate layer, and loading curated results into an analytical store.
+- [Write-Through Cache](write-through-cache.md): Synchronously write every data mutation to both the cache and the backing store so the cache always holds the latest committed state, trading write latency for guaranteed read consistency.
+- [Read-Through Cache](read-through-cache.md): Delegate data retrieval on cache misses to the cache itself via a loader component, so the application always reads from the cache without managing population logic.
+- [CQRS](cqrs.md): Separate read and write operations into distinct models, allowing each to be optimized, scaled, and evolved independently.
+
+## Special form of
+- [Caching](caching.md): Store copies of frequently accessed data in fast-access memory to reduce latency, decrease backend load, and improve throughput for read-heavy workloads.
+
+## Often used together in the pages
+[Timeout](timeout.md), [Composite Index](composite-index.md), [Bounded Context](bounded-context.md), [Database per Service](database-per-service.md), [Modular Monolith](modular-monolith.md), [Saga](saga.md)

@@ -4,6 +4,9 @@ Combine sparse keyword retrieval and dense vector retrieval into a single query 
 
 Also called: Hybrid Retrieval, Multi-Signal Search, Keyword-Vector Fusion Search, Sparse-Dense Retrieval
 
+## Seen in these pages
+- [Answer questions from your own documents, with sources](../answer-questions-from-your-documents.md): Combines word search and vector search, so that names, codes and exact terms are also found.
+
 ## Problem
 Keyword-based sparse retrieval (BM25, TF-IDF) matches on exact tokens and excels at precision for product codes, proper names, dates, and specialized jargon, but it cannot bridge vocabulary gaps: a query for "automobile" misses documents about "car," and synonym blindness produces systematically low recall on intent-driven queries.
 
@@ -27,3 +30,13 @@ Execute sparse and dense retrieval in parallel within a single query request, th
 - Higher storage and memory requirements from maintaining both inverted indexes and vector indexes alongside embedding data
 - Operational complexity of managing embedding models, vector indexes, keyword indexes, and fusion configuration simultaneously
 - Fusion parameter tuning (alpha weights, RRF k constant, retriever weights) requires experimentation per dataset and query distribution
+
+## Instead of it
+- [Graph RAG](graph-rag.md): Augment LLM generation by building knowledge graphs from source documents and traversing entity relationships for multi-hop reasoning and global summarization beyond flat vector retrieval.
+- [Vector Search (Embedding Similarity)](vector-search.md): Retrieve semantically similar items from large collections by encoding data as dense vectors and traversing approximate nearest neighbor indexes in sub-linear time.
+
+## Needs
+- [Embeddings](embeddings.md): Map unstructured data to dense numerical vectors where semantic similarity corresponds to geometric proximity, enabling machines to compare meaning through distance operations.
+
+## Often used together in the pages
+[Advanced RAG](advanced-rag.md), [Embeddings](embeddings.md), [Guardrails](guardrails.md), [Permission-Aware Retrieval](permission-aware-retrieval.md), [Retrieval-Augmented Generation](rag.md), [Re-ranking (Cross-Encoder)](re-ranking.md)

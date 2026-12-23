@@ -27,3 +27,13 @@ Split the application into a command side (handling creates, updates, deletes wi
 - Eventual consistency between command and query models when using separate stores
 - Requires event or synchronization infrastructure for separate data stores
 - Harder to debug since traces span two distinct models
+
+## Instead of it
+- [Read Replica](read-replica.md): Take a copy of the same tables when reads are only too many, not of a different shape.
+- [Materialized View](materialized-view.md): Take one prepared table or view when only a few heavy reads need another shape.
+
+## Needs
+- [Repository](repository.md): Mediate between the domain and data mapping layers using a collection-like interface for accessing and persisting aggregate roots, decoupling domain logic from persistence infrastructure.
+
+## Does not go with
+- [Active Record](active-record.md): Wrap a database table row in a domain object that combines data access and business logic, mapping each class to a table and each instance to a row.

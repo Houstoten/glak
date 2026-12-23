@@ -4,6 +4,11 @@ Emit log events as machine-parsable key-value records with a consistent schema, 
 
 Also called: Semantic Logging, JSON Logging, Machine-Readable Logging, Key-Value Logging
 
+## Seen in these pages
+- [Change a public API without breaking the programs that use it](../change-a-public-api-without-breaking-clients.md): Records which client still uses which deprecated form. A metric with the same labels also works. The removal decision needs these numbers.
+- [Roll out features gradually](../roll-out-features-gradually.md): Records which flags a request saw and their values, so errors can be compared between the two groups.
+- [Trace a request across services](../trace-a-request-across-services.md): Adds the trace id to log lines, so you can move from a log to its trace and back.
+
 ## Problem
 Traditional text-based logging produces free-form strings optimized for human reading.
 
@@ -27,3 +32,12 @@ Replace free-form text logging with structured records emitted as JSON objects (
 - Synchronous JSON serialization adds 0.1 to 0.5 milliseconds per log entry without asynchronous buffering optimization
 - Requires organizational discipline for consistent field naming conventions across teams and languages
 - Raw JSON output is not human-readable without a pretty-printing tool or log viewer making local development noisier
+
+## Instead of it
+- [Audit Log](audit-log.md): The record is evidence: it must be complete, protected and kept for a set time.
+
+## Needs
+- [Correlation ID Propagation](correlation-id-propagation.md): Lines of one request can only be joined by a shared id.
+
+## Often used together in the pages
+[Metrics Collection](metrics-collection.md), [Expand-Contract Migration](expand-contract-migration.md), [Feature Toggle](feature-toggle.md), [Correlation ID Propagation](correlation-id-propagation.md), [Audit Log](audit-log.md), [API Versioning](api-versioning.md)

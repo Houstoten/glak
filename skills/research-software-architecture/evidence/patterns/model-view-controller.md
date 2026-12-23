@@ -27,3 +27,16 @@ Divide the application into three distinct, loosely-coupled components with well
 - Views reacting to Model notifications create event chains that are difficult to trace and debug compared to sequential procedural code
 - UI-specific state such as selection highlighting, form validation messages, and sort order does not naturally belong in Model, View, or Controller
 - Each feature requires touching three files or classes minimum, generating repetitive boilerplate
+
+## Instead of it
+- [Hexagonal Architecture](hexagonal-architecture.md): Isolate core logic from infrastructure by defining technology-agnostic ports and pluggable adapters, enabling the system to be driven equally by users, tests, APIs, or batch scripts.
+- [Micro Frontends](micro-frontends.md): Decompose a monolithic frontend into independently developed, tested, and deployed units owned by autonomous teams, composed into a unified user experience at runtime or build time.
+- [Modular Monolith](modular-monolith.md): Organize a single-deployment-unit application into loosely coupled, domain-oriented modules with enforced boundaries and stable facade APIs.
+- [Unidirectional Data Flow](unidirectional-data-flow.md): Enforce a single-direction cycle for all state mutations through actions, dispatch, store update, and view re-render so data flows predictably and cascading update chains are structurally impossible.
+- [Jamstack](jamstack.md): Decouple frontend delivery from backend logic by pre-rendering markup at build time and serving it from a CDN, with dynamic functionality provided through JavaScript and APIs.
+
+## Special form of
+- [Layered Architecture](layered-architecture.md): Organize application components into horizontal layers with strict downward dependencies, isolating presentation, business logic, and data access concerns.
+
+## Often used together in the pages
+[Active Record](active-record.md), [Aggregate Root](aggregate-root.md), [Domain Model](domain-model.md), [Service Layer](service-layer.md), [Transaction Script](transaction-script.md), [Task Queues](task-queues.md)

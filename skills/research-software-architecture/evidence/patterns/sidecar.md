@@ -27,3 +27,12 @@ Deploy a cohesive set of auxiliary tasks alongside the primary application in a 
 - IPC latency vs. in-process — loopback interface communication increases latency compared to in-process library calls through memory
 - Operational complexity — orchestrating deployment, configuration, health checks, and lifecycle of multiple containers per pod increases DevOps burden
 - Debugging difficulty — distributed tracing across application and sidecar processes is harder than debugging a single process, especially cross-language
+
+## Instead of it
+- [Middleware](middleware.md): Take a library inside the application when all services use one language and you want fewer processes to run.
+
+## Special form of
+- [Proxy](proxy.md): Provide a surrogate or placeholder for another object to control access, manage lifecycle, or add cross-cutting behavior without altering the real subject's interface or implementation.
+
+## Does not go with
+- [Modular Monolith](modular-monolith.md): Organize a single-deployment-unit application into loosely coupled, domain-oriented modules with enforced boundaries and stable facade APIs.

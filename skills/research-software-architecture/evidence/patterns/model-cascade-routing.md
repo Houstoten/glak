@@ -27,3 +27,10 @@ Compose two or more model tiers behind one entry point and decide the serving ti
 - Cascade verification adds at least one extra forward pass per escalated request, so when the escalation rate rises above roughly thirty to forty percent the verification overhead can erase cheap-tier savings entirely
 - Sequential cascades widen the p99 latency tail because the worst-case path runs the small tier and then the large tier in series; speculative variants flatten the tail only at the cost of doubled memory and redundant compute
 - Per-request model heterogeneity breaks deterministic A-versus-B testing and complicates incident analysis because the same prompt may be served by different models on different days as the threshold or budget is tuned
+
+## Instead of it
+- [Failover](failover.md): Take it when the reason to change the model is an outage and not the difficulty of the task.
+- [Knowledge Distillation](distillation.md): Train a small student model to mimic a larger teacher model's output distribution, transferring task-specific quality into a faster, cheaper model.
+
+## Often used together in the pages
+[Agent Evaluation](agent-evaluation.md), [Dataset Tiering](dataset-tiering.md), [Knowledge Distillation](distillation.md), [Fine-Tuning](fine-tuning.md), [Human-in-the-Loop (Approval Gate)](human-in-the-loop.md), [LoRA (Low-Rank Adaptation)](lora.md)

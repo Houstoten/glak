@@ -4,6 +4,10 @@ Number events and keep recent ones, so that a client returning after a lost conn
 
 Also called: Stream Recovery, Session Resume, Replay From Last Event
 
+## Seen in these pages
+- [Let several people edit the same document at the same time](../edit-one-document-together.md): Numbers the accepted edits, so that a returning client can ask for everything after the last number it applied.
+- [Show changes in open browser tabs at once, without gaps after a lost connection](../push-live-updates-to-browsers.md): Numbers events per connection and keeps recent ones. The browser returns with its last number and gets the rest, or is told to reload. Without it, let the client load the current state again after each new connection.
+
 ## Problem
 Browsers lose connections whenever a laptop sleeps, a network changes or a server restarts. Events sent meanwhile are gone, and new ones arrive as if nothing had happened, so the user does not know that some are missing. A successful write does not help: data accepted by the socket may never have reached the browser.
 
@@ -23,3 +27,12 @@ Give each stream an id and number its events without gaps. Put each event in a l
 ## Costs
 - Buffers must be limited, expired and cleaned up
 - An event that never reached the stream gets no number, so its loss cannot be seen
+
+## Instead of it
+- [WebSocket](websocket.md): Both sides send often.
+
+## Special form of
+- [Server-Sent Events](server-sent-events.md): It adds an id, so that the client can continue after a break.
+
+## Often used together in the pages
+[Idempotent Operations](idempotent-operations.md), [Snapshot Then Subscribe](snapshot-then-subscribe.md), [WebSocket](websocket.md), [Subscription Authorization](subscription-authorization.md), [Offline-First Architecture](offline-first.md), [Atomic Read-Modify-Write](atomic-read-modify-write.md)

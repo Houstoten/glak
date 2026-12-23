@@ -4,6 +4,9 @@ Enhance naive RAG with query optimization, multi-strategy retrieval, and post-re
 
 Also called: Advanced Retrieval-Augmented Generation, Enhanced RAG, Production RAG, Optimized RAG Pipeline, Multi-Phase RAG
 
+## Seen in these pages
+- [Answer questions from your own documents, with sources](../answer-questions-from-your-documents.md): Adds keyword search and a second ranking step to the basic document search.
+
 ## Problem
 Naive RAG follows a rigid linear flow where the user query is embedded, top-K chunks are retrieved via similarity search, and the retrieved context is injected into a prompt for generation in a single pass. This architecture creates several failure modes that compound in production.
 
@@ -27,3 +30,18 @@ Introduce three optimization phases that wrap the naive retrieve-generate pipeli
 - Infrastructure complexity grows substantially with multiple indexes, embedding models, rerankers, and query routers to operate and monitor
 - Token consumption increases from query expansion, hypothetical document generation, and reranking model inference
 - Requires golden datasets and evaluation pipelines to validate that optimizations genuinely improve quality rather than adding cost
+
+## Instead of it
+- [Agentic RAG](agentic-rag.md): Take it when one search is not enough and the next query depends on what the first one found.
+- [Retrieval-Augmented Generation](rag.md): Start with it. Add steps only when tests on your own questions show what plain search misses.
+- [Graph RAG](graph-rag.md): Augment LLM generation by building knowledge graphs from source documents and traversing entity relationships for multi-hop reasoning and global summarization beyond flat vector retrieval.
+
+## Needs
+- [Vector Search (Embedding Similarity)](vector-search.md): Retrieve semantically similar items from large collections by encoding data as dense vectors and traversing approximate nearest neighbor indexes in sub-linear time.
+- [Embeddings](embeddings.md): Map unstructured data to dense numerical vectors where semantic similarity corresponds to geometric proximity, enabling machines to compare meaning through distance operations.
+
+## Special form of
+- [Retrieval-Augmented Generation](rag.md): It is RAG with added steps before and after the search.
+
+## Often used together in the pages
+[Embeddings](embeddings.md), [Guardrails](guardrails.md), [Permission-Aware Retrieval](permission-aware-retrieval.md), [Retrieval-Augmented Generation](rag.md), [Re-ranking (Cross-Encoder)](re-ranking.md), [Red Teaming](red-teaming.md)

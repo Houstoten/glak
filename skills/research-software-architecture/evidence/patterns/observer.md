@@ -4,6 +4,10 @@ Define a one-to-many dependency so that when a subject changes state, all regist
 
 Also called: Publish-Subscribe (in-process), Dependents, Event-Subscriber, Listener
 
+## Seen in these pages
+- [Let parts of one application call each other directly, or through events](../direct-calls-or-events.md): The form of events inside one process. Listeners register for an event and are called one after another, as in both examples.
+- [Keep a running system matching its declared state](../reconcile-desired-state.md): Watches for changes, so the loop reacts in moments and does not wait for the next full pass.
+
 ## Problem
 When a change in one object must propagate to an unknown or dynamically changing set of dependent objects, direct coupling between the source and every dependent creates rigid, hard-to-extend code. Adding a new dependent requires modifying the source, violating the Open/Closed Principle.
 
@@ -27,3 +31,12 @@ Introduce a Subject (Publisher) that maintains a dynamic list of Observer (Subsc
 - Memory leaks if observers fail to unsubscribe (lapsed listener problem)
 - Debugging difficulty due to implicit event chains that are hard to trace
 - Performance degradation when a subject has a large number of observers
+
+## Instead of it
+- [Chain of Responsibility](chain-of-responsibility.md): Decouple request senders from receivers by passing requests along a chain of handlers, where each handler either processes the request or forwards it to the next.
+- [Domain Event](domain-event.md): Capture meaningful state changes within domain aggregates as immutable event objects, enabling decoupled side-effect handling and cross-boundary communication.
+- [Mediator](mediator.md): Define an intermediary object that encapsulates how a set of objects interact, promoting loose coupling by preventing direct references between colleagues and centralizing their coordination logic.
+- [Proxy](proxy.md): Provide a surrogate or placeholder for another object to control access, manage lifecycle, or add cross-cutting behavior without altering the real subject's interface or implementation.
+
+## Often used together in the pages
+[Dependency Injection](dependency-injection.md), [Domain Event](domain-event.md), [Idempotent Operations](idempotent-operations.md), [Outbox Pattern](outbox.md), [Finite State Machine](finite-state-machine.md), [Fixed Time Step](fixed-time-step.md)

@@ -27,3 +27,8 @@ Introduce a proxy class that implements the same Subject interface as the real o
 - Adds indirection latency on every call which may matter on hot paths
 - Obscures debugging because call stacks traverse the intermediary layer
 - Protection proxies can become authorization bottlenecks under high concurrent load
+
+## Instead of it
+- [Decorator](decorator.md): Take it when you want to add behaviour in layers and the caller builds the layers.
+- [Observer](observer.md): Take explicit notifications when a hidden layer in front of the data would surprise your team.
+- [Adapter](adapter.md): Convert the interface of an existing class into a different interface that clients expect, enabling collaboration between components with incompatible interfaces without modifying their source code.

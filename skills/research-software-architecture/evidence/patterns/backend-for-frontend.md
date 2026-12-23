@@ -27,3 +27,15 @@ Introduce a dedicated backend service for each user-experience type — one BFF 
 - Code duplication across BFFs for similar aggregation or transformation logic
 - Additional network hop introduces latency compared to direct client-to-service communication
 - Risk of business logic leaking into the BFF layer instead of staying in downstream services
+
+## Instead of it
+- [GraphQL](graphql.md): Expose a strongly-typed, single-endpoint API that lets clients declaratively request exactly the data they need, eliminating over-fetching and under-fetching across diverse consumers.
+
+## Needs
+- [API Gateway](api-gateway.md): Provide a unified entry point that routes, aggregates, and secures client requests to backend microservices, decoupling consumers from internal service topology and protocol details.
+
+## Special form of
+- [API Gateway](api-gateway.md): Provide a unified entry point that routes, aggregates, and secures client requests to backend microservices, decoupling consumers from internal service topology and protocol details.
+
+## Often used together in the pages
+[Load Balancing](load-balancing.md), [Service Layer](service-layer.md), [GraphQL](graphql.md), [Correlation ID Propagation](correlation-id-propagation.md), [Graceful Degradation](graceful-degradation.md), [Reverse Proxy](reverse-proxy.md)

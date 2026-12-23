@@ -27,3 +27,12 @@ Decompose the data flow into a multi-stage pipeline with clearly separated conce
 - Always-on compute resources for real-time processing are more expensive than periodic batch jobs for equivalent data volumes
 - Exactly-once delivery across distributed stages requires careful idempotency design and transactional patterns
 - Event-time skew, out-of-order arrivals, and late data require watermarking strategies that increase conceptual complexity
+
+## Instead of it
+- [ETL (Extract-Transform-Load)](etl.md): Move data from heterogeneous sources into a unified destination by extracting raw data, transforming it in an intermediate layer, and loading curated results into an analytical store.
+
+## Needs
+- [Publish-Subscribe](publish-subscribe.md): Decouple event producers from consumers by routing messages through a broker that fans out each published message to all interested subscribers asynchronously.
+
+## Often used together in the pages
+[Idempotent Operations](idempotent-operations.md), [Change Data Capture (CDC)](change-data-capture.md), [Checkpointing](checkpointing.md), [Data Warehouse](data-warehouse.md), [Denormalization](denormalization.md), [ELT (Extract, Load, Transform)](elt.md)

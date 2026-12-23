@@ -4,6 +4,9 @@ Instrument applications with the vendor-neutral OpenTelemetry framework to emit 
 
 Also called: OTel Instrumentation, OpenTelemetry Observability, Unified Telemetry Instrumentation, OTel SDK Integration
 
+## Seen in these pages
+- [Trace a request across services](../trace-a-request-across-services.md): Provides standard headers, span fields and export format, so different languages and vendors fit together.
+
 ## Problem
 Distributed systems generate telemetry data across dozens of services, each using different libraries, formats, and export targets. Traces flow to one vendor, metrics to another, and logs to a third — each with its own SDK, wire protocol, and semantic model.
 
@@ -27,3 +30,9 @@ Adopt OpenTelemetry as the single instrumentation layer for all telemetry signal
 - Auto-instrumentation agents add memory overhead of 50 to 100 MB and 1 to 3 percent latency overhead particularly in Java and Python runtimes
 - Three provider types (tracer, meter, logger) each with their own processors and exporters multiply configuration surface area
 - Tail-based sampling in the Collector requires buffering complete traces before making a decision increasing memory consumption and delaying export
+
+## Special form of
+- [Distributed Tracing](distributed-tracing.md): It is the common open format and library set for traces, measurements and logs.
+
+## Often used together in the pages
+[Correlation ID Propagation](correlation-id-propagation.md), [Distributed Tracing](distributed-tracing.md), [Centralized Logging](centralized-logging.md), [Metrics Collection](metrics-collection.md), [Structured Logging](structured-logging.md), [Trace Sampling](trace-sampling.md)

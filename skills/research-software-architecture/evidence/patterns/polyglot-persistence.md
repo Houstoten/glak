@@ -4,6 +4,9 @@ Use more than one kind of data store in a system, each for the access it is good
 
 Also called: Multiple Data Stores, Best-Fit Storage, Mixed Database Architecture
 
+## Seen in these pages
+- [Keep all data in one relational database, or move some of it to a different kind of store](../choose-where-to-store-data.md): The choice to use different kinds of stores for different kinds of data.
+
 ## Problem
 One relational database holds orders, uploaded videos, sessions, search text and millions of sensor readings. Backups take hours and large scans slow down the checkout. So the team adds a document store, a cache, a search engine and a time series database. Now one user action writes to three of them without a common transaction.
 
@@ -24,3 +27,9 @@ Start with one database, and add another store only for an access pattern that y
 ## Costs
 - Data in different stores is inconsistent for some time, and the application must handle that
 - A restore to one moment is not possible across stores without extra design
+
+## Instead of it
+- [Search Index](search-index.md): Only text search is missing.
+
+## Often used together in the pages
+[Cache-Aside](cache-aside.md), [Change Data Capture (CDC)](change-data-capture.md), [Read Replica](read-replica.md), [Reconciliation](reconciliation.md), [Search Index](search-index.md), [Outbox Pattern](outbox.md)

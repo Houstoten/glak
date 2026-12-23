@@ -4,6 +4,9 @@ Make sure that after a user or job has written something, its own later reads in
 
 Also called: Read-After-Write Consistency, Read-My-Writes, Session Consistency
 
+## Seen in these pages
+- [Read from database replicas without hiding a user's own changes](../read-replicas-without-stale-reads.md): Remember what a user, request or job has written, then read from the primary or from a replica that has reached that point.
+
 ## Problem
 Replicas, caches, search indexes and read models are updated after the write is confirmed. The next request of the same user may read a copy that does not have the change. The saved comment is missing, a new record gives "not found", or a new role gives "no permission". Users repeat the action, and jobs process rows twice.
 
@@ -22,3 +25,9 @@ Treat the guarantee as belonging to a session: a user, a client or a chain of jo
 ## Costs
 - Every read path has to receive the marker, including jobs and calls between services
 - When copies lag, traffic moves to the source just when it may be busy
+
+## Instead of it
+- [Read Replica](read-replica.md): Reads may be slightly old.
+
+## Often used together in the pages
+[Connection Pooling](connection-pooling.md), [Eventual Consistency](eventual-consistency.md), [Optimistic Concurrency Control](optimistic-concurrency-control.md), [Pessimistic Locking](pessimistic-locking.md), [Read Replica](read-replica.md), [Health Check](health-check.md)

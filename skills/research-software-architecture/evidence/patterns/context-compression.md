@@ -27,3 +27,10 @@ Interpose a compression layer between raw context sources and the LLM input that
 - Compression quality depends on the compressor model capability and a weak compressor introduces silent accuracy degradation
 - The compression step itself adds latency and compute overhead that must be amortized across downstream savings
 - Artifact tracking of specific details such as file paths, error messages, and code snippets remains weak across all known compression methods
+
+## Instead of it
+- [Context Caching](context-caching.md): Take it when the context fits and only its price or speed is the problem.
+- [Agent Long-Term Memory](agent-long-term-memory.md): Take it when facts must survive after the session ends.
+
+## Special form of
+- [Context Engineering](context-engineering.md): It is one way to decide what the model sees: a shorter form of the old text.

@@ -27,3 +27,12 @@ Introduce a history management layer between the application and the LLM API tha
 - Information loss is inherent since no compression can fully replace verbatim messages, and critical details may be dropped or distorted in summaries
 - Increased implementation complexity compared to the naive send-everything approach, with tuning required for window sizes, token limits, and summarization thresholds
 - Summary quality depends on the summarization model's capability, and poor summaries compound errors across subsequent turns
+
+## Instead of it
+- [Agent Long-Term Memory](agent-long-term-memory.md): Take it when the agent must remember facts in later conversations.
+
+## Special form of
+- [Context Engineering](context-engineering.md): It decides which part of the conversation the model sees.
+
+## Often used together in the pages
+[Agent Evaluation](agent-evaluation.md), [Human-in-the-Loop (Approval Gate)](human-in-the-loop.md), [Tool Use (Function Calling)](tool-use.md), [Turn Detection](turn-detection.md), [Streaming Pipeline](streaming-pipeline.md), [Bounded Queue](bounded-queue.md)

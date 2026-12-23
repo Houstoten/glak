@@ -27,3 +27,10 @@ Introduce a level of indirection for object creation by defining abstract produc
 - Adding a new product type to the family requires modifying the abstract factory interface and all implementations
 - For simple creation scenarios with a single product family the pattern introduces unnecessary indirection
 - Client code interacts with products through factories indirectly, reducing code transparency during debugging
+
+## Instead of it
+- [Builder](builder.md): Take it when you make one complex object step by step, not several objects that must match.
+- [Dependency Injection](dependency-injection.md): Take it when the set is chosen once at start-up. The container can then supply the matching parts without a factory class.
+
+## Special form of
+- [Factory Method](factory.md): It creates several matching objects, where a factory creates one.

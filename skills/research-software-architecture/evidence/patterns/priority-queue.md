@@ -4,6 +4,9 @@ Start urgent queued work before less urgent work, while keeping a limit on how l
 
 Also called: Prioritized Task Queue, Queue per Priority
 
+## Seen in these pages
+- [Delete everything about a user or customer, in every store, and be able to show it](../delete-a-users-data-completely.md): The Mastodon example sends delete messages to followers and relays through the normal queue and to all other servers through a low-priority queue.
+
 ## Problem
 A password reset email waits behind 50,000 newsletter emails because one queue serves them in order of arrival. Adding a priority number seems to solve it, but new problems follow. Low-priority work may never run, urgent work still waits when all workers are busy with long jobs, and soon every team marks its jobs as urgent.
 
@@ -24,3 +27,12 @@ Define two to four classes by how long each may wait, not by how important it fe
 - Order between classes is lost, so related messages can overtake each other
 - Low-priority work can starve if nothing limits its wait
 - Each class needs its own capacity, metrics and alert
+
+## Instead of it
+- [Fair Queuing](fair-queuing.md): Take that when the problem is one customer who fills the queue, not work of different urgency.
+
+## Special form of
+- [Task Queues](task-queues.md): A task queue in which urgency, not only arrival time, decides what runs next.
+
+## Often used together in the pages
+[Retry](retry.md), [Orphan Cleanup](orphan-cleanup.md), [Idempotent Operations](idempotent-operations.md), [Fan-Out / Fan-In](fan-out-fan-in.md), [Process Isolation](process-isolation.md), [Content Delivery Network (CDN)](cdn.md)

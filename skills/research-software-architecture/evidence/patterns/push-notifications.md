@@ -4,6 +4,9 @@ Reach a user's device while the app is closed by sending a short message through
 
 Also called: Web Push, Mobile Push, APNs and FCM Delivery
 
+## Seen in these pages
+- [Tell people about events without flooding them](../notify-people-without-flooding-them.md): Reaches phones and browsers, and forgets devices that no longer exist.
+
 ## Problem
 A chat works while it is open, but nobody learns about a message after closing it. The team adds push, and other failures appear. Someone signs out on a shared tablet and the next person sees their messages. After a weekend offline a phone shows a warning that ended two days ago.
 
@@ -24,3 +27,10 @@ The device asks its own push service for an address: a subscription with a URL a
 - Delivery, order and exact time are not guaranteed, so another way to the information must exist
 - Each platform has its own keys, limits and error codes
 - An address lets anyone who holds the needed keys send to the device, so it must be protected like a secret
+
+## Instead of it
+- [WebSocket](websocket.md): The person is looking at the page now.
+- [Transactional Email](transactional-email.md): The message must be kept, or the person has no application.
+
+## Often used together in the pages
+[Retry](retry.md), [Pessimistic Locking](pessimistic-locking.md), [Strategy](strategy.md), [Idempotent Operations](idempotent-operations.md), [Outbox Pattern](outbox.md), [Publish After Commit](publish-after-commit.md)

@@ -4,6 +4,9 @@ Link parts of a generated answer to the passages that the model was given, using
 
 Also called: Inline Citations, Grounded Citations, Answer Attribution
 
+## Seen in these pages
+- [Answer questions from your own documents, with sources](../answer-questions-from-your-documents.md): Numbers the passages given to the model and links only numbers that exist in that list. It does not prove that a passage supports the sentence.
+
 ## Problem
 Readers need to check a generated answer. If the model is asked to write its sources, it can invent titles, links and numbers that look real. Even good numbers go wrong later: results are merged or sorted again, a new turn starts at 1, or the document is edited. A wrong source is worse than none, because it makes the answer look checked.
 
@@ -23,3 +26,9 @@ Code owns the list of sources, and the model only points into it. Give each pass
 - A valid link can still be next to a statement that it does not support
 - Streaming needs a parser that holds back unfinished markers
 - Old answers need the version of the document that was used
+
+## Instead of it
+- [Hallucination Detection](hallucination-detection.md): A program must stop a wrong answer before anyone reads it.
+
+## Often used together in the pages
+[Advanced RAG](advanced-rag.md), [Embeddings](embeddings.md), [Guardrails](guardrails.md), [Permission-Aware Retrieval](permission-aware-retrieval.md), [Retrieval-Augmented Generation](rag.md), [Re-ranking (Cross-Encoder)](re-ranking.md)

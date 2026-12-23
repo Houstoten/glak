@@ -4,6 +4,10 @@ Let clients send file bytes straight to object storage with a short-lived, narro
 
 Also called: Presigned URL Upload, Signed URL Upload, Valet Key Upload
 
+## Seen in these pages
+- [Import a large file from a user in the background and report the bad rows](../import-a-large-file-from-a-user.md): Sends the file from the browser to object storage, so large uploads do not occupy the web servers.
+- [Let users upload large files straight to object storage](../upload-large-files-directly-to-storage.md): Gives the client a signed URL that can write one object, at a key chosen by the server, for a short time.
+
 ## Problem
 When uploads pass through the application, every byte is received and sent again. Large files hold connections and memory, hit the body and time limits of gateways and serverless functions, and make the API scale with file traffic.
 
@@ -23,3 +27,12 @@ Split the upload into three steps. First, the client asks to upload; the applica
 - More states to handle, including pending, rejected and abandoned uploads
 - Files are not usable until verification has run
 - Cross-origin and signature errors happen in the browser, unseen by the server
+
+## Instead of it
+- [Multipart Upload](multipart-upload.md): The file is so large that parts must be sent and repeated separately.
+
+## Needs
+- [Orphan Cleanup](orphan-cleanup.md): Uploads that are never finished stay in storage.
+
+## Often used together in the pages
+[Idempotent Operations](idempotent-operations.md), [Task Queues](task-queues.md), [Orphan Cleanup](orphan-cleanup.md), [Heartbeat and Lease](heartbeat-lease.md), [Retry](retry.md), [Multipart Upload](multipart-upload.md)

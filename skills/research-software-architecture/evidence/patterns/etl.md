@@ -4,6 +4,9 @@ Move data from heterogeneous sources into a unified destination by extracting ra
 
 Also called: Extract-Transform-Load, ETL Pipeline, Data Integration Pipeline, Batch Data Pipeline
 
+## Seen in these pages
+- [Import a large file from a user in the background and report the bad rows](../import-a-large-file-from-a-user.md): Separates reading, checking and loading. Rows are first copied to a staging table or to chunk files, and real data changes only after the file format was checked.
+
 ## Problem
 Organizations accumulate data across dozens of operational systems — transactional databases, SaaS platforms, APIs, flat files, message queues — each with its own schema, encoding, and quality characteristics.
 
@@ -27,3 +30,12 @@ Decompose data integration into three discrete, pipelineable phases. Extract rea
 - Transformation engine becomes a central bottleneck that scales independently of source and target
 - Tight coupling to source schemas makes pipelines brittle as schema evolution cascades into ETL failures
 - Growing complexity as more sources are added creating an entangled web of interdependent pipelines
+
+## Instead of it
+- [Event-Driven Architecture](event-driven-architecture.md): Decouple system components by routing all inter-service communication through asynchronous events, enabling independent scaling, fault isolation, and real-time responsiveness.
+- [Streaming Pipeline](streaming-pipeline.md): Continuously ingest, transform, and deliver data from distributed sources to downstream consumers in near-real-time through a multi-stage, partitioned processing topology.
+- [Change Data Capture (CDC)](change-data-capture.md): Capture row-level database mutations from the transaction log and propagate them as an ordered event stream to downstream consumers in near real-time, eliminating dual-write hazards and batch ETL latency.
+- [Materialized View](materialized-view.md): Pre-compute and persist query results as read-optimized data structures so that complex joins, aggregations, or cross-service queries resolve instantly without re-executing at read time.
+
+## Often used together in the pages
+[Idempotent Operations](idempotent-operations.md), [Checkpointing](checkpointing.md), [Reconciliation](reconciliation.md), [ELT (Extract, Load, Transform)](elt.md), [Upsert](upsert.md), [Dead Letter Queue](dead-letter-queue.md)

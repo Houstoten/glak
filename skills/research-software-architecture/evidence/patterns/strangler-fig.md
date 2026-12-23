@@ -4,6 +4,10 @@ Incrementally migrate a legacy system by introducing a routing facade that progr
 
 Also called: Strangler Fig Pattern, Strangler Application, Incremental Migration Pattern
 
+## Seen in these pages
+- [Split a service into several, or keep one with clear parts](../split-or-keep-one-service.md): Moves one part out at a time, with a way back, instead of splitting everything at once.
+- [Replace a legacy module without a big-bang switch](../replace-a-legacy-module-gradually.md): Move one slice at a time, such as a resource or call site, and remove each old slice when it is finished.
+
 ## Problem
 Legacy monolithic systems accumulate technical debt as their development tools, hosting technology, and underlying architectures become obsolete. Adding new features compounds complexity, making the system progressively harder to maintain, extend, and scale.
 
@@ -27,3 +31,12 @@ Introduce a routing facade (proxy) between clients and the backend system. The f
 - May require modifying the legacy application to decouple services and support proxy interception
 - Facade can become a single point of failure or a performance bottleneck if not properly managed
 - Data synchronization between legacy and new data stores adds operational complexity
+
+## Instead of it
+- [Branch by Abstraction](branch-by-abstraction.md): The old part is called from inside the same code.
+
+## Needs
+- [Feature Toggle](feature-toggle.md): Each moved part needs a quick way back.
+
+## Often used together in the pages
+[Bounded Context](bounded-context.md), [Database per Service](database-per-service.md), [Microservices](microservices.md), [Modular Monolith](modular-monolith.md), [Monolith](monolith.md), [Horizontal Scaling](horizontal-scaling.md)

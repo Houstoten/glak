@@ -4,6 +4,10 @@ Supply an object's dependencies externally through its constructor or setter rat
 
 Also called: DI Container, Service Container, Composition Root, DI, Constructor Injection, IoC Container
 
+## Seen in these pages
+- [Let parts of one application call each other directly, or through events](../direct-calls-or-events.md): Gives a part the interfaces it calls directly, so that each dependency is visible. Grafana replaced its request bus with this.
+- [Keep parallel jobs, their data and their costs apart](../keep-parallel-jobs-and-their-costs-apart.md): Passes the job object explicitly, so that no function has to look for the current job in shared state.
+
 ## Problem
 When classes directly instantiate their own dependencies using constructors or static factories, the code becomes tightly coupled to specific implementations. Replacing an implementation requires modifying the dependent class. If a dependency has its own dependencies, configuration code scatters across the application.
 
@@ -27,3 +31,13 @@ Separate dependency creation from dependency usage through three mechanisms. Fir
 - Inversion of control makes stack traces harder to follow and runtime errors from missing registrations replace compile-time errors
 - Developers must understand container concepts, lifetime scopes, and injection patterns before being productive
 - Classes with many dependencies develop unwieldy constructors, often signaling Single Responsibility Principle violations
+
+## Instead of it
+- [Lazy Activation](lazy-activation.md): Starting a part is slow and many users never need it.
+- [Singleton](singleton.md): Ensure a class produces exactly one instance throughout the application lifetime and provide a globally accessible entry point with lazy initialization.
+- [Abstract Factory](abstract-factory.md): Provide an interface for creating families of related objects without specifying their concrete classes, ensuring that products created together are compatible.
+- [Factory Method](factory.md): Define an interface for creating objects in a superclass, allowing subclasses to determine which concrete class to instantiate, decoupling client code from specific product implementations.
+- [Mediator](mediator.md): Define an intermediary object that encapsulates how a set of objects interact, promoting loose coupling by preventing direct references between colleagues and centralizing their coordination logic.
+
+## Often used together in the pages
+[Architecture Fitness Function](architecture-fitness-function.md), [Consumer-Driven Contract Testing](consumer-driven-contract-testing.md), [Integration Testing](integration-testing.md), [Domain Event](domain-event.md), [Observer](observer.md), [Outbox Pattern](outbox.md)

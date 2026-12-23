@@ -4,6 +4,10 @@ Let people delegate access, but refuse any change that would give somebody permi
 
 Also called: Grant Check, No Granting Beyond Your Own Rights, Safe Delegation
 
+## Seen in these pages
+- [Let an AI agent run commands and change files without losing control](../let-an-ai-agent-use-tools-safely.md): Stops the agent from changing its own rules, git hooks or settings, and asks again before a command gets more access.
+- [Control what each user can do with roles](../role-based-permissions.md): When someone creates or assigns a role, check that they already hold everything it contains, or have an explicit right to grant it.
+
 ## Problem
 Customers and team leads need to manage access themselves, so they get a permission such as "manage users". An ordinary permission check then asks only whether they may edit role assignments, not what the edit contains. A support lead assigns the administrator role to themselves, or creates a harmless-looking role that includes it.
 
@@ -21,3 +25,9 @@ Treat every change that affects access as a grant, and check its content as well
 ## Costs
 - Each new way to gain access must call the check, and new features are easy to forget
 - The first administrator needs a separate way in, such as a deployment command and never an open endpoint
+
+## Needs
+- [Role-Based Access Control (RBAC)](rbac.md): The rule compares the rights of the person with the rights they want to give.
+
+## Often used together in the pages
+[Audit Log](audit-log.md), [Fail Open or Fail Closed](fail-open-or-closed.md), [Middleware](middleware.md), [Role-Based Access Control (RBAC)](rbac.md), [Agent Cost Budgeting](agent-cost-budgeting.md), [Agentic Loop](agentic-loop.md)

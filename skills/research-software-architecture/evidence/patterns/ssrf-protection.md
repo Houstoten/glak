@@ -4,6 +4,9 @@ Let the server call addresses that users supply without letting them reach inter
 
 Also called: Server-Side Request Forgery Prevention, Safe Outbound Fetch, Egress Filtering for User-Supplied URLs
 
+## Seen in these pages
+- [Send webhooks to customers' servers reliably and safely](../send-webhooks-reliably.md): Blocks private, loopback and cloud metadata addresses when connecting, including after DNS lookup and redirects.
+
 ## Problem
 Webhooks, link previews, image imports, PDF rendering, "test connection" buttons and agent tools all make the server request a URL that somebody else chose. The server sits inside your network, so the request can reach admin pages, databases and the cloud metadata service that hands out credentials. Checking the text of the URL does not stop this.
 
@@ -19,3 +22,9 @@ First try not to take a URL. If the possible destinations are known, let users c
 
 ## Costs
 - Internal destinations need an exception that only an operator controls
+
+## Needs
+- [Timeout](timeout.md): A foreign address may answer very slowly or never.
+
+## Often used together in the pages
+[Audit Log](audit-log.md), [Guardrails](guardrails.md), [Human-in-the-Loop (Approval Gate)](human-in-the-loop.md), [Permission-Aware Retrieval](permission-aware-retrieval.md), [Red Teaming](red-teaming.md), [Process Isolation](process-isolation.md)

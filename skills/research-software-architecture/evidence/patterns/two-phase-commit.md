@@ -26,3 +26,13 @@ A coordinator gives the transaction a unique id. In phase one each participant d
 - Several more round trips and durable writes than a local commit, with locks held meanwhile
 - Readers can still see one participant committed before the other, unless reads are coordinated too
 - Operators must watch for forgotten prepared transactions and know how to resolve them
+
+## Instead of it
+- [Eventual Consistency](eventual-consistency.md): A short delay between the copies is acceptable.
+- [Idempotent Operations](idempotent-operations.md): When one of the two systems cannot prepare, save locally first and repeat the other call safely until it succeeds.
+- [Saga](saga.md): Coordinate distributed transactions across multiple services using a sequence of local transactions with compensating actions to maintain data consistency without two-phase commit.
+- [Outbox Pattern](outbox.md): Guarantee atomic publication of domain events by writing outbound messages to a database outbox table within the same transaction as business data.
+
+## Needs
+- [Write-Ahead Log](write-ahead-log.md): Make a description of each change durable in an append-only log before changing the main data, so a crash can be repaired by replaying the log.
+- [Idempotent Operations](idempotent-operations.md): Ensure an operation produces the same result regardless of how many times it executes, enabling safe retries and duplicate message handling in distributed systems.

@@ -27,3 +27,11 @@ Store the model as a single binary file with a versioned header, a key-value met
 - Aggressive low-bit modes such as Q2_K, IQ1_S, and IQ2_XS noticeably degrade output quality with measurable perplexity jumps and visible reasoning failures on harder tasks
 - Quantization is one-shot and post-training with no recovery training pass, so the only quality knobs are choosing a larger quant type, supplying an importance matrix, or overriding individual tensor types
 - Windows imposes a four-gigabyte limit on executable size which breaks llamafile bundling for larger models and forces a separate model file
+
+## Instead of it
+- [Knowledge Distillation](distillation.md): Take it when even a compressed model is too large or slow, and you can train a smaller one.
+- [Model Gateway (LLM Gateway)](model-gateway.md): Take it when you do not have to run the model yourself and can call a hosted one.
+- [Context Caching](context-caching.md): Cache pre-computed attention KV tensors from repeated prompt prefixes so subsequent LLM requests skip redundant computation, reducing API cost and time-to-first-token latency.
+
+## Often used together in the pages
+[Continuous Batching](continuous-batching.md), [Autoscaling](autoscaling.md), [Bounded Queue](bounded-queue.md), [Fair Queuing](fair-queuing.md), [Load Shedding](load-shedding.md), [Scale to Zero](scale-to-zero.md)

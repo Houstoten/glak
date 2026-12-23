@@ -4,6 +4,9 @@ When a hot cache entry is missing or about to expire, let a small, fixed number 
 
 Also called: Dogpile Prevention, Thundering Herd Protection for Caches, Single-Flight Cache Fill
 
+## Seen in these pages
+- [Cache expensive reads without leaving stale data behind after a write](../cache-with-safe-invalidation.md): After a purge or expiry of a hot key, let one caller rebuild while the others reuse a recent value or wait briefly.
+
 ## Problem
 A cache hides how expensive a value is. When a popular entry expires, is purged or is lost in a restart, every request that arrives during the rebuild also misses and starts the same work. At 100 requests per second and a 3 second rebuild, that is about 300 rebuilds of one value.
 
@@ -23,3 +26,9 @@ Combine the smallest set of measures that bounds the load. In each process, shar
 ## Costs
 - A slow or failing rebuild now affects every waiter
 - Shared results can leak data or return old data if the flight key is too broad
+
+## Needs
+- [Caching](caching.md): Store copies of frequently accessed data in fast-access memory to reduce latency, decrease backend load, and improve throughput for read-heavy workloads.
+
+## Often used together in the pages
+[Distributed Cache](distributed-cache.md), [Cache-Aside](cache-aside.md), [Read Replica](read-replica.md), [Outbox Pattern](outbox.md), [Publish-Subscribe](publish-subscribe.md), [Cache Invalidation](cache-invalidation.md)

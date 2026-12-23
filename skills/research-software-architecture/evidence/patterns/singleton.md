@@ -27,3 +27,9 @@ Hide the class constructor by making it private or protected so external code ca
 - Introduces hidden dependencies since classes calling getInstance() conceal their dependency from constructors
 - Complicates unit testing because the static accessor cannot be easily mocked or substituted
 - Creates tight coupling where consumers depend on a concrete class and its static method rather than an abstraction
+
+## Instead of it
+- [Dependency Injection](dependency-injection.md): Take it when tests or tenants need their own instance. Create one object at start-up and pass it to those who need it.
+
+## Does not go with
+- [Microservices](microservices.md): Structure an application as a collection of small, autonomous services organized around business capabilities, each independently deployable, scalable, and owned by a cross-functional team.

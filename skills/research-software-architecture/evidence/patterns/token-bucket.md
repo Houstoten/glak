@@ -4,6 +4,9 @@ Regulate request throughput by maintaining a bucket of tokens replenished at a f
 
 Also called: Token Bucket Algorithm, Token Bucket Rate Limiter, Burst-Tolerant Rate Limiter
 
+## Seen in these pages
+- [Rate-limit a public API](../rate-limit-a-public-api.md): Replaces the window counter when short bursts should be allowed over a steady average rate.
+
 ## Problem
 APIs and network services face variable traffic that oscillates between idle periods and sudden spikes. A strict constant-rate limiter rejects legitimate burst traffic even when the system has spare capacity, degrading user experience during short-lived demand peaks.
 
@@ -27,3 +30,9 @@ Maintain a logical bucket per client (or per resource, per endpoint, or per tena
 - Distributed deployments require a shared atomic store (Redis, Memcached) adding an infrastructure dependency and network hop per request
 - Counter drift in distributed stores can allow brief over-quota bursts across multiple service instances before synchronization catches up
 - Tuning bucket capacity and refill rate requires empirical analysis of actual traffic patterns — misconfigured values either reject legitimate traffic or fail to protect backends
+
+## Special form of
+- [Rate Limiting](rate-limiting.md): Control the frequency of client requests to a service within a time window, protecting infrastructure from overload, abuse, and resource exhaustion while ensuring fair access across consumers.
+
+## Often used together in the pages
+[Middleware](middleware.md), [Content Delivery Network (CDN)](cdn.md), [Distributed Cache](distributed-cache.md), [Reverse Proxy](reverse-proxy.md), [Timeout](timeout.md), [Atomic Read-Modify-Write](atomic-read-modify-write.md)

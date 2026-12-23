@@ -27,3 +27,12 @@ Centralize all I/O dispatch into a single-threaded loop that blocks on a system-
 - Deeply nested asynchronous callbacks produce hard-to-read code (callback hell) partially mitigated by async/await
 - Non-linear execution flow makes stack traces incomplete and stepping through a debugger unintuitive
 - Uncaught exceptions in a handler can crash the entire loop since there is no parent thread to absorb the failure
+
+## Instead of it
+- [Process Isolation](process-isolation.md): Take separate processes for heavy computation or code you do not trust. In a loop, both stop everyone else.
+- [Serverless](serverless.md): Delegate infrastructure management to cloud providers, running business logic in ephemeral event-triggered functions and managed services to eliminate server provisioning.
+- [Actor Model](actor-model.md): Structure concurrent systems as isolated lightweight actors that communicate exclusively through asynchronous message passing, eliminating shared mutable state.
+- [Task Queues](task-queues.md): Decouple work submission from execution by buffering tasks in a persistent queue and dispatching them to a scalable pool of competing workers that process items asynchronously off the request path.
+
+## Often used together in the pages
+[Finite State Machine](finite-state-machine.md), [Fixed Time Step](fixed-time-step.md), [Observer](observer.md), [End-to-End Testing](end-to-end-testing.md), [Metrics Collection](metrics-collection.md), [Seeded Randomness](seeded-randomness.md)

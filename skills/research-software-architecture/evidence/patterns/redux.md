@@ -27,3 +27,14 @@ Extract all shared state from individual components into a single centralized st
 - Every state change triggers subscriber notification requiring memoized selectors to avoid unnecessary re-renders
 - Single store can become a monolithic state tree that is difficult to reason about without disciplined slice organization
 - Asynchronous flows require middleware such as thunks or sagas adding conceptual layers beyond the core pattern
+
+## Instead of it
+- [Finite State Machine](finite-state-machine.md): Model an entity as occupying one of a finite set of named states with well-defined transitions triggered by events, replacing conditional spaghetti with a declarative behavior description.
+- [State](state.md): Allow an object to alter its behavior when its internal state changes by delegating state-specific work to discrete state objects behind a common interface.
+- [Hooks Pattern](hooks-pattern.md): Extract and reuse stateful logic in function-based UI components through composable primitives managing state, effects, and lifecycle without class inheritance or wrapper hierarchies.
+
+## Special form of
+- [Unidirectional Data Flow](unidirectional-data-flow.md): Enforce a single-direction cycle for all state mutations through actions, dispatch, store update, and view re-render so data flows predictably and cascading update chains are structurally impossible.
+
+## Often used together in the pages
+[Optimistic UI Updates](optimistic-ui-updates.md), [Component-Based Architecture](component-based-architecture.md), [Unidirectional Data Flow](unidirectional-data-flow.md), [Cache Invalidation](cache-invalidation.md), [Stale-While-Revalidate](stale-while-revalidate.md)

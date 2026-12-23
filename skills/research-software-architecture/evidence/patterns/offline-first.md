@@ -4,6 +4,9 @@ Treat the local device as the primary data source, guaranteeing application func
 
 Also called: Offline-First, Local-First Architecture, Disconnected Operation, Offline-First Design
 
+## Seen in these pages
+- [Let several people edit the same document at the same time](../edit-one-document-together.md): Stores unsent edits on the device, so that they survive a closed tab and a long time without network.
+
 ## Problem
 Applications that depend on constant network connectivity fail users in real-world conditions. Mobile networks drop in transit, tunnels, basements, and rural areas. Even on stable connections, network latency degrades perceived performance and responsiveness.
 
@@ -27,3 +30,10 @@ Introduce a layered data architecture where a repository mediates between a loca
 - Conflict resolution logic is non-trivial and must be tailored to each domain's correctness needs
 - Client-side storage in browsers is non-persistent and subject to eviction policies
 - Schema migration must be coordinated across potentially millions of independently-updating client installations
+
+## Needs
+- [Reconciliation](reconciliation.md): Changes made without a connection must be joined with the server's state.
+- [Idempotent Operations](idempotent-operations.md): A change may be sent again when the connection returns.
+
+## Often used together in the pages
+[Idempotent Operations](idempotent-operations.md), [API Versioning](api-versioning.md), [Conflict-Free Replicated Data Type](crdt.md), [Soft Delete](soft-delete.md), [Optimistic UI Updates](optimistic-ui-updates.md), [Feature-First Organization](feature-first-organization.md)

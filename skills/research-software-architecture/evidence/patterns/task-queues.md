@@ -4,6 +4,18 @@ Decouple work submission from execution by buffering tasks in a persistent queue
 
 Also called: Job Queue, Work Queue, Background Job Queue, Distributed Task Queue, Async Worker Queue
 
+## Seen in these pages
+- [Answer questions from your own documents, with sources](../answer-questions-from-your-documents.md): Reads, splits and indexes documents in the background, with retries and a visible status.
+- [Run background jobs with retries](../background-jobs-with-retries.md): Stores each job durably before the request reports success, and hands it to a worker later.
+- [Import a large file from a user in the background and report the bad rows](../import-a-large-file-from-a-user.md): Runs the import outside the request, in small batches, so that a deploy interrupts seconds of work and not hours.
+- [Keep each customer's data separate in one shared application](../isolate-customer-data.md): Carry the tenant id as an explicit job argument, so that workers restore the scope.
+- [Tell people about events without flooding them](../notify-people-without-flooding-them.md): Moves slow sending out of the user's request, into a separate queue or job for each channel.
+- [Read from database replicas without hiding a user's own changes](../read-replicas-without-stale-reads.md): Carry the write position, or a "read from primary" flag, to background jobs that act on fresh rows.
+- [Accept webhooks from another company without losing, faking or repeating them](../receive-webhooks-safely.md): Runs the work outside the HTTP request, so that the reply stays fast.
+- [Run a scheduled job once when several servers are up](../scheduled-jobs-across-servers.md): Runs the work in separate workers, so the scheduler only creates runs and a slow job cannot delay other schedules.
+- [Send webhooks to customers' servers reliably and safely](../send-webhooks-reliably.md): Sends from background workers. An unfinished task becomes available again if its worker dies.
+- [Let users upload large files straight to object storage](../upload-large-files-directly-to-storage.md): Runs slow checks such as malware scanning and image processing after "finish", before the file is shown.
+
 ## Problem
 Applications routinely encounter operations that are too slow or resource-intensive to execute within a synchronous request-response cycle. Report generation, media transcoding, webhook delivery, payment reconciliation, and third-party API calls can each take seconds to minutes.
 
@@ -27,3 +39,12 @@ Introduce a durable queue between the components that produce work (producers) a
 - Introduces latency between task submission and completion making it unsuitable for real-time responses
 - One-way communication requires a separate callback or polling mechanism to return results to producers
 - Message ordering is not guaranteed when multiple workers compete requiring idempotent task handlers
+
+## Instead of it
+- [Keyed Work Queue](keyed-work-queue.md): Queue the names of things that need attention, merge repeated names, and never give one name to two workers at the same time.
+- [Serverless](serverless.md): Delegate infrastructure management to cloud providers, running business logic in ephemeral event-triggered functions and managed services to eliminate server provisioning.
+- [Bounded Queue](bounded-queue.md): Hold short bursts in a queue with a hard limit on size and on waiting time, and define what happens to work that does not fit.
+- [Event Loop](event-loop.md): Continuously monitor an event queue and dispatch each incoming event to its registered handler on a single thread, enabling high-concurrency non-blocking I/O without thread-per-connection overhead.
+
+## Often used together in the pages
+[Idempotent Operations](idempotent-operations.md), [Heartbeat and Lease](heartbeat-lease.md), [Retry](retry.md), [Fail Open or Fail Closed](fail-open-or-closed.md), [Dead Letter Queue](dead-letter-queue.md), [Direct-to-Storage Upload](direct-to-storage-upload.md)

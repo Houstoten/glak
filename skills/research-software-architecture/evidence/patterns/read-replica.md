@@ -4,6 +4,12 @@ Serve reads that tolerate some delay from copies of the primary database, while 
 
 Also called: Read/Write Splitting, Primary-Replica Reads, Hot Standby Reads
 
+## Seen in these pages
+- [Keep all data in one relational database, or move some of it to a different kind of store](../choose-where-to-store-data.md): A copy of the same database for reports and heavy reading. Try it before a different kind of store.
+- [Cache expensive reads without leaving stale data behind after a write](../cache-with-safe-invalidation.md): If fills read from replicas, their lag decides how long a purge must hold off new values. Otherwise fills must read the primary.
+- [Let clients page through a large, changing list](../paginate-large-lists.md): Runs the count of all rows, which is slow and may be slightly old, away from the main database.
+- [Read from database replicas without hiding a user's own changes](../read-replicas-without-stale-reads.md): Serve reads from asynchronous copies. Writes, locks, transactions and reads that decide a write stay on the primary.
+
 ## Problem
 In a read-heavy system, queries use up the CPU, memory and connections of the one database that must also accept every write. Long reports compete with user requests, and a larger machine only postpones the limit. Most of these reads could be served from a copy, but a copy that follows the primary asynchronously is always somewhat behind.
 
@@ -26,3 +32,11 @@ Stream the primary's changes to one or more read-only servers. Send every write,
 - Write capacity does not grow; each replica also has to apply the full write stream
 - A replica copies mistakes as faithfully as good data, so it does not replace backups
 - Queries on a replica can be cancelled when they conflict with changes being replayed
+
+## Instead of it
+- [Read-Your-Writes Consistency](read-your-writes-consistency.md): People must see their own change at once.
+- [Cache-Aside](cache-aside.md): Reduce data store load and read latency by having the application check a cache before querying the persistent store, populating the cache on misses and invalidating it on writes.
+- [CQRS](cqrs.md): Separate read and write operations into distinct models, allowing each to be optimized, scaled, and evolved independently.
+
+## Often used together in the pages
+[Reconciliation](reconciliation.md), [Outbox Pattern](outbox.md), [Cache-Aside](cache-aside.md), [Change Data Capture (CDC)](change-data-capture.md), [Data Warehouse](data-warehouse.md), [Denormalization](denormalization.md)

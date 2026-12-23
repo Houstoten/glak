@@ -4,6 +4,10 @@ Navigate large result sets using opaque cursor pointers instead of numeric offse
 
 Also called: Keyset Pagination, Seek Pagination, Token-Based Pagination, Relay-Style Pagination, Cursor Pagination
 
+## Seen in these pages
+- [Fill or copy a large live table safely](../backfill-a-large-table.md): Walk the table by ranges of an indexed unique key, so each batch is small and no existing row is skipped.
+- [Let clients page through a large, changing list](../paginate-large-lists.md): Continue from the sort values of the last row returned, with a unique column as the final tiebreaker, instead of counting rows to skip.
+
 ## Problem
 APIs and applications returning large collections must break results into pages. The standard approach of offset-based pagination via LIMIT/OFFSET suffers from two fundamental flaws that worsen as data grows. First, performance degrades linearly with depth because the database must scan and discard all rows before the offset point.
 
@@ -27,3 +31,17 @@ Replace numeric offsets with a pointer to a specific record in the result set. I
 - Increased server-side complexity for cursor encoding and decoding, compound key comparisons, index design, and edge case handling
 - Sort order must be backed by indexed columns with a total ordering, which constrains the sort options available to API consumers
 - Cursors can become stale if the referenced record is deleted or if sort key values change between requests, requiring graceful error handling
+
+## Instead of it
+- [Iterator](iterator.md): The data is walked through inside one program.
+- [Snapshot Then Subscribe](snapshot-then-subscribe.md): The client needs the present state and every later change.
+
+## Needs
+- [Composite Index](composite-index.md): Reading the next page is only fast if an index has the same order.
+- [Snowflake ID](snowflake-id.md): The sort key must be unique. An id that grows with time is one way.
+
+## Special form of
+- [Iterator](iterator.md): Provide a way to access elements of an aggregate object sequentially without exposing its underlying representation, decoupling traversal logic from collection structure.
+
+## Often used together in the pages
+[Composite Index](composite-index.md), [Snowflake ID](snowflake-id.md), [Expand-Contract Migration](expand-contract-migration.md), [Attribute-Based Access Control (ABAC)](attribute-based-access-control.md), [Role-Based Access Control (RBAC)](rbac.md), [Backpressure](backpressure.md)

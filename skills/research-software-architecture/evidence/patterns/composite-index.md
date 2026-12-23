@@ -4,6 +4,9 @@ Order several columns in one index to match a query's filter and sort, so that t
 
 Also called: Multicolumn Index, Compound Index, Concatenated Index
 
+## Seen in these pages
+- [Let clients page through a large, changing list](../paginate-large-lists.md): Provide an index on the filter columns, then the sort columns, then the tiebreaker, so that each page is a short range read. If the list has no filter and is sorted by its unique id, the primary key index already does this.
+
 ## Problem
 A list such as "latest 50 open orders of this account" filters on some columns and sorts by another. With one index per column, the database either finds all matching rows and sorts them, or walks the sort order and discards rows of other accounts. Both look fast with little data. Then one large account needs seconds for its first page.
 
@@ -25,3 +28,10 @@ Design the index from one important query. A B-tree is sorted by its first colum
 - Inserts, deletes and updates of indexed columns must maintain it, and it takes disk space and memory
 - It is tied to a query shape; a new filter or sort can make it useless without any error
 - Building one on a large live table takes time and can block writes
+
+## Instead of it
+- [Search Index](search-index.md): Answer text searches from a separate structure that maps words to documents, and keep it as a rebuildable copy of the main database.
+- [Bloom Filter](bloom-filter.md): Answer "certainly not in the set" or "maybe in the set" from a small bit array, so that most lookups for missing keys never reach the slow store.
+
+## Often used together in the pages
+[Cursor-Based Pagination](cursor-based-pagination.md), [Snowflake ID](snowflake-id.md), [Timeout](timeout.md), [Materialized View](materialized-view.md), [Read Replica](read-replica.md), [Rate Limiting](rate-limiting.md)

@@ -27,3 +27,16 @@ Implement a multi-layer evaluation architecture that assesses agents at three di
 - LLM-as-judge scoring is non-deterministic — identical agent traces can receive different scores across evaluation runs due to sampling variance
 - Agent-as-a-Judge evaluation incurs approximately sixteen times the cost of LLM-as-judge, making it suitable for pre-deployment audits rather than continuous monitoring
 - Overly rigid trajectory matching penalizes creative valid solutions that differ from the reference path but produce correct outcomes
+
+## Instead of it
+- [Generator-Critic](generator-critic.md): Separate generation and evaluation into two decoupled LLM roles that iterate through structured feedback until outputs satisfy acceptance criteria or an iteration budget is exhausted.
+
+## Needs
+- [Structured Output](structured-output.md): Force language model outputs to conform to a predefined schema by restricting token-level generation, guaranteeing machine-parseable, schema-compliant responses.
+- [Tool Use (Function Calling)](tool-use.md): Enable LLMs to invoke external functions and APIs at runtime by generating structured tool-call output, separating reasoning from execution through a validated dispatch layer.
+
+## Special form of
+- [LLM as Judge](llm-as-judge.md): Employ a capable large language model to assess the quality of outputs produced by another LLM system, using structured rubrics and scoring criteria to approximate human judgment at scale.
+
+## Often used together in the pages
+[Human-in-the-Loop (Approval Gate)](human-in-the-loop.md), [Graceful Degradation](graceful-degradation.md), [Dataset Tiering](dataset-tiering.md), [Production Regression Detection](production-regression-detection.md), [Adapter](adapter.md), [Tool Use (Function Calling)](tool-use.md)

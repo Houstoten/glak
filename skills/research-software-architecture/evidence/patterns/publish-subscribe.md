@@ -4,6 +4,11 @@ Decouple event producers from consumers by routing messages through a broker tha
 
 Also called: Pub/Sub, Publisher-Subscriber, Pub-Sub Messaging, Fan-Out Messaging
 
+## Seen in these pages
+- [Cache expensive reads without leaving stale data behind after a write](../cache-with-safe-invalidation.md): Broadcast purges when each server or region holds its own copy.
+- [Take a payment or order and reliably tell other services](../pay-and-notify.md): Delivers one event to several services without the payment code knowing them.
+- [Show changes in open browser tabs at once, without gaps after a lost connection](../push-live-updates-to-browsers.md): Carries each change from the server that saved it to every server that holds an interested connection.
+
 ## Problem
 In distributed and cloud-based systems, components need to announce events to multiple consumers as they occur. Direct point-to-point messaging forces every sender to maintain awareness of all receivers, creating tight coupling that prevents independent scaling and deployment.
 
@@ -27,3 +32,10 @@ Introduce an asynchronous messaging subsystem — a message broker or event bus 
 - Delivery guarantees vary by broker from at-most-once to exactly-once adding design complexity
 - Eventual consistency between publish and consume with potential data staleness
 - Debugging difficulty due to asynchronous event chains that are hard to trace end-to-end
+
+## Instead of it
+- [Mediator](mediator.md): Define an intermediary object that encapsulates how a set of objects interact, promoting loose coupling by preventing direct references between colleagues and centralizing their coordination logic.
+- [Webhooks](webhooks.md): Tell another organisation's system about an event by sending a signed HTTP request to a URL it registered, and retry until it confirms receipt.
+
+## Often used together in the pages
+[Outbox Pattern](outbox.md), [Retry](retry.md), [Idempotent Operations](idempotent-operations.md), [Publish After Commit](publish-after-commit.md), [Distributed Cache](distributed-cache.md), [Cache-Aside](cache-aside.md)

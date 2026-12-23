@@ -27,3 +27,15 @@ Wrap the target function in a memoization layer that maintains an argument-to- r
 - Memoization is only correct for pure functions — applying it to functions with side effects, mutable state dependencies, or non-deterministic outputs produces stale or incorrect results
 - Serializing complex or deeply nested arguments into cache keys introduces overhead that can negate performance gains for cheap functions
 - Cache entries for functions whose underlying data changes become stale, requiring TTL or explicit invalidation to maintain correctness
+
+## Instead of it
+- [Distributed Cache](distributed-cache.md): Take a shared cache when several servers need the same result, or when it must survive a restart.
+- [Context Caching](context-caching.md): Cache pre-computed attention KV tensors from repeated prompt prefixes so subsequent LLM requests skip redundant computation, reducing API cost and time-to-first-token latency.
+- [Cache-Aside](cache-aside.md): Reduce data store load and read latency by having the application check a cache before querying the persistent store, populating the cache on misses and invalidating it on writes.
+- [Read-Through Cache](read-through-cache.md): Delegate data retrieval on cache misses to the cache itself via a loader component, so the application always reads from the cache without managing population logic.
+
+## Special form of
+- [Caching](caching.md): Store copies of frequently accessed data in fast-access memory to reduce latency, decrease backend load, and improve throughput for read-heavy workloads.
+
+## Often used together in the pages
+[Event Loop](event-loop.md), [Finite State Machine](finite-state-machine.md), [Fixed Time Step](fixed-time-step.md), [Observer](observer.md), [End-to-End Testing](end-to-end-testing.md), [Metrics Collection](metrics-collection.md)

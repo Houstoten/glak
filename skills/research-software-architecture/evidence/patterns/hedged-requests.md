@@ -23,3 +23,9 @@ Send the request to one replica. If no answer has come after a delay near the 95
 ## Costs
 - Adds load at the replicas and connections in the caller, in normal operation too
 - Does nothing when the replicas share the cause, such as one database behind all of them
+
+## Instead of it
+- [Retry](retry.md): Transparently re-attempt failed operations caused by transient faults in remote calls, using configurable backoff and jitter to balance recovery probability against downstream load.
+
+## Needs
+- [Idempotent Operations](idempotent-operations.md): Ensure an operation produces the same result regardless of how many times it executes, enabling safe retries and duplicate message handling in distributed systems.

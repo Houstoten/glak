@@ -27,3 +27,9 @@ Decompose a system into independent lightweight entities called actors. Each act
 - Operations communicate results via reply messages rather than return values, requiring more elaborate coordination
 - Under extreme throughput demands the mailbox queues can become bottlenecks and interfere with CPU cache efficiency
 - Developers accustomed to object-oriented or imperative styles must adopt a fundamentally different mental model
+
+## Instead of it
+- [Keyed Work Queue](keyed-work-queue.md): Take a queue that handles one key at a time when the state is in a database and you only need order for each key.
+- [Optimistic Concurrency Control](optimistic-concurrency-control.md): Take a version check in the database when edits rarely meet and no state has to stay in memory.
+- [Event Loop](event-loop.md): Continuously monitor an event queue and dispatch each incoming event to its registered handler on a single thread, enabling high-concurrency non-blocking I/O without thread-per-connection overhead.
+- [WebSocket](websocket.md): Establish a persistent full-duplex channel over a single TCP connection, enabling bidirectional real-time data exchange between client and server without repeated HTTP overhead.

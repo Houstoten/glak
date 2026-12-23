@@ -4,6 +4,17 @@ Decide in advance, for each check, whether the guarded action proceeds or stops 
 
 Also called: Fail-Closed Defaults, Fail-Safe Defaults, Failure Mode Policy
 
+## Seen in these pages
+- [Answer questions from your own documents, with sources](../answer-questions-from-your-documents.md): Hides a document while its permissions are unknown or still being copied.
+- [Let other people extend your product without breaking it](../extend-a-product-with-plugins.md): Decides for each hook what a missing answer means. Make it required if any hook allows or denies an action; such a hook must deny.
+- [Keep each customer's data separate in one shared application](../isolate-customer-data.md): Raise an error when the tenant is unknown, instead of running the query without a filter.
+- [Let an AI agent run commands and change files without losing control](../let-an-ai-agent-use-tools-safely.md): Decides what happens when a check gives no answer. Here an unreadable command, a failed check or a missing person means "do not run".
+- [Rate-limit a public API](../rate-limit-a-public-api.md): Makes an explicit choice, per route, to allow or reject when the counter store cannot answer.
+- [Read from database replicas without hiding a user's own changes](../read-replicas-without-stale-reads.md): Decide what a read does when the write record cannot be loaded. Using the primary keeps the promise; using a replica keeps the site up but may show old data.
+- [Control what each user can do with roles](../role-based-permissions.md): Refuse when no rule matches, when the action is unknown, or when the lookup fails.
+- [Roll out features gradually](../roll-out-features-gradually.md): Answers with the known-safe path when the flag is unknown, malformed or cannot be read.
+- [Survive a failing dependency](../survive-a-failing-dependency.md): Decides what the breaker does when its own shared state store is unavailable.
+
 ## Problem
 A check normally says yes or no. Sometimes it says nothing: its store is down, it times out, the rule is unknown, or the reply is malformed. If nobody chose what happens then, the client library or a catch block chooses. A permission lookup that returns null lets everyone in.
 
@@ -22,3 +33,9 @@ Treat "unknown" as a third result, separate from yes and no, and require every g
 ## Costs
 - A fail-closed check needs the availability of the action that it guards
 - A fail-open check can be off for weeks unnoticed
+
+## Instead of it
+- [Graceful Degradation](graceful-degradation.md): An optional part is missing, and the rest can go on.
+
+## Often used together in the pages
+[Audit Log](audit-log.md), [Task Queues](task-queues.md), [Timeout](timeout.md), [Middleware](middleware.md), [Secrets Management](secrets-management.md), [Guardrails](guardrails.md)

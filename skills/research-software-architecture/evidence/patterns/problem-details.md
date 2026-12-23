@@ -4,6 +4,9 @@ Return every HTTP API error in one standard JSON shape with a stable type, so th
 
 Also called: RFC 9457, RFC 7807, application/problem+json, Machine-Readable HTTP Errors
 
+## Seen in these pages
+- [Change a public API without breaking the programs that use it](../change-a-public-api-without-breaking-clients.md): Answers a call to a removed form with a clear error that names the replacement.
+
 ## Problem
 A payment is refused because the balance is too low, and the API answers 403 with {"error": "Forbidden"}. The same API answers 403 for a missing permission, so the client cannot tell which screen to show. It starts to search the message for the word "credit". Later somebody improves the wording or translates it, and the check silently stops working.
 
@@ -24,3 +27,9 @@ Use the format of RFC 9457. Send the normal HTTP status code, the media type app
 ## Costs
 - The catalogue of types must be documented and kept stable
 - Clients still need a path for answers without this format, because proxies and load balancers send their own
+
+## Instead of it
+- [GraphQL](graphql.md): Clients choose their fields, and errors come beside partial data.
+
+## Often used together in the pages
+[Architecture Fitness Function](architecture-fitness-function.md), [Structured Logging](structured-logging.md), [API Versioning](api-versioning.md), [OpenAPI Contract](openapi-contract.md), [Global Error Handler](global-error-handler.md), [Dead Letter Queue](dead-letter-queue.md)

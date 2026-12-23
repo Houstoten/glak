@@ -4,6 +4,9 @@ Let a small parent start a process, notice when it ends, clean up after it, and 
 
 Also called: Supervisor, Process Manager, Automatic Restart with Backoff
 
+## Seen in these pages
+- [Let other people extend your product without breaking it](../extend-a-product-with-plugins.md): Notices that a plugin process died, cleans it up, and restarts it with a delay and a limit. Needed only when plugins run in their own process.
+
 ## Problem
 Processes die from bugs, memory limits and bad input. If nobody watches, a feature disappears silently until a person restarts it. A simple restart loop is not enough. When the cause is permanent, such as a wrong setting, it starts the process many times per second, fills the logs and hides the fault.
 
@@ -23,3 +26,9 @@ One supervisor owns the process for its whole life. It starts it, waits for its 
 - Restarts can hide a bug that should be fixed, so they must be counted and shown
 - Work in progress is lost or repeated at each crash
 - Wrong limits either give up too soon or never give up
+
+## Instead of it
+- [Health Check](health-check.md): An outside system must know whether to send traffic.
+
+## Often used together in the pages
+[Process Isolation](process-isolation.md), [Timeout](timeout.md), [Lazy Activation](lazy-activation.md), [Plugin Architecture](plugin-architecture.md), [Finite State Machine](finite-state-machine.md), [Health Check](health-check.md)

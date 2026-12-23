@@ -27,3 +27,12 @@ Configure the cache with a loader component that knows how to retrieve data from
 - Risks serving stale data if the backing store is updated outside the cache and the cached entry has not yet expired
 - Exposes the system to cache stampede when many entries expire simultaneously causing a burst of loader invocations against the data store
 - Requires a cache provider that supports loader or store integration adding infrastructure complexity beyond a simple key-value store
+
+## Instead of it
+- [Cache-Aside](cache-aside.md): Reduce data store load and read latency by having the application check a cache before querying the persistent store, populating the cache on misses and invalidating it on writes.
+- [Materialized View](materialized-view.md): Pre-compute and persist query results as read-optimized data structures so that complex joins, aggregations, or cross-service queries resolve instantly without re-executing at read time.
+- [Memoization](memoization.md): Cache the return values of pure functions keyed by their input arguments so repeated calls with identical inputs return instantly without recomputation.
+
+## Special form of
+- [Caching](caching.md): Store copies of frequently accessed data in fast-access memory to reduce latency, decrease backend load, and improve throughput for read-heavy workloads.
+- [Cache-Aside](cache-aside.md): Reduce data store load and read latency by having the application check a cache before querying the persistent store, populating the cache on misses and invalidating it on writes.

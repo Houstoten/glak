@@ -4,6 +4,9 @@ Insert human approval checkpoints into AI agent workflows at critical decision p
 
 Also called: HITL, Approval Gate, Human Checkpoint, Maker-Checker Gate
 
+## Seen in these pages
+- [Let an AI agent run commands and change files without losing control](../let-an-ai-agent-use-tools-safely.md): Shows a person the exact command or change before a risky action runs, and waits for yes or no.
+
 ## Problem
 Autonomous AI agents equipped with tool-calling capabilities can execute actions with real-world consequences that are difficult or impossible to reverse. An agent that misinterprets a prompt may delete production data, transfer funds to the wrong account, or deploy a broken configuration.
 
@@ -27,3 +30,15 @@ Intercept proposed agent actions at a gating layer before execution, present the
 - High-volume approval requests cause reviewer cognitive overload, with error rates increasing measurably after extended continuous review sessions.
 - Human review capacity becomes the binding constraint in high-throughput systems, requiring priority queues and triage logic to prevent critical approvals from being buried.
 - Reviewers may not understand the implications of complex proposed actions such as intricate SQL queries or infrastructure-as-code changes, providing an illusion of safety without genuine risk reduction.
+
+## Instead of it
+- [Guardrails](guardrails.md): The check can be written as a rule and must be fast.
+- [Reflection](reflection.md): Improve LLM outputs through iterative generate-critique-refine cycles, enabling an agent to evaluate its own work against quality criteria and produce progressively better results without retraining.
+- [Generator-Critic](generator-critic.md): Separate generation and evaluation into two decoupled LLM roles that iterate through structured feedback until outputs satisfy acceptance criteria or an iteration budget is exhausted.
+- [LLM as Judge](llm-as-judge.md): Employ a capable large language model to assess the quality of outputs produced by another LLM system, using structured rubrics and scoring criteria to approximate human judgment at scale.
+
+## Needs
+- [Command](command.md): Encapsulate a request as a standalone object binding receiver, action, and arguments, enabling parameterized invocation, queued execution, undo/redo, and uniform cross-cutting decoration.
+
+## Often used together in the pages
+[Agent Evaluation](agent-evaluation.md), [Checkpointing](checkpointing.md), [Input Validation](input-validation.md), [Timeout](timeout.md), [Audit Log](audit-log.md), [Dataset Tiering](dataset-tiering.md)

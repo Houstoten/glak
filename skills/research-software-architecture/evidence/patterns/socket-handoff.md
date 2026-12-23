@@ -4,6 +4,9 @@ Give the open listening socket of a running server to its replacement on the sam
 
 Also called: Hot Restart, Listening Socket Passing, Seamless Reload
 
+## Seen in these pages
+- [Restart without dropping requests](../restart-without-dropping-requests.md): Passes the open listening socket to the new process, so the port never closes during a restart on one host.
+
 ## Problem
 A server that stops and starts again on one host leaves a gap in which clients see "connection refused". Without a load balancer in front there is nowhere else to send them. Letting old and new process bind the port separately with SO_REUSEPORT closes the gap but, on Linux, gives each its own queue of new connections.
 
@@ -24,3 +27,12 @@ Keep one kernel socket, with its one queue, open from the old process to the new
 - Works only on one host, and the details differ between operating systems
 - Old and new version run together and share local files and data
 - Socket options and the address come from the old socket and do not change with new settings
+
+## Instead of it
+- [Rolling Deployment](rolling-deployment.md): Replace running instances a few at a time, waiting for each new one to be ready, so that enough instances always serve traffic.
+
+## Needs
+- [Graceful Shutdown](graceful-shutdown.md): Intercept termination signals, stop accepting new connections, drain in-flight requests within a bounded deadline, release resources, and exit cleanly for zero-downtime deployments.
+
+## Often used together in the pages
+[Load Balancing](load-balancing.md), [Retry](retry.md), [Reverse Proxy](reverse-proxy.md), [Timeout](timeout.md), [Rolling Deployment](rolling-deployment.md), [Graceful Shutdown](graceful-shutdown.md)

@@ -27,3 +27,12 @@ Register a service worker script that runs in a separate browser thread and acts
 - Cache storage consumes device disk space and is subject to browser-imposed eviction policies under storage pressure
 - Service worker update lifecycle is complex because new versions wait for all controlled tabs to close before activating
 - Debugging cached responses requires specialized DevTools workflows and is harder than inspecting standard network requests
+
+## Instead of it
+- [Cache-Aside](cache-aside.md): Reduce data store load and read latency by having the application check a cache before querying the persistent store, populating the cache on misses and invalidating it on writes.
+
+## Special form of
+- [Caching](caching.md): Store copies of frequently accessed data in fast-access memory to reduce latency, decrease backend load, and improve throughput for read-heavy workloads.
+
+## Often used together in the pages
+[CI/CD Pipeline](ci-cd-pipeline.md), [Architecture Fitness Function](architecture-fitness-function.md), [Code Splitting](code-splitting.md), [Error Boundary](error-boundary.md), [Image Optimization](image-optimization.md), [Caching](caching.md)

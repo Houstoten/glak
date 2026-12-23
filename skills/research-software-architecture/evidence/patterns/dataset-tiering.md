@@ -27,3 +27,9 @@ Define three named, append-only data tiers with explicit promotion criteria, typ
 - Storage triplication costs two to three times a single-corpus baseline, and the bronze tier grows fastest because it admits everything; retention policies become a recurring governance discussion
 - Cold-start friction blocks early iteration — small teams must produce a meaningful gold set before any eval gate can fire, which can stall the first weeks of a new project
 - The contamination filter becomes a critical-path dependency where false positives block legitimate training data and false negatives silently leak eval, requiring its own monitoring
+
+## Instead of it
+- [Synthetic Data Generation](synthetic-data-generation.md): Take it when the problem is too little data, not mixed quality. Keep the made data on its own level.
+
+## Often used together in the pages
+[Agent Evaluation](agent-evaluation.md), [Human-in-the-Loop (Approval Gate)](human-in-the-loop.md), [Production Regression Detection](production-regression-detection.md), [Knowledge Distillation](distillation.md), [Fine-Tuning](fine-tuning.md), [LoRA (Low-Rank Adaptation)](lora.md)

@@ -4,6 +4,9 @@ Replace a module inside a running codebase in small releases by putting old and 
 
 Also called: Abstraction Layer Migration
 
+## Seen in these pages
+- [Replace a legacy module without a big-bang switch](../replace-a-legacy-module-gradually.md): Put old and new implementations behind one interface, so callers do not know which one runs.
+
 ## Problem
 A library, data layer or internal module must be replaced, and many parts of the code call it directly. Changing them all at once is risky. A long-lived version control branch drifts from the main line and ends in a hard merge. If some callers move and others are forgotten, two implementations answer the same question differently.
 
@@ -25,3 +28,10 @@ Create an interface that describes what callers need from the old module, and im
 - The first step changes many files without a visible result
 - Details of the old module, such as ordering, errors and transactions, can leak through the interface
 - An unfinished replacement leaves two technologies and an extra layer
+
+## Instead of it
+- [Strangler Fig](strangler-fig.md): The old part sits behind an address or a route that you can redirect.
+- [Feature Toggle](feature-toggle.md): You only need to switch a behaviour on or off.
+
+## Often used together in the pages
+[Architecture Fitness Function](architecture-fitness-function.md), [Feature Toggle](feature-toggle.md), [Adapter](adapter.md), [Dependency Injection](dependency-injection.md), [Parallel Run](parallel-run.md), [Reconciliation](reconciliation.md)

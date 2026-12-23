@@ -27,3 +27,13 @@ Establish the Dependency Rule: source code dependencies can only point inward to
 - Each use case may require an interface, request DTO, response DTO, presenter, and interactor, multiplying file count
 - CRUD-heavy applications with minimal business logic gain little from the full layer stack, risking over-engineering
 - Multiple abstraction layers introduce indirection that can affect latency-sensitive paths
+
+## Instead of it
+- [Hexagonal Architecture](hexagonal-architecture.md): Take it when you mainly want to separate outside systems and do not need fixed rings inside the core.
+- [Layered Architecture](layered-architecture.md): Take plain layers when there is one database and no second implementation is planned.
+
+## Needs
+- [Dependency Injection](dependency-injection.md): Something outside the core must supply the classes behind the interfaces.
+
+## Does not go with
+- [Active Record](active-record.md): Wrap a database table row in a domain object that combines data access and business logic, mapping each class to a table and each instance to a row.

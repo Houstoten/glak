@@ -27,3 +27,10 @@ Treat the LLM's context window as a scarce architectural resource and apply four
 - Adds latency from retrieval calls, context assembly pipelines, and memory lookups that run before each LLM inference turn
 - Multi-agent isolation can increase total token consumption by an order of magnitude compared to single-agent approaches due to duplicated system prompts and context
 - Compaction and summarization carry information loss risk where overly aggressive pruning discards subtle but critical context that only becomes important in later steps
+
+## Instead of it
+- [Retrieval-Augmented Generation](rag.md): Take it when the main problem is to find text in many documents.
+- [Fine-Tuning](fine-tuning.md): Take it for a stable style or format. For facts that change, choose the context instead.
+
+## Often used together in the pages
+[Agent Evaluation](agent-evaluation.md), [Model Context Protocol](model-context-protocol.md), [Tool Use (Function Calling)](tool-use.md), [Plugin Architecture](plugin-architecture.md), [Semantic Versioning](semantic-versioning.md), [Least Privilege](least-privilege.md)

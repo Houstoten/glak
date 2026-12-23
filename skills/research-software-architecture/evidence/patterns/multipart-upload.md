@@ -4,6 +4,9 @@ Send a large file as numbered parts that can be uploaded in parallel and repeate
 
 Also called: Chunked Upload, Resumable Upload in Parts
 
+## Seen in these pages
+- [Let users upload large files straight to object storage](../upload-large-files-directly-to-storage.md): Splits a very large file into parts, so that only a failed part is sent again.
+
 ## Problem
 One request for a large file must succeed from the first byte to the last. On a weak connection it may never finish, because each break starts the whole file again, and a single stream often cannot use all available bandwidth. Storage services also limit the size of one request.
 
@@ -23,3 +26,15 @@ Open an upload session at the storage service and save its upload ID with the ob
 - Several kinds of request, plus saved state between them
 - Abandoned parts cost money and do not appear in a normal object listing
 - The object's ETag is not a hash of the file
+
+## Instead of it
+- [Direct-to-Storage Upload](direct-to-storage-upload.md): The application server should not carry the file.
+
+## Needs
+- [Orphan Cleanup](orphan-cleanup.md): Parts of a stopped upload cost money until they are removed.
+
+## Special form of
+- [Checkpointing](checkpointing.md): Each finished part does not have to be sent again.
+
+## Often used together in the pages
+[Orphan Cleanup](orphan-cleanup.md), [Direct-to-Storage Upload](direct-to-storage-upload.md), [Idempotent Operations](idempotent-operations.md), [Task Queues](task-queues.md), [Fan-Out / Fan-In](fan-out-fan-in.md), [Process Isolation](process-isolation.md)

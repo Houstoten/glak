@@ -4,6 +4,9 @@ Implement a translation boundary between two subsystems with incompatible domain
 
 Also called: ACL, Translation Layer, Context Boundary Translator
 
+## Seen in these pages
+- [Replace a legacy module without a big-bang switch](../replace-a-legacy-module-gradually.md): Translate between the old and new models when their shapes differ, so old concepts do not spread into the new module.
+
 ## Problem
 When systems integrate — during legacy-to-modern migrations, third-party API consumption, or cross-bounded-context communication — the foreign system's data models, naming conventions, and protocols bleed into the host codebase.
 
@@ -27,3 +30,9 @@ Place a dedicated translation layer between the two subsystems. This Anti-Corrup
 - Increases operational overhead — the ACL is an additional component requiring monitoring, alerting, CI/CD integration, and release management
 - Introduces a potential single point of failure — if the ACL fails, communication between the systems breaks entirely
 - Can become a scaling bottleneck — high-throughput scenarios may saturate the translation layer unless horizontally scaled
+
+## Special form of
+- [Adapter](adapter.md): Convert the interface of an existing class into a different interface that clients expect, enabling collaboration between components with incompatible interfaces without modifying their source code.
+
+## Often used together in the pages
+[Reconciliation](reconciliation.md), [Dead Letter Queue](dead-letter-queue.md), [Idempotent Operations](idempotent-operations.md), [Input Validation](input-validation.md), [Data Contract](data-contract.md), [ETL (Extract-Transform-Load)](etl.md)

@@ -4,6 +4,9 @@ Accept an operation only when enough replicas confirm it that any two such group
 
 Also called: Majority Quorum, Read/Write Quorum, Quorum Consensus
 
+## Seen in these pages
+- [Elect one leader among several servers](../elect-one-leader.md): Works inside the consistent store that the page asks for, such as etcd. Two sides of a network split cannot both get a majority, so they cannot both record a leader.
+
 ## Problem
 Data is kept on several machines so that one can fail. Waiting for all of them stops the system when one is down. Waiting for one risks losing the write with that machine, and a reader that asks another copy does not see it. When the network splits, both sides may continue and make different decisions.
 
@@ -23,3 +26,11 @@ Fix the set of N voting replicas and require confirmation from a group large eno
 ## Costs
 - Losing a majority stops writes, and repairing that by hand can lose data
 - Every confirmed write pays at least one network round trip
+
+## Instead of it
+- [Failover](failover.md): Take one primary with a standby when a short stop or the loss of the last writes is acceptable and you have only two servers.
+- [Conflict-Free Replicated Data Type](crdt.md): Store data in a form whose copies can be changed separately and merged in any order, so that all copies become equal without a central server deciding.
+- [Eventual Consistency](eventual-consistency.md): Allow temporary data divergence across distributed replicas in exchange for higher availability, lower latency, and partition tolerance, guaranteeing convergence given sufficient time.
+
+## Often used together in the pages
+[Fencing Token](fencing-token.md), [Heartbeat and Lease](heartbeat-lease.md), [Leader Election](leader-election.md), [Timeout](timeout.md), [Optimistic Concurrency Control](optimistic-concurrency-control.md), [Graceful Shutdown](graceful-shutdown.md)

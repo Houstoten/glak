@@ -27,3 +27,14 @@ Fine-tune a small base model on a curated corpus where every example is a chat-f
 - Aggressive supervised fine-tuning on tool data can degrade general reasoning and chat ability, requiring mixed-corpus training and evaluation against both function-calling and general benchmarks
 - Public benchmarks are not the production tool registry; a model that scores ninety percent on the leaderboard can still fail on a custom registry whose schemas, naming conventions, and edge cases were absent from training
 - Custom special tokens require tokenizer surgery and break compatibility with stock inference servers unless they use the matching chat template
+
+## Instead of it
+- [Structured Output](structured-output.md): Take it when the calls have a wrong format but the choice of tool is right.
+- [Few-Shot Prompting](few-shot-prompting.md): Try it first. A few example calls in the prompt may be enough.
+- [Fine-Tuning on Trajectories](fine-tuning-on-trajectories.md): Distill logged production agent or LLM trajectories into supervised fine-tuning data, training a smaller student model that matches the teacher on a narrow task at a fraction of the cost.
+
+## Needs
+- [Tool Use (Function Calling)](tool-use.md): The tools and their descriptions must be stable first, because the model learns them.
+
+## Special form of
+- [Fine-Tuning](fine-tuning.md): It is fine-tuning on examples of tool calls.

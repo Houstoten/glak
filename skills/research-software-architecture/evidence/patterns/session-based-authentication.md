@@ -4,6 +4,9 @@ Authenticate users by storing session state server-side and transmitting an opaq
 
 Also called: Server-Side Sessions, Cookie-Based Authentication, Stateful Authentication, Session Auth
 
+## Seen in these pages
+- [Sign users in with single sign-on and keep them signed in safely](../login-and-sessions.md): Create a new random session at login, keep it on the server, send it in a protected cookie, and check expiry, revocation and account status on use.
+
 ## Problem
 HTTP is a stateless protocol, yet applications need to track authenticated users across multiple requests. Embedding credentials in every request exposes them to interception and replay.
 
@@ -27,3 +30,11 @@ On successful credential verification, the server generates a cryptographically 
 - Session store lookup on every request adds latency (typically 1-5ms for Redis, 5-20ms for database)
 - Cookie-scoped to a single domain or subdomain — cross-domain and native mobile authentication requires workarounds or alternative mechanisms
 - Inherently vulnerable to CSRF attacks because the browser auto-attaches cookies to cross-origin requests, requiring dedicated CSRF token mitigation
+
+## Instead of it
+- [API Key Management](api-key-management.md): Manage the lifecycle of opaque client credentials — generation, validation, rotation, and revocation — to authenticate API consumers and enable usage tracking, access control, and quota enforcement.
+- [Token-Based Authentication (JWT)](jwt-authentication.md): Authenticate and authorize requests across distributed services using signed, self-contained JSON Web Tokens that services verify independently without querying a central session store.
+- [OAuth 2.0 / OpenID Connect](oauth2-oidc.md): Delegate authentication to a trusted identity provider and authorize scoped access to protected resources via tokens, enabling single sign-on and federated identity across trust boundaries.
+
+## Often used together in the pages
+[Audit Log](audit-log.md), [CSRF Protection](csrf-protection.md), [Single-Use Token](single-use-token.md), [Middleware](middleware.md), [Task Queues](task-queues.md), [Fail Open or Fail Closed](fail-open-or-closed.md)

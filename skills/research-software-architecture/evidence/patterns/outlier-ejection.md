@@ -4,6 +4,9 @@ Watch real traffic to each instance and take one that does clearly worse than it
 
 Also called: Outlier Detection, Passive Health Checking, Per-Endpoint Circuit Breaking, Failure Accrual
 
+## Seen in these pages
+- [Survive a failing dependency](../survive-a-failing-dependency.md): Removes a single bad instance from load balancing while healthy ones keep serving.
+
 ## Problem
 One of twenty instances has a bad disk, a stuck connection pool or a broken deployment. Its health endpoint still answers 200, so the load balancer keeps using it and about one call in twenty fails. It can be worse than that: an instance that fails at once always looks idle, so a least-loaded balancer sends it even more traffic.
 
@@ -20,3 +23,9 @@ In the load balancer or client, count successes and failures for each instance o
 
 ## Costs
 - Lowers capacity, and with a high limit can turn overload into an outage
+
+## Instead of it
+- [Health Check](health-check.md): The server can tell by itself that it is not ready.
+
+## Often used together in the pages
+[Bulkhead](bulkhead.md), [Circuit Breaker](circuit-breaker.md), [Graceful Degradation](graceful-degradation.md), [Retry Budget](retry-budget.md), [Retry](retry.md), [Timeout](timeout.md)

@@ -27,3 +27,12 @@ Lift prompt construction from string-edit-and-pray into a programmatic optimizat
 - Search budget is real money — each trial multiplies inference cost by the mini-batch size, and a serious MIPROv2 or PromptBreeder run can burn thousands of model calls before producing a single compiled program
 - LLM-as-judge metrics inject their own noise and bias into the search signal — without judge-version pinning and repeat-run averaging the optimizer chases jitter
 - Compiled prompts are coupled to the exact model and decoding parameters used during compilation — a model upgrade silently breaks the artifact and requires a fresh recompile
+
+## Instead of it
+- [Few-Shot Prompting](few-shot-prompting.md): Try it first when a few good examples in the prompt may solve the problem.
+- [Fine-Tuning](fine-tuning.md): Take it when better prompts no longer help and you have enough good examples.
+
+## Needs
+- [Agent Evaluation](agent-evaluation.md): Without a score that you trust, the search improves the wrong thing.
+- [Prompt Versioning](prompt-versioning.md): You must be able to compare the new prompt with the old one and go back.
+- [LLM as Judge](llm-as-judge.md): Employ a capable large language model to assess the quality of outputs produced by another LLM system, using structured rubrics and scoring criteria to approximate human judgment at scale.

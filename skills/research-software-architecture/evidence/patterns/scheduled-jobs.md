@@ -4,6 +4,11 @@ Start work at planned times, record each planned run as its own durable item, an
 
 Also called: Cron Jobs, Periodic Tasks, Distributed Cron, Job Scheduler
 
+## Seen in these pages
+- [Tell people about events without flooding them](../notify-people-without-flooding-them.md): Keeps waiting notifications in the database with a due time, and sends everything due for one person together.
+- [Run a scheduled job once when several servers are up](../scheduled-jobs-across-servers.md): Keeps schedules and runs as data, and states what happens to times missed during downtime (skip, run the latest, or run all) and to a run that overlaps the previous one.
+- [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Creates one run for each customer and period, also when several servers or schedulers are up.
+
 ## Problem
 Billing, reports, cleanup and synchronisation must run at set times without a user request. A timer inside the application is easy to add, but every replica then fires it, a restart at the wrong moment skips it without notice, and a slow run overlaps the next one. Classic cron ties the schedule to one machine and does not track what it started.
 
@@ -26,3 +31,10 @@ Keep schedules as data. A small scheduler computes which planned times have pass
 - Work waits for the next planned time, even if the input is ready earlier
 - Each job needs decisions about missed runs, overlap and time zone
 - Fixed times create load peaks unless they are spread
+
+## Instead of it
+- [Durable Execution](durable-execution.md): Execute long-running multi-step processes as journaled workflows that resume from the last checkpoint after any crash, redeploy, or outage without redoing completed work.
+- [Change Data Capture (CDC)](change-data-capture.md): Capture row-level database mutations from the transaction log and propagate them as an ordered event stream to downstream consumers in near real-time, eliminating dual-write hazards and batch ETL latency.
+
+## Often used together in the pages
+[Idempotent Operations](idempotent-operations.md), [Reconciliation](reconciliation.md), [Pessimistic Locking](pessimistic-locking.md), [Read Replica](read-replica.md), [Distributed Lock](distributed-lock.md), [Checkpointing](checkpointing.md)

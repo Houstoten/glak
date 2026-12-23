@@ -4,6 +4,9 @@ Authorize one specific action once with a short-lived secret that is bound to it
 
 Also called: One-Time Token, One-Time Code, Magic Link Token
 
+## Seen in these pages
+- [Sign users in with single sign-on and keep them signed in safely](../login-and-sessions.md): Hand a finished login to another host or application with a short-lived code that can be used once.
+
 ## Problem
 Password resets, email confirmations, invitations and login hand-offs between hosts all pass a secret through places you do not control: mailboxes, browser history, logs, referrer headers, chat previews. Whoever finds it later can use it again. Marking it as used helps only if the check and the mark are one step.
 
@@ -24,3 +27,9 @@ Generate a long random token and store only its hash, together with the purpose,
 - Needs a shared store that decides one winner; a signature alone cannot do it
 - A lost response after a successful use looks like an invalid link to the user
 - Whoever uses a stolen token first still wins; only binding to a client or browser stops that
+
+## Needs
+- [Atomic Read-Modify-Write](atomic-read-modify-write.md): Send the store one operation that reads the current value, decides and writes the result as a single step, so concurrent callers cannot act on the same old value.
+
+## Often used together in the pages
+[Audit Log](audit-log.md), [CSRF Protection](csrf-protection.md), [Session-Based Authentication](session-based-authentication.md), [Authoritative Server](authoritative-server.md), [Heartbeat and Lease](heartbeat-lease.md), [Checkpointing](checkpointing.md)

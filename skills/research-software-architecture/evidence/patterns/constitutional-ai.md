@@ -27,3 +27,15 @@ Replace opaque human preference labels with a curated set of explicit natural-la
 - Self-preference bias causes models to favor outputs similar to their own generation distribution during the RLAIF evaluation phase
 - Requires a sufficiently capable base model for effective self-critique, as small or weak models produce critiques that fail to identify genuine safety violations
 - Principle conflicts are difficult to resolve when multiple constitutional rules apply to the same situation with contradictory guidance
+
+## Instead of it
+- [Guardrails](guardrails.md): Take it when a rule must always hold. Code or a separate check can block an answer, while a critique only suggests a better one.
+- [Generator-Critic](generator-critic.md): Take it when the goal is quality of the work and not a fixed list of principles.
+- [Self-Correction Loop](self-correction-loop.md): Enable LLM agents to iteratively detect and fix errors in their own output by grounding the verification step in deterministic executable feedback rather than subjective self-critique.
+
+## Needs
+- [Chain of Thought](chain-of-thought.md): Elicit multi-step reasoning from large language models by structuring prompts with intermediate derivation steps, decomposing complex problems into auditable sub-computations before the final answer.
+- [Prompt Chaining](prompt-chaining.md): Decompose a complex task into a fixed sequence of focused LLM calls where each step processes the previous output, trading latency for accuracy, controllability, and auditability.
+
+## Special form of
+- [Reflection](reflection.md): It is reflection in which the critique follows written principles.

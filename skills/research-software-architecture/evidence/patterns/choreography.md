@@ -4,6 +4,9 @@ Run a process across several services without a central coordinator: each servic
 
 Also called: Event Choreography, Choreography-Based Saga, Decentralized Workflow
 
+## Seen in these pages
+- [Take a payment or order and reliably tell other services](../pay-and-notify.md): Shipping, email and accounting react to the stored payment event, and the payment code does not call them.
+
 ## Problem
 A checkout service calls payment, stock, shipping and mail one after another. Each new step means changing and deploying checkout, and when mail is down, orders fail. The team replaces the calls with events, and a new failure appears. An order is paid but never shipped, and nobody notices for days, because no service knows that a step is missing.
 
@@ -25,3 +28,12 @@ Each service subscribes to the events it cares about, changes only its own data,
 - The process can only be seen by combining events, so tracing and a process view are necessary
 - Timeouts, retries and undo steps are written again in each service
 - A changed event can break listeners that the publishing team does not know
+
+## Instead of it
+- [Durable Execution](durable-execution.md): Take one stored workflow when the process has many steps, deadlines or undo steps and one team owns it.
+
+## Needs
+- [Idempotent Operations](idempotent-operations.md): Event delivery can repeat, so each reaction must be safe to run twice.
+
+## Often used together in the pages
+[Timeout](timeout.md), [Reconciliation](reconciliation.md), [Finite State Machine](finite-state-machine.md), [Dead Letter Queue](dead-letter-queue.md), [Idempotent Operations](idempotent-operations.md), [Outbox Pattern](outbox.md)

@@ -27,3 +27,11 @@ Provide the model with exemplars (few-shot) or instructions (zero-shot) that dem
 - Reasoning traces may not faithfully reflect actual internal model computation, producing correct answers from flawed reasoning or plausible-sounding but incorrect chains
 - Errors in early reasoning steps cascade through subsequent steps, potentially amplifying mistakes rather than correcting them across long derivation chains
 - Effective only at large model scales of approximately one hundred billion parameters or equivalent instruction-tuned capability, with smaller models generating incoherent chains that degrade accuracy
+
+## Instead of it
+- [Tree of Thought](tree-of-thought.md): Take it when the model must compare several ways to a solution, and the extra calls are worth it.
+- [Prompt Chaining](prompt-chaining.md): Take it when you want to check or store the result of each step.
+- [Zero-Shot Prompting](zero-shot-prompting.md): Enough for simple tasks, and for models that already reason before they answer.
+- [Plan-and-Execute](plan-and-execute.md): Decompose complex tasks into an explicit multi-step plan before execution, then delegate each step to a specialized executor, enabling strategic coherence and optional adaptive replanning.
+- [Fan-Out / Fan-In](fan-out-fan-in.md): Distribute independent subtasks to parallel workers and aggregate their results, reducing latency and increasing confidence through concurrent multi-perspective or redundant processing.
+- [Supervisor Agent](supervisor-agent.md): Maintain persistent oversight of worker agents throughout their lifecycle, managing delegation, monitoring execution, and orchestrating recovery for multi-agent workflows.

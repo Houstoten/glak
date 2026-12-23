@@ -27,3 +27,13 @@ Maintain two identical, independently deployable production environments designa
 - Database schema migrations must remain backward-compatible or use expand-contract pattern
 - Stateful applications need shared session stores or session draining during the switch
 - Newly activated environment may experience cold-cache performance degradation until warmed up
+
+## Instead of it
+- [Canary Deployment](canary-deployment.md): Take that when a problem shows only under real traffic and a small share of users may meet it first.
+- [Rolling Deployment](rolling-deployment.md): Take that when running two full copies costs too much and a slower way back is fine.
+
+## Needs
+- [Health Check](health-check.md): The switch is only safe if ready really means ready.
+
+## Often used together in the pages
+[Reconciliation Loop](reconciliation-loop.md), [Distributed Lock](distributed-lock.md), [CI/CD Pipeline](ci-cd-pipeline.md), [GitOps](gitops.md), [Infrastructure as Code](infrastructure-as-code.md), [Least Privilege](least-privilege.md)

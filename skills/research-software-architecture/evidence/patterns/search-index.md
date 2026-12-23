@@ -4,6 +4,11 @@ Answer text searches from a separate structure that maps words to documents, and
 
 Also called: Full-Text Search, Inverted Index, Secondary Search Store, Search Engine Projection
 
+## Seen in these pages
+- [Keep all data in one relational database, or move some of it to a different kind of store](../choose-where-to-store-data.md): Makes text search fast. It can be inside the relational database or in a separate search engine.
+- [Answer questions from your own documents, with sources](../answer-questions-from-your-documents.md): Holds the passages for searching. It is a copy, so the main database decides what may be used.
+- [Keep a search index in step with the database without losing or reversing changes](../keep-search-in-sync-with-the-database.md): Answers searches from a copy that can be deleted and built again. The database stays the only source of truth.
+
 ## Problem
 Search runs LIKE '%word%' on the main table. It reads every row, finds "run" but not "running", and cannot put the best hit first. The team adds a search engine and writes to it after each database write. Weeks later the two differ.
 
@@ -23,3 +28,14 @@ Split each text into terms and store for each term the list of documents that co
 ## Costs
 - A second system has to be run, secured and monitored, and it needs memory and disk
 - Users may not find a record right after they saved it
+
+## Instead of it
+- [Polyglot Persistence](polyglot-persistence.md): Several kinds of data clearly need different stores.
+- [Composite Index](composite-index.md): Order several columns in one index to match a query's filter and sort, so that the database reads one short range instead of scanning or sorting.
+- [Vector Search (Embedding Similarity)](vector-search.md): Retrieve semantically similar items from large collections by encoding data as dense vectors and traversing approximate nearest neighbor indexes in sub-linear time.
+
+## Needs
+- [Idempotent Operations](idempotent-operations.md): Ensure an operation produces the same result regardless of how many times it executes, enabling safe retries and duplicate message handling in distributed systems.
+
+## Often used together in the pages
+[Change Data Capture (CDC)](change-data-capture.md), [Reconciliation](reconciliation.md), [Outbox Pattern](outbox.md), [Idempotent Operations](idempotent-operations.md), [Cache-Aside](cache-aside.md), [Polyglot Persistence](polyglot-persistence.md)

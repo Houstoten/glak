@@ -27,3 +27,15 @@ Replace the linear retrieve-generate pipeline with an agent-controlled reasoning
 - Higher cost because token consumption scales with iteration count and number of agent calls, with each reflection and grading step consuming additional tokens
 - Less predictable behavior since agent decisions are non-deterministic, making testing and debugging harder than deterministic pipelines
 - Coordination complexity where multi-agent systems require careful orchestration, error handling, and fallback logic across specialized retrieval agents
+
+## Instead of it
+- [Advanced RAG](advanced-rag.md): Take it when the search itself is weak, but one round is enough.
+- [Retrieval-Augmented Generation](rag.md): Take it when one search answers most questions. It is cheaper, faster and easier to test.
+- [Graph RAG](graph-rag.md): Augment LLM generation by building knowledge graphs from source documents and traversing entity relationships for multi-hop reasoning and global summarization beyond flat vector retrieval.
+
+## Needs
+- [Tool Use (Function Calling)](tool-use.md): The model must be able to call search as a tool.
+
+## Special form of
+- [Agentic Loop](agentic-loop.md): It is an agent loop in which the main tool is search.
+- [Retrieval-Augmented Generation](rag.md): Augment large language model generation with relevant information retrieved from external knowledge sources at inference time, producing factually grounded responses without retraining the model.

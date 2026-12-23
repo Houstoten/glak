@@ -27,3 +27,14 @@ Jamstack separates the web experience layer from data and business logic through
 - Content editors face steeper learning curves without traditional CMS WYSIWYG interfaces
 - Real-time or highly dynamic content requires supplementary serverless functions or WebSocket connections
 - Heavy dependence on third-party API availability creates distributed failure modes across multiple vendors
+
+## Instead of it
+- [Server-Side Rendering (SSR)](server-side-rendering.md): Take it when the first HTML must contain fresh or personal data.
+- [Client-Side Rendering](client-side-rendering.md): Take it when all pages are behind a login and nothing is gained by building them in advance.
+- [Model-View-Controller](model-view-controller.md): Separate an application into Model, View, and Controller components so that data, presentation, and input handling can evolve and be tested independently.
+
+## Needs
+- [Static Site Generation (SSG)](static-site-generation.md): The pages must be made before anybody asks for them.
+
+## Often used together in the pages
+[Server-Side Rendering (SSR)](server-side-rendering.md), [Client-Side Rendering](client-side-rendering.md), [React Server Components](react-server-components.md), [Static Site Generation (SSG)](static-site-generation.md), [Caching](caching.md)

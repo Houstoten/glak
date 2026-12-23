@@ -4,6 +4,10 @@ Control system access by assigning users to named roles that encapsulate permiss
 
 Also called: RBAC, Role-Based Authorization, NIST RBAC, Role-Based Security
 
+## Seen in these pages
+- [Keep each customer's data separate in one shared application](../isolate-customer-data.md): Decide what a member may do inside the tenant, after the tenant boundary has been checked.
+- [Control what each user can do with roles](../role-based-permissions.md): Map users and groups to roles, and roles to allowed actions on a scope. Permissions from several roles add up.
+
 ## Problem
 In any non-trivial system, directly managing per-user permissions becomes untenable as the number of users, resources, and operations grows. With N users and M permissions, direct assignment requires managing up to N x M relationships — adding a new employee means individually configuring every permission they need.
 
@@ -27,3 +31,9 @@ Introduce an indirection layer — the role — between users and permissions. U
 - RBAC cannot natively express conditions based on time, location, resource ownership, or other runtime attributes without augmentation by ABAC
 - Because roles are coarse-grained, users often receive more permissions than strictly needed — a marketing role might include both newsletter publishing and analytics access
 - Deep role inheritance chains make it difficult to reason about effective permissions and changes to a parent role cascade unintentionally to all children
+
+## Instead of it
+- [Attribute-Based Access Control (ABAC)](attribute-based-access-control.md): The answer depends on the object, the place or the time.
+
+## Often used together in the pages
+[Middleware](middleware.md), [Fail Open or Fail Closed](fail-open-or-closed.md), [Audit Log](audit-log.md), [Attribute-Based Access Control (ABAC)](attribute-based-access-control.md), [Cache-Aside](cache-aside.md), [Task Queues](task-queues.md)

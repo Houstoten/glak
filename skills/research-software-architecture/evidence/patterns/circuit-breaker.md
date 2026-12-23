@@ -4,6 +4,10 @@ Prevent cascading failures in distributed systems by wrapping remote calls in a 
 
 Also called: Circuit Breaker Pattern, Fault Tolerance Gate, Stability Pattern
 
+## Seen in these pages
+- [Send webhooks to customers' servers reliably and safely](../send-webhooks-reliably.md): Pauses an endpoint that keeps failing, tells its owner, and tests or re-enables it later.
+- [Survive a failing dependency](../survive-a-failing-dependency.md): Stops calls after sustained failure, then tests recovery carefully before allowing full traffic. Needed when waiting for timeouts still uses up your capacity. Take the one of your platform or library before you write your own.
+
 ## Problem
 When services make synchronous calls to remote dependencies, those calls can fail or hang until a timeout expires. If a downstream service becomes slow or unresponsive, callers accumulate blocked threads waiting on timeouts, exhausting critical resources such as memory, thread pools, and database connections.
 
@@ -27,3 +31,13 @@ Interpose a circuit breaker proxy between callers and remote operations. The pro
 - False positives can block requests to healthy services if failure thresholds are too aggressive
 - Fallback logic must be explicitly designed and maintained for each protected operation
 - Concurrent access to shared circuit breaker state requires thread-safe implementation
+
+## Instead of it
+- [Retry](retry.md): The error is short and rare, and the call is safe to repeat.
+- [Retry Budget](retry-budget.md): Repeated calls must stay a small share of all calls.
+
+## Needs
+- [Timeout](timeout.md): A call that never ends never counts as failed.
+
+## Often used together in the pages
+[Retry](retry.md), [Idempotent Operations](idempotent-operations.md), [Outbox Pattern](outbox.md), [Bulkhead](bulkhead.md), [Timeout](timeout.md), [Bounded Context](bounded-context.md)

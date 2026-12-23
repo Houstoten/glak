@@ -24,3 +24,6 @@ Send a Content-Security-Policy header that trusts single script tags and not who
 ## Costs
 - Inline event attributes and javascript links must be rewritten
 - Reports are noisy, since browser extensions also cause them
+
+## Often used together in the pages
+[Guardrails](guardrails.md), [Human-in-the-Loop (Approval Gate)](human-in-the-loop.md), [Permission-Aware Retrieval](permission-aware-retrieval.md), [Red Teaming](red-teaming.md), [Process Isolation](process-isolation.md), [Audit Log](audit-log.md)

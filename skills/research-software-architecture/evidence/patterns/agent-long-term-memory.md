@@ -27,3 +27,8 @@ Build a dedicated memory subsystem outside the LLM context window with three str
 - Cold-path LLM extraction adds one or more extra inference calls per turn worth of consolidation, and extraction errors propagate silently into the long-term store where they are hard to detect after the fact
 - Memory quality degrades when conflict resolution misclassifies a real contradiction as a duplicate or vice versa, and detection requires running explicit memory benchmarks rather than catching the problem in regular logs
 - Stale or wrong memories are worse than no memories because the agent acts with high confidence on outdated information, and users find this harder to debug than blank-slate behavior
+
+## Instead of it
+- [Conversation History Management](conversation-history-management.md): Enough when the agent must remember only the current conversation.
+- [Retrieval-Augmented Generation](rag.md): Take it when the knowledge is in documents that people maintain, not in past sessions.
+- [Context Compression](context-compression.md): Reduce tokens in an LLM context window by filtering, summarizing, or pruning content, lowering inference cost and latency while preserving information needed for accurate responses.

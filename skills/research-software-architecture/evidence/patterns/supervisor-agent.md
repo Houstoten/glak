@@ -27,3 +27,17 @@ Introduce a dedicated supervisor agent that sits above a pool of specialized wor
 - Increased latency from multiple round-trips between supervisor and workers plus validation overhead can exceed 200 percent higher token consumption versus simpler patterns
 - Durable state management, timeout tracking, retry logic, and compensating transactions require thorough engineering and testing of every possible failure mode
 - Context window pressure -- supervisor must maintain awareness of all active workers, their states, and the overall workflow plan, which can exhaust context windows in complex scenarios
+
+## Instead of it
+- [Handoff](handoff.md): Take it when the specialist should talk to the user directly and nobody has to watch.
+- [Chain of Thought](chain-of-thought.md): Elicit multi-step reasoning from large language models by structuring prompts with intermediate derivation steps, decomposing complex problems into auditable sub-computations before the final answer.
+- [Plan-and-Execute](plan-and-execute.md): Decompose complex tasks into an explicit multi-step plan before execution, then delegate each step to a specialized executor, enabling strategic coherence and optional adaptive replanning.
+- [Prompt Chaining](prompt-chaining.md): Decompose a complex task into a fixed sequence of focused LLM calls where each step processes the previous output, trading latency for accuracy, controllability, and auditability.
+- [ReAct Agent](react-agent.md): Interleave explicit reasoning traces with tool-invoked actions in an iterative loop, enabling an LLM agent to plan, gather external data, and adapt its strategy from observed results.
+
+## Needs
+- [State](state.md): Allow an object to alter its behavior when its internal state changes by delegating state-specific work to discrete state objects behind a common interface.
+- [Command](command.md): Encapsulate a request as a standalone object binding receiver, action, and arguments, enabling parameterized invocation, queued execution, undo/redo, and uniform cross-cutting decoration.
+
+## Special form of
+- [Orchestrator-Worker](orchestrator-worker.md): It adds watching, counting and recovery to the splitting of work.

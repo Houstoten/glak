@@ -4,6 +4,9 @@ Treat each prompt as a versioned immutable artifact bundled with its model and s
 
 Also called: Prompt Registry, Prompt Management, Prompt as Code, Prompt CMS, LLM Prompt Versioning
 
+## Seen in these pages
+- [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Keeps prompts in the repository, so that a change is reviewed and can be undone.
+
 ## Problem
 Production LLM applications live or die by their prompts, yet most teams still ship them the way they shipped configuration in 2008 — string literals committed alongside application logic, mutated in place, and pushed live only when the next container image rolls out.
 
@@ -27,3 +30,9 @@ Move prompts out of application code into a dedicated registry where every save 
 - A naive integration treats the registry as synchronous on the request path, adding network latency to every inference
 - Versioning only the text and not the model or parameters leaks behavioral changes through the side door, producing silent regressions when a temperature is bumped
 - A/B routing makes outputs non-deterministic across users, complicating debugging and analytics aggregation
+
+## Instead of it
+- [Canary Deployment](canary-deployment.md): Reduce release risk by routing a small percentage of production traffic to the new version, monitoring metrics, and incrementally promoting or rolling back based on observed health.
+
+## Often used together in the pages
+[LLM as Judge](llm-as-judge.md), [Structured Output](structured-output.md), [Retry](retry.md), [Timeout](timeout.md), [Agent Evaluation](agent-evaluation.md), [Guardrails](guardrails.md)

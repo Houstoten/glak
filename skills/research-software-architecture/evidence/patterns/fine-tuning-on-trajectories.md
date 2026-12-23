@@ -27,3 +27,17 @@ Treat production traffic as a continuously growing, in-distribution training set
 - Naive capture pollutes the dataset with failed runs, hallucinated tool calls, and edge-case detours, so success filtering is mandatory and adds an operational curation cost
 - Logging full prompts and completions builds a sensitive data store containing PII, secrets, and customer content, raising retention, residency, redaction, and breach-blast-radius concerns
 - Distribution drift silently degrades the student over time as user behavior shifts away from the captured snapshot, forcing periodic recapture and retrain cycles
+
+## Instead of it
+- [Few-Shot Prompting](few-shot-prompting.md): Take it when a few good runs shown in the prompt are enough.
+- [Function-Calling Tuning](function-calling-tuning.md): Take it when only the choice of the tool and its values is wrong, not the whole way of working.
+- [Context Caching](context-caching.md): Cache pre-computed attention KV tensors from repeated prompt prefixes so subsequent LLM requests skip redundant computation, reducing API cost and time-to-first-token latency.
+- [Prompt Chaining](prompt-chaining.md): Decompose a complex task into a fixed sequence of focused LLM calls where each step processes the previous output, trading latency for accuracy, controllability, and auditability.
+- [Retrieval-Augmented Generation](rag.md): Augment large language model generation with relevant information retrieved from external knowledge sources at inference time, producing factually grounded responses without retraining the model.
+- [Role Prompting](role-prompting.md): Assign a persona to a language model via the system message, steering tone, vocabulary, reasoning depth, and domain focus toward the assigned role.
+
+## Needs
+- [Trajectory Logs](trajectory-logs.md): You need complete records of the runs, with tool calls and results.
+
+## Special form of
+- [Fine-Tuning](fine-tuning.md): It is fine-tuning in which each example is a full run of an agent.

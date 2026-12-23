@@ -4,6 +4,10 @@ Deliver each live event only to connections whose user may see it at that moment
 
 Also called: Per-Event Authorization, Channel Authorization, Realtime Access Control
 
+## Seen in these pages
+- [Let several people edit the same document at the same time](../edit-one-document-together.md): Checks who may read and who may write, also for a connection that was opened earlier.
+- [Show changes in open browser tabs at once, without gaps after a lost connection](../push-live-updates-to-browsers.md): Checks for every event that this connection's user may see it now, not only when the connection opened.
+
 ## Problem
 An ordinary request is checked each time. A live connection is checked once, when it opens or subscribes, and may then stay open for days. A person who is removed from a group, logs out or loses a role keeps receiving private events in an open tab.
 
@@ -22,3 +26,9 @@ Check at three times. On connect, verify the user. On subscribe, check that the 
 ## Costs
 - Delivery depends on access data; when it is unavailable, live updates stop
 - Every path that changes access must announce it
+
+## Special form of
+- [Middleware](middleware.md): It checks each subscription, not only the connection.
+
+## Often used together in the pages
+[Idempotent Operations](idempotent-operations.md), [Resumable Event Stream](resumable-event-stream.md), [Snapshot Then Subscribe](snapshot-then-subscribe.md), [WebSocket](websocket.md), [Offline-First Architecture](offline-first.md), [Atomic Read-Modify-Write](atomic-read-modify-write.md)

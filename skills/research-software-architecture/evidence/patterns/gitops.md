@@ -4,6 +4,9 @@ Use Git as the single source of truth for declarative infrastructure and applica
 
 Also called: Git-Based Operations, Declarative Continuous Delivery, Pull-Based Deployment, Reconciliation-Based Deployment
 
+## Seen in these pages
+- [Keep a running system matching its declared state](../reconcile-desired-state.md): Keeps the desired state in version control, with review and history.
+
 ## Problem
 Traditional deployment workflows grant CI/CD pipelines direct write access to production environments, expanding the attack surface and creating credential management burdens.
 
@@ -27,3 +30,9 @@ Store all infrastructure and application configuration as declarative manifests 
 - Repository proliferation at enterprise scale creates management overhead with some teams spending significant development time on repo provisioning automation
 - Secrets management is not natively solved because secrets persist in Git history and require external encryption or vault integration
 - Visibility degrades at scale since querying deployment history requires searching through text files across many repositories rather than structured databases
+
+## Special form of
+- [Infrastructure as Code](infrastructure-as-code.md): Define computing infrastructure through version-controlled source code rather than manual processes, enabling automated provisioning, drift detection, and repeatable deployments across environments.
+
+## Often used together in the pages
+[Secrets Management](secrets-management.md), [Reconciliation Loop](reconciliation-loop.md), [Distributed Lock](distributed-lock.md), [Twelve-Factor Config](twelve-factor-config.md), [Audit Log](audit-log.md), [Expand-Contract Migration](expand-contract-migration.md)

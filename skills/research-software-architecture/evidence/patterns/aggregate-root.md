@@ -27,3 +27,18 @@ Identify clusters of entities and value objects that share business invariants r
 - Business processes spanning multiple aggregates require domain events, sagas, or process managers, adding infrastructure complexity
 - All access through the root adds method indirection even for simple child entity operations
 - Developers unfamiliar with the pattern sometimes concentrate all logic in the root instead of delegating to child entities, creating bloated god objects
+
+## Instead of it
+- [Active Record](active-record.md): Take plain records that save themselves when each row can be checked alone and no rule covers several rows.
+
+## Needs
+- [Bounded Context](bounded-context.md): Define explicit boundaries around cohesive subdomains so each context owns its ubiquitous language, domain model, and data schema, enabling autonomous evolution and clear integration contracts.
+
+## Special form of
+- [Domain Model](domain-model.md): Encapsulate business logic within an object model whose classes mirror real-world domain concepts, distributing behavior and data across interconnected entities.
+
+## Does not go with
+- [Active Record](active-record.md): Wrap a database table row in a domain object that combines data access and business logic, mapping each class to a table and each instance to a row.
+
+## Often used together in the pages
+[Model-View-Controller](model-view-controller.md), [Active Record](active-record.md), [Domain Model](domain-model.md), [Service Layer](service-layer.md), [Transaction Script](transaction-script.md), [Task Queues](task-queues.md)

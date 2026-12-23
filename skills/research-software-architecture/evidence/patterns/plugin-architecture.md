@@ -4,6 +4,9 @@ Keep a small core that defines extension points, and let separately built and re
 
 Also called: Microkernel Architecture, Extension Point Architecture, Add-in Architecture
 
+## Seen in these pages
+- [Let other people extend your product without breaking it](../extend-a-product-with-plugins.md): Defines named extension points and a manifest for each plugin. The core calls plugins only through these points.
+
 ## Problem
 A product must support many variants, such as file formats, providers, checks or commands, and many of them come from other teams or outside companies. If every variant lives in the core, each one needs a core release, the core collects every dependency, and outsiders have to fork it.
 
@@ -24,3 +27,10 @@ Split the system into a core, which owns the workflow, shared state and plugin l
 - The contract is a public API that needs versions, deprecation periods and documentation
 - Each user has a different set of plugins, so no test run covers them all
 - Plugins are third-party code and add a supply-chain risk
+
+## Instead of it
+- [Process Isolation](process-isolation.md): The code is not trusted, or a crash must not spread.
+- [Modular Monolith](modular-monolith.md): Organize a single-deployment-unit application into loosely coupled, domain-oriented modules with enforced boundaries and stable facade APIs.
+
+## Often used together in the pages
+[Semantic Versioning](semantic-versioning.md), [Finite State Machine](finite-state-machine.md), [Agent Evaluation](agent-evaluation.md), [Context Engineering](context-engineering.md), [Model Context Protocol](model-context-protocol.md), [Tool Use (Function Calling)](tool-use.md)

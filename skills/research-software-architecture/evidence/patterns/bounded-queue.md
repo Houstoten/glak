@@ -4,6 +4,10 @@ Hold short bursts in a queue with a hard limit on size and on waiting time, and 
 
 Also called: Bounded Buffer, Fixed-Size Queue, Queue Limit
 
+## Seen in these pages
+- [Shed load under pressure](../shed-load-under-pressure.md): Absorbs short bursts, with a hard limit on length or bytes and on waiting time.
+- [Trace a request across services](../trace-a-request-across-services.md): Holds finished spans in limited memory until export, and drops them when it is full. The export part of OpenTelemetry already has one. Build it only in your own exporter.
+
 ## Problem
 Many queues have no limit unless someone sets one: executor queues, lists of pending promises, log and span buffers, waiters for a connection. When work arrives faster than it leaves, such a queue grows until the process runs out of memory.
 
@@ -21,3 +25,9 @@ Give the queue two limits. The size limit, in items or bytes, protects memory. T
 
 ## Costs
 - Some valid work is refused or lost during bursts, by design
+
+## Instead of it
+- [Task Queues](task-queues.md): Decouple work submission from execution by buffering tasks in a persistent queue and dispatching them to a scalable pool of competing workers that process items asynchronously off the request path.
+
+## Often used together in the pages
+[Timeout](timeout.md), [Autoscaling](autoscaling.md), [Metrics Collection](metrics-collection.md), [Idempotent Operations](idempotent-operations.md), [Backpressure](backpressure.md), [Bulkhead](bulkhead.md)

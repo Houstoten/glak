@@ -4,6 +4,9 @@ Augment large language model generation with relevant information retrieved from
 
 Also called: RAG, Retrieval-Augmented LLM, Grounded Generation, Knowledge-Augmented Generation
 
+## Seen in these pages
+- [Answer questions from your own documents, with sources](../answer-questions-from-your-documents.md): Finds relevant passages for each question and tells the model to answer from them.
+
 ## Problem
 Large language models encode knowledge as frozen parameters during training, creating several critical failure modes once deployed. First, knowledge staleness: the training data has a fixed cutoff date, rendering the model unable to reference events, regulations, or discoveries that occurred afterward.
 
@@ -27,3 +30,14 @@ Decouple knowledge storage from model parameters through a two-phase architectur
 - Infrastructure burden requiring vector databases, embedding models, indexing pipelines, and orchestration frameworks
 - Chunk size sensitivity where poor chunking strategy loses semantic coherence or produces overly general segments
 - Knowledge base maintenance overhead with continuous updates, re-indexing, and stale document removal
+
+## Instead of it
+- [Knowledge Distillation](distillation.md): Train a small student model to mimic a larger teacher model's output distribution, transferring task-specific quality into a faster, cheaper model.
+- [Fine-Tuning on Trajectories](fine-tuning-on-trajectories.md): Distill logged production agent or LLM trajectories into supervised fine-tuning data, training a smaller student model that matches the teacher on a narrow task at a fraction of the cost.
+- [Fine-Tuning](fine-tuning.md): Adapt a pre-trained foundation model to a specific task or domain by continuing training on a curated dataset, modifying internal weights for consistently aligned outputs.
+- [Advanced RAG](advanced-rag.md): Enhance naive RAG with query optimization, multi-strategy retrieval, and post-retrieval reranking to improve answer accuracy and reduce hallucination in production systems.
+- [Agent Long-Term Memory](agent-long-term-memory.md): Give LLM agents persistent memory across sessions by storing episodic, semantic, and procedural memories outside the context window with in-turn retrieval and post-turn consolidation.
+- [Agentic RAG](agentic-rag.md): Embed autonomous agents into the retrieval-augmented generation pipeline to iteratively plan queries, route across heterogeneous sources, validate context, and self-correct before generation.
+
+## Often used together in the pages
+[Advanced RAG](advanced-rag.md), [Embeddings](embeddings.md), [Guardrails](guardrails.md), [Permission-Aware Retrieval](permission-aware-retrieval.md), [Re-ranking (Cross-Encoder)](re-ranking.md), [Red Teaming](red-teaming.md)
