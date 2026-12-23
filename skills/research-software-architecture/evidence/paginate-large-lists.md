@@ -44,6 +44,12 @@ Page numbers or LIMIT and OFFSET are still the usual start, because frameworks s
 - Laravel documentation, pagination (official docs): "The simplest is by using the paginate method on the query builder or an Eloquent query." The first method that Laravel shows uses LIMIT and OFFSET; its cursor method comes later, for large data sets. https://laravel.com/docs/12.x/pagination
 - Zalando RESTful API Guidelines, pagination (guide): "Offset-based pagination is more widely known than cursor-based pagination, so it has more framework support and is easier to use for API clients." The guideline recommends cursors but says that offsets are better known and better supported. https://opensource.zalando.com/restful-api-guidelines/
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Shopify, a platform for online shops, 2019:** Apps that read all products of a large shop made the database slow for other shops. In a test shop with 14 million products, a page at offset 100,000 took about 2,222 ms, and 5 ms with the last id. At offset 100 there was almost no difference. Shopify added cursors and planned to end page numbers in its API. "If the sort value is not unique, then if we used it alone we would potentially be skipping records." **For you:** Page numbers are fine for a few thousand rows. For a public list that programs read to the end, start with cursors, because changing it later needs work from every client. https://shopify.engineering/pagination-relative-cursors
+- **Slack, a chat product for companies, 2017:** Some endpoints had no pages at all, others used offsets. Slack added one cursor parameter for all of them. The cursor is a text that clients cannot read, so an old endpoint can hide a simple offset in it and change the method later without breaking clients. "Endpoints that were designed around the expectation that they would, in the most extreme cases, return several hundred records, are now returning hundreds of thousands of records." **For you:** Give every list a limit and a cursor that clients treat as unreadable text. What is behind it can stay simple until you need more. https://slack.engineering/evolving-api-pagination-at-slack/
+- **Brandur Leach, a developer who writes about APIs and databases, about his own export program, 2021:** He exported his data from an API with page numbers. By reading six pages at the same time he cut the run from 35 to 6 seconds, which a cursor does not allow. With cursors, clients can do the same if the list has a filter by creation time, as in the API of Stripe. "Cursor-based pagination is difficult for a client to parallelize because it can’t know what cursor to send for the next page" **For you:** If clients must copy long lists quickly, add a time filter to a cursor list so that they can split the work. https://brandur.org/fragments/offset-pagination
+
 ## Patterns in it
 - [Cursor-Based Pagination](patterns/cursor-based-pagination.md): Continue from the sort values of the last row returned, with a unique column as the final tiebreaker, instead of counting rows to skip.
 - [Composite Index](patterns/composite-index.md): Provide an index on the filter columns, then the sort columns, then the tiebreaker, so that each page is a short range read. If the list has no filter and is sorted by its unique id, the primary key index already does this.
@@ -51,8 +57,11 @@ Page numbers or LIMIT and OFFSET are still the usual start, because frameworks s
 - [Rate Limiting](patterns/rate-limiting.md) (optional): Limit how fast one client can walk the whole list.
 - [Read Replica](patterns/read-replica.md) (optional): Runs the count of all rows, which is slow and may be slightly old, away from the main database.
 - [Iterator](patterns/iterator.md) (optional): Hide the "fetch next page until done" loop inside the client library.
+- [Offset-Based Pagination](patterns/offset-based-pagination.md): The simpler option of that page: numbered pages for a small internal list, with a unique last sort column and a maximum size and offset.
 
 ## Related pages
+- [Choose ids for records](choose-record-ids.md)
+- [Show reports and dashboards without slowing the live application](reports-without-slowing-the-live-app.md)
 - [Find out why a page or query is slow and cut database calls](find-and-fix-slow-queries.md)
 
 ## How it fits together

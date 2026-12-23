@@ -7,6 +7,7 @@ Also called: Optimistic Updates, Optimistic State, Optimistic UI, Optimistic Ren
 ## Seen in these pages
 - [Choose where frontend state lives, and whether you need a state library](../choose-where-frontend-state-lives.md): Shows a change before the server confirms it, and takes it back if the server refuses.
 - [Let several people edit the same document at the same time](../edit-one-document-together.md): Shows the user's own edit at once and keeps it marked as unsent until the server confirms it.
+- [Keep an application usable without a connection and send the changes later](../work-offline-and-sync-later.md): Shows a change at once, marked as "not sent yet", and takes it back or marks it if the server refuses.
 
 ## Problem
 Traditional request-response flows force the interface to wait for a full network round-trip before showing feedback. Users perceive any delay beyond roughly 100 milliseconds as sluggish, and the wait creates uncertainty about whether their action registered.

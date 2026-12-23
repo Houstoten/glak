@@ -5,6 +5,7 @@ Assign each microservice its own private data store, ensuring loose coupling, in
 Also called: Private Database per Service, Decentralized Data Management, Service-Scoped Persistence
 
 ## Seen in these pages
+- [Share one database, or let each part own its data](../share-a-database-or-own-the-data.md): Describes the full separation, in which only the owner can reach its data.
 - [Split a service into several, or keep one with clear parts](../split-or-keep-one-service.md): After a split, only one service writes a table. Without this the parts still cannot change or be released alone.
 
 ## In a real project: mozilla/fxa
@@ -42,6 +43,7 @@ Assign each microservice its own private data store and enforce isolation throug
 ## Instead of it
 - [Modular Monolith](modular-monolith.md): Take one application with separate tables for each part when one team releases everything together. You keep joins and transactions.
 - [Sharding](sharding.md): Distribute data across multiple storage nodes via horizontal partitioning keyed on a stable attribute, enabling near-linear scalability beyond single-node capacity and throughput limits.
+- [Shared Database](shared-database.md): Let several applications or services use the same database, so that they see the same data at once and can change it in one transaction.
 
 ## Needs
 - [Bounded Context](bounded-context.md): Define explicit boundaries around cohesive subdomains so each context owns its ubiquitous language, domain model, and data schema, enabling autonomous evolution and clear integration contracts.

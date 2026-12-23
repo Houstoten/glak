@@ -45,6 +45,12 @@ The usual way is to go up one version at a time, fix deprecation warnings first,
 - Upgrading Ruby on Rails (official docs): "it's best to move slowly, one minor version at a time" Rails gives small version steps with tests as the normal upgrade process. https://guides.rubyonrails.org/upgrading_ruby_on_rails.html
 - Django documentation, how to upgrade Django (official docs): "it’s usually easier to upgrade through each feature release incrementally" Django recommends the same step-by-step way and asks you to resolve deprecation warnings first. https://docs.djangoproject.com/en/5.2/howto/upgrade-version/
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Lob, a service that sends printed mail through an API, 2022:** The new version of their Node.js framework changed almost every handler, in 13 repositories and over 100 plugins. Four engineers ran old and new side by side and began with 5% of the traffic. An internal library had fixes that never reached its main branch, and this caused the incident. Going back was quick. "We had a major incident early on resulting in all traffic being diverted back to v16." **For you:** Send a small share of traffic to the new version first and keep the old one running. Compare the percentage of errors, not the number, because a small share always gives few errors. https://lob.com/blog/javascript-framework-updates
+- **Molly Struve, engineer, about Kenna Security, a security product, 2019:** They upgraded a search cluster of 21 servers by one major version. It crashed under normal traffic, and the product was down or slow for almost a week. Going back needed a new cluster and a copy of all data, about 5 days. The cause was a bug in the new version. They had not tested it under load. "We soon learned that once we had upgraded we couldn't actually rollback." **For you:** Before an upgrade that touches stored data, try the way back and measure how long it takes. Test with real load too. Crashes on developers' machines had been a warning. https://dev.to/molly/keep-calm-and-upgrade-on-29bi
+- **GitHub, a site for hosting code, 2018:** The upgrade took a year and a half. It began with one engineer and volunteers and ended with four full-time engineers. They did not use a long branch. The application could start with the old or the new version, and tests ran on both. The new version went first to a part of the servers at quiet hours. "Upgrade early and upgrade often." **For you:** Make the same code run on both versions and merge every day. A team that upgrades each year does not need a project of this size. https://github.blog/engineering/upgrading-github-from-rails-3-2-to-5-2/
+
 ## Patterns in it
 - [Branch by Abstraction](patterns/branch-by-abstraction.md): Puts the old and new library behind one place in your code, or makes the code work with both framework versions, so work can be merged in small steps.
 - [Architecture Fitness Function](patterns/architecture-fitness-function.md): Automatic checks that make new deprecation warnings fail the tests and stop new code from using the old library.
@@ -52,6 +58,8 @@ The usual way is to go up one version at a time, fix deprecation warnings first,
 - [Canary Deployment](patterns/canary-deployment.md) (optional): Gives the new version to a small part of the traffic first, so problems that tests miss affect few users.
 - [Feature Toggle](patterns/feature-toggle.md) (optional): Chooses the old or the new library at run time. A framework version usually needs a build-time choice instead.
 - [Reconciliation](patterns/reconciliation.md) (optional): Compares old and new results or databases before the old one is removed.
+- [Semantic Versioning](patterns/semantic-versioning.md): Shows where breaking changes are expected. The page goes through one major version at a time.
+- [Trunk-Based Development](patterns/trunk-based-development.md): Merges the upgrade in small steps, so that main can be released every day and no long branch grows.
 
 ## Related pages
 - [Roll out features gradually](roll-out-features-gradually.md)

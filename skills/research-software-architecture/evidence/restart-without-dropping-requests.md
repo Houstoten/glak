@@ -44,6 +44,12 @@ Most teams let the platform replace copies one after another and use the stop fu
 - Kubernetes documentation, Deployments (official docs): ""RollingUpdate" is the default value." Replacing copies step by step is the default way to release on Kubernetes. https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
 - Kubernetes documentation, Pod lifecycle (official docs): "A Pod is granted a term to terminate gracefully, which defaults to 30 seconds." The platform gives a default time limit, and your own waits must fit into it. https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **GitLab, a company with a code hosting product, 2022:** Each deploy gave some users 502 errors. Faster health checks helped only partly. The real cause was a shell script that started the server and did not pass on the stop signal, so the server was killed after 30 seconds. Clients also kept using their old connections to it. "GitLab Workhorse was never getting the TERM signal which ended up in receiving KILL after 30 seconds" **For you:** Before you tune times, look in the log for the message that shutdown has begun. If it is missing, the signal does not reach your server. https://about.gitlab.com/blog/how-we-removed-all-502-errors-by-caring-about-pid-1-in-kubernetes/
+- **Phil Pearl, a developer at Ravelin, a fraud detection company, 2019:** After Ravelin moved its API to Kubernetes, tests sometimes got 502 errors. The server stopped taking new connections at the signal, while the load balancer still sent them. His answer is to keep serving after the signal, for longer than the load balancer needs to change. "The pod may receive the SIGTERM quite some time before the change in endpoints is actioned at the ingress." **For you:** Do not close the door when the signal comes. Wait first, then finish; for a program that you cannot change, a sleep before the stop signal does the same. https://philpearl.github.io/post/k8s_ingress/
+- **Wix, a website building company, 2021:** Wix saw two failed requests every five minutes, under 0.1% of all. An old handler in the Node.js code ended the process as soon as the stop signal came. It was hard to remove, so they added a wait of 60 seconds before the signal. "closed some sockets and eagerly invoked process.exit()" **For you:** Search your code and libraries for handlers that exit at once. A wait before the signal is a fair repair, but it works only if new requests already go elsewhere. https://www.wix.engineering/post/graceful-worker-termination-how-not-to-do-it
+
 ## Patterns in it
 - [Graceful Shutdown](patterns/graceful-shutdown.md): Runs the stop sequence in order. Announce, keep serving, stop accepting, drain, clean up, exit.
 - [Health Check](patterns/health-check.md): Reports "not ready" as soon as stopping begins, and "ready" only when a new instance can really serve.
@@ -54,6 +60,7 @@ Most teams let the platform replace copies one after another and use the stop fu
 - [Socket Handoff](patterns/socket-handoff.md) (optional): Passes the open listening socket to the new process, so the port never closes during a restart on one host.
 - [Idempotent Operations](patterns/idempotent-operations.md) (optional): Makes it safe to resend a request that was cut off after it may have run.
 - [Service Registry](patterns/service-registry.md) (optional): Removes the instance from discovery when there is no load balancer that polls readiness.
+- [Reverse Proxy](patterns/reverse-proxy.md): Must notice that an instance is stopping before that instance closes its connections.
 
 ## Related pages
 - [Elect one leader among several servers](elect-one-leader.md)

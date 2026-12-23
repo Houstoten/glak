@@ -34,6 +34,9 @@ Decompose the application into a set of loosely coupled services, each implement
 ## Instead of it
 - [Layered Architecture](layered-architecture.md): Organize application components into horizontal layers with strict downward dependencies, isolating presentation, business logic, and data access concerns.
 - [Modular Monolith](modular-monolith.md): Organize a single-deployment-unit application into loosely coupled, domain-oriented modules with enforced boundaries and stable facade APIs.
+- [Monolith](monolith.md): Build and release the whole application as one unit, so that parts call each other directly and usually share one database.
+- [N-Tier Architecture](n-tier-architecture.md): Run the user interface, the business logic and the data store as separate parts on the network, so that each can be scaled and protected on its own.
+- [Service-Oriented Architecture](service-oriented-architecture.md): Build a system from a few larger services, each with a published interface, so that several applications can use the same business function.
 
 ## Needs
 - [API Gateway](api-gateway.md): Provide a unified entry point that routes, aggregates, and secures client requests to backend microservices, decoupling consumers from internal service topology and protocol details.

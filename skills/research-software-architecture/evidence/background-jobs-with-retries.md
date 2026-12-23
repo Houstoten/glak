@@ -45,6 +45,12 @@ Most teams use the job library of their framework, such as Solid Queue, Sidekiq,
 - Laravel documentation, queues (official docs): "In new Laravel applications, the database connection is defined as the default queue." Laravel also starts with a database queue, not with a separate broker. https://laravel.com/docs/12.x/queues
 - Laravel documentation, maximum job attempts (official docs): "By default, Laravel will only attempt a job once." Retries are not automatic everywhere, so a team has to set them. https://laravel.com/docs/12.x/queues
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Richard Schneeman, who runs CodeTriage, a small service for open-source helpers, 2017:** The email provider refused mails because a limit was reached. The job library kept repeating the job, and each run added more items before the sending failed. When the limit was raised, people got huge emails. One user reported 473 items in one mail. "Every time the job ran, new issues were being assigned even though they weren’t being delivered" **For you:** Ask what a job leaves behind when it fails halfway, and what ten repeats would do. Put the outside call into its own small job, and set a highest size for what a job may send. https://schneems.com/2017/08/15/sending-massive-emails-considered-harmful/
+- **Prequel, a small company that copies data between customers' databases, with thousands of jobs a day, 2023:** Some jobs waited for hours behind a long job, although other workers were free. The team could not switch off this behaviour and moved to one table in its Postgres database. The change took half a day and removed 580 lines. "each RabbitMQ consumer was prefetching the next message (job) when it picked up the current one" **For you:** With jobs of very different length, check how many jobs a worker reserves in advance. A table in your own database is enough for thousands of jobs a day. https://www.prequel.co/blog/sql-maxis-why-we-ditched-rabbitmq-and-replaced-it-with-a-postgres-queue/
+- **Brandur Leach, a developer, about a problem his team first saw in production, 2015:** He describes an alarm for a queue of 10,000 jobs, although the workers were healthy. Another team had left a long transaction open on a copy of the database. Finished jobs could then not be cleaned from the table, and taking a new job became slower and slower. "monitor long-lived transactions within Postgres clusters and don’t share databases across component or team boundaries" **For you:** If your queue is a database table, raise an alarm for old open transactions, also on read copies, and give them a time limit. https://brandur.org/postgres-queues
+
 ## Patterns in it
 - [Task Queues](patterns/task-queues.md): Stores each job durably before the request reports success, and hands it to a worker later.
 - [Heartbeat and Lease](patterns/heartbeat-lease.md): Makes a worker's claim on a job expire, so a job held by a dead worker returns to the queue. The heartbeat part is needed only when jobs can outlast a short lease.
@@ -56,6 +62,7 @@ Most teams use the job library of their framework, such as Solid Queue, Sidekiq,
 - [Graceful Shutdown](patterns/graceful-shutdown.md) (optional): Stops claiming on deploy and finishes or releases current jobs, so they need not wait for the lease to end.
 - [Competing Consumers](patterns/competing-consumers.md): Lets several workers take different jobs from one queue at the same time. The claim is atomic, so one job goes to one worker.
 - [Timeout](patterns/timeout.md): Limits the total run time of one attempt. Heartbeats alone do not stop a job that hangs while its process is alive.
+- [At-Least-Once Delivery](patterns/at-least-once-delivery.md): A job stays in the queue until a worker reports success, so a crash causes a repeat and not a loss.
 
 ## Related pages
 - [Import a large file from a user in the background and report the bad rows](import-a-large-file-from-a-user.md)

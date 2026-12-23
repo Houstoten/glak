@@ -45,12 +45,21 @@ Most teams use the defaults of their framework, which split code by page, and th
 - Web Almanac 2025, page weight (study): "632 KB of JavaScript" In 2025, the median mobile home page used 632 KB of JavaScript, which shows how normal large pages are. https://almanac.httparchive.org/en/2025/page-weight
 - Next.js documentation, lazy loading (official docs): "By default, Server Components are automatically code split" A widely used framework splits part of the code without extra work. Large browser parts must still be delayed by hand. https://nextjs.org/docs/app/guides/lazy-loading
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **GOV.UK, the website of the British government, 2022:** They removed one 32 KB library that was loaded on every page. In a test with a slow phone and a 2G connection, one important page was completely drawn after 9.4 seconds instead of 11.3. Most real users already had a page in less than one second. "But when it's on every page, from a web performance perspective, it equates to a lot of data." **For you:** One library on every page is a good first target. The gain is for people with slow phones, so test with a slow device and not only on your own computer. https://insidegovuk.blog.gov.uk/2022/08/15/the-impact-of-removing-jquery-on-our-web-performance/
+- **Khan Academy, a free learning website, 2015:** They worked for several months to send each source file separately. One page then needed 5% less code before compression, but more after it: 662,754 bytes instead of 646,806, because small files compress worse. They kept bundles. "Our conclusion is it is premature to give up on bundling JavaScript files at this time" **For you:** Measure the compressed size on one page before you change how files are split. The numbers are old, but many very small files still compress worse. https://blog.khanacademy.org/forgo-js-packaging-not-so-fast/
+- **Chris Zacharias, a former web developer at YouTube, 2012:** He reduced the video page from about 1.2 MB to 98 KB, and the average load time of real users went up. The reason was new visitors from regions with slow connections, who could not use the old page at all. "The average aggregate page latency under Feather had actually INCREASED." **For you:** An average over all users can hide a success. Compare the same country and kind of device before and after the change. https://blog.chriszacharias.com/page-weight-matters
+
 ## Patterns in it
 - [Lazy Activation](patterns/lazy-activation.md): Loads the code for a page, dialog or editor only when it is needed.
 - [Caching](patterns/caching.md): Lets the browser keep files with a content hash in their name for a year. The HTML that names them is always checked again.
 - [Architecture Fitness Function](patterns/architecture-fitness-function.md): An automatic check in the build that compares the size of the first load with a limit or with the main branch.
 - [Error Boundary](patterns/error-boundary.md): Catches a file that cannot be loaded and offers a retry or a reload, so the page does not stay blank.
 - [Service Worker Caching](patterns/service-worker-caching.md) (optional): Keeps files for offline use. It must not download everything in advance, and it needs its own plan for new versions.
+- [CI/CD Pipeline](patterns/ci-cd-pipeline.md): Runs the check that stops a change when the first load becomes too large.
+- [Code Splitting](patterns/code-splitting.md): Splits the code by route, and then large parts that open after a click. That page also covers failed files and size checks.
+- [Image Optimization](patterns/image-optimization.md): Gives images a fitting size and reserved space, and loads only the lower ones later.
 
 ## How it fits together
 Our summary, not evidence.

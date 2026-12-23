@@ -5,8 +5,11 @@ Control system access by assigning users to named roles that encapsulate permiss
 Also called: RBAC, Role-Based Authorization, NIST RBAC, Role-Based Security
 
 ## Seen in these pages
+- [Choose ids for records](../choose-record-ids.md): Checks whether the user may open the record. An id that is hard to guess does not replace this check.
 - [Keep each customer's data separate in one shared application](../isolate-customer-data.md): Decide what a member may do inside the tenant, after the tenant boundary has been checked.
+- [Let support see what a customer sees](../let-support-see-what-a-customer-sees.md): Gives the right to view, and separately the right to change, to named staff. Decides whose account may be opened.
 - [Control what each user can do with roles](../role-based-permissions.md): Map users and groups to roles, and roles to allowed actions on a scope. Permissions from several roles add up.
+- [Show who changed what, and undo it](../show-who-changed-what-and-undo-it.md): Decides who may read the history and who may undo. Old values need the same protection as current ones.
 
 ## Problem
 In any non-trivial system, directly managing per-user permissions becomes untenable as the number of users, resources, and operations grows. With N users and M permissions, direct assignment requires managing up to N x M relationships — adding a new employee means individually configuring every permission they need.

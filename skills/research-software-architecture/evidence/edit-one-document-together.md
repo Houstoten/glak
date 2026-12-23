@@ -46,6 +46,12 @@ Most business applications do not merge live edits. They check a version number 
 - WordPress developer reference, wp_check_post_lock (official docs): "Determines whether the post is currently being edited by another user." A widely used publishing system has a lock that tells an editor about another person. https://developer.wordpress.org/reference/functions/wp_check_post_lock/
 - Yjs documentation (official docs): "automatically merge without merge conflicts" A ready library does the merging, so that an application does not have to. https://docs.yjs.dev/
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Figma, a design tool in the browser, 2019:** Several people edit one drawing. The server keeps the last value of each property of each object, so changes to different properties never conflict. They took ideas from CRDTs, which merge without a server, but did not use a complete one. "Since Figma is centralized (our server is the central authority), we can simplify our system by removing this extra overhead" **For you:** For drawings, boards and forms, the last value per property is often enough when a server decides the order. Two people who edit the same text need more. https://www.figma.com/blog/how-figmas-multiplayer-technology-works/
+- **Cinapse, planning software for film and TV production, 2025:** They built their planning app on the CRDT library Automerge. Files that were edited for months kept a huge history and reached the 4 GB memory limit, and servers cost about 1,000 dollars a month for some large customers. They moved to records in a database with a sync service, and hosting costs fell by 66%. "the per-character tracking done by CRDTs was not necessary for our use case" **For you:** Choose the unit of merging before the library. If people change fields and not long text, sync rows through your database. Test with a document that has a year of history. The author sells something here: The article is on the site of PowerSync, the sync product they moved to. https://powersync.com/blog/why-cinapse-moved-away-from-crdts-for-sync
+- **Moment, a document editor for teams, 2026:** They tried the popular library Yjs in their text editor. They report that its link to their editor rebuilt the document on every key press and disturbed cursors, undo and comments. They chose a simpler method where one server puts all edits in order. "even a minor bug in the "simple" implementation with prosemirror-collab will stretch you to the absolute edge of your sanity" **For you:** This disagrees with the usual advice to start with Yjs. If you have one server, look at your editor's own collaboration module too, and try cursors, undo and comments in a small test first. https://www.moment.dev/blog/lies-i-was-told-pt-2
+
 ## Patterns in it
 - [Conflict-Free Replicated Data Type](patterns/crdt.md): Merges edits made at the same time, in any order, into the same result on every device. If one server orders all edits, operational-transformation is an equal substitute.
 - [Operational Transformation](patterns/operational-transformation.md) (optional): The other way to merge. The server puts edits in one order, and each new edit is adjusted to the edits that came before it. Choose this or a CRDT, not both.
@@ -60,6 +66,7 @@ Most business applications do not merge live edits. They check a version number 
 - [Soft Delete](patterns/soft-delete.md) (optional): Keeps a marker for a deleted item, so that an older copy from another device does not bring it back.
 
 ## Related pages
+- [Keep an application usable without a connection and send the changes later](work-offline-and-sync-later.md)
 - [Show changes in open browser tabs at once, without gaps after a lost connection](push-live-updates-to-browsers.md)
 - [Choose how application data reaches a warehouse for reports](move-app-data-to-a-warehouse.md)
 

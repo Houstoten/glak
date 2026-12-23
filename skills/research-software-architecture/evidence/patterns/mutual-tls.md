@@ -37,3 +37,4 @@ Run a private certificate authority for this one purpose and give each service i
 
 ## Instead of it
 - [API Key Management](api-key-management.md): Take API keys for outside developers, who cannot easily run a certificate setup.
+- [OAuth Client Credentials Flow](client-credentials-flow.md): Let a program without a user log in with its own identity and get a short-lived access token that is limited to the APIs and actions it needs.

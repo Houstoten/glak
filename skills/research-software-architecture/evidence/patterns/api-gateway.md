@@ -5,6 +5,7 @@ Provide a unified entry point that routes, aggregates, and secures client reques
 Also called: API Gateway Pattern, Edge Gateway, Backend for Frontend Gateway, BFF Gateway
 
 ## Seen in these pages
+- [Put nothing, a proxy, an API gateway or a backend per frontend between clients and services](../choose-an-api-gateway-or-a-backend-per-frontend.md): Gives all services one address, and does the general work of routing, key checks, limits and access logs.
 - [Rate-limit a public API](../rate-limit-a-public-api.md): Gives the check one home when many services share the same quota.
 
 ## Problem
@@ -32,6 +33,7 @@ Introduce a dedicated reverse-proxy layer — the API Gateway — between extern
 - Requires ongoing maintenance of routing rules as services are added or changed
 
 ## Instead of it
+- [Reverse Proxy](reverse-proxy.md): Put one web server in front of the application servers, so that HTTPS, static files, routing and slow clients are handled in one place.
 - [Service Mesh](service-mesh.md): Deploy coordinated sidecar proxies alongside microservices to handle discovery, load balancing, mTLS, observability, and resiliency as a shared infrastructure layer.
 
 ## Needs

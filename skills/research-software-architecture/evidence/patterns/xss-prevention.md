@@ -5,6 +5,7 @@ Make sure that data from outside is always shown as data and never run as code i
 Also called: Cross-Site Scripting Prevention, Contextual Output Encoding, HTML Sanitization
 
 ## Seen in these pages
+- [Keep hidden instructions in outside text from causing harm or leaking data](../limit-prompt-injection-and-data-leaks.md): Treats the answer as text from a stranger. HTML is escaped or cleaned before a browser shows it.
 - [Let users upload large files straight to object storage](../upload-large-files-directly-to-storage.md): Stops an uploaded HTML or SVG file from running as a page of your site. Needed when other people can open the files.
 
 ## In a real project: mastodon/mastodon

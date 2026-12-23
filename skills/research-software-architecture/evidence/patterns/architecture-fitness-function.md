@@ -10,10 +10,15 @@ Also called: Bundle Size Budget, Architecture Test, Architectural Fitness Functi
 - [Decide which part of the code may use which other part](../limit-what-parts-may-import.md): Runs the rule as an automatic check in the build. Kafka uses Checkstyle and Open edX uses import-linter.
 - [Merge duplicated code or leave the copies](../merge-or-keep-duplicated-code.md): An automatic check that fails when copies differ, or when shared code imports something it should not know.
 - [Keep related projects in one repository, or in several](../one-repository-or-several.md): An automatic check of what each part may import. It keeps parts separable while they share a repository.
+- [Share one database, or let each part own its data](../share-a-database-or-own-the-data.md): An automatic check that fails when one part uses the tables of another.
 - [Split a service into several, or keep one with clear parts](../split-or-keep-one-service.md): Checks the lines between parts in the build, so that one service with clear parts stays that way.
 - [Add a feature to messy code, or split a huge file, without breaking it](../add-a-feature-to-messy-code.md): An automatic check that stops new import cycles, or stops new code from entering the old file while the split is unfinished.
+- [Add types, a linter or strict checks to an old codebase step by step](../add-types-or-strict-checks-gradually.md): Runs the checker with the same version and settings on every change, compares the result with the accepted old errors, and fails when there is a new one.
+- [Break a circular dependency between modules or services](../break-a-circular-dependency.md): A check in the build that fails when a new circle appears. Many teams do without it. Add it when circles come back, or when the language and framework do not refuse them.
 - [Change a public API without breaking the programs that use it](../change-a-public-api-without-breaking-clients.md): Compares every change with the published API in the automated checks, and stops an accidental break before release.
 - [Make a web application load faster and keep it fast](../cut-load-time-and-bundle-size.md): An automatic check in the build that compares the size of the first load with a limit or with the main branch.
+- [Keep a growing HTTP API consistent](../keep-an-api-consistent.md): Needed when more than one team adds endpoints or outsiders use the API. Checks names, owners, descriptions and incompatible changes in the build, and allows today's exceptions only from a list.
+- [Split a huge file, class or function](../split-a-huge-file-or-function.md): A check that stops new circles between the parts, or stops the old file from growing. A line limit alone cannot judge whether a split helps.
 - [Upgrade a major framework version or replace a dead dependency](../upgrade-a-framework-or-replace-a-dependency.md): Automatic checks that make new deprecation warnings fail the tests and stop new code from using the old library.
 
 ## Problem

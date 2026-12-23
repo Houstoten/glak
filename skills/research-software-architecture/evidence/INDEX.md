@@ -14,6 +14,7 @@ Each line is a page with real projects, followed by the ways people ask for it. 
 - [Put business logic in controllers, services, models or the database](where-business-logic-lives.md): fat controller; fat model; service layer; logic in views or the database; where do I put this code
 - [Merge duplicated code or leave the copies](merge-or-keep-duplicated-code.md): duplicate code; DRY; copy-paste; shared library between services; wrong abstraction
 - [Let other people extend your product without breaking it](extend-a-product-with-plugins.md): plugin system; extensions; let customers add code
+- [Share one database, or let each part own its data](share-a-database-or-own-the-data.md): two services use the same tables; one database for all services; database per service; who owns this table; join across services
 
 ## Changing old code
 - [Add a feature to messy code, or split a huge file, without breaking it](add-a-feature-to-messy-code.md): split a huge function; class or file; god object; refactor safely; messy code; long function
@@ -21,6 +22,12 @@ Each line is a page with real projects, followed by the ways people ask for it. 
 - [Replace a legacy module without a big-bang switch](replace-a-legacy-module-gradually.md): rewrite or refactor; big-bang rewrite; strangler; compare old and new; migrate callers
 - [Adopt a language, framework or library, or write it yourself](adopt-a-framework-or-library.md): which framework; which language; build or buy; add a dependency; is this library a good choice
 - [Upgrade a major framework version or replace a dead dependency](upgrade-a-framework-or-replace-a-dependency.md): major version upgrade; deprecated or dead library; outdated dependencies
+- [Break a circular dependency between modules or services](break-a-circular-dependency.md): circular import; import cycle; two modules need each other; cyclic dependency
+- [Split a huge file, class or function](split-a-huge-file-or-function.md): god class; 5000 line file; very long function; how do I cut this up; huge component
+- [Remove code, jobs, endpoints and columns that look unused](remove-code-that-looks-unused.md): dead code; can I delete this; is this still used; unused endpoint or column; clean up old flags
+- [Replace a pile of conditions or business rules](replace-a-pile-of-conditions.md): long if else; giant switch; nested conditions; business rules everywhere; rule engine; strategy pattern
+- [Add types, a linter or strict checks to an old codebase step by step](add-types-or-strict-checks-gradually.md): migrate to TypeScript; add type hints; turn on strict mode; thousands of lint errors
+- [Handle errors the same way in the whole application](handle-errors-consistently.md): try catch everywhere; swallowed exceptions; error handling; error codes; exceptions or result type; user sees a stack trace
 
 ## APIs and other systems
 - [Choose an API style: REST, GraphQL, gRPC or messages](choose-an-api-style.md): REST or GraphQL or gRPC; API for mobile and web; internal API
@@ -31,6 +38,9 @@ Each line is a page with real projects, followed by the ways people ask for it. 
 - [Accept webhooks from another company without losing, faking or repeating them](receive-webhooks-safely.md): incoming webhooks; signature check; same webhook twice
 - [Send webhooks to customers' servers reliably and safely](send-webhooks-reliably.md): outgoing webhooks; notify customers' servers; retries to customers
 - [Rate-limit a public API](rate-limit-a-public-api.md): rate limiting; quota; abuse; too many requests; status 429
+- [Keep a growing HTTP API consistent](keep-an-api-consistent.md): every endpoint looks different; API guidelines; error format; naming; OpenAPI; filter and sort parameters
+- [Put nothing, a proxy, an API gateway or a backend per frontend between clients and services](choose-an-api-gateway-or-a-backend-per-frontend.md): API gateway; BFF; reverse proxy; one entry point; mobile and web need different data
+- [Make a request safe to repeat](make-a-request-safe-to-repeat.md): idempotency key; pressed the button twice; double submit; charged twice; job ran twice; retry created a duplicate
 
 ## Background work and events
 - [Run background jobs with retries](background-jobs-with-retries.md): job queue; Celery; Sidekiq; worker; database as a queue; retry failed jobs
@@ -55,18 +65,28 @@ Each line is a page with real projects, followed by the ways people ask for it. 
 - [Import a large file from a user in the background and report the bad rows](import-a-large-file-from-a-user.md): CSV import; Excel upload; bad rows; bulk import
 - [Choose how application data reaches a warehouse for reports](move-app-data-to-a-warehouse.md): reporting database; ETL; BigQuery or Snowflake; change data capture; analytics slows the app
 - [Delete everything about a user or customer, in every store, and be able to show it](delete-a-users-data-completely.md): GDPR; delete account; right to be forgotten; personal data
+- [Choose ids for records](choose-record-ids.md): UUID or integer; auto increment; public id; guessable ids; ULID; UUIDv7; primary key
+- [Show who changed what, and undo it](show-who-changed-what-and-undo-it.md): audit log; change history; who edited this; undo; restore an old version; auditor
+- [Build pipeline steps that can run again and fill in past days](build-pipeline-steps-that-can-run-again.md): ETL; rerun a failed day; backfill; Airflow; dbt; data pipeline; late data
+- [Handle bad records and source data that changes](handle-bad-records-and-changed-source-data.md): invalid rows; a column disappeared; schema drift; data contract; data quality; pipeline stopped by one record
+- [Show reports and dashboards without slowing the live application](reports-without-slowing-the-live-app.md): slow dashboard; analytics on the production database; materialized view; reporting database; numbers do not match
 
 ## Security and customers
 - [Sign users in with single sign-on and keep them signed in safely](login-and-sessions.md): login; SSO; OAuth; JWT or session; log out everywhere
 - [Control what each user can do with roles](role-based-permissions.md): roles; permissions; who may do what; access control; admin rights
+- [Let support see what a customer sees](let-support-see-what-a-customer-sees.md): log in as a customer; impersonate a user; view as; support asks for the password; admin opens a customer account
 - [Keep each customer's data separate in one shared application](isolate-customer-data.md): multi-tenant; tenant isolation; one customer sees another's data; row-level security
 - [Store secrets outside the code and change them without downtime](store-and-rotate-secrets.md): API keys; .env; leaked key; vault; rotate credentials
+- [Sell in more countries, currencies and languages](sell-in-more-countries.md): internationalization; i18n; translations; several currencies; tax rules; time zones; new market
 
 ## Language models and agents
 - [Connect an application to a language model and keep the model replaceable](connect-an-app-to-language-models.md): add AI to the app; OpenAI or Anthropic API; switch model; LLM gateway; prompt management; token cost
 - [Generate and deliver scheduled reports written by an LLM](write-scheduled-reports-with-an-llm.md): LLM report pipeline; reports service; generated newsletter or digest; wrong numbers in generated text
 - [Answer questions from your own documents, with sources](answer-questions-from-your-documents.md): RAG; chat with documents; vector search; cite sources
 - [Let an AI agent run commands and change files without losing control](let-an-ai-agent-use-tools-safely.md): agent tools; sandbox; approval; prompt injection; agent runs commands
+- [Get data in a fixed form from a language model, and trust only what was checked](get-reliable-structured-output-from-a-model.md): model returns broken JSON; structured output; JSON schema; parse the answer
+- [Find out whether a prompt or model change makes the answers better](test-the-quality-of-model-answers.md): evals; LLM as judge; prompt regression; did the new prompt make it worse; measure answer quality
+- [Keep hidden instructions in outside text from causing harm or leaking data](limit-prompt-injection-and-data-leaks.md): prompt injection; jailbreak; model leaks data; untrusted text in the prompt
 
 ## Frontend and mobile
 - [Build a single-page app, render pages on a server, or build static pages](choose-where-pages-are-rendered.md): SPA or SSR; Next.js; static site; SEO
@@ -75,6 +95,7 @@ Each line is a page with real projects, followed by the ways people ask for it. 
 - [Show changes in open browser tabs at once, without gaps after a lost connection](push-live-updates-to-browsers.md): websocket; server-sent events; live updates; real time
 - [Let several people edit the same document at the same time](edit-one-document-together.md): collaborative editing; CRDT; Google Docs style; merge edits
 - [Structure a mobile app: modules, state, offline data and shared code](structure-a-mobile-app.md): Android or iOS architecture; MVVM; offline in the app; share code between platforms
+- [Keep an application usable without a connection and send the changes later](work-offline-and-sync-later.md): offline mode; sync conflicts; no connection; local first; PWA
 
 ## Testing
 - [Choose a mix of unit, integration and end-to-end tests, and keep it stable and fast](choose-a-mix-of-tests.md): unit or integration or end-to-end; flaky tests; slow test suite; test coverage
@@ -87,9 +108,12 @@ Each line is a page with real projects, followed by the ways people ask for it. 
 - [Trace a request across services](trace-a-request-across-services.md): logging; tracing; observability; correlation id; find where it failed
 - [Elect one leader among several servers](elect-one-leader.md): only one server may do this; distributed lock; split brain
 - [Keep a running system matching its declared state](reconcile-desired-state.md): controller; operator; keep things in sync with configuration; drift
+- [Decide what to log, measure and raise an alarm for](decide-what-to-log-measure-and-alert-on.md): logging; monitoring; metrics; alerts; too many alarms; SLO; on call
+- [Back up data and prove that you can restore it](back-up-and-prove-you-can-restore.md): backup; restore test; disaster recovery; someone deleted the table; RPO and RTO; ransomware
 
 ## Release and hosting
 - [Choose where to run an application: one server, managed platform, Kubernetes or functions](choose-where-to-run-an-application.md): Kubernetes or a server; serverless; PaaS; hosting; containers
 - [Build and release software through a fast and safe pipeline](build-a-deploy-pipeline.md): CI/CD; GitHub Actions; slow build; automate deployment; supply chain
 - [Roll out features gradually](roll-out-features-gradually.md): feature flag; canary; rollback; dark launch
 - [Manage settings for development, test and production](manage-configuration-across-environments.md): settings; environment variables; staging differs from production
+- [Organize infrastructure code for several environments](organize-infrastructure-code.md): Terraform; Pulumi; state file; environments; modules; drift; infrastructure as code

@@ -6,6 +6,7 @@ Also called: Domain Notification, Aggregate Event, DDD Event
 
 ## Seen in these pages
 - [Let parts of one application call each other directly, or through events](../direct-calls-or-events.md): Describes something that already happened, so other parts can react without the sender knowing them.
+- [Break a circular dependency between modules or services](../break-a-circular-dependency.md): The lower part announces that something happened and needs no answer. Not suitable when the caller needs a result or must stop on an error.
 
 ## Problem
 When multiple aggregates or services must react to a single state change, embedding side-effect logic directly in the triggering code creates tight coupling and violates the Single Responsibility Principle. Adding a new reaction means modifying the originating aggregate, breaking the Open/Closed Principle.

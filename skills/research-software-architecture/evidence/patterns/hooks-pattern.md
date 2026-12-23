@@ -39,6 +39,7 @@ Replace class-based lifecycle and state management with composable function prim
 
 ## Instead of it
 - [Redux (Centralized Store)](redux.md): Take a store when many distant components need the same value. A hook that keeps its own state gives each component a separate copy.
+- [Model-View-ViewModel](mvvm.md): Put the state and behaviour of a screen into a view model without user interface code.
 - [Decorator](decorator.md): Attach additional responsibilities to an object dynamically by wrapping it in decorator objects sharing the same interface, providing a flexible alternative to subclassing.
 - [Template Method](template-method.md): Define the skeleton of an algorithm in a base class method, deferring specific steps to subclasses so they can customize behavior without altering the overall algorithm structure.
 

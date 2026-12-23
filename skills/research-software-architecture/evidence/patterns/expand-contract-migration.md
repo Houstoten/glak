@@ -5,12 +5,16 @@ Change a schema or shared interface without downtime by adding the new form, mov
 Also called: Key Rotation With Overlap, Parallel Change, Expand and Contract, Zero-Downtime Schema Migration
 
 ## Seen in these pages
+- [Choose ids for records](../choose-record-ids.md): Moves from one id type to another in steps. Both ids exist until every reader uses the new one.
 - [Merge duplicated code or leave the copies](../merge-or-keep-duplicated-code.md): Moves stored data out of a shared model in steps, while old records can still be read.
 - [Keep related projects in one repository, or in several](../one-repository-or-several.md): Changes something shared across several repositories in safe steps. Add the new form, move each user, then remove the old form.
+- [Share one database, or let each part own its data](../share-a-database-or-own-the-data.md): Moves tables while old and new code run together.
 - [Build and release software through a fast and safe pipeline](../build-a-deploy-pipeline.md): Splits a breaking database change into several releases, so that the previous version keeps working and can be brought back.
 - [Change a public API without breaking the programs that use it](../change-a-public-api-without-breaking-clients.md): Sets the order of work. Add the new form, move the clients, and only then remove the old form.
 - [Manage settings for development, test and production](../manage-configuration-across-environments.md): Renames or removes a setting in steps, so old and new versions of the application both work during a deploy.
+- [Remove code, jobs, endpoints and columns that look unused](../remove-code-that-looks-unused.md): Needed for every column or table. First no running code reads or writes it, then it is dropped in a later release.
 - [Roll out features gradually](../roll-out-features-gradually.md): Keeps stored data readable by both code paths when the new path changes what is written, so turning the flag off stays safe.
+- [Sell in more countries, currencies and languages](../sell-in-more-countries.md): Adds currency and market to existing prices and orders in small steps, with the old country as the first value.
 - [Store secrets outside the code and change them without downtime](../store-and-rotate-secrets.md): Orders the change. First accept old and new, then use only the new one, then remove the old one.
 - [Upgrade a major framework version or replace a dead dependency](../upgrade-a-framework-or-replace-a-dependency.md): Required when the library writes data that outlives a release, such as cookies, cache entries, queued jobs or files. First read both formats, then write the new one, then stop reading the old one.
 - [Change a live database schema without stopping the application](../zero-downtime-schema-change.md): Split the change into add, migrate and remove steps, each compatible with every application version that may still be running.

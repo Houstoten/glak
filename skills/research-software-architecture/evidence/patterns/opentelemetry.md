@@ -5,6 +5,7 @@ Instrument applications with the vendor-neutral OpenTelemetry framework to emit 
 Also called: OTel Instrumentation, OpenTelemetry Observability, Unified Telemetry Instrumentation, OTel SDK Integration
 
 ## Seen in these pages
+- [Decide what to log, measure and raise an alarm for](../decide-what-to-log-measure-and-alert-on.md): Gives common names and one way to send logs, numbers and traces, so that changing the monitoring service does not mean changing all the code.
 - [Trace a request across services](../trace-a-request-across-services.md): Provides standard headers, span fields and export format, so different languages and vendors fit together.
 
 ## Problem

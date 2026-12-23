@@ -46,6 +46,12 @@ Most teams rely on the limits of their web server, a fixed number of workers and
 - Apache Tomcat 10.1 documentation, HTTP connector (official docs): "If not specified, this attribute is set to 200." A common web server limits request threads to 200 by default, so a basic limit exists without extra code. https://tomcat.apache.org/tomcat-10.1-doc/config/http.html
 - AWS Well-Architected Framework, fail fast and limit queues (official docs): "do not allow a buildup of long queue backlogs" A large cloud provider recommends a fast refusal and short queues. https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_fail_fast.html
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Stripe, a payment company, 2017:** Stripe refuses less important calls, such as lists, when they use more than their share, so that creating a payment still works. A last guard drops test traffic first when the workers are full. It rarely acts, but they say that it prevented outages in some months. "We always reserve a fraction of our infrastructure for critical requests." **For you:** Two classes are enough to begin: what earns money, and everything else. Name them before an incident. https://stripe.com/blog/rate-limiters
+- **An engineer at Amazon, a large shop and cloud company, 2019:** Amazon tried to choose one best maximum number of connections for its services. Too low, it refused work that the server could do; too high, servers became slow. When it was right, the work changed and it was wrong again. They then shed load by other means as well, and test with overload. "we found that the maximum connections concept was too imprecise to provide the complete answer to the puzzle" **For you:** One fixed limit is still better than none, but it grows old. Test it with real overload, and again when the work or a dependency changes. https://aws.amazon.com/builders-library/using-load-shedding-to-avoid-overload/
+- **Fred Hebert, a developer who wrote a book on running Erlang systems, about projects he saw, 2014:** He describes teams that put a queue in front of a slow part. The application felt fast, until the queue was full and data was lost; then they added more workers and queues, and it failed again. The real limit, such as a database, had not changed. "You're making failures more rare, but you're making their magnitude worse." **For you:** Find the part that runs out first and set the limit there. Then choose openly: slow the callers down or refuse work. https://ferd.ca/queues-don-t-fix-overload.html
+
 ## Patterns in it
 - [Load Shedding](patterns/load-shedding.md): Refuses work at the door when a measured limit (concurrency, bytes or queue age) is reached. Refuses new, optional work before work that is critical or already partly done.
 - [Bounded Queue](patterns/bounded-queue.md): Absorbs short bursts, with a hard limit on length or bytes and on waiting time.
@@ -55,8 +61,10 @@ Most teams rely on the limits of their web server, a fixed number of workers and
 - [Retry](patterns/retry.md): On the client side, waits for Retry-After with backoff and jitter instead of returning at once.
 - [Backpressure](patterns/backpressure.md) (optional): Slows senders on long-lived connections by not reading, instead of rejecting.
 - [Rate Limiting](patterns/rate-limiting.md) (optional): Adds fixed quotas per caller, which apply even when the server is not overloaded.
+- [Horizontal Scaling](patterns/horizontal-scaling.md): Adds capacity. Rejecting work covers the time until new copies are ready.
 
 ## Related pages
+- [Show reports and dashboards without slowing the live application](reports-without-slowing-the-live-app.md)
 - [Survive a failing dependency](survive-a-failing-dependency.md)
 
 ## How it fits together

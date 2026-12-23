@@ -5,6 +5,8 @@ Refuse state-changing requests that another site made a signed-in user's browser
 Also called: Cross-Site Request Forgery Prevention, Synchronizer Token, Cross-Origin Request Check
 
 ## Seen in these pages
+- [Put nothing, a proxy, an API gateway or a backend per frontend between clients and services](../choose-an-api-gateway-or-a-backend-per-frontend.md): Refuses changes that another website sends with the user's cookie. Needed when a backend for a frontend keeps the login in a cookie.
+- [Let support see what a customer sees](../let-support-see-what-a-customer-sees.md): Stops another website from starting a visit, or a change to writing, in the staff member's browser. Needed when the session is in a cookie.
 - [Sign users in with single sign-on and keep them signed in safely](../login-and-sessions.md): A random state value bound to the browser stops another site from finishing a login in it, and the session cookie uses SameSite.
 
 ## In a real project: go-gitea/gitea

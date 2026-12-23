@@ -6,6 +6,7 @@ Also called: Representational State Transfer, RESTful API, RESTful Architecture,
 
 ## Seen in these pages
 - [Choose an API style: REST, GraphQL, gRPC or messages](../choose-an-api-style.md): Gives each kind of data an address and uses normal HTTP methods, status codes and caching.
+- [Keep a growing HTTP API consistent](../keep-an-api-consistent.md): Gives the base rules. Addresses name things, HTTP methods say what happens, and status codes say how it went.
 
 ## Problem
 Distributed systems need a standardized way to expose and consume data and services across organizational, platform, and network boundaries. Without a uniform approach, each service-to-service or client-to-server integration requires bespoke contracts, tightly coupling consumers to provider implementations.
@@ -36,6 +37,7 @@ Apply a set of architectural constraints that together yield the scalability, si
 - [GraphQL](graphql.md): Expose a strongly-typed, single-endpoint API that lets clients declaratively request exactly the data they need, eliminating over-fetching and under-fetching across diverse consumers.
 - [gRPC](grpc.md): Enable high-performance typed service-to-service communication via HTTP/2 and Protocol Buffers binary serialization with automatic polyglot code generation from .proto contract definitions.
 - [Message Broker](message-broker.md): Route, persist, and deliver messages between decoupled producers and consumers through a centralized intermediary that handles queuing, topic-based fan-out, delivery guarantees, and backpressure.
+- [Request-Reply](request-reply.md): Get an answer through a message broker by sending a request with a reply address and an id, and matching the reply to the request by that id.
 - [WebSocket](websocket.md): Establish a persistent full-duplex channel over a single TCP connection, enabling bidirectional real-time data exchange between client and server without repeated HTTP overhead.
 
 ## Often used together in the pages

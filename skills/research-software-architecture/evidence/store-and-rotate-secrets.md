@@ -46,6 +46,14 @@ Most small teams keep secrets in the secret settings of their host or build serv
 - OWASP Secrets Management Cheat Sheet (guide): "Avoid passing secrets through environment variables where feasible" The security guide is stricter than common use. It prefers direct delivery from a store or files in memory. https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
 - Azure Well-Architected Framework, protecting application secrets (official docs): "If possible, avoid creating secrets." A large cloud provider recommends an identity from the platform before any stored secret. https://learn.microsoft.com/en-us/azure/well-architected/security/application-secrets
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Cloudflare, a network and hosting company, 2025:** In a planned key change, engineers put the new key in the development environment by mistake, then deleted the old key. All writes and about 35% of reads to their file storage failed for 1 hour and 7 minutes. Now the service logs the last characters of the key's ID, and someone must confirm them before the old key is deleted. "we didn't have proper visibility into which credentials were being used by the Gateway Worker" **For you:** Before you delete an old key, prove from the logs of the receiving system that production uses the new one. A successful deploy command is not proof. Log a key ID, never the key. https://blog.cloudflare.com/cloudflare-incident-march-21-2025/
+- **Cloudflare, a network and hosting company, 2024:** After a leak at their login provider, they replaced leaked credentials but missed four out of thousands. An attacker used these to reach their internal wiki, bug tracker and source code. Afterwards they replaced more than 5,000 production credentials. "The one service token and three accounts were not rotated because mistakenly it was believed they were unused." **For you:** After a leak, replace or delete every credential on the list, including those that seem unused. A list of secrets with an owner for each, made before the leak, is what makes this possible. https://blog.cloudflare.com/thanksgiving-2023-security-incident/
+- **CircleCI, a build service that stores its customers' secrets, 2023:** An attacker used an employee's access to production and copied customers' variables, tokens and keys. The company replaced tokens for its customers where it could, but customers had to replace all other secrets themselves. "If you stored secrets on our platform during this time period, assume they have been accessed" **For you:** Your build service holds many of your secrets, and you may have to replace them all in one day because of someone else's leak. Know what is stored there, and use short-lived identity tokens instead of stored keys where the target supports them. https://circleci.com/blog/jan-4-2023-incident-report/
+
+Not found: A detailed report by a small team. The public incident reports we found are from large companies.
+
 ## Patterns in it
 - [Secrets Management](patterns/secrets-management.md): Holds each secret outside the code, limits who can read it, and gives it an owner and a way to replace it.
 - [Expand-Contract Migration](patterns/expand-contract-migration.md): Orders the change. First accept old and new, then use only the new one, then remove the old one.
@@ -59,6 +67,7 @@ Most small teams keep secrets in the secret settings of their host or build serv
 - [Manage settings for development, test and production](manage-configuration-across-environments.md)
 - [Roll out features gradually](roll-out-features-gradually.md)
 - [Let an AI agent run commands and change files without losing control](let-an-ai-agent-use-tools-safely.md)
+- [Keep hidden instructions in outside text from causing harm or leaking data](limit-prompt-injection-and-data-leaks.md)
 
 ## How it fits together
 Our summary, not evidence.

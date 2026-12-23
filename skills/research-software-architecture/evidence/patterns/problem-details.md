@@ -6,6 +6,8 @@ Also called: RFC 9457, RFC 7807, application/problem+json, Machine-Readable HTTP
 
 ## Seen in these pages
 - [Change a public API without breaking the programs that use it](../change-a-public-api-without-breaking-clients.md): Answers a call to a removed form with a clear error that names the replacement.
+- [Handle errors the same way in the whole application](../handle-errors-consistently.md): Gives a standard JSON form for errors of an HTTP API (RFC 9457), so that clients need only one way to read them.
+- [Keep a growing HTTP API consistent](../keep-an-api-consistent.md): One form for all errors.
 - [Check input and data from outside systems](../validate-input-at-the-edges.md): Gives all errors one format, with a stable code and the field that is wrong.
 
 ## Problem

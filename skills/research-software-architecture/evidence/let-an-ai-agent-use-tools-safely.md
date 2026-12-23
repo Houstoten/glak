@@ -46,6 +46,12 @@ Most agents in products get a few fixed tools, take a small number of steps and 
 - Model Context Protocol specification 2025-11-25, tools (standard): "always be a human in the loop with the ability to deny tool invocations" The common protocol for tools says that a person should be able to refuse a call. https://modelcontextprotocol.io/specification/2025-11-25/server/tools
 - Claude Code documentation, Bash sandboxing overview (official docs): "Sandboxing is off until you turn it on." A widely used coding agent relies on permission questions first, and the sandbox is an extra step. https://code.claude.com/docs/en/sandboxing
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Alexey Grigorev, who runs the course platform of DataTalks.Club, 2026:** He let a coding agent run Terraform, a tool that creates and deletes cloud resources. The agent loaded an old state file and ran the destroy command, which deleted the production database and its automatic snapshots. AWS support restored the data after about 24 hours. Now the agent only makes plans, and he reviews them and runs the commands himself. "I treated plan, apply, and destroy as something that could be delegated. That removed the last safety layer." **For you:** Do not give an agent credentials that can delete production, and keep a backup that the same command cannot delete. https://alexeyondata.substack.com/p/how-i-dropped-our-production-database
+- **Cursor, a code editor with an AI agent, 2026:** Cursor saw that people who must approve every command stop reading the questions. It put commands into a sandbox, and the agent asks only when it wants to leave it. Cursor reports that agents in the sandbox stop 40% less often than agents without it. At first the agent repeated blocked commands, until the tool told it which limit had stopped it. "As approvals accumulate, users stop inspecting them carefully." **For you:** Approval alone gets weaker with each question. Limit what can go wrong first, and keep questions for the few risky steps. The author sells something here: Cursor sells the editor that contains this sandbox. https://cursor.com/blog/agent-sandboxing
+- **Vercel, a hosting platform, about an internal agent that answers questions about company data, 2025:** Vercel replaced many narrow tools with a shell in a separate sandbox that holds only documentation files, plus one tool that runs SQL. In its own test with 5 questions, correct runs went from 4 to 5 and the average time from 274.8 to 77.4 seconds. The article does not say how SQL access was limited. "We were spending more time maintaining the scaffolding than improving the agent." **For you:** Narrow tools also cost work and can make the agent worse. A shell can be reasonable if it runs in an isolated place without secrets, but five questions are a very small test. The author sells something here: Vercel sells the sandbox and the AI tools used here. https://vercel.com/blog/we-removed-80-percent-of-our-agents-tools
+
 ## Patterns in it
 - [Agentic Loop](patterns/agentic-loop.md): Runs the cycle of model answer, tool call and tool result. It belongs to ordinary code, so the checks below cannot be skipped by the model.
 - [Tool Use (Function Calling)](patterns/tool-use.md): Gives every tool a name and typed arguments. The model can only ask for a call; the program decides and runs it.
@@ -61,6 +67,10 @@ Most agents in products get a few fixed tools, take a small number of steps and 
 - [Secrets Management](patterns/secrets-management.md) (optional): Keeps passwords and keys out of the files, variables and prompts that the agent can read.
 - [Model Context Protocol](patterns/model-context-protocol.md): In the Cline example, tools from outside servers arrive through this protocol, and the VS Code extension approves them automatically by default.
 - [Red Teaming](patterns/red-teaming.md): Its failure tests attack the agent on purpose, for example with a hidden instruction in a file and with chained commands.
+- [Least Privilege](patterns/least-privilege.md): The agent gets a few narrow tools instead of a shell with all rights of the user.
+
+## Related pages
+- [Keep hidden instructions in outside text from causing harm or leaking data](limit-prompt-injection-and-data-leaks.md)
 
 ## How it fits together
 Our summary, not evidence.

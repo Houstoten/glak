@@ -6,6 +6,7 @@ Also called: Git-Based Operations, Declarative Continuous Delivery, Pull-Based D
 
 ## Seen in these pages
 - [Manage settings for development, test and production](../manage-configuration-across-environments.md): Keeps the settings of each environment in a repository, so changes are reviewed and can be undone.
+- [Organize infrastructure code for several environments](../organize-infrastructure-code.md): Manages what runs inside a cluster from the repository, separately from the cloud resources under it.
 - [Keep a running system matching its declared state](../reconcile-desired-state.md): Keeps the desired state in version control, with review and history.
 
 ## Problem

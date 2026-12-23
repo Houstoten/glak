@@ -6,6 +6,7 @@ Also called: Event Store Pattern, Event Log
 
 ## Seen in these pages
 - [Run a long workflow that survives crashes](../long-running-workflow-that-survives-crashes.md): Stores progress as an ordered list of events, which allows replay and gives a full history.
+- [Show who changed what, and undo it](../show-who-changed-what-and-undo-it.md): Makes the list of changes the main data. This is a much larger decision, and a history for users does not need it.
 
 ## Problem
 Traditional CRUD systems persist only the latest state snapshot, discarding the history of how data evolved.

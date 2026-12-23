@@ -9,9 +9,12 @@ Also called: Retry Pattern, Automatic Retry, Retry with Backoff, Transient Fault
 - [Run background jobs with retries](../background-jobs-with-retries.md): Runs a failed job again after a growing, randomised delay, up to a fixed number of attempts.
 - [Connect an application to a language model and keep the model replaceable](../connect-an-app-to-language-models.md): Repeats short failures in exactly one layer, with a small limit and growing waits.
 - [Delete everything about a user or customer, in every store, and be able to show it](../delete-a-users-data-completely.md): Repeats a failed step with a delay, and reports it to a person when it keeps failing.
+- [Get data in a fixed form from a language model, and trust only what was checked](../get-reliable-structured-output-from-a-model.md): Repeats a call after a network or server error, with a limit shared with the correction above.
+- [Handle errors the same way in the whole application](../handle-errors-consistently.md): Repeats only temporary failures of work that is safe to repeat, in one place.
 - [Import a large file from a user in the background and report the bad rows](../import-a-large-file-from-a-user.md): Repeats a row or batch after a temporary fault, such as a lost connection. A row with wrong data is not retried.
 - [Keep a search index in step with the database without losing or reversing changes](../keep-search-in-sync-with-the-database.md): Keeps a change until the index confirms it, and tries again with increasing delays.
 - [Run a long workflow that survives crashes](../long-running-workflow-that-survives-crashes.md): Runs a failed or timed-out step again after a saved delay, up to a limit.
+- [Make a request safe to repeat](../make-a-request-safe-to-repeat.md): Needed when the client tries again by itself. It tries again with the same key after a timeout, waits longer each time, and stops at a limit.
 - [Tell people about events without flooding them](../notify-people-without-flooding-them.md): Repeats a failed send of one message with a growing delay and a limit, without repeating the messages that already went out.
 - [Take a payment or order and reliably tell other services](../pay-and-notify.md): Republishes events until the broker or receiver confirms them, with backoff. Repeats a charge only with the same key.
 - [Show changes in open browser tabs at once, without gaps after a lost connection](../push-live-updates-to-browsers.md): Reconnects with growing, random delays, so that all tabs do not return at the same moment.
@@ -21,6 +24,7 @@ Also called: Retry Pattern, Automatic Retry, Retry with Backoff, Transient Fault
 - [Send webhooks to customers' servers reliably and safely](../send-webhooks-reliably.md): Schedules further attempts over hours or days, with growing delays, random variation and a limit.
 - [Shed load under pressure](../shed-load-under-pressure.md): On the client side, waits for Retry-After with backoff and jitter instead of returning at once.
 - [Survive a failing dependency](../survive-a-failing-dependency.md): Hides short faults with a few attempts, exponential backoff and jitter, for retryable errors only.
+- [Keep an application usable without a connection and send the changes later](../work-offline-and-sync-later.md): Repeats a failed sending with growing pauses. After a final refusal it stops and tells the user.
 - [Keep an outside API from leaking into the code](../wrap-a-third-party-api.md): Repeats calls that failed for a temporary reason, a few times and with growing, random waits.
 - [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Repeats a failed stage alone. A send whose result is unclear follows your written rule instead.
 

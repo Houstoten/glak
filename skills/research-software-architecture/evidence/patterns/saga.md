@@ -5,6 +5,7 @@ Coordinate distributed transactions across multiple services using a sequence of
 Also called: Saga Pattern, Distributed Saga, Long-Running Transaction
 
 ## Seen in these pages
+- [Share one database, or let each part own its data](../share-a-database-or-own-the-data.md): Replaces a transaction over two databases with steps that can be undone.
 - [Run a long workflow that survives crashes](../long-running-workflow-that-survives-crashes.md): Defines steps that undo earlier ones when a later step fails for good.
 - [Take a payment or order and reliably tell other services](../pay-and-notify.md): Refunds or voids the payment when a later step, such as reserving stock, cannot finish.
 

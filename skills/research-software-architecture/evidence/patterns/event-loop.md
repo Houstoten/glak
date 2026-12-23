@@ -42,6 +42,7 @@ Centralize all I/O dispatch into a single-threaded loop that blocks on a system-
 - [Serverless](serverless.md): Delegate infrastructure management to cloud providers, running business logic in ephemeral event-triggered functions and managed services to eliminate server provisioning.
 - [Actor Model](actor-model.md): Structure concurrent systems as isolated lightweight actors that communicate exclusively through asynchronous message passing, eliminating shared mutable state.
 - [Task Queues](task-queues.md): Decouple work submission from execution by buffering tasks in a persistent queue and dispatching them to a scalable pool of competing workers that process items asynchronously off the request path.
+- [Thread Pool](thread-pool.md): Run many short tasks on a limited set of reused threads fed from a queue, so that the program does work at the same time without creating a thread for each task.
 
 ## Often used together in the pages
 [Finite State Machine](finite-state-machine.md), [Fixed Time Step](fixed-time-step.md), [Observer](observer.md), [End-to-End Testing](end-to-end-testing.md), [Metrics Collection](metrics-collection.md), [Seeded Randomness](seeded-randomness.md)

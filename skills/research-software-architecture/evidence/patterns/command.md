@@ -4,6 +4,9 @@ Encapsulate a request as a standalone object binding receiver, action, and argum
 
 Also called: Action, Transaction, Command Object
 
+## Seen in these pages
+- [Split a huge file, class or function](../split-a-huge-file-or-function.md): Turns one very long function into a small class for one action. Local variables become fields, and the steps can then become methods. This can be a useful middle step.
+
 ## In a real project: rails/rails
 Ruby on Rails, a web framework in Ruby.
 

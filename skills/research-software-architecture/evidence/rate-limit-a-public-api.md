@@ -44,6 +44,12 @@ Most teams use the limiter in their framework, gateway or CDN, with a simple cou
 - Django REST framework, throttling (official docs): "The built-in throttle implementations are open to race conditions, so under high concurrency they may allow a few extra requests through." A widely used framework accepts a count that is not exact and points this out. https://www.django-rest-framework.org/api-guide/throttling/
 - Rails API, rate_limit (official docs): "Rate limits are by default unique to the ip address making the request" Rails includes a limiter that counts in its cache by IP address and answers with 429. https://api.rubyonrails.org/classes/ActionController/RateLimiting/ClassMethods.html
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **PostHog, a product analytics company, 2025:** After an outage PostHog added a limit per IP address to its public feature flag API. About 97% of evaluation requests got a 429 reply for 72 minutes. There was no alert for 429 replies, and the limit had only been tested without the load balancer. "saw all traffic as coming from a single IP (our load balancer) rather than actual client IPs" **For you:** Test a new limit behind your real load balancer, first only log what it would refuse, and set an alert on the number of 429 replies. https://posthog.com/handbook/company/post-mortems/2025-10-21-feature-flags-recurring-outages
+- **GitHub, a code hosting company, 2021:** GitHub moved its counters from a shared cache to Redis. Then customers reported a reset time that changed by one second between replies, and refused requests whose headers said that the full quota was left. They fixed it by storing the reset time and by not asking the store a second time for the headers. "Memcached backend was shared by the rate limiter and other application caches which meant that, when it filled up, it would sometimes evict rate limiter data" **For you:** Do not keep counters in a cache that may delete them, and build the decision and the headers from the same answer. A small team does not need the sharding. https://github.blog/engineering/infrastructure/how-we-scaled-github-api-sharded-replicated-rate-limiter-redis/
+- **Transloadit, a small company with an API for file processing, 2015:** A small change made the limiter refuse correct requests from 2.7% of customers for two hours. They raised the limits of these customers at once, fixed the bug, and added a phone alert for when two or more customers are limited at the same time. "The issue was caused by a minor improvement (or so we thought) to our rate limiter." **For you:** Several customers over the limit at the same moment often means that your limiter is wrong, so alert on that. https://transloadit.com/blog/2015/11/ratelimiter-outage-post-mortem/
+
 ## Patterns in it
 - [Rate Limiting](patterns/rate-limiting.md): Defines the quota (key, count, window), decides allow or reject, and returns 429 with the wait time.
 - [Atomic Read-Modify-Write](patterns/atomic-read-modify-write.md) (optional): Checks and updates the counter and its expiry in one indivisible step, for example a Redis Lua script. Without it, a few calls too many pass at the same moment. That is often acceptable for protection against abuse, but not for a paid quota.
@@ -53,8 +59,12 @@ Most teams use the limiter in their framework, gateway or CDN, with a simple cou
 - [Fail Open or Fail Closed](patterns/fail-open-or-closed.md): Makes an explicit choice, per route, to allow or reject when the counter store cannot answer.
 - [Token Bucket](patterns/token-bucket.md) (optional): Replaces the window counter when short bursts should be allowed over a steady average rate.
 - [API Gateway](patterns/api-gateway.md) (optional): Gives the check one home when many services share the same quota.
+- [Content Delivery Network (CDN)](patterns/cdn.md): Can offer a simple built-in limit before a request reaches the application.
+- [Reverse Proxy](patterns/reverse-proxy.md): Sets the header with the client address. The limit may use that address only if your own proxy wrote it.
 
 ## Related pages
+- [Put nothing, a proxy, an API gateway or a backend per frontend between clients and services](choose-an-api-gateway-or-a-backend-per-frontend.md)
+- [Show reports and dashboards without slowing the live application](reports-without-slowing-the-live-app.md)
 - [Shed load under pressure](shed-load-under-pressure.md)
 - [Keep each customer's data separate in one shared application](isolate-customer-data.md)
 

@@ -44,6 +44,13 @@ With one or two services, most teams search logs by a request id. In our judgeme
 - Grafana Labs Observability Survey 2026 (survey): "half are using it for traces, and 48% are using it for logs" In 2026, half of the respondents used OpenTelemetry for traces. The survey is by a seller and reaches people who already care about this topic, so the real share is probably lower. https://grafana.com/observability-survey/2026/
 - OpenTelemetry documentation, SDK configuration (official docs): "Default value: parentbased_always_on" By default the library follows the caller's decision and otherwise records everything. https://opentelemetry.io/docs/languages/sdk-configuration/general/
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Gearset, a tool for releasing Salesforce changes. Talk with transcript, 2026:** Queue metrics told them that something was wrong but not why, and searching logs sometimes cost hours. OpenTelemetry followed HTTP calls by itself. At queues the trace broke, and they had to open three or four traces for one job. A small shared layer that adds the trace ID to each message fixed it. "when it came to following traces through queues, things weren't quite so plug and play" **For you:** Use the ready instrumentation for HTTP, and test each queue separately. Put the sending and reading of the trace ID in one shared place for all queues. https://infoq.com/presentations/opentelemetry-queue-observability
+- **Slack, a team chat product, 2020:** Existing tools did not fit their mobile apps and scripts, and did not let them query the raw data. They built their own simple span format and stored it where SQL can read it. They trace 1% of client requests, and 100% for some services with little traffic. "Traces have become one of the primary ways to triage and fix performance issues at Slack." **For you:** Copy the sampling idea and the wish to query traces, not the self-built system. OpenTelemetry has since become the usual choice, and a team of 50 should not write its own. https://slack.engineering/tracing-at-slack-thinking-in-causal-graphs/
+
+Not found: A company that removed tracing or found that nobody used it. We found opinions and advice, but no case that we could open and check.
+
 ## Patterns in it
 - [Distributed Tracing](patterns/distributed-tracing.md): Records each unit of work as a span with a trace id, a parent, a start, an end and a result.
 - [Correlation ID Propagation](patterns/correlation-id-propagation.md): Carries the trace id, parent span id and sampling flag across every network call, thread and message.
@@ -55,9 +62,13 @@ With one or two services, most teams search logs by a request id. In our judgeme
 - [Structured Logging](patterns/structured-logging.md) (optional): Adds the trace id to log lines, so you can move from a log to its trace and back.
 - [OpenTelemetry Instrumentation](patterns/opentelemetry.md) (optional): Provides standard headers, span fields and export format, so different languages and vendors fit together.
 - [Graceful Shutdown](patterns/graceful-shutdown.md) (optional): Sends the spans still in the buffer, within a time limit, before a planned exit.
+- [Centralized Logging](patterns/centralized-logging.md): Is the simple first step. Put a request id in every line and search all services by it.
+- [Metrics Collection](patterns/metrics-collection.md): Answers questions about totals, and shows how many spans were sent or lost.
 
 ## Related pages
+- [Decide what to log, measure and raise an alarm for](decide-what-to-log-measure-and-alert-on.md)
 - [Find out why a page or query is slow and cut database calls](find-and-fix-slow-queries.md)
+- [Handle errors the same way in the whole application](handle-errors-consistently.md)
 
 ## How it fits together
 Our summary, not evidence.

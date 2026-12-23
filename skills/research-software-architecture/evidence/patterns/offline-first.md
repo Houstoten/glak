@@ -7,6 +7,7 @@ Also called: Offline-First, Local-First Architecture, Disconnected Operation, Of
 ## Seen in these pages
 - [Structure a mobile app: modules, state, offline data and shared code](../structure-a-mobile-app.md): Shows local data first and syncs in the background.
 - [Let several people edit the same document at the same time](../edit-one-document-together.md): Stores unsent edits on the device, so that they survive a closed tab and a long time without network.
+- [Keep an application usable without a connection and send the changes later](../work-offline-and-sync-later.md): Lets the screen read from a store on the device. The network only updates that store.
 
 ## Problem
 Applications that depend on constant network connectivity fail users in real-world conditions. Mobile networks drop in transit, tunnels, basements, and rural areas. Even on stable connections, network latency degrades perceived performance and responsiveness.

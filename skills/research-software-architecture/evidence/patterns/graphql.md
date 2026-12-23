@@ -5,6 +5,7 @@ Expose a strongly-typed, single-endpoint API that lets clients declaratively req
 Also called: GraphQL API, GraphQL Query Language, Schema-First API
 
 ## Seen in these pages
+- [Put nothing, a proxy, an API gateway or a backend per frontend between clients and services](../choose-an-api-gateway-or-a-backend-per-frontend.md): Lets several clients choose fields from one schema that joins several services.
 - [Choose an API style: REST, GraphQL, gRPC or messages](../choose-an-api-style.md): Lets the client choose fields and linked objects from one schema.
 
 ## Problem
@@ -37,6 +38,7 @@ Introduce a schema-first, single-endpoint API layer using the GraphQL query lang
 - [Backend for Frontend](backend-for-frontend.md): Dedicate a separate backend service to each frontend client type, tailoring API responses, aggregation logic, and platform optimizations to that client's data and latency needs.
 - [REST](rest.md): Define a uniform, stateless, resource-oriented interface over HTTP so that distributed components communicate via self-descriptive messages without coupling to each other's internals.
 - [gRPC](grpc.md): Enable high-performance typed service-to-service communication via HTTP/2 and Protocol Buffers binary serialization with automatic polyglot code generation from .proto contract definitions.
+- [OpenAPI Contract](openapi-contract.md): Describe an HTTP API in one machine-readable file, and use that file for documentation, generated clients and checks of every change.
 
 ## Often used together in the pages
 [Load Balancing](load-balancing.md), [Service Layer](service-layer.md), [Backend for Frontend](backend-for-frontend.md), [Correlation ID Propagation](correlation-id-propagation.md), [Graceful Degradation](graceful-degradation.md), [Reverse Proxy](reverse-proxy.md)

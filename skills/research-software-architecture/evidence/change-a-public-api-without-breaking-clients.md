@@ -45,6 +45,12 @@ The usual way is to add only optional fields and new endpoints, and to avoid bre
 - Zalando RESTful API Guidelines (guide): "When changing your RESTful APIs, do so in a compatible way and avoid generating additional API versions." A public guideline that asks for compatible changes first and a new version only as a last step. https://opensource.zalando.com/restful-api-guidelines/
 - Google AIP-185, API versioning (standard): "must go through a reasonable, well-communicated deprecation period" Google requires a major version in every API and an announced period before an old one is shut down. https://google.aip.dev/185
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Intercom, a customer messaging product with a public API, 2018:** Without versions, Intercom avoided most changes that could break clients. It then added versions. The code works only with the newest form, and small functions change requests and answers for older versions. Developers move when they want and can go back. "We weren’t able to fix bugs, improve the functionality of our APIs or even keep up with our constantly growing products." **For you:** Converting at the edge keeps one copy of the business code. Ask some API users first what they need to move, such as a clear changelog and a way back. https://www.intercom.com/blog/api-versioning
+- **Will Larson, who worked at Stripe, a payment company, and describes its rules at that time, 2025:** Stripe decided to keep old forms working and to pay for this. One implementation serves all versions through conversion steps. The reason was business. Small customers without engineers find a forced change hard, and a forced change is a moment to leave. "We never deprecate APIs without an unavoidable requirement to do so." **For you:** This disagrees with the advice that every old form needs an end. If your customers cannot easily change their programs, compare the cost of keeping the old form with the cost of losing them. https://lethain.com/api-deprecation-strategy/
+- **Troy Hunt, who built the service Have I Been Pwned alone, 2014:** The first API returned a plain list of names, which left no place for more details. The richer answer would have broken clients, so he added a second version. He let clients choose it in the address or in one of two headers. "The API for HIBP lasted about 2 months" **For you:** Return objects and not plain lists of text from the first day, so that you can add fields. Where the version stands matters less than keeping old clients working. https://www.troyhunt.com/your-api-versioning-is-wrong-which-is/
+
 ## Patterns in it
 - [API Versioning](patterns/api-versioning.md): Lets a client say which form it expects, by a version in the address or by an option that is off by default. A client that says nothing keeps the old form.
 - [Expand-Contract Migration](patterns/expand-contract-migration.md): Sets the order of work. Add the new form, move the clients, and only then remove the old form.
@@ -54,9 +60,14 @@ The usual way is to add only optional fields and new endpoints, and to avoid bre
 - [Feature Toggle](patterns/feature-toggle.md) (optional): Turns the old form off by default but lets an operator turn it on again for a limited time.
 - [Consumer-Driven Contract Testing](patterns/consumer-driven-contract-testing.md) (optional): Lets known clients state the requests and fields they rely on, and checks them against each server change. It cannot cover clients you do not know.
 - [Problem Details](patterns/problem-details.md) (optional): Answers a call to a removed form with a clear error that names the replacement.
+- [Metrics Collection](patterns/metrics-collection.md): Counts which old forms are still used, so that removal is not a guess.
+- [OpenAPI Contract](patterns/openapi-contract.md): In the Zulip example, real responses are checked against the API description.
 
 ## Related pages
+- [Remove code, jobs, endpoints and columns that look unused](remove-code-that-looks-unused.md)
+- [Keep a growing HTTP API consistent](keep-an-api-consistent.md)
 - [Roll out features gradually](roll-out-features-gradually.md)
+- [Sell in more countries, currencies and languages](sell-in-more-countries.md)
 
 ## How it fits together
 Our summary, not evidence.

@@ -6,6 +6,7 @@ Also called: CBA, Component Architecture, Component-Oriented Architecture, UI Co
 
 ## Seen in these pages
 - [Choose where frontend state lives, and whether you need a state library](../choose-where-frontend-state-lives.md): The first choice on that page keeps state in the component that uses it and passes it down to its children.
+- [Split a huge file, class or function](../split-a-huge-file-or-function.md): For screens, gives each visible part its own file, state and inputs.
 
 ## In a real project: WordPress/gutenberg
 Gutenberg, the block editor of WordPress. Its component package is also used by plugins from other authors.

@@ -6,6 +6,7 @@ Also called: Security Trimming, Document-Level Access Control for RAG, ACL-Filte
 
 ## Seen in these pages
 - [Answer questions from your own documents, with sources](../answer-questions-from-your-documents.md): Applies the reader's current access inside the search, before any text reaches the model.
+- [Keep hidden instructions in outside text from causing harm or leaking data](../limit-prompt-injection-and-data-leaks.md): Checks the rights of the current user before any text goes into the prompt.
 
 ## Problem
 A search index for an assistant is usually filled by a service account that can read everything. If the search does not know who is asking, any employee can ask about salaries and get a summary of a private file. The answer may show no link, so nobody notices.

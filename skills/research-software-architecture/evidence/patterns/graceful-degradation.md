@@ -5,7 +5,9 @@ Decide in advance which reduced answer to give when an optional dependency fails
 Also called: Fallback Response, Soft Dependency, Degraded Mode
 
 ## Seen in these pages
+- [Put nothing, a proxy, an API gateway or a backend per frontend between clients and services](../choose-an-api-gateway-or-a-backend-per-frontend.md): Returns the parts of a screen that work when one service is down, together with a mark for the missing part.
 - [Connect an application to a language model and keep the model replaceable](../connect-an-app-to-language-models.md): Says what the user sees when no model answers.
+- [Handle errors the same way in the whole application](../handle-errors-consistently.md): Returns the parts that work, with a mark for the part that failed.
 - [Survive a failing dependency](../survive-a-failing-dependency.md): Defines the answer given without the dependency, such as a default, stale data or a fast error.
 
 ## Problem

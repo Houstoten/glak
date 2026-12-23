@@ -6,6 +6,7 @@ Also called: WAL, Redo Log, Commit Log
 
 ## Seen in these pages
 - [Choose how application data reaches a warehouse for reports](../move-app-data-to-a-warehouse.md): Change data capture reads the log of the source database. If the reader is slow, the log grows on the source, so the page buffers changes in files.
+- [Back up data and prove that you can restore it](../back-up-and-prove-you-can-restore.md): The database's own list of changes. Copying it all the time lets you restore to a minute just before a mistake, not only to last night.
 
 ## In a real project: prometheus/prometheus
 Prometheus, a monitoring system with its own time series database.

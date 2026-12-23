@@ -5,6 +5,7 @@ Define an application boundary with a service layer that coordinates use-case re
 Also called: Application Facade, Application Service Layer
 
 ## Seen in these pages
+- [Put nothing, a proxy, an API gateway or a backend per frontend between clients and services](../choose-an-api-gateway-or-a-backend-per-frontend.md): Keeps business rules and object permissions in the services, so that nothing depends on the way a request came in.
 - [Choose an API style: REST, GraphQL, gRPC or messages](../choose-an-api-style.md): Holds the business rules and permission checks once, below every API style.
 - [Let parts of one application call each other directly, or through events](../direct-calls-or-events.md): Gives a part one clear interface that other parts call directly.
 - [Put business logic in controllers, services, models or the database](../where-business-logic-lives.md): Gives each action one entry point that checks permission, sets the transaction and starts later effects.

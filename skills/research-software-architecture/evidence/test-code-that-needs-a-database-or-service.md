@@ -46,6 +46,11 @@ The usual way is a separate test database, a rollback after each test, and a fak
 - Django documentation, testing tools (official docs): "it encloses the test code in a database transaction that is rolled back at the end of the test" The normal Django test class cleans up with a rollback. https://docs.djangoproject.com/en/5.2/topics/testing/tools/
 - Microsoft, EF Core, choosing a testing strategy (official docs): "we recommend either writing your tests against your real database" Microsoft says that many users start with SQLite in tests and advises the real database instead. https://learn.microsoft.com/en-us/ef/core/testing/choosing-a-testing-strategy
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Jimmy Bogard, .NET consultant and author of open-source libraries, about his teams' projects, 2020:** His teams replaced the real database with one in memory to make tests faster. It ignored transactions and constraints and did not support the same queries. They still had to write the same tests for the real database, so they gave it up. He also says that putting a whole test in one transaction hid errors. "We've tried this (and other in-memory DBs, like SQLite), and it's always failed." **For you:** Start with the real database engine in tests. If each test runs in one transaction that is rolled back, use a fresh connection or session for each step, or some errors of your data library stay hidden. https://www.jimmybogard.com/avoid-in-memory-databases-for-tests/
+- **Segment, a product for customer data that sends events to over 140 outside services, 2018:** Tests called the real partner services and failed because of expired logins or slow answers. They built a tool that records each request and answer once and plays it back later. The tests of all partners then ran in milliseconds, where one partner could take minutes before. "The outbound HTTP requests to destination endpoints during the test run was the primary cause of failing tests." **For you:** Recorded answers fit well when you talk to many outside services. The article does not say how they notice that a partner changed its answers, so add a scheduled run against the real services. https://segment.com/blog/goodbye-microservices/
+
 ## Patterns in it
 - [Dependency Injection](patterns/dependency-injection.md): Passes the database connection, service client, clock and random source into the code, so that a test can supply its own.
 - [Adapter](patterns/adapter.md): Keeps all calls to one outside service behind a small interface in your own terms. This is the place to swap in a fake and to run contract checks.
@@ -53,6 +58,8 @@ The usual way is a separate test database, a rollback after each test, and a fak
 - [Repository](patterns/repository.md) (optional): Collects the queries for one kind of data. Test it on the real database, and give the rest of the code plain data.
 - [Unit of Work](patterns/unit-of-work.md) (optional): Gives one place that commits. Inner code that commits by itself breaks tests that rely on rollback.
 - [Hexagonal Architecture](patterns/hexagonal-architecture.md): The small interface around one outside service on that page is a single port of this pattern. The page does not ask for the whole structure.
+- [Containerization](patterns/containerization.md): Starts a real database of the same version as production for the tests.
+- [Integration Testing](patterns/integration-testing.md): Explains the real database, separation of tests, and replacements for outside services.
 
 ## Related pages
 - [Choose a mix of unit, integration and end-to-end tests, and keep it stable and fast](choose-a-mix-of-tests.md)

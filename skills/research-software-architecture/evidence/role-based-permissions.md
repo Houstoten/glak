@@ -47,6 +47,13 @@ Most applications start with a few fixed roles or groups from their framework, p
 - ASP.NET Core documentation, role-based authorization (official docs): "the user may belong to one or more roles" Another widely used framework has role checks built in. https://learn.microsoft.com/en-us/aspnet/core/security/authorization/roles
 - OWASP Authorization Cheat Sheet (guide): "Prefer Attribute and Relationship Based Access Control over RBAC" The security guide goes against roles as the only model, so add checks on the record itself. https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Figma, a company with a design tool, 2024:** Figma had one function with if and else for each kind of record. It worked well for a long time. Then roles as rising numbers were not enough, so people added options, and engineers were afraid to change it. They moved to many small rules that allow or deny, where a deny wins. "Engineers had to know about all these variations, what they meant, and when to consider them." **For you:** One function in code is a good start. Move on when extra options appear in it, and keep the rules apart from the database queries. Your own rule language is not needed at your size. https://www.figma.com/blog/how-we-rolled-out-our-own-permissions-dsl-at-figma/
+- **Slack, a team chat company, 2021:** Large customers wanted a person who manages only channels, but the only choice was a full admin. Slack split the admin into smaller roles, each for the whole company or one workspace. They ran old and new checks side by side, compared the answers, and switched when they agreed. "delegating a generic admin role can grant someone with too much power" **For you:** Split the admin role when customers ask for it. When you replace a permission check, compare old and new answers in production first. The separate service is for a much larger company. https://slack.engineering/role-management-at-slack/
+
+Not found: No first-hand report by a small company about a user who could give himself a higher role. Search results were code issues, guides, and texts by companies that sell permission products. A useful report by Carta about too many roles is on Medium, which often refuses scripts.
+
 ## Patterns in it
 - [Role-Based Access Control (RBAC)](patterns/rbac.md): Map users and groups to roles, and roles to allowed actions on a scope. Permissions from several roles add up.
 - [Middleware](patterns/middleware.md): Run the permission check at one shared point before the handler, on the server, for every protected route.
@@ -58,8 +65,10 @@ Most applications start with a few fixed roles or groups from their framework, p
 - [Attribute-Based Access Control (ABAC)](patterns/attribute-based-access-control.md): The page names this as the model to use instead when access depends on attributes such as document state or time, because roles alone would multiply.
 
 ## Related pages
+- [Let support see what a customer sees](let-support-see-what-a-customer-sees.md)
 - [Keep each customer's data separate in one shared application](isolate-customer-data.md)
 - [Let an AI agent run commands and change files without losing control](let-an-ai-agent-use-tools-safely.md)
+- [Choose ids for records](choose-record-ids.md)
 
 ## How it fits together
 Our summary, not evidence.

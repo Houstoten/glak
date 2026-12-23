@@ -6,6 +6,9 @@ Also called: Semantic Logging, JSON Logging, Machine-Readable Logging, Key-Value
 
 ## Seen in these pages
 - [Change a public API without breaking the programs that use it](../change-a-public-api-without-breaking-clients.md): Records which client still uses which deprecated form. A metric with the same labels also works. The removal decision needs these numbers.
+- [Decide what to log, measure and raise an alarm for](../decide-what-to-log-measure-and-alert-on.md): Writes each event with named fields such as route, status, duration and version, so that you can filter and count, not only read.
+- [Handle errors the same way in the whole application](../handle-errors-consistently.md): Needed when you search logs by request or user. A small application can use plain text. Writes one entry for each unexpected failure, with the original error, the request id and the place, but without passwords or personal data.
+- [Remove code, jobs, endpoints and columns that look unused](../remove-code-that-looks-unused.md): Records each use of the suspected entry point with the caller, so silence can be measured and a late user can be named.
 - [Roll out features gradually](../roll-out-features-gradually.md): Records which flags a request saw and their values, so errors can be compared between the two groups.
 - [Store secrets outside the code and change them without downtime](../store-and-rotate-secrets.md): Gives one place to remove secrets from logs, traces and error reports before they leave the process.
 - [Trace a request across services](../trace-a-request-across-services.md): Adds the trace id to log lines, so you can move from a log to its trace and back.

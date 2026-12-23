@@ -46,6 +46,14 @@ Most teams use the login and session parts of their framework, or a hosted login
 - OpenID Connect Core 1.0, claim stability and uniqueness (standard): "MUST NOT be used as unique identifiers for the End-User" The standard forbids email as the identity key. Use the issuer and subject together. https://openid.net/specs/openid-connect-core-1_0.html
 - RFC 9700, best current practice for OAuth 2.0 security (standard): "For confidential clients, the use of PKCE [RFC7636] is RECOMMENDED" The current standard advice is to use PKCE also in a web application with a secret. https://www.rfc-editor.org/rfc/rfc9700.html
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Matan Shidlov, a developer, about a past project, 2025:** The application joined logins from different providers by email address. An outside researcher put another email address into their own Microsoft account and could enter an internal administrator account. The Microsoft login had been live for only 2-3 days. The team turned it off until it was fixed. "prioritizing the user email address received in the OAuth2 callback to identify user identity exposed our application to this vulnerability" **For you:** Identify a person by the provider and its fixed user id, never by email, and test this before you add the second login provider. https://dev.to/mshidlov/sso-gone-wrong-insights-from-a-real-breach-g3
+- **Zenodo, a public archive for research data, 2026:** A new cache rule for a small image also stored the session of the person who asked for it, and gave it to the next visitor. Approximately 3,000 accounts had their session reused by a different IP address. The team removed the rule and signed everybody out. "the caching layer inadvertently cached the active session state (anonymous or authenticated) of the user requesting it" **For you:** Good login code does not help if a cache stores answers that set a session cookie, so test each cache change with two signed-in users. https://blog.zenodo.org/2026/05/21/2026-05-21-session-incident/
+- **Ory, a company that sells a login service, 2022:** A browser sent two session cookies, for example because test and production shared a parent domain. The code expected one cookie, calculated a wrong cache key and stored a signed-in session as the answer for visitors who were not signed in. This lasted about 3 1/2 hours, until a customer reported it. "Subsequently, anonymous request hitting the same CloudFlare edge worker would return user A’s session." **For you:** A bought login service can fail too; keep test and production on separate cookie domains, and test a request with two session cookies. https://www.ory.com/postmortem/post-mortem-2022-12-20
+
+Not found: A report by a small team that moved from its own login to a hosted service, or back, without selling one.
+
 ## Patterns in it
 - [OAuth 2.0 / OpenID Connect](patterns/oauth2-oidc.md): Send the user to the identity provider, tie the reply to the browser that started the login (state), and validate the identity that comes back (signature, issuer, audience and expiry).
 - [Authorization Code Flow with PKCE](patterns/authorization-code-pkce.md): Make a stolen or injected login code useless without a secret held by the browser session that started the login.
@@ -60,6 +68,7 @@ Most teams use the login and session parts of their framework, or a hosted login
 - [Token-Based Authentication (JWT)](patterns/jwt-authentication.md): The identity token from the login provider is a JWT. The page checks its signature, issuer, audience and expiry before it creates a session.
 
 ## Related pages
+- [Let support see what a customer sees](let-support-see-what-a-customer-sees.md)
 - [Store secrets outside the code and change them without downtime](store-and-rotate-secrets.md)
 - [Let an AI agent run commands and change files without losing control](let-an-ai-agent-use-tools-safely.md)
 

@@ -45,6 +45,13 @@ We found no survey of this exact task. In our judgement, most teams start with a
 - OpenAI documentation, structured outputs (official docs): "We recommend always using Structured Outputs instead of JSON mode when possible." A fixed reply shape is the provider's normal advice when code reads the answer. https://developers.openai.com/api/docs/guides/structured-outputs
 - Apache Superset documentation, alerts and reports (official docs): "must contain schedule for reports.scheduler" A widely used reporting tool uses an ordinary job scheduler and queue to send reports. https://superset.apache.org/admin-docs/configuration/alerts-reports/
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Zalando, an online fashion shop, 2025:** A chain of model calls turns thousands of incident reports into one report about repeated causes. Each step has one task and a result that people can read. Early small models invented facts in up to 40% of cases. With a stronger model about 10% of causes were still wrongly named. People first checked every output, later 10 to 20%. "We are still using human expertise to proofread the final report" **For you:** Save a readable result after each step and check all of them at the start. Reduce the checks only when you have counted the errors. This report is for their own engineers and is not sent on a schedule, so it says nothing about delivery. https://engineering.zalando.com/posts/2025/09/dead-ends-or-data-goldmines-ai-powered-postmortem-analysis.html
+- **StewArt Media, a small agency, about an assistant for one client, 2026:** A model worked out the staff's hours from an appointment schedule. It mixed up records and sounded sure, and a stronger model was not enough. They moved the calculation to normal code, which refuses to give a total when the data is unclear. The model now only fetches and explains the result. "The calculation itself belongs in ordinary software with tests." **For you:** Calculate every number in code and let the model write only the text around it. Stop with a clear message when the data is unclear. This was a chat assistant for finished pay periods, not a scheduled report, and it was still being tested. https://buttondown.com/media/archive/i-stopped-letting-the-ai-do-the-payroll-maths/
+
+Not found: A company that reports on generating and sending reports by a model to customers on a schedule, including double sending or missed reports. We found only guides, demonstrations and pages by sellers.
+
 ## Patterns in it
 - [Durable Execution](patterns/durable-execution.md) (optional): Runs the few coarse stages, each with its own timeout and retry rule. A plain job with a saved state per stage also works.
 - [Data Transfer Object](patterns/data-transfer-object.md): Typed input and output for each stage, so that a stage can be tested and replaced alone.
@@ -68,6 +75,7 @@ We found no survey of this exact task. In our judgement, most teams start with a
 ## Related pages
 - [Connect an application to a language model and keep the model replaceable](connect-an-app-to-language-models.md)
 - [Delete everything about a user or customer, in every store, and be able to show it](delete-a-users-data-completely.md)
+- [Get data in a fixed form from a language model, and trust only what was checked](get-reliable-structured-output-from-a-model.md)
 
 ## How it fits together
 Our summary, not evidence.

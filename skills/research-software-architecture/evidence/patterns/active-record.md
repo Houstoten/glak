@@ -36,6 +36,7 @@ Place data access logic directly inside the domain object. Each class maps to a 
 - [Domain Model](domain-model.md): Encapsulate business logic within an object model whose classes mirror real-world domain concepts, distributing behavior and data across interconnected entities.
 - [Data Transfer Object](data-transfer-object.md): Carry data across process or network boundaries in a single coarse-grained container, reducing remote call overhead and decoupling internal domain models from external API contracts.
 - [Service Layer](service-layer.md): Define an application boundary with a service layer that coordinates use-case responses, manages transactions, and delegates domain logic to domain objects.
+- [Data Mapper](data-mapper.md): Use a separate layer to move data between objects and tables, so that the objects contain business code and do not know how they are stored.
 - [Aggregate Root](aggregate-root.md): Designate a single root entity as the sole entry point for all mutations within a cluster of related domain objects, enforcing transactional consistency and business invariants atomically.
 
 ## Does not go with

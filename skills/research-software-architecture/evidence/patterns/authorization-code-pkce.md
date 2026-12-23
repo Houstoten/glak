@@ -33,6 +33,7 @@ Before redirecting the user to the authorization server, the client generates a 
 
 ## Instead of it
 - [API Key Management](api-key-management.md): Manage the lifecycle of opaque client credentials — generation, validation, rotation, and revocation — to authenticate API consumers and enable usage tracking, access control, and quota enforcement.
+- [OAuth Client Credentials Flow](client-credentials-flow.md): Let a program without a user log in with its own identity and get a short-lived access token that is limited to the APIs and actions it needs.
 
 ## Needs
 - [OAuth 2.0 / OpenID Connect](oauth2-oidc.md): Delegate authentication to a trusted identity provider and authorize scoped access to protected resources via tokens, enabling single sign-on and federated identity across trust boundaries.

@@ -46,6 +46,11 @@ The usual way is to add the feature, clean up only the code it touches, and put 
 - Why We Refactor? Confessions of GitHub Contributors (study): "refactoring activity is mainly driven by changes in the requirements and much less by code smells" A 2016 study asked developers of Java projects on GitHub why they had just refactored; new requirements were the main reason. https://arxiv.org/abs/1607.02459
 - Google Engineering Practices, small changes (guide): "best to do refactorings in a separate CL from feature changes or bug fixes" A public review guide of one large company asks for separate changes, but lets small clean-ups stay with the feature. https://google.github.io/eng-practices/review/developer/small-cls.html
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Shopify, an online shop platform with a very large Ruby on Rails application, 2020:** One class, Shop, had well over 3000 lines. The team did not split it by line count. It used a code metric to find the worst part, the store settings, and moved settings out in seven steps. The old and the new place were both written until the new one was trusted. "any steps taken were easily reversible in case we changed our minds about a modelling decision or made a mistake" **For you:** Take one subject out of the huge class and make each step easy to undo. The steps with a second table are needed only when the data moves too, not for a pure move of code. https://shopify.engineering/refactoring-legacy-code-strangler-fig-pattern
+- **Dan Abramov, a well-known React developer, about his own work on a graphics editor, 2020:** He rewrote a colleague's repetitive code in one night without asking, and halved its size. His boss asked him to undo the change. Later the shapes needed many special cases, which stayed easy in the repetitive version. "My code traded the ability to change requirements for reduced duplication, and it was not a good trade." **For you:** Talk to the author first, and name the next change that the new structure makes easier. Repetition alone is not a reason to restructure. https://overreacted.io/goodbye-clean-code/
+
 ## Patterns in it
 - [Facade](patterns/facade.md) (optional): Keeps the old public names in one place and forwards them to the new files. Needed when callers cannot all change together, such as plugins, other repositories or open branches.
 - [Branch by Abstraction](patterns/branch-by-abstraction.md) (optional): Gives old and new code the same interface when a part must be rewritten and not only moved. Not needed for a pure move.
@@ -55,7 +60,9 @@ The usual way is to add the feature, clean up only the code it touches, and put 
 - [Architecture Fitness Function](patterns/architecture-fitness-function.md) (optional): An automatic check that stops new import cycles, or stops new code from entering the old file while the split is unfinished.
 
 ## Related pages
+- [Split a huge file, class or function](split-a-huge-file-or-function.md)
 - [Upgrade a major framework version or replace a dead dependency](upgrade-a-framework-or-replace-a-dependency.md)
+- [Break a circular dependency between modules or services](break-a-circular-dependency.md)
 - [Decide which part of the code may use which other part](limit-what-parts-may-import.md)
 
 ## How it fits together

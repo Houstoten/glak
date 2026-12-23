@@ -8,7 +8,9 @@ Also called: Data Reconciliation, Out-of-Band Validation, Anti-Entropy Check
 - [Keep all data in one relational database, or move some of it to a different kind of store](../choose-where-to-store-data.md): Compares the second store with the main one and repairs what is missing or should be gone.
 - [Choose how application data reaches a warehouse for reports](../move-app-data-to-a-warehouse.md): Compares counts and totals between source and warehouse, and reports missing rows.
 - [Fill or copy a large live table safely](../backfill-a-large-table.md): Prove that no row is missing or different before anything depends on the result. Needed when you copy into another table or store. For a new column, counting the rows that are still empty is enough.
+- [Build pipeline steps that can run again and fill in past days](../build-pipeline-steps-that-can-run-again.md): Needed when a wrong number is costly. Tests for missing days and duplicate keys come first. Compares row counts, keys and totals with the source, for each day, so that a gap is found by a test and not by a reader.
 - [Delete everything about a user or customer, in every store, and be able to show it](../delete-a-users-data-completely.md): Counts what is left in each store after the deletion, and keeps the request open until the count is zero or a person accepts the rest.
+- [Handle bad records and source data that changes](../handle-bad-records-and-changed-source-data.md): Checks that rows read equal rows loaded plus rows set aside, and compares totals with the source.
 - [Take in a stream of events and count each one once, even after crashes and resends](../ingest-events-without-double-counting.md): Compares accepted, stored, repeated and rejected counts, to reveal silent loss or double counting.
 - [Keep parallel jobs, their data and their costs apart](../keep-parallel-jobs-and-their-costs-apart.md): Compares the recorded cost of a day with the bill of the provider and shows missing records.
 - [Keep a search index in step with the database without losing or reversing changes](../keep-search-in-sync-with-the-database.md): Regularly compares ids and versions in both stores, then queues repairs for missing, old and leftover documents.
@@ -16,8 +18,10 @@ Also called: Data Reconciliation, Out-of-Band Validation, Anti-Entropy Check
 - [Stop two users from booking the same thing or overwriting each other's changes](../prevent-double-booking-and-lost-edits.md): Finds payments without a valid booking, so they are refunded or handled by a person.
 - [Accept webhooks from another company without losing, faking or repeating them](../receive-webhooks-safely.md): Asks the provider for the current status, to cover callbacks that never arrive or cannot be verified.
 - [Replace a legacy module without a big-bang switch](../replace-a-legacy-module-gradually.md): Required when the module stores data. Copies old records and checks the new store before it becomes authoritative.
+- [Show reports and dashboards without slowing the live application](../reports-without-slowing-the-live-app.md): Needed as soon as you store prepared totals. Compares them with the original rows and repairs the days that differ.
 - [Split data across servers and move it safely](../shard-and-rebalance.md): Compare the part at the old and the new owner before the old copy is deleted.
 - [Upgrade a major framework version or replace a dead dependency](../upgrade-a-framework-or-replace-a-dependency.md): Compares old and new results or databases before the old one is removed.
+- [Keep an application usable without a connection and send the changes later](../work-offline-and-sync-later.md): Compares device and server from time to time and repairs differences that single changes missed.
 - [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Compares promised with delivered reports, so that a missing one is noticed.
 - [Change a live database schema without stopping the application](../zero-downtime-schema-change.md): Compare old and new data, and repair differences, before reads switch and again before the old shape is dropped.
 

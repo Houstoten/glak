@@ -42,6 +42,12 @@ Single-page apps are the most used pattern, and rendering on a server is second.
 - React documentation, creating a React app (official docs): "If you want to build a new app or website with React, we recommend starting with a framework." The official advice is a framework, and the page says that these frameworks also support single-page apps without a server. https://react.dev/learn/creating-a-react-app
 - web.dev, rendering on the web (guide): "we encourage developers to consider server-side rendering or static rendering over a full rehydration approach" Google's guide prefers finished HTML and little JavaScript for websites. https://web.dev/articles/rendering-on-the-web
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Railway, a hosting platform for developers, 2026:** Their dashboard works almost only in the browser, and builds with a server framework took more than 10 minutes. They moved over 200 routes to a client-first setup and kept server rendering for marketing pages, the changelog and careers. Builds now finish in under two minutes. "we're not going to force server rendering on screens that don't benefit from it" **For you:** Decide per kind of page, and count build time as a cost of a framework whose server features you do not use. The author sells something here: Hosting for web applications. The article ends by recommending its own platform, and Railway sponsors the tools it moved to. https://blog.railway.com/p/moving-railways-frontend-off-nextjs
+- **Mux, a video service for developers, 2023:** They moved their marketing and documentation sites to components that run only on the server. Large libraries, such as the one that colours code, no longer go to the browser. In return, developers must always know which code runs where, and some styling and shared-state methods stopped working. "Every facet of complexity adds another surface for bugs to sneak in and for code to become less maintainable." **For you:** This can suit pages that are mostly text. The author calls it probably worth it, but only for a team that accepts the extra things to learn. https://www.mux.com/blog/what-are-react-server-components
+- **Northflank, a hosting platform for developers, 2025:** Their marketing and documentation pages were rendered on a server. When a search crawler or a monitoring tool opened many pages at once, the site crashed. They replaced the framework with their own small server rendering in React and Express, and report faster pages in their own tests. "the site would start crashing multiple times per week" **For you:** Rendering on a server is one more program that can fail under load, also for public pages. Test it with many different pages at once, and cache or build pages in advance before you write your own renderer. The author sells something here: A platform to run applications on, which the article recommends. https://northflank.com/blog/why-we-ditched-next-js-and-never-looked-back
+
 ## Patterns in it
 - [Client-Side Rendering](patterns/client-side-rendering.md): Draws the page in the browser. The server sends files and data.
 - [Server-Side Rendering (SSR)](patterns/server-side-rendering.md): Sends finished HTML for each request.
@@ -52,6 +58,7 @@ Single-page apps are the most used pattern, and rendering on a server is second.
 
 ## Related pages
 - [Make a web application load faster and keep it fast](cut-load-time-and-bundle-size.md)
+- [Show reports and dashboards without slowing the live application](reports-without-slowing-the-live-app.md)
 
 ## How it fits together
 Our summary, not evidence.

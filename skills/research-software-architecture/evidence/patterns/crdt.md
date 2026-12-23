@@ -6,6 +6,7 @@ Also called: CRDT, Convergent Replicated Data Type, Commutative Replicated Data 
 
 ## Seen in these pages
 - [Let several people edit the same document at the same time](../edit-one-document-together.md): Merges edits made at the same time, in any order, into the same result on every device. If one server orders all edits, operational-transformation is an equal substitute.
+- [Keep an application usable without a connection and send the changes later](../work-offline-and-sync-later.md): Merges changes from many devices with a data type made for it. Consider it for text that people edit together, not for ordinary records.
 
 ## Problem
 Two people edit the same list offline. When both are online again, the later save replaces the whole list, and the first person's items are gone. Merging the two lists by hand brings back items that were deleted, because a list without an item does not say whether the item was removed or was never seen.

@@ -9,6 +9,7 @@ Also called: Leader Lease, Active-Standby Election, Master Election
 - [Keep a running system matching its declared state](../reconcile-desired-state.md): Lets one copy of the controller act while others stand by. You need this, or a lock for each object, as soon as two copies can run, even briefly during an update.
 - [Run a scheduled job once when several servers are up](../scheduled-jobs-across-servers.md): Lets one server do the scheduling and others take over. It reduces wasted work but does not replace the unique run key.
 - [Split data across servers and move it safely](../shard-and-rebalance.md): Keeps one coordinator in charge of placement, when several could run.
+- [Keep an application usable without a connection and send the changes later](../work-offline-and-sync-later.md): Lets only one of several open browser tabs send the queue.
 
 ## Problem
 Some work should be done by one instance at a time: assigning partitions, running a control loop, ordering writes. One instance is a single point of failure, and several identical ones conflict or repeat work. A fixed choice of leader needs a person when that machine fails.

@@ -7,6 +7,7 @@ Also called: Multi-Tenant Data Isolation, Silo, Pool and Bridge Models, Row-Leve
 ## Seen in these pages
 - [Keep each customer's data separate in one shared application](../isolate-customer-data.md): Work out the tenant once from the resource being addressed (URL, host or credential), check that the caller belongs to it, carry it through the request or job, and clear it afterwards. Apply the tenant filter to every read and write in one shared layer instead of in each endpoint.
 - [Keep parallel jobs, their data and their costs apart](../keep-parallel-jobs-and-their-costs-apart.md): Puts the customer into every cache key and checks the owner when shared data is read.
+- [Show reports and dashboards without slowing the live application](../reports-without-slowing-the-live-app.md): Puts the customer filter in every report query, prepared table and saved result. An application for one company needs only the rights of the viewer here.
 
 ## Problem
 Customers of a multi-tenant system share code, databases, caches, queues and storage. Login and roles do not separate them: a user can be authenticated, hold the right role, and still read another tenant's record by changing an ID.

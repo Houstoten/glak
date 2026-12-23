@@ -5,6 +5,7 @@ Authenticate users by storing session state server-side and transmitting an opaq
 Also called: Server-Side Sessions, Cookie-Based Authentication, Stateful Authentication, Session Auth
 
 ## Seen in these pages
+- [Let support see what a customer sees](../let-support-see-what-a-customer-sees.md): Keeps two identities on the server, the staff member who acts and the customer for whom they act, with an end time.
 - [Sign users in with single sign-on and keep them signed in safely](../login-and-sessions.md): Create a new random session at login, keep it on the server, send it in a protected cookie, and check expiry, revocation and account status on use.
 
 ## Problem

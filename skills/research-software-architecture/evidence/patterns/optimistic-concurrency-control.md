@@ -12,7 +12,10 @@ Also called: Optimistic Locking, Optimistic Offline Lock, Version-Based Concurre
 - [Stop two users from booking the same thing or overwriting each other's changes](../prevent-double-booking-and-lost-edits.md): Gives each record a version number. A save with an old number is refused, so a slow editor cannot erase a newer change. No lock is held while somebody types.
 - [Read from database replicas without hiding a user's own changes](../read-replicas-without-stale-reads.md): Reject a write if the row has changed since it was read. Reading from the primary does not stop two writers from overwriting each other.
 - [Keep a running system matching its declared state](../reconcile-desired-state.md): Refuses a write that is based on an old copy of the object.
+- [Replace a pile of conditions or business rules](../replace-a-pile-of-conditions.md): Changes a status only if it still has the expected value, so two requests cannot both make the same step. A list of states in the program does not do this.
 - [Run a scheduled job once when several servers are up](../scheduled-jobs-across-servers.md): Moves the next run time forward only if nobody has changed it since it was read. Grafana takes its lock in the same way, with a version number. Needed when a server that was thought dead may come back and still write.
+- [Show who changed what, and undo it](../show-who-changed-what-and-undo-it.md): Lets the undo go through only if the record still has the version that the user looked at.
+- [Keep an application usable without a connection and send the changes later](../work-offline-and-sync-later.md): Sends the version that the change was based on. The server can then notice that somebody else was faster. Needed when two devices or people can change the same record and a lost text matters.
 
 ## Problem
 When multiple sessions or processes read and modify the same data concurrently, the default last-writer-wins behavior silently overwrites earlier changes, causing lost updates that go undetected until data corruption surfaces.

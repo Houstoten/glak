@@ -6,6 +6,7 @@ Also called: Factory Method Pattern, Virtual Constructor, Factory
 
 ## Seen in these pages
 - [Connect an application to a language model and keep the model replaceable](../connect-an-app-to-language-models.md): In the Discourse example, one method chooses the class for the provider of the selected model.
+- [Replace a pile of conditions or business rules](../replace-a-pile-of-conditions.md): The single place that turns a stored name into the matching object and refuses unknown names.
 
 ## In a real project: huggingface/transformers
 Transformers, a Python library with many kinds of machine learning models.

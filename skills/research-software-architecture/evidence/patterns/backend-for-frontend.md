@@ -5,6 +5,7 @@ Dedicate a separate backend service to each frontend client type, tailoring API 
 Also called: BFF, BFF Pattern, Backends for Frontends
 
 ## Seen in these pages
+- [Put nothing, a proxy, an API gateway or a backend per frontend between clients and services](../choose-an-api-gateway-or-a-backend-per-frontend.md): Joins and shapes data for one kind of client, next to the team that builds this client.
 - [Choose an API style: REST, GraphQL, gRPC or messages](../choose-an-api-style.md): Offers one combined call for a screen of one client. Often a smaller answer to "too many requests" than a new API style.
 
 ## Problem
@@ -33,6 +34,7 @@ Introduce a dedicated backend service for each user-experience type — one BFF 
 
 ## Instead of it
 - [GraphQL](graphql.md): Expose a strongly-typed, single-endpoint API that lets clients declaratively request exactly the data they need, eliminating over-fetching and under-fetching across diverse consumers.
+- [Cross-Origin Resource Sharing](cors.md): Tell browsers which other websites may read the answers of your API, by response headers with a short list of allowed origins.
 
 ## Needs
 - [API Gateway](api-gateway.md): Provide a unified entry point that routes, aggregates, and secures client requests to backend microservices, decoupling consumers from internal service topology and protocol details.

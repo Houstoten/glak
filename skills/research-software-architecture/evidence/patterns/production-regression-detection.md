@@ -5,6 +5,7 @@ Continuously replay a frozen canary set of production-representative inputs agai
 Also called: Continuous Production Evals, Online Regression Detection, Canary Eval Loop, Post-Deploy Quality Monitoring, Live Eval Campaign
 
 ## Seen in these pages
+- [Find out whether a prompt or model change makes the answers better](../test-the-quality-of-model-answers.md): Follows the quality of real answers after the release and warns when it falls.
 - [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Tests prompt and model changes on past cases, and watches real reports afterwards.
 
 ## Problem

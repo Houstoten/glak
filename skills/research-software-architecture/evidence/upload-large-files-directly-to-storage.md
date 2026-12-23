@@ -46,6 +46,13 @@ Most teams send small files through the application with a size limit, and use a
 - Amazon S3 User Guide, multipart upload (official docs): "It's a best practice to use multipart upload for objects that are 100 MB or larger instead of uploading them in a single operation." This gives the usual size at which uploads in parts begin. https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html
 - Rails Guides, purging unattached uploads (official docs): "Using Direct Uploads can sometimes result in a file that uploads, but never attaches to a record. Consider purging unattached uploads." A scheduled clean-up of unused files is a normal part of this way. https://guides.rubyonrails.org/active_storage_overview.html
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Frans Rosén, security researcher at Detectify, about real websites he tested, 2018:** He found sites that signed a file path sent by the browser. With a changed path he could list or read all files in the bucket. One company kept every document and file in that bucket. "creating a signed URL should never be based on parameters by the user" **For you:** Let the server choose the full random path, and sign nothing that comes from the request. Check the signing of downloads as strictly as uploads. Use a bucket for uploads only, so that one mistake does not open everything. The author sells something here: Detectify sells security scanning. The article does not depend on it. https://labs.detectify.com/writeups/bypassing-and-exploiting-bucket-upload-policies-and-signed-urls/
+- **GitLab, a platform for source code, installed by many customers on their own servers, 2016:** Their Ruby web server stops long requests, so large transfers failed. They did not send files directly to storage. A small separate program in Go, in front of the Ruby application, took over the slow transfers. It began as a weekend project and later handled most kinds of requests. "Both of these features depended on users uploading and downloading arbitrarily large files." **For you:** If customers install your product and may have no object storage, a small proxy for uploads can solve the same problem. If you already use object storage, signed URLs are less to run. https://about.gitlab.com/blog/a-brief-history-of-gitlab-workhorse/
+
+Not found: A product company's own account of moving uploads to signed URLs, with results or regrets, and a first-hand report on storage costs from unfinished uploads. We found only tutorials and pages by sellers.
+
 ## Patterns in it
 - [Direct-to-Storage Upload](patterns/direct-to-storage-upload.md): Gives the client a signed URL that can write one object, at a key chosen by the server, for a short time.
 - [Finite State Machine](patterns/finite-state-machine.md): Saves the upload as pending before the URL is issued, and moves it to ready once, after the checks.
@@ -55,6 +62,7 @@ Most teams send small files through the application with a size limit, and use a
 - [Multipart Upload](patterns/multipart-upload.md) (optional): Splits a very large file into parts, so that only a failed part is sent again.
 - [Task Queues](patterns/task-queues.md) (optional): Runs slow checks such as malware scanning and image processing after "finish", before the file is shown.
 - [XSS Prevention](patterns/xss-prevention.md) (optional): Stops an uploaded HTML or SVG file from running as a page of your site. Needed when other people can open the files.
+- [Image Optimization](patterns/image-optimization.md): Makes smaller versions in a background job after the upload has finished.
 
 ## Related pages
 - [Import a large file from a user in the background and report the bad rows](import-a-large-file-from-a-user.md)

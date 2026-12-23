@@ -44,6 +44,14 @@ An ordinary team usually deletes the account and its rows in the main database w
 - European Data Protection Board, guide for small businesses (guide): "When data subjects exercise one of their rights, the controller must respond within one month." This gives the normal legal time limit in the European Union. It is a rule and does not show how teams build the deletion. https://www.edpb.europa.eu/sme-data-protection-guide/respect-individuals-rights_en
 - Django documentation, on_delete (official docs): "Cascade deletes. Django emulates the behavior of the SQL constraint ON DELETE CASCADE and also deletes the object containing the ForeignKey." Deleting related rows together with the parent is a standard option of a common framework. https://docs.djangoproject.com/en/5.2/ref/models/fields/
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Brandur Leach, a developer who worked at Heroku and Stripe, 2022:** His employers marked rows as deleted and kept them. Foreign keys no longer protected the data, and the real deletion later needed one query over 30 tables that can break when a table is added. A former colleague later told him that Stripe did restore customers in rare cases. "never once, in ten plus years, did anyone at any of these places ever actually use soft deletion to undelete something" **For you:** Marking a row as deleted is only a short first step. Set a date for the real deletion. If you need old rows for support, he suggests one separate table for deleted records that is easy to empty. https://brandur.org/soft-deletion
+- **Atlassian, the large company behind Jira and Confluence, 2022:** A script should have removed one old app, but it received the ids of whole customer sites. It deleted 883 sites of 775 customers in 23 minutes. Restoring them took up to 14 days for some customers. "There was no warning signal to confirm the type of deletion (site or app) being requested." **For you:** The opposite mistake also happens: deleting too much. Let the deletion code check what kind of thing an id names, start with a few customers, and keep a short time in which the deletion can be undone. https://www.atlassian.com/blog/how-we-build/post-incident-review-april-2022-outage
+- **Facebook, a very large social network, 2020:** Developers must write next to each data type what happens to it when its owner is deleted. New types without this cannot store data. The system hides the data at once, deletes in the background and keeps a log for a limited time to undo mistakes. "Without a framework like DELF, well-meaning developers make mistakes." **For you:** You do not need the framework, but copy the rule. An automatic check can fail when a new table with user data has no entry in the deletion list. https://engineering.fb.com/2020/08/12/security/delf/
+
+Not found: No first-hand report was found from a small company that deletes data in outside services as well. Twitter's article on the subject could not be opened.
+
 ## Patterns in it
 - [Soft Delete](patterns/soft-delete.md) (optional): Marks the account as deleted at once, so it cannot sign in, be shown or receive new data while the real deletion runs. It is only the first step. Needed when the person may change their mind, or when the deletion takes long. Tell them the final date.
 - [Outbox Pattern](patterns/outbox.md): Saves the deletion request in the same transaction as the mark. Workers start from this saved row, not from a message that can be lost.
@@ -59,6 +67,7 @@ An ordinary team usually deletes the account and its rows in the main database w
 - [Priority Queue](patterns/priority-queue.md): The Mastodon example sends delete messages to followers and relays through the normal queue and to all other servers through a low-priority queue.
 
 ## Related pages
+- [Keep an application usable without a connection and send the changes later](work-offline-and-sync-later.md)
 - [Keep a search index in step with the database without losing or reversing changes](keep-search-in-sync-with-the-database.md)
 
 ## How it fits together

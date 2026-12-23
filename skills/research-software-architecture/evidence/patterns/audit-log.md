@@ -6,14 +6,19 @@ Also called: Audit Trail, Audit Logging, Change Log, Activity Log
 
 ## Seen in these pages
 - [Connect an application to a language model and keep the model replaceable](../connect-an-app-to-language-models.md): Keeps one record per attempt with feature, model, prompt version, tokens, estimated cost, time and result.
+- [Decide what to log, measure and raise an alarm for](../decide-what-to-log-measure-and-alert-on.md): Records who did what in the product, for customers and investigations. It has its own rules for access and storage time and must not be lost, unlike ordinary logs.
 - [Delete everything about a user or customer, in every store, and be able to show it](../delete-a-users-data-completely.md): Keeps who asked, when, and the result for each store, without the deleted personal data.
 - [Keep parallel jobs, their data and their costs apart](../keep-parallel-jobs-and-their-costs-apart.md): One cost record for each model attempt, added and never changed.
 - [Let an AI agent run commands and change files without losing control](../let-an-ai-agent-use-tools-safely.md): Records each call, its arguments, who or what allowed it, and the result.
+- [Let support see what a customer sees](../let-support-see-what-a-customer-sees.md): Records start, reason, change to writing, end, and each change with both identities.
+- [Keep hidden instructions in outside text from causing harm or leaking data](../limit-prompt-injection-and-data-leaks.md): Records which text was read, which tool was called, for whom, and who agreed.
 - [Sign users in with single sign-on and keep them signed in safely](../login-and-sessions.md): Record sign-ins, failures, account links and session revocations, without logging the tokens.
 - [Manage settings for development, test and production](../manage-configuration-across-environments.md): Records who changed a run-time setting, when, and the old and new value. Leave out the value of secrets.
+- [Replace a pile of conditions or business rules](../replace-a-pile-of-conditions.md): For rules stored as data, records who changed which rule and which version decided a case.
 - [Control what each user can do with roles](../role-based-permissions.md): Record role changes and refused actions, with the rule or role that decided.
 - [Roll out features gradually](../roll-out-features-gradually.md): Records who changed a flag, when and to what, so an incident can be matched with a change.
 - [Send webhooks to customers' servers reliably and safely](../send-webhooks-reliably.md): Records each attempt with its time, status and shortened response, with secrets removed.
+- [Show who changed what, and undo it](../show-who-changed-what-and-undo-it.md): Keeps one entry for each change with who, what, when and from where. The application only adds entries.
 - [Store secrets outside the code and change them without downtime](../store-and-rotate-secrets.md): Records who read or changed a secret, without the value. After a leak this tells you what to check.
 
 ## Problem

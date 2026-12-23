@@ -8,6 +8,7 @@ Also called: AI Safety Rails, LLM Input/Output Validation, Prompt Safety Pipelin
 - [Answer questions from your own documents, with sources](../answer-questions-from-your-documents.md): Treats document text as untrusted. Make it required if the model can also call tools.
 - [Connect an application to a language model and keep the model replaceable](../connect-an-app-to-language-models.md): Treats text from users and web pages, and the reply itself, as data that cannot be trusted.
 - [Let an AI agent run commands and change files without losing control](../let-an-ai-agent-use-tools-safely.md): Flags suspicious input or known dangerous commands. It is an extra filter and does not replace the sandbox.
+- [Keep hidden instructions in outside text from causing harm or leaking data](../limit-prompt-injection-and-data-leaks.md): Looks for suspicious input or output, often with another model. It finds some attacks and misses others, so never give the model more rights because a filter is in place.
 - [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Treats customer data as untrusted text. Required if the data contains text that other people wrote.
 
 ## Problem

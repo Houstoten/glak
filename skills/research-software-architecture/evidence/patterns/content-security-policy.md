@@ -4,6 +4,9 @@ Tell the browser which scripts a page may run, so that an injected script stays 
 
 Also called: CSP, Strict CSP, Nonce-Based Script Policy
 
+## Seen in these pages
+- [Keep hidden instructions in outside text from causing harm or leaking data](../limit-prompt-injection-and-data-leaks.md): Tells the browser which addresses a page may load from, as a second barrier behind the cleaning.
+
 ## In a real project: discourse/discourse
 Forum software, written in Ruby on Rails.
 

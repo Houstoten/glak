@@ -6,6 +6,8 @@ Also called: Prompt Registry, Prompt Management, Prompt as Code, Prompt CMS, LLM
 
 ## Seen in these pages
 - [Connect an application to a language model and keep the model replaceable](../connect-an-app-to-language-models.md): Gives each prompt a version that is stored with the result, so that a change can be found and undone.
+- [Get data in a fixed form from a language model, and trust only what was checked](../get-reliable-structured-output-from-a-model.md): Stores which prompt, schema and model made a result, so that old results can be found and made again.
+- [Find out whether a prompt or model change makes the answers better](../test-the-quality-of-model-answers.md): Records which prompt, model, cases and scoring rule made a number. Otherwise two numbers cannot be compared.
 - [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Keeps prompts in the repository, so that a change is reviewed and can be undone.
 
 ## Problem

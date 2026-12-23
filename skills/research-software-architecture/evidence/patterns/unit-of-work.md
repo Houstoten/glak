@@ -5,6 +5,7 @@ Track all objects modified during a business transaction, coordinate persisting 
 Also called: Unit of Work Pattern, Transaction Coordinator, Change Tracker
 
 ## Seen in these pages
+- [Show who changed what, and undo it](../show-who-changed-what-and-undo-it.md): Saves the change and its entry in one transaction, so that neither exists alone.
 - [Test code that needs a database or an outside service](../test-code-that-needs-a-database-or-service.md): Gives one place that commits. Inner code that commits by itself breaks tests that rely on rollback.
 
 ## Problem

@@ -6,7 +6,10 @@ Also called: Distributed Mutex, Lease Lock, Lock Service
 
 ## Seen in these pages
 - [Fill or copy a large live table safely](../backfill-a-large-table.md): Stop two copies of the job from working on the same table.
+- [Build pipeline steps that can run again and fill in past days](../build-pipeline-steps-that-can-run-again.md): Allows one writer at a time for a table or partition, also when a person starts a backfill during the nightly run.
 - [Run a long workflow that survives crashes](../long-running-workflow-that-survives-crashes.md): Lets one server at a time decide about a workflow, to save work. Conductor uses it. It can expire too early, so the save must still be conditional.
+- [Make a request safe to repeat](../make-a-request-safe-to-repeat.md): Makes a second attempt wait for the first for a short time, as Mastodon does. It needs the stored result as well, because the lock ends.
+- [Organize infrastructure code for several environments](../organize-infrastructure-code.md): Lets one run at a time change a state. A second run waits or stops.
 - [Accept webhooks from another company without losing, faking or repeating them](../receive-webhooks-safely.md): Lets one worker at a time handle a payment or cart when the work covers more than one database transaction. The lock can expire, so the status check is still needed.
 - [Keep a running system matching its declared state](../reconcile-desired-state.md): Keeps two copies of the controller from repairing the same object, if you do not use one leader. Read the state again after taking the lock.
 - [Run a scheduled job once when several servers are up](../scheduled-jobs-across-servers.md): Lets one server at a time do periodic work that has no fixed scheduled time. Grafana keeps this lock in the shared database.

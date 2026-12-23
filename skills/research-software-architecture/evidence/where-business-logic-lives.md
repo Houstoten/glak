@@ -40,6 +40,12 @@ Most teams follow their framework. Rails and Django put rules in models, while S
 - Rails Guides, Active Record basics (official docs): "the layer of the system responsible for representing data and business logic" Rails places business logic in the model layer by default. https://guides.rubyonrails.org/active_record_basics.html
 - Django documentation, models (official docs): "This is a valuable technique for keeping business logic in one place – the model." Django recommends model methods for rules about one record. https://docs.djangoproject.com/en/5.2/topics/db/models/
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **37signals, makers of Basecamp and HEY, with a small development team, 2022:** Controllers and jobs call methods on models. Large actions are separate plain classes behind those methods, so the models stay readable. They report that this works for a codebase almost 9 years old with 400 controllers and 500 models. "we don't default to create services, actions, commands, or interactors to implement controller actions" **For you:** You can grow far without a service layer if models pass big actions on to small classes. It needs developers who care about the design of models, and it fits frameworks such as Rails best. https://dev.37signals.com/vanilla-rails-is-plenty/
+- **James Bennett, long-time Django developer, with over 15 years at companies big and small, 2020:** He says that teams add a service layer so that they can replace the database code later, and that in his experience this almost never happens. The layer then hides useful parts of the framework, and the team must maintain its own copies. He puts the rules on models and their query classes. "it's probably not what you want in Django apps" **For you:** Do not add services to be able to change the database library one day. He speaks of layers that wrap every query. One function for an action that changes several records is a different thing and still useful. https://www.b-list.org/weblog/2020/mar/16/no-service/
+- **Derek Sivers, founder of CD Baby, about his own systems, 2015:** He used the same SQL data from 1997 while the code around it changed language or framework many times. He then moved the rules into PostgreSQL constraints, triggers and functions, so that the outside code only passes values on. "Each time I'd have to re-write all of the logic around the database" **For you:** Take the constraints from this, because they protect data from every program. Whole actions in database functions suit one person who knows SQL well. In a team they are harder to test, review and release. https://sive.rs/pg
+
 ## Patterns in it
 - [Service Layer](patterns/service-layer.md): Gives each action one entry point that checks permission, sets the transaction and starts later effects.
 - [Domain Model](patterns/domain-model.md): Keeps rules about one record, or a small group of records, next to their data.
@@ -47,8 +53,10 @@ Most teams follow their framework. Rails and Django put rules in models, while S
 - [Model-View-Controller](patterns/model-view-controller.md): Separates web input and output from the rules.
 - [Task Queues](patterns/task-queues.md): Runs slow work later. The job loads data and calls the same service or model method that other callers use.
 - [Aggregate Root](patterns/aggregate-root.md): The choice "models with behaviour" keeps rules about a small group of records next to their data. An aggregate root is the strict form, with one entry point for the group.
+- [Transaction Script](patterns/transaction-script.md): The choice of one function per action. Gitea closes an issue this way for its web pages and its API.
 
 ## Related pages
+- [Put nothing, a proxy, an API gateway or a backend per frontend between clients and services](choose-an-api-gateway-or-a-backend-per-frontend.md)
 - [Choose an API style: REST, GraphQL, gRPC or messages](choose-an-api-style.md)
 
 ## How it fits together

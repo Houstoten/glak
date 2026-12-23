@@ -6,6 +6,7 @@ Also called: Grant Check, No Granting Beyond Your Own Rights, Safe Delegation
 
 ## Seen in these pages
 - [Let an AI agent run commands and change files without losing control](../let-an-ai-agent-use-tools-safely.md): Stops the agent from changing its own rules, git hooks or settings, and asks again before a command gets more access.
+- [Let support see what a customer sees](../let-support-see-what-a-customer-sees.md): Refuses staff, administrators and any account with more power than the person who asks.
 - [Control what each user can do with roles](../role-based-permissions.md): When someone creates or assigns a role, check that they already hold everything it contains, or have an explicit right to grant it.
 
 ## Problem

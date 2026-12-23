@@ -39,6 +39,12 @@ Most teams merge obvious copies of the same logic into a function in the same co
 - Are There Functionally Similar Code Clones in Practice? (study): "about 80 % of the participants agreed to get rid of the clones" A small 2018 survey; this number is for two simple examples, while about 40 percent wanted to keep both copies in the two harder ones. https://ar5iv.arxiv.org/html/1803.10542
 - Go Proverbs (guide): "A little copying is better than a little dependency." A well-known saying in the Go community, which accepts small copies; it is advice and not a measurement. https://go-proverbs.github.io/
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Dan Abramov, a developer known for his work on React, about an earlier graphics editor project, 2020:** A colleague wrote similar resize code for each shape. Abramov merged it in one night into half the code, without asking, and his boss asked him to undo it. Later the shapes needed many special cases, which were easy in the separate copies. "My code traded the ability to change requirements for reduced duplication, and it was not a good trade." **For you:** Wait to merge code that only looks alike until you know how the uses will change, and talk to the person who wrote it. https://overreacted.io/goodbye-clean-code/
+- **Sandi Metz, a programmer, author and teacher, 2016:** She describes a pattern she saw in several teams. Shared code gets one more parameter for each new need, until nobody understands it. When teams copied the code back into each caller and deleted what that caller did not use, new features became easier again. She gives no numbers and no company names. "Re-introduce duplication by inlining the abstracted code back into every caller." **For you:** If a shared function needs a new flag for one caller, going back to copies is a normal step and not a failure. https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction
+- **Segment, a product for customer data, 2018:** Segment put common code for its many services into shared libraries. An update meant testing and deploying dozens of services, so people updated only the one they worked on, and the versions drifted apart. The team joined the services and allowed one version of each dependency. "Eventually, all of them were using different versions of these shared libraries." **For you:** A shared library between services is a cost for each later change. Create one only if you can also update all its users. https://segment.com/blog/goodbye-microservices/
+
 ## Patterns in it
 - [Strategy](patterns/strategy.md): Shares the common steps and passes in the part that differs. Useful when the differences are few and clear.
 - [Bounded Context](patterns/bounded-context.md): Explains why two parts of a business may each keep their own version of a similar concept.
@@ -46,6 +52,8 @@ Most teams merge obvious copies of the same logic into a function in the same co
 - [Expand-Contract Migration](patterns/expand-contract-migration.md): Moves stored data out of a shared model in steps, while old records can still be read.
 
 ## Related pages
+- [Share one database, or let each part own its data](share-a-database-or-own-the-data.md)
+- [Sell in more countries, currencies and languages](sell-in-more-countries.md)
 - [Split a service into several, or keep one with clear parts](split-or-keep-one-service.md)
 - [Add a feature to messy code, or split a huge file, without breaking it](add-a-feature-to-messy-code.md)
 

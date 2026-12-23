@@ -4,6 +4,9 @@ Eliminate deployment downtime by maintaining two identical production environmen
 
 Also called: Blue/Green Release, Red/Black Deployment, Dual-Environment Deployment
 
+## Seen in these pages
+- [Organize infrastructure code for several environments](../organize-infrastructure-code.md): Builds the replacement of a risky resource next to the old one, moves the traffic and any stored data, and deletes the old one in a later change.
+
 ## In a real project: argoproj/argo-rollouts
 Kubernetes controller for careful releases, written in Go.
 

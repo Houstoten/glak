@@ -36,6 +36,7 @@ Assign each client a unique, cryptographically random opaque token (the API key)
 - [Token-Based Authentication (JWT)](jwt-authentication.md): Authenticate and authorize requests across distributed services using signed, self-contained JSON Web Tokens that services verify independently without querying a central session store.
 - [Authorization Code Flow with PKCE](authorization-code-pkce.md): Bind each OAuth 2.0 authorization code to the originating public client via a cryptographic verifier-challenge pair, preventing intercepted codes from being exchanged for tokens.
 - [Session-Based Authentication](session-based-authentication.md): Authenticate users by storing session state server-side and transmitting an opaque session ID via an HTTP cookie, enabling immediate revocation and centralized security policy enforcement.
+- [OAuth Client Credentials Flow](client-credentials-flow.md): Let a program without a user log in with its own identity and get a short-lived access token that is limited to the APIs and actions it needs.
 - [Mutual TLS](mutual-tls.md): Let both ends of a TLS connection prove who they are with certificates, so that a service knows its caller without a shared password or key in the request.
 
 ## Often used together in the pages

@@ -5,6 +5,7 @@ Let many machines create unique 64-bit ids without asking each other, with the c
 Also called: Time-Sortable 64-bit ID, Distributed ID Generator, k-Sorted ID
 
 ## Seen in these pages
+- [Choose ids for records](../choose-record-ids.md): Explains how to build 64-bit ids from time, machine number and counter, and how to keep them unique.
 - [Let clients page through a large, changing list](../paginate-large-lists.md): Use unique ids that sort by creation time, so that a single column is both the sort key and the tiebreaker.
 
 ## Problem

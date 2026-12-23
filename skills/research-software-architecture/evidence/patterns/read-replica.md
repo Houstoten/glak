@@ -7,9 +7,11 @@ Also called: Read/Write Splitting, Primary-Replica Reads, Hot Standby Reads
 ## Seen in these pages
 - [Keep all data in one relational database, or move some of it to a different kind of store](../choose-where-to-store-data.md): A copy of the same database for reports and heavy reading. Try it before a different kind of store.
 - [Choose how application data reaches a warehouse for reports](../move-app-data-to-a-warehouse.md): Runs reports on a copy, away from user requests.
+- [Back up data and prove that you can restore it](../back-up-and-prove-you-can-restore.md): Keeps the service running when one server fails. It repeats a wrong delete within seconds, so it does not replace a backup.
 - [Cache expensive reads without leaving stale data behind after a write](../cache-with-safe-invalidation.md): If fills read from replicas, their lag decides how long a purge must hold off new values. Otherwise fills must read the primary.
 - [Let clients page through a large, changing list](../paginate-large-lists.md): Runs the count of all rows, which is slow and may be slightly old, away from the main database.
 - [Read from database replicas without hiding a user's own changes](../read-replicas-without-stale-reads.md): Serve reads from asynchronous copies. Writes, locks, transactions and reads that decide a write stay on the primary.
+- [Show reports and dashboards without slowing the live application](../reports-without-slowing-the-live-app.md): Moves report queries to a copy of the database. The copy is a little behind. See read-replicas-without-stale-reads.
 
 ## Problem
 In a read-heavy system, queries use up the CPU, memory and connections of the one database that must also accept every write. Long reports compete with user requests, and a larger machine only postpones the limit. Most of these reads could be served from a copy, but a copy that follows the primary asynchronously is always somewhat behind.
@@ -36,6 +38,7 @@ Stream the primary's changes to one or more read-only servers. Send every write,
 
 ## Instead of it
 - [Read-Your-Writes Consistency](read-your-writes-consistency.md): People must see their own change at once.
+- [Data Warehouse](data-warehouse.md): Bring data from several systems into one separate database built for large analytical queries, so reports agree with each other and do not slow down the applications.
 - [Cache-Aside](cache-aside.md): Reduce data store load and read latency by having the application check a cache before querying the persistent store, populating the cache on misses and invalidating it on writes.
 - [CQRS](cqrs.md): Separate read and write operations into distinct models, allowing each to be optimized, scaled, and evolved independently.
 

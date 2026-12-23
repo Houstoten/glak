@@ -45,6 +45,11 @@ Most teams write a small script or a data migration that updates rows in batches
 - Django documentation, writing migrations (official docs): "Here's an example of a non-atomic data migration that updates a large table in smaller batches" A loop over small batches of empty rows is the documented way to fill a large table. https://docs.djangoproject.com/en/5.2/howto/writing-migrations/
 - Rails Guides, data migrations (official docs): "In Rails, it is generally not advised to perform data migrations using migration files." Rails advises keeping the filling of data apart from schema changes and names a gem for such tasks. Django allows both in migrations, so frameworks differ here. https://guides.rubyonrails.org/active_record_migrations.html
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Photoroom, a photo editing app with about 10 TB of data, 2026:** A backfill wrote faster than a small reporting replica could follow. The main database kept its change log for that replica, and the log grew from about 5 GB to 31.7 TB. The team paused the job and enlarged the replica some days before the disk limit. The larger disk could not simply be made small again. "a backfill needs to be safe for the whole replication path, not just the database receiving its writes" **For you:** Between batches, check the size of the kept change log and the free disk space, not only the delay of the replicas. Include replicas that only reports use. https://www.photoroom.com/inside-photoroom/how-a-read-replica-almost-took-down-its-primary-database
+- **Notion, a notes and documents product, a small team at that time, 2021:** Notion copied its main tables into new databases while people worked. New writes went through a log table, and old rows were copied in around three days. Different people wrote the copy and the check. The check compared random ranges, because reading everything was too expensive. "Any backfill worth its salt should compare record versions before writing old data, skipping records with more recent updates." **For you:** Let another person write the check, so that one wrong idea is not in both. Start before the database is overloaded, because later the job itself is a danger. https://www.notion.com/blog/sharding-postgres-at-notion
+
 ## Patterns in it
 - [Cursor-Based Pagination](patterns/cursor-based-pagination.md): Walk the table by ranges of an indexed unique key, so each batch is small and no existing row is skipped.
 - [Idempotent Operations](patterns/idempotent-operations.md): Make a repeated batch harmless and stop it from replacing a newer value written by live traffic.
@@ -61,6 +66,7 @@ Most teams write a small script or a data migration that updates rows in batches
 - [Accept webhooks from another company without losing, faking or repeating them](receive-webhooks-safely.md)
 - [Change a live database schema without stopping the application](zero-downtime-schema-change.md)
 - [Choose how application data reaches a warehouse for reports](move-app-data-to-a-warehouse.md)
+- [Build pipeline steps that can run again and fill in past days](build-pipeline-steps-that-can-run-again.md)
 
 ## How it fits together
 Our summary, not evidence.

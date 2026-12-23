@@ -45,6 +45,11 @@ Most teams run the migration tool of their framework once during each deploy, an
 - Heroku documentation, release phase (official docs): "The release phase enables certain tasks to be run before a new release of an app is deployed." The page lists schema migrations as one of these tasks, so a migration step before the new code starts is a normal part of a deploy. https://devcenter.heroku.com/articles/release-phase
 - Martin Fowler, Parallel Change (guide): "Most database refactorings follow the parallel change pattern, where the migrate phase is the transition period between the original and the new schema" Expand, migrate and contract is the known name and method for a change that is not only an addition. https://martinfowler.com/bliki/ParallelChange.html
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Autumn, a young company with a billing product, 2026:** They changed the sorting rule of text columns directly on live tables. After two of four tables, the main query could no longer use its indexes and the database was overloaded. The way back needed the same lock and failed. They had to disconnect the application. About 10% of API requests failed for over an hour. "the ALTER TABLE needs an exclusive lock on the table, and there were always active queries holding locks" **For you:** A small change of a column type can break queries that join to other tables. Add a new column, write both, copy, then switch, as they do now. Then the way back does not need a lock during an outage. https://useautumn.com/blog/post-mortem-database-outage-caused-by-collation-migration-locking-conflict
+- **Stripe, a payment company, 2017:** They moved hundreds of millions of subscriptions to a new table without a stop. They wrote to both tables, copied old rows, switched reads, then writes, and removed the old data last. In production they compared old and new results and got an alert at the first difference. "We never attempted to change more than a few hundred lines of code at one time." **For you:** The order of steps fits a small team too. The large tools do not. A script that copies in small batches and a check that compares both tables are enough for most databases. https://stripe.com/blog/online-migrations
+
 ## Patterns in it
 - [Expand-Contract Migration](patterns/expand-contract-migration.md): Split the change into add, migrate and remove steps, each compatible with every application version that may still be running.
 - [Dual Write](patterns/dual-write.md): Write the old and new shapes in one database transaction from before the backfill until rollback to old readers is no longer needed.
@@ -54,6 +59,8 @@ Most teams run the migration tool of their framework once during each deploy, an
 - [Feature Toggle](patterns/feature-toggle.md) (optional): Change read and write stages by configuration instead of by deploy, with separate settings for each.
 - [Backpressure](patterns/backpressure.md) (optional): Pause the backfill when replicas lag or the database is overloaded. Needed for large tables.
 - [Pessimistic Locking](patterns/pessimistic-locking.md) (optional): Lock a source row and read it again while the backfill copies it, so a live edit cannot slip in between. A conditional update that checks the old value also works.
+- [Upsert](patterns/upsert.md): In the Mastodon example, the backfill writes batches with an upsert on a unique key, so it can run again after a crash.
+- [Automated Rollback](patterns/automated-rollback.md): Is safe only if the old code can still work with the changed database.
 
 ## Related pages
 - [Fill or copy a large live table safely](backfill-a-large-table.md)

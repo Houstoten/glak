@@ -7,8 +7,11 @@ Also called: Fail-Closed Defaults, Fail-Safe Defaults, Failure Mode Policy
 ## Seen in these pages
 - [Answer questions from your own documents, with sources](../answer-questions-from-your-documents.md): Hides a document while its permissions are unknown or still being copied.
 - [Let other people extend your product without breaking it](../extend-a-product-with-plugins.md): Decides for each hook what a missing answer means. Make it required if any hook allows or denies an action; such a hook must deny.
+- [Handle bad records and source data that changes](../handle-bad-records-and-changed-source-data.md): States for each fault whether the load stops or continues without the row.
 - [Keep each customer's data separate in one shared application](../isolate-customer-data.md): Raise an error when the tenant is unknown, instead of running the query without a filter.
 - [Let an AI agent run commands and change files without losing control](../let-an-ai-agent-use-tools-safely.md): Decides what happens when a check gives no answer. Here an unreadable command, a failed check or a missing person means "do not run".
+- [Let support see what a customer sees](../let-support-see-what-a-customer-sees.md): Refuses a writing request that nobody has marked as safe.
+- [Keep hidden instructions in outside text from causing harm or leaking data](../limit-prompt-injection-and-data-leaks.md): Decides for each check what happens when it cannot understand its input. Here the answer is to refuse.
 - [Manage settings for development, test and production](../manage-configuration-across-environments.md): Decides for each setting whether a bad value stops the start or uses a safe default.
 - [Rate-limit a public API](../rate-limit-a-public-api.md): Makes an explicit choice, per route, to allow or reject when the counter store cannot answer.
 - [Read from database replicas without hiding a user's own changes](../read-replicas-without-stale-reads.md): Decide what a read does when the write record cannot be loaded. Using the primary keeps the promise; using a replica keeps the site up but may show old data.

@@ -6,6 +6,7 @@ Also called: Self-Debugging, Iterative Error Correction, Verify-Fix Loop, Code S
 
 ## Seen in these pages
 - [Connect an application to a language model and keep the model replaceable](../connect-an-app-to-language-models.md): Allows at most one repair call when the reply has the wrong shape.
+- [Get data in a fixed form from a language model, and trust only what was checked](../get-reliable-structured-output-from-a-model.md): Sends the exact error back to the model and asks once more. Useful for a wrong value, useless for an answer that was cut off.
 
 ## In a real project: Aider-AI/aider
 Aider, a coding assistant for the terminal.

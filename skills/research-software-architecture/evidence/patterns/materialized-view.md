@@ -5,7 +5,9 @@ Pre-compute and persist query results as read-optimized data structures so that 
 Also called: Read Model Projection, Precomputed View, Query Projection
 
 ## Seen in these pages
+- [Share one database, or let each part own its data](../share-a-database-or-own-the-data.md): Holds a ready-made copy for reading, shaped for the part that reads.
 - [Find out why a page or query is slow and cut database calls](../find-and-fix-slow-queries.md): Stores the result of a heavy summary and refreshes it on a schedule, when a delay is acceptable.
+- [Show reports and dashboards without slowing the live application](../reports-without-slowing-the-live-app.md): Stores prepared totals, for example one row for each customer and day, so a report reads hundreds of rows and not millions.
 
 ## Problem
 When data is stored in formats optimized for writes — normalized relational tables, append-only event stores, document aggregates, or separate microservice databases — read queries must perform expensive joins, aggregations, or cross-boundary composition at runtime.
@@ -33,6 +35,7 @@ Generate pre-populated, read-optimized views by transforming and denormalizing s
 
 ## Instead of it
 - [Cache-Aside](cache-aside.md): Reduce data store load and read latency by having the application check a cache before querying the persistent store, populating the cache on misses and invalidating it on writes.
+- [Denormalization](denormalization.md): Store a copy or a precomputed result next to the row that needs it, so that a frequent read avoids joins and counts, and accept the work of keeping the copy correct.
 - [ETL (Extract-Transform-Load)](etl.md): Move data from heterogeneous sources into a unified destination by extracting raw data, transforming it in an intermediate layer, and loading curated results into an analytical store.
 - [Write-Through Cache](write-through-cache.md): Synchronously write every data mutation to both the cache and the backing store so the cache always holds the latest committed state, trading write latency for guaranteed read consistency.
 - [Read-Through Cache](read-through-cache.md): Delegate data retrieval on cache misses to the cache itself via a loader component, so the application always reads from the cache without managing population logic.

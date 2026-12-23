@@ -40,13 +40,21 @@ Most teams use a well-known framework, take its built-in features first, and add
 - Selecting Third-Party Libraries: The Practitioners' Perspective (study): "the selection of third-party libraries is still conducted in an ad-hoc manner" A 2020 study with 16 interviews and a survey of 115 developers; it describes what teams do, not what they should do. https://arxiv.org/abs/2005.12574
 - OpenSSF Concise Guide for Evaluating Open Source Software (guide): "Evaluate whether the dependency can be avoided by utilizing existing components." The first check in this shared industry guide is whether you need the new dependency at all. https://best.openssf.org/Concise-Guide-for-Evaluating-Open-Source-Software.html
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **ClassDojo, a school communication app, 2023:** ClassDojo had written its own library for loading server data, because nothing similar existed then. Four years later it moved to React Query. The team kept its own functions on the outside and changed only the inside, behind a feature switch. So it did not have to check all 365 uses. "What ended up being a small downgrade in flexibility was a huge upgrade in overall cost." **For you:** Look again at home-made libraries every few years. If your code calls the library through a few functions of your own, you can run old and new side by side and go back quickly. https://engineering.classdojo.com/2023/09/11/adopting-react-query/
+- **Dan McKinley, about his work at Etsy, an online marketplace, 2015:** Etsy built activity feeds with the tools it already ran, although this was probably more work than with a new database such as Redis. For several years nobody had to change the feature. For full text search the old tools were not practical, so Etsy did add Solr. "activity feeds scaled up 20x while nobody was watching it at all" **For you:** First write down how you would solve the problem with what you already run. Add something new when that answer is really not practical. https://mcfunley.com/choose-boring-technology
+- **GitHub, a code hosting service, 2018:** GitHub added jQuery in 2007, when browsers differed a lot. Later browsers could do the same work alone. Removing the library took years. A check in the build stopped new uses, and old uses were marked and replaced step by step. "technical debt grows around dependenices that once provided value, but whose value dropped over time" **For you:** A good choice can lose its value later. Write down why you took the library, and when the reason is gone, stop new uses first. https://github.blog/2018-09-06-removing-jquery-from-github-frontend/
+
 ## Patterns in it
 - [Adapter](patterns/adapter.md): Puts your own small interface in front of the library, so that fewer files know about it. Use it where leaving would be expensive, not around every package.
 - [Branch by Abstraction](patterns/branch-by-abstraction.md): Lets the old and the new choice exist side by side during a trial or a removal.
 - [Architecture Fitness Function](patterns/architecture-fitness-function.md): An automatic check that stops new code from importing the library you are leaving, or from importing the chosen one outside its place.
+- [Architecture Decision Records](patterns/architecture-decision-records.md): Records which library is the standard for a need and why, so that teams do not each add their own.
 
 ## Related pages
 - [Add tests to code that nobody understands before changing it](add-tests-to-code-nobody-understands.md)
+- [Add types, a linter or strict checks to an old codebase step by step](add-types-or-strict-checks-gradually.md)
 - [Change a public API without breaking the programs that use it](change-a-public-api-without-breaking-clients.md)
 
 ## How it fits together

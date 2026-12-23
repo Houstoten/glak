@@ -45,6 +45,11 @@ Most products never need plugins; webhooks and an API are enough. Where plugins 
 - WordPress Plugin Handbook, hooks (official docs): "They make up the foundation for how plugins and themes interact with WordPress Core" A very widely used plugin system is built on callback functions at named points. https://developer.wordpress.org/plugins/hooks/
 - Python Packaging User Guide, creating and discovering plugins (guide): "your application or library may want to automatically discover all of the plugins available" The standard Python guide finds installed packages and imports them into the same program; it describes no separate process. https://packaging.python.org/en/latest/guides/creating-and-discovering-plugins/
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **David Teller, a developer who worked on Firefox at Mozilla, 2020:** Firefox add-ons could use almost any internal part of the browser. Every internal change could break add-ons, so work on speed and security became slower for years. Mozilla finally replaced the system with a small, fixed interface, and some users were still hurt years later. "If there was an XPCOM component used by add-ons, it simply could not be changed in incompatible ways." **For you:** Everything a plugin can reach becomes a promise. Start with a few named functions and add more on request, because taking access away later costs users. https://yoric.github.io/post/why-did-mozilla-remove-xul-addons/
+- **Figma, a design tool in the browser, 2019:** Soon after they opened plugins to everybody, others found holes in the library that kept plugin code in a closed area. Figma stopped new plugins and updates, fixed the holes, checked the published plugins and found no abuse. They then moved to a separate JavaScript engine. "We were able to activate our backup plan very quickly thanks to a swappable architecture." **For you:** If strangers write plugins, expect the closed area to fail once. Keep a switch that stops new versions, and hide the technology behind your own interface so that you can replace it. https://www.figma.com/blog/an-update-on-plugin-security/
+
 ## Patterns in it
 - [Plugin Architecture](patterns/plugin-architecture.md): Defines named extension points and a manifest for each plugin. The core calls plugins only through these points.
 - [Process Isolation](patterns/process-isolation.md) (optional): Runs plugin code in another process and talks to it by messages, so that a crash stays outside the core. Limit its memory and CPU too, because the machine is still shared. Needed when you do not know or cannot trust the authors of the plugins.
@@ -56,6 +61,7 @@ Most products never need plugins; webhooks and an API are enough. Where plugins 
 - [Timeout](patterns/timeout.md): Limits how long the core waits for one plugin call, so that a stuck plugin does not hold the core's own work.
 - [Lazy Activation](patterns/lazy-activation.md) (optional): Starts a plugin only when an event that it declared happens, so that unused plugins cost little.
 - [Fail Open or Fail Closed](patterns/fail-open-or-closed.md) (optional): Decides for each hook what a missing answer means. Make it required if any hook allows or denies an action; such a hook must deny.
+- [Semantic Versioning](patterns/semantic-versioning.md): Tells plugin authors which versions of the product their plugin fits.
 
 ## Related pages
 - [Let an AI agent run commands and change files without losing control](let-an-ai-agent-use-tools-safely.md)

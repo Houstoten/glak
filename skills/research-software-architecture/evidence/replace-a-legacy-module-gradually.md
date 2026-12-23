@@ -44,6 +44,12 @@ For a small module, teams usually write the replacement, test it, switch over in
 - Azure Architecture Center, Strangler Fig pattern (official docs): "You migrate a small system and replacing the whole system is simple." Microsoft lists this as a case where the gradual pattern might not be suitable. https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig
 - AWS Prescriptive Guidance, strangler fig pattern (official docs): "Large monoliths benefit the most from the strangler fig pattern." AWS recommends the pattern mainly for large systems and says that small ones may be cheaper to rewrite. https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/strangler-fig.html
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Khan Academy, a non-profit with a learning site, 2021:** Khan Academy moved its Python 2 server to Go services, one small part of the API after another. They copied the old behaviour as closely as they could and did not try to improve every part. One larger piece could not be split, so it went first to 1% of users. At this point they estimated that 80% of the moving work was done, after more than two years. "moving small numbers of fields at a time and testing with real traffic as we progressed" **For you:** Copy the behaviour first and improve later. Moving to another language and to services is a project for a large team, but the small steps suit every size. https://blog.khanacademy.org/technical-choices-behind-a-successful-rewrite-project/
+- **GitHub, a code hosting company, 2015:** GitHub replaced the code that merges branches. It ran old and new code for 1% of requests, always returned the old result, and compared the two. Then it raised the share and fixed differences until none were left. "a majority of mismatches came from the old code timing out whilst the new code succeeded in time" **For you:** A difference is not always a fault of the new code, so look at the causes before you count. This works well for code that only calculates and does not save. https://github.blog/engineering/engineering-principles/move-fast/
+- **Joel Spolsky, founder of Fog Creek Software, about the browser company Netscape, 2000:** Netscape rewrote its browser from the beginning instead of changing it in steps. The next beta came almost three years after the last major release, and its market share fell in that time. He names Borland as another company with this mistake. "They did it by making the single worst strategic mistake that any software company can make" **For you:** If you cannot release during the replacement, competitors move and you do not. It is the view of an outside observer and an old case, but the risk is the same for a small product. https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/
+
 ## Patterns in it
 - [Branch by Abstraction](patterns/branch-by-abstraction.md): Put old and new implementations behind one interface, so callers do not know which one runs.
 - [Strangler Fig](patterns/strangler-fig.md): Move one slice at a time, such as a resource or call site, and remove each old slice when it is finished.
@@ -52,6 +58,7 @@ For a small module, teams usually write the replacement, test it, switch over in
 - [Dual Write](patterns/dual-write.md) (optional): Required when the module stores data and you need to go back after the switch. Keeps the store that is not yet authoritative up to date.
 - [Reconciliation](patterns/reconciliation.md) (optional): Required when the module stores data. Copies old records and checks the new store before it becomes authoritative.
 - [Anti-Corruption Layer](patterns/anti-corruption-layer.md) (optional): Translate between the old and new models when their shapes differ, so old concepts do not spread into the new module.
+- [Database Backup and Restore](patterns/database-backup.md): A copy taken before the final move of data, so the old state can be restored.
 
 ## Related pages
 - [Upgrade a major framework version or replace a dead dependency](upgrade-a-framework-or-replace-a-dependency.md)

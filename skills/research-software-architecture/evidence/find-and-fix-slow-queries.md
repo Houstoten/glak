@@ -45,6 +45,12 @@ Most teams look at the queries that one slow page makes, load related rows toget
 - Django documentation, database access optimization (official docs): "This is a number one priority, after you have determined from profiling what indexes should be added." The usual order is to measure first and then add the indexes that the measurement asks for. https://docs.djangoproject.com/en/5.2/topics/db/optimization/
 - Django documentation, database access optimization, profiling (official docs): "As general programming practice, this goes without saying. Find out what queries you are doing and what they are costing you." Counting and measuring queries is treated as normal practice, not as an advanced step. https://docs.djangoproject.com/en/5.2/topics/db/optimization/
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Dan Slimmon, an operations engineer at a company with one large Rails application, 2023:** Their PostgreSQL server was the biggest available and ran at 60 to 80% load. Instead of splitting the database, two engineers spent about 3 months on finding and improving heavy queries, and two more moved some reading to a copy. The highest weekly load fell from 90% to 30%. "There was no silver bullet." **For you:** Look for the queries that use most of the server before you plan a new architecture. Expect many small fixes, not one. https://blog.danslimmon.com/2023/08/11/squeeze-the-hell-out-of-the-system-you-have/
+- **Mattermost, a team chat product, 2024:** A job that read 100 million posts in batches became slower with every batch. The index existed, but the condition with OR made the database read and throw away all earlier rows. A comparison of both columns together took 34 milliseconds instead of 24 seconds. The same change was about 50 times slower in MySQL, so they kept two versions. "Always, always, always assume PostgreSQL and MySQL will behave differently. Because they do." **For you:** Look in the plan for rows that are read and then thrown away. Test a new query on every database that you support. https://mattermost.com/blog/making-a-postgres-query-1000-times-faster/
+- **Heap, a product analytics company with a very large PostgreSQL cluster, 2018:** They tested changes on a small copy of the data. Some changes then made single customers slower, and one stopped them from storing new data in time. They now send real reads and writes to a second server that has the change. "Unsurprisingly, this approach to benchmarking did not accurately map to production." **For you:** A test with little data can point the wrong way. A small team does not need a second live system, but should try the fix on a restored backup with the largest customer's data. https://www.heap.io/blog/testing-database-changes-right-way
+
 ## Patterns in it
 - [Request Batching](patterns/request-batching.md): Loads related rows for a whole list in one or a few queries, instead of one query for each row.
 - [Composite Index](patterns/composite-index.md): Gives an important query an index that matches its filter and its order. One index on several columns can often replace an index on only the first of them.
@@ -56,7 +62,9 @@ Most teams look at the queries that one slow page makes, load related rows toget
 
 ## Related pages
 - [Trace a request across services](trace-a-request-across-services.md)
+- [Show reports and dashboards without slowing the live application](reports-without-slowing-the-live-app.md)
 - [Control what each user can do with roles](role-based-permissions.md)
+- [Choose ids for records](choose-record-ids.md)
 
 ## How it fits together
 Our summary, not evidence.

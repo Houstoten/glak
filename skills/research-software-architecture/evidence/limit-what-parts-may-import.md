@@ -36,13 +36,20 @@ Most teams rely on folder structure, the language's own private or internal pack
 - Architecture consistency: state of the practice, challenges and requirements (study): "many practitioners apply informal AC approaches as there are barriers for adopting more formal and explicit approaches" Interviews with 19 experienced engineers, published in 2017; AC means keeping the code consistent with the planned architecture. https://bura.brunel.ac.uk/handle/2438/14795
 - Go documentation, organizing a Go module (official docs): "It’s recommended to keep packages in internal as much as possible." Go recommends its built-in folder for private code, and the compiler enforces it without another tool. https://go.dev/doc/modules/layout
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **The team at Shopify, a platform for online shops, that wrote the import checker Packwerk for its large Rails application, 2024:** Shopify listed old violations as exceptions and planned to remove them. The lists grew with new features. The team cleaned one base package completely, which took many months, and it still did not run alone, because the tool cannot see every dependency. The option to allow only public files was removed from the tool, because people then thought about public files and not about dependencies. "the rate at which Packwerk was identifying problems to its users vastly outpaced their capacity to actually fix them" **For you:** Start with a few rules for the lowest part of the code. Run the tests of that part alone, because a check with no violations does not prove that it is independent. https://railsatscale.com/2024-01-26-a-packwerk-retrospective/
+- **David Seddon of Kraken Technologies, software for energy companies, with about 400 developers. He wrote the checker Import Linter, 2023:** Kraken agreed on three layers, but talking about them was not enough. A check in each pull request now stops forbidden imports, and the number of exceptions is shown as a chart. Years later 15 exceptions were left. One side effect is more code in the upper layers, because the core is harder to change. "Developers would often accidentally introduce layering violations. We needed to enforce it somehow" **For you:** The method also fits a small team. Begin with one order of two or three layers, and count the exceptions so that everybody sees whether they get fewer. https://blog.europython.eu/kraken-technologies-how-we-organize-our-very-large-pythonmonolith/
+
 ## Patterns in it
 - [Layered Architecture](patterns/layered-architecture.md): Gives the parts an order, so that a rule can say which may import which.
 - [Modular Monolith](patterns/modular-monolith.md): Keeps parts of one program separate, each with its own public interface.
 - [Architecture Fitness Function](patterns/architecture-fitness-function.md): Runs the rule as an automatic check in the build. Kafka uses Checkstyle and Open edX uses import-linter.
 - [Facade](patterns/facade.md): The one public file of a part, such as api.py. Other parts use it and never the files behind it.
+- [Architecture Decision Records](patterns/architecture-decision-records.md): Open edX wrote its rule for calls between apps, and the reason, as a decision record in the repository.
 
 ## Related pages
+- [Share one database, or let each part own its data](share-a-database-or-own-the-data.md)
 - [Split a service into several, or keep one with clear parts](split-or-keep-one-service.md)
 - [Adopt a language, framework or library, or write it yourself](adopt-a-framework-or-library.md)
 - [Add a feature to messy code, or split a huge file, without breaking it](add-a-feature-to-messy-code.md)

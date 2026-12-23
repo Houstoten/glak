@@ -46,6 +46,13 @@ Most teams use the build service of their code host. It runs checks on each chan
 - DORA, deployment automation (guide): "Use the same packages for every environment." A widely used research programme recommends one package for all environments, with the settings kept apart. https://dora.dev/capabilities/deployment-automation/
 - GitHub Docs, secure use reference for GitHub Actions (official docs): "This is the strongest protection available, and supersedes SHA pinning for repositories that adopt it." GitHub now recommends a lockfile for workflow dependencies first, and a full commit hash where a lockfile is not possible. https://docs.github.com/en/actions/reference/security/secure-use
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Intercom, a customer messaging product. It started this system with six people., 2015:** Every merged change was tested and released without a person in between, generally in less than 10 minutes. Releases grew from about 10 to over 80 a day. New features were hidden behind flags and shown first to staff. "make your deployment system fast and reliable enough so it’s always easier to use than to hack away in production" **For you:** Watch the time from merge to production. If it is 20 minutes, people will repair serious bugs around the pipeline. https://www.intercom.com/blog/why-continuous-deployment-just-keeps-on-giving
+- **PostHog, a product analytics company with open code, 2025:** A small GitHub workflow that assigned reviewers ran code from outside contributors and had access to secrets. An attacker opened a pull request and closed it within one minute. That was enough to steal the token of a robot account, which was later used to get the npm key. Harmful versions of PostHog's packages were published. "only ensures the workflow is being run as defined in the PR target, not the code being run" **For you:** Check every workflow that starts by pull_request_target, also the harmless-looking ones. Give robot accounts rights to one repository only. https://posthog.com/blog/nov-24-shai-hulud-attack-post-mortem
+
+Not found: We searched for a small company that told how a bad release was found and taken back by its pipeline. We found only guides and templates.
+
 ## Patterns in it
 - [Rolling Deployment](patterns/rolling-deployment.md): Replaces old copies step by step, so old and new code run at the same time for a while.
 - [Health Check](patterns/health-check.md): Stops the release when new copies do not start or do not answer.
@@ -56,8 +63,14 @@ Most teams use the build service of their code host. It runs checks on each chan
 - [Code Signing](patterns/code-signing.md) (optional): Lets production check that an image came from your pipeline. It helps only if something refuses unsigned images.
 - [Fan-Out / Fan-In](patterns/fan-out-fan-in.md): Splits the full tests into parallel groups of similar length.
 - [Content-Addressable Storage](patterns/content-addressable-storage.md): The registry stores an image under a hash of its content. The digest names one exact package, so the package that was tested is the one that is released.
+- [Automated Rollback](patterns/automated-rollback.md): Does by itself what the page describes as deploying the previous digest again after a failed check.
+- [CI/CD Pipeline](patterns/ci-cd-pipeline.md): Is the subject of the page, from the first check to the return to an older build.
+- [Containerization](patterns/containerization.md): Is the one build that is tested and then moved from test to production.
+- [Immutable Infrastructure](patterns/immutable-infrastructure.md): Stores each build so that it cannot be overwritten. Going back starts an older one.
+- [Least Privilege](patterns/least-privilege.md): Jobs start without rights and get only what they need, and jobs for pull requests can only read.
 
 ## Related pages
+- [Remove code, jobs, endpoints and columns that look unused](remove-code-that-looks-unused.md)
 - [Manage settings for development, test and production](manage-configuration-across-environments.md)
 - [Roll out features gradually](roll-out-features-gradually.md)
 

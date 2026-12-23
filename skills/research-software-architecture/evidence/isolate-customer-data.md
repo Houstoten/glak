@@ -46,6 +46,12 @@ The common start is one database with shared tables, a customer id on every row,
 - Azure Architecture Center, storage for multitenant solutions (official docs): "This approach provides the highest density of tenants to infrastructure, so it tends to come at the lowest financial cost of any approach." This says why many products start with one shared database. The page also lists its limits. https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/approaches/storage-data
 - OWASP Multi-Tenant Security Cheat Sheet (guide): "For tenant-scoped operations, establish tenant context early in the request lifecycle (middleware/interceptor)." The known guide also sets the customer once at the start of a request, as this page advises. https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **GitHub, a very large platform for source code, 2021:** Two users reported that they were signed in as somebody else. A new background thread kept data of an earlier request, and the web server reused the same object for the next one. So a session cookie went to the wrong person. GitHub removed the thread and signed out all users. "suddenly authenticated as another user" **For you:** Correct filters in queries are not enough. Data of one request must not live on in the process, so be careful with threads and global variables. https://github.blog/2021-03-18-how-we-found-and-fixed-a-rare-race-condition-in-our-session-handling/
+- **Arkency, a consultancy for Rails, about one of its projects, 2020:** They gave each customer a separate group of tables in one PostgreSQL database. The choice of customer was a setting on the connection. The authors warn that PgBouncer, a connection pool, can then mix customers' data in transaction mode. They report no real case. Extensions and background jobs needed extra work too. "you can even unknowingly mix tenant's data" **For you:** Separate tables do not remove the risk, they move it to the connection. If you set the customer on a connection, check the mode of your pool and test it with two customers at once. https://blog.arkency.com/what-surprised-us-in-postgres-schema-multitenancy/
+- **OpenAI, the company behind ChatGPT, 2023:** A bug in a cache library left an answer in a shared connection when a request was cancelled. The next request could receive it. Some users saw chat titles of others, and payment details of 1.2% of the active paying users may have been visible for nine hours. "what gets returned from the cache appears valid, even if it belongs to another user" **For you:** Store the customer id inside each cached value and compare it when you read. OpenAI added such a check afterwards. https://openai.com/index/march-20-chatgpt-outage/
+
 ## Patterns in it
 - [Tenant Isolation](patterns/tenant-isolation.md): Work out the tenant once from the resource being addressed (URL, host or credential), check that the caller belongs to it, carry it through the request or job, and clear it afterwards. Apply the tenant filter to every read and write in one shared layer instead of in each endpoint.
 - [Row-Level Security](patterns/row-level-security.md) (optional): Let the database apply the tenant filter itself, as a second layer that also covers raw SQL.
@@ -56,6 +62,7 @@ The common start is one database with shared tables, a customer id on every row,
 - [Task Queues](patterns/task-queues.md) (optional): Carry the tenant id as an explicit job argument, so that workers restore the scope.
 
 ## Related pages
+- [Let support see what a customer sees](let-support-see-what-a-customer-sees.md)
 - [Control what each user can do with roles](role-based-permissions.md)
 - [Answer questions from your own documents, with sources](answer-questions-from-your-documents.md)
 - [Rate-limit a public API](rate-limit-a-public-api.md)

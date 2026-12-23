@@ -5,6 +5,9 @@ Carry data across process or network boundaries in a single coarse-grained conta
 Also called: DTO, Transfer Object, Value Object (deprecated J2EE usage)
 
 ## Seen in these pages
+- [Add types, a linter or strict checks to an old codebase step by step](../add-types-or-strict-checks-gradually.md): Gives data from requests, files and other services a named type, after the program has checked it. Without that check the type is only a promise.
+- [Get data in a fixed form from a language model, and trust only what was checked](../get-reliable-structured-output-from-a-model.md): Keeps the answer in a small class of its own. It is turned into a real record only after the checks.
+- [Keep a growing HTTP API consistent](../keep-an-api-consistent.md): Gives every request and answer a named type of its own, so that a change of a database column does not change the API by accident.
 - [Check input and data from outside systems](../validate-input-at-the-edges.md): The typed input object. It describes the allowed shape and limits, and is separate from the database model, so a client cannot set internal fields.
 - [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Typed input and output for each stage, so that a stage can be tested and replaced alone.
 

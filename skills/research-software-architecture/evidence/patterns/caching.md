@@ -7,6 +7,7 @@ Also called: Application Caching, Data Caching, Cache Layer, In-Memory Caching
 ## Seen in these pages
 - [Build a single-page app, render pages on a server, or build static pages](../choose-where-pages-are-rendered.md): Lets one rendered page serve many visitors. Personal pages must stay out of a shared cache.
 - [Make a web application load faster and keep it fast](../cut-load-time-and-bundle-size.md): Lets the browser keep files with a content hash in their name for a year. The HTML that names them is always checked again.
+- [Show reports and dashboards without slowing the live application](../reports-without-slowing-the-live-app.md): Keeps a finished report for a short time, so that ten viewers cause one calculation. The key holds everything that changes the answer, also the rights of the viewer.
 - [Roll out features gradually](../roll-out-features-gradually.md): Keeps flag rules close to the code for a short, known time, so checks do not flood the flag store.
 
 ## Problem
@@ -32,6 +33,9 @@ Introduce a caching layer between the application and the data store. On read, c
 - Cache invalidation is fundamentally difficult, requiring careful coordination between data sources and cache entries across all write paths
 - An empty cache after restart or deployment causes a burst of cache misses that can overwhelm the data store (cold start problem)
 - Caching requires additional memory resources; over-caching leads to excessive memory consumption and increased infrastructure costs
+
+## Instead of it
+- [Horizontal Scaling](horizontal-scaling.md): Handle more load by running more identical copies of the application behind a load balancer, instead of moving it to a bigger machine.
 
 ## Needs
 - [Cache Invalidation](cache-invalidation.md): Every cache needs a rule that says when a value is too old.

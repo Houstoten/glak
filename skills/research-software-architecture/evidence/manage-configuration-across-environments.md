@@ -46,6 +46,14 @@ The usual way is one build, with environment variables for the values that diffe
 - Spring Boot reference, externalized configuration (official docs): "Spring Boot lets you externalize your configuration so that you can work with the same application code in different environments." A widely used framework supports the same code with different outside settings by default. https://docs.spring.io/spring-boot/reference/features/external-config.html
 - Next.js documentation, environment variables (official docs): "Next.js comes with built-in support for environment variables" The framework loads local environment files and warns against committing them. https://nextjs.org/docs/app/guides/environment-variables
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Transloadit, a service that processes uploaded files, 2018:** New environment variables for production named machine images and security groups that did not exist. Tests passed, because the values were different in development and staging. The system could not start new servers and ran on one machine per region for a time. Full capacity came back about an hour after the first alert. "they weren’t testing for it because the staging environment differs from the production environment" **For you:** A check of the format is not enough: before traffic moves, test with the production values that the things they name really exist. https://transloadit.com/blog/2018/12/december-6-outage-post-mortem/
+- **Damien Mathieu, a developer at Heroku, a hosting service, 2020:** Setting a value and sending it to the servers were two separate steps. The new code went out without the new value, and users got 401 errors. The team decided to make one step of changing settings and deploying. "I set the new configuration variable in production, but didn’t apply it to the instances" **For you:** Deliver settings and code in one step, or stop the deploy when the servers do not have the newest settings. https://www.heroku.com/blog/how-i-broke-git-push-heroku-main/
+- **Be My Eyes, an app that connects blind people with volunteers, 2025:** The wrong value was rolled out at 11:14 UTC, and calls and chat stopped working. The rollback was complete at 11:18 UTC. The team said it would add a check of such values before each rollout. "An incorrectly formatted environment variable in our production environment caused application errors and degraded service availability." **For you:** Check the format of every setting before the rollout, and keep a fast way back, which made this outage short. https://support.bemyeyes.com/hc/en-us/articles/35895614277137-Service-incident-2025-06-04-Call-and-chat-features-unavailable
+
+Not found: A report by a team that moved settings into a database or a configuration service and regretted it.
+
 ## Patterns in it
 - [Twelve-Factor Config](patterns/twelve-factor-config.md): Keeps values that differ between environments outside the code, so one build runs everywhere.
 - [Fail Open or Fail Closed](patterns/fail-open-or-closed.md): Decides for each setting whether a bad value stops the start or uses a safe default.
@@ -60,6 +68,7 @@ The usual way is one build, with environment variables for the values that diffe
 - [Roll out features gradually](roll-out-features-gradually.md)
 - [Store secrets outside the code and change them without downtime](store-and-rotate-secrets.md)
 - [Let an AI agent run commands and change files without losing control](let-an-ai-agent-use-tools-safely.md)
+- [Keep hidden instructions in outside text from causing harm or leaking data](limit-prompt-injection-and-data-leaks.md)
 
 ## How it fits together
 Our summary, not evidence.

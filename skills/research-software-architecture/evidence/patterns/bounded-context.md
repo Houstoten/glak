@@ -6,8 +6,10 @@ Also called: DDD Bounded Context, Linguistic Boundary, Model Boundary
 
 ## Seen in these pages
 - [Merge duplicated code or leave the copies](../merge-or-keep-duplicated-code.md): Explains why two parts of a business may each keep their own version of a similar concept.
+- [Share one database, or let each part own its data](../share-a-database-or-own-the-data.md): Helps to find which part owns which data, by looking at who sets the rules for it.
 - [Split a service into several, or keep one with clear parts](../split-or-keep-one-service.md): Decides where a line between parts goes. Each part owns one area of the business, as in GitLab's list of allowed areas.
 - [Add a feature to messy code, or split a huge file, without breaking it](../add-a-feature-to-messy-code.md): Helps to choose the parts by business subject and data ownership, instead of by technical type or line count.
+- [Break a circular dependency between modules or services](../break-a-circular-dependency.md): Helps to decide which part owns a rule or a piece of data, and so which way the dependency points.
 
 ## Problem
 Large software systems that attempt a single unified domain model suffer from polysemy — the same terms meaning different things across departments — model bloat as the schema tries to satisfy every stakeholder, team coupling when multiple groups modify the same model, ambiguous ownership with no clear responsibility for consistency, and leaky abstractions when external system schemas contaminate the internal domain.

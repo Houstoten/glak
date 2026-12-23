@@ -6,6 +6,7 @@ Also called: Error Boundary Component, Fault Boundary, Error Containment, Error 
 
 ## Seen in these pages
 - [Make a web application load faster and keep it fast](../cut-load-time-and-bundle-size.md): Catches a file that cannot be loaded and offers a retry or a reload, so the page does not stay blank.
+- [Handle errors the same way in the whole application](../handle-errors-consistently.md): The same idea for a user interface. A broken part shows a message, and the rest of the page keeps working.
 
 ## Problem
 A single uncaught JavaScript error thrown during rendering, in a lifecycle method, or in a constructor of any component corrupts the internal state of the entire component tree and causes React to unmount everything, leaving users with a blank screen.

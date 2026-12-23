@@ -37,6 +37,14 @@ A single application with its frontend, backend and jobs usually fits in one rep
 - JetBrains, The State of Developer Ecosystem 2022, microservices (survey): "we see an increase of Multiple VCS repositories’ usage from 53% in 2021 to 60% in 2022" In 2022, 60 percent of the surveyed microservice developers used several repositories; the question was not asked of teams with one application. https://www.jetbrains.com/lp/devecosystem-2022/microservices/
 - Advantages and Disadvantages of a Monolithic Codebase, Google Research (study): "In both cases, the related tooling is also a significant factor" A survey of engineers at one large company; it found benefits on both sides and does not show what most teams use. https://research.google/pubs/advantages-and-disadvantages-of-a-monolithic-codebase/
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Ente, a company with an encrypted photo app, 2024:** The team joined a dozen or so repositories into one and looked back nine months later. A change through several parts became one pull request instead of several. It needed no special technical setup and had found no disadvantages so far. "Moving to a monorepo didn’t change much, and what minor changes it made have been positive." **For you:** A small team can join its repositories without special tools, but should expect a small gain and not a new way of working. https://ente.io/blog/monorepo-retrospective/
+- **Segment, a product for customer data, 2018:** One broken test stopped every deploy, so the team gave each integration its own repository. The tests still failed, nobody repaired them, and versions of the shared libraries drifted apart. The team went back to one repository, used one version of each dependency and made the tests independent of the network. "Recall that the original motivation for separating each destination codebase into its own repo was to isolate test failures." **For you:** Do not split a repository to escape bad tests; repair the tests, because after the split you have the same tests and many library versions. https://segment.com/blog/goodbye-microservices/
+- **Leonardo Losoviz, a developer with an open-source PHP project and paid extensions, 2021:** He split his code into over 200 packages with a repository each and found them hard to manage. One repository made work faster. Later he needed private code next to the public code, and added a second, private repository that contains the public one. "there is an issue that the monorepo cannot help me with: hosting both public and private code together" **For you:** Who may read the code is a real reason for a second repository; the number of packages is not. https://css-tricks.com/from-a-single-repo-to-multi-repos-to-monorepo-to-multi-monorepo/
+
+Not found: A report by a company that went from one repository back to several. The best-known critical article is on a site that refuses scripts.
+
 ## Patterns in it
 - [Monorepo](patterns/monorepo.md): The choice to keep several projects in one repository, with shared tools and changes that span projects.
 - [Polyrepo](patterns/polyrepo.md): The choice to give each project its own repository, history and release.
@@ -45,6 +53,7 @@ A single application with its frontend, backend and jobs usually fits in one rep
 
 ## Related pages
 - [Merge duplicated code or leave the copies](merge-or-keep-duplicated-code.md)
+- [Share one database, or let each part own its data](share-a-database-or-own-the-data.md)
 - [Change a public API without breaking the programs that use it](change-a-public-api-without-breaking-clients.md)
 - [Upgrade a major framework version or replace a dead dependency](upgrade-a-framework-or-replace-a-dependency.md)
 

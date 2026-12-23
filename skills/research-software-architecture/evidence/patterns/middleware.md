@@ -5,7 +5,9 @@ Structure request processing as an ordered pipeline of composable functions that
 Also called: Middleware Pipeline, Request Pipeline, HTTP Middleware, Middleware Stack
 
 ## Seen in these pages
+- [Handle errors the same way in the whole application](../handle-errors-consistently.md): The usual way in a web framework to put this handler around all requests.
 - [Keep each customer's data separate in one shared application](../isolate-customer-data.md): Give all endpoints the same entry point for resolving the tenant and checking membership.
+- [Let support see what a customer sees](../let-support-see-what-a-customer-sees.md): Checks the end time, the staff member's right, reading only and blocked actions on every request, before the handler.
 - [Rate-limit a public API](../rate-limit-a-public-api.md): Runs the check before routing, database access and other expensive work.
 - [Control what each user can do with roles](../role-based-permissions.md): Run the permission check at one shared point before the handler, on the server, for every protected route.
 - [Trace a request across services](../trace-a-request-across-services.md): Reads and writes the trace headers in one shared place for each protocol, not in each handler.

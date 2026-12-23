@@ -5,6 +5,7 @@ Implement a translation boundary between two subsystems with incompatible domain
 Also called: ACL, Translation Layer, Context Boundary Translator
 
 ## Seen in these pages
+- [Handle bad records and source data that changes](../handle-bad-records-and-changed-source-data.md): Usually the first cleaning step, often called staging. Translates source names, types and codes into yours in one place. A change at the source is then one change in your code.
 - [Replace a legacy module without a big-bang switch](../replace-a-legacy-module-gradually.md): Translate between the old and new models when their shapes differ, so old concepts do not spread into the new module.
 - [Check input and data from outside systems](../validate-input-at-the-edges.md): Translates a partner's format into your own types in one place, so a change by the partner touches one file.
 - [Keep an outside API from leaking into the code](../wrap-a-third-party-api.md): Translates the provider's words, types and errors into yours, in both directions. Most teams start with one client module that returns the provider's objects, and add this when a second provider, tests or an upgrade need it.

@@ -7,6 +7,8 @@ Also called: Policy, Strategy Pattern
 ## Seen in these pages
 - [Merge duplicated code or leave the copies](../merge-or-keep-duplicated-code.md): Shares the common steps and passes in the part that differs. Useful when the differences are few and clear.
 - [Tell people about events without flooding them](../notify-people-without-flooding-them.md): One decision step takes the event, the person's settings and their recent activity, and answers for each channel - now, later or not at all. Each channel has its own sender behind it.
+- [Replace a pile of conditions or business rules](../replace-a-pile-of-conditions.md): One class or function for each case, with the same methods. The choice is made once. Fits when several operations differ by the same case.
+- [Sell in more countries, currencies and languages](../sell-in-more-countries.md): Chooses the tax calculation for a market. It is needed when some markets use your own table and others an outside tax service.
 
 ## Problem
 When a class must perform an operation using different algorithms — such as sorting, routing, pricing, or validation — naive implementations embed all variants inside the class using conditional logic. As new variants are added the class becomes bloated, fragile, and hard to test. Each change risks breaking unrelated algorithms.

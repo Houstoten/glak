@@ -4,6 +4,9 @@ Decouple request senders from receivers by passing requests along a chain of han
 
 Also called: CoR, Chain of Command, Responsibility Chain
 
+## Seen in these pages
+- [Replace a pile of conditions or business rules](../replace-a-pile-of-conditions.md): An ordered list of rules, where the first that fits decides. Fits when the order is part of the rule and must be visible.
+
 ## In a real project: django/django
 Django, a Python web framework.
 

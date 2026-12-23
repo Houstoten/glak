@@ -36,6 +36,7 @@ SSR inverts the rendering location by executing application logic, fetching data
 - [Static Site Generation (SSG)](static-site-generation.md): Pre-render pages to static HTML at build time so they can be served from a CDN without per-request server computation, maximizing load performance and scalability.
 - [Client-Side Rendering](client-side-rendering.md): Render UI entirely in the browser by executing JavaScript that builds and updates the DOM dynamically, enabling single-page applications with seamless navigation and rich interactivity.
 - [Jamstack](jamstack.md): Decouple frontend delivery from backend logic by pre-rendering markup at build time and serving it from a CDN, with dynamic functionality provided through JavaScript and APIs.
+- [Code Splitting](code-splitting.md): Divide the JavaScript of a web application into files that load when a page or feature needs them, so that the first visit downloads and runs less code.
 
 ## Often used together in the pages
 [Client-Side Rendering](client-side-rendering.md), [Jamstack](jamstack.md), [React Server Components](react-server-components.md), [Static Site Generation (SSG)](static-site-generation.md), [Caching](caching.md)

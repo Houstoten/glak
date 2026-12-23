@@ -44,6 +44,12 @@ The usual app has a screen layer and a data layer, repositories in front of the 
 - Android Developers, guide to app modularization (official docs): "Going too fine-grained will make the overhead a burden" The official guide says that the number of modules must fit the size of the code. https://developer.android.com/topic/modularization
 - React Native documentation, get started (official docs): "if you're building a new app with React Native, we recommend using a framework" The usual start for shared Android and iOS code in React Native is a framework. https://reactnative.dev/docs/environment-setup
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Dropbox, a file storage product, 2019:** A small mobile team began in 2013 to share logic between both apps in C++. They had to build their own tools, and debugging was hard. When the first C++ developers left, they tried for over a year to hire a replacement without success. They went back to Swift and Kotlin. "This overhead ended up being more expensive than just writing the code twice." **For you:** Avoid a shared core in a language that your mobile developers do not want to work in. The article is about a home-made C++ solution. It does not show that Flutter or React Native fail in the same way. https://dropbox.tech/mobile/the-not-so-hidden-cost-of-sharing-code-between-ios-and-android
+- **Shopify, a platform for online shops, 2025:** They moved all their apps to one shared codebase over five years and report that features are no longer built twice. They still need people who know Android and iOS well, and they keep background sync and widgets in native code. Debugging is worse, and each framework update takes much work. "100% React Native should be an anti-goal." **For you:** One shared codebase is a good start for a small team that builds the same features on both systems. Plan for some native code and for regular framework updates. https://shopify.engineering/five-years-of-react-native-at-shopify
+- **Slack, a team chat product, 2022:** Most code of both apps was in one large part, which made builds slow and ownership unclear. They moved it into feature, service and library modules with rules about who may use whom. Build tools and scripts that create a module were a large part of the work. "we required that each module have a clear owner" **For you:** Modules helped a company with many mobile teams. With a few developers, start with layers in one module, and split when builds or conflicts between people hurt. https://slack.engineering/stabilize-modularize-modernize-scaling-slacks-mobile-codebases-2/
+
 ## Patterns in it
 - [Modular Monolith](patterns/modular-monolith.md): Divides one app into feature modules with a public and a private part.
 - [Unidirectional Data Flow](patterns/unidirectional-data-flow.md): Lets state change in one place only, in answer to actions.
@@ -51,8 +57,12 @@ The usual app has a screen layer and a data layer, repositories in front of the 
 - [Offline-First Architecture](patterns/offline-first.md): Shows local data first and syncs in the background.
 - [Idempotent Operations](patterns/idempotent-operations.md): Makes a queued change safe to send again after a crash.
 - [API Versioning](patterns/api-versioning.md): Keeps old app versions working while the server changes.
+- [Feature-First Organization](patterns/feature-first-organization.md): The choice of separate modules by feature, so that people can work on different features at the same time.
+- [Model-View-ViewModel](patterns/mvvm.md): Holds the state of a screen outside the drawing code, so that it can be tested and is changed in one place.
+- [OpenAPI Contract](patterns/openapi-contract.md): In the Immich example, a build check stops API changes that would break installed apps.
 
 ## Related pages
+- [Keep an application usable without a connection and send the changes later](work-offline-and-sync-later.md)
 - [Let several people edit the same document at the same time](edit-one-document-together.md)
 - [Choose an API style: REST, GraphQL, gRPC or messages](choose-an-api-style.md)
 - [Change a public API without breaking the programs that use it](change-a-public-api-without-breaking-clients.md)

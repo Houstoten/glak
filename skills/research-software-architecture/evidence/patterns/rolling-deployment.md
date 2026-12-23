@@ -6,6 +6,7 @@ Also called: Rolling Update, Rolling Restart
 
 ## Seen in these pages
 - [Build and release software through a fast and safe pipeline](../build-a-deploy-pipeline.md): Replaces old copies step by step, so old and new code run at the same time for a while.
+- [Remove code, jobs, endpoints and columns that look unused](../remove-code-that-looks-unused.md): The reason for separate steps. During a release old and new versions run together, and the old one still uses what the new one no longer needs.
 - [Restart without dropping requests](../restart-without-dropping-requests.md): Keeps enough ready instances at every moment. On a single host, socket-handoff can take its place.
 
 ## Problem

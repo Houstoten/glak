@@ -46,6 +46,12 @@ Most teams keep a status column on the order or request and let background jobs 
 - Rails Guides, job continuations (official docs): "When using continuations, the job automatically resumes from the last completed step, instead of restarting from the beginning." A common framework now offers saved steps inside a normal background job, without a separate engine. https://guides.rubyonrails.org/active_job_basics.html
 - AWS Step Functions Developer Guide (official docs): "Standard workflows are ideal for long-running, auditable workflows, as they show execution history and visual debugging." Clouds sell the engine as a ready service, so a team seldom needs to build it. https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Nango, a product for connecting applications to outside APIs, 2024:** Nango used the workflow engine Temporal from the first day, but could not use its main feature, which is to continue a failed workflow. It built a queue and a scheduler on its own PostgreSQL database and moved all accounts in about a week, after running both side by side. One slow query blocked the queue until they stored a link to the previous run. "This reduced Temporal, an otherwise really impressive and interesting product, to a pretty expensive and complex queuing and scheduling system for us." **For you:** Check that you really need to continue in the middle of a process. If each task can start again, a table in your database is enough. https://nango.dev/blog/migrating-from-temporal-to-a-postgres-based-task-orchestrator
+- **Armin Ronacher, who wrote the web framework Flask, about a small workflow tool built at his company Earendil, 2026:** The company built its own saved steps on PostgreSQL and used them for five months, mostly for AI agents. The basic design stayed the same. The list in the quote is what they had to add once real work ran on it. Deleting old data is still not solved well. "hardened claim handling, watchdogs that terminate broken workers, deadlock prevention, proper lease management, event race conditions" **For you:** Saved steps in PostgreSQL work in production, but the difficult part is everything around them, so use an existing library before you write your own. https://lucumr.pocoo.org/2026/4/4/absurd-in-production/
+- **Quo, a phone service for companies, 2026:** Quo found the hosted Temporal service too expensive at its volume and runs the engine itself on PostgreSQL. When the workflows grew, one database could not take all the writes, so it split the engine in two and then began a move to Cassandra. The move was not finished when they wrote this. "With self-hosting, you trade a financial burden for an operational one." **For you:** An engine that you run yourself is another database to look after. For a small team the hosted service or a table in your own database is usually less work. https://www.quo.com/blog/postgres-to-cassandra/
+
 ## Patterns in it
 - [Durable Execution](patterns/durable-execution.md) (optional): Saves every step result and rebuilds the workflow's position from saved data after a crash. Use an existing engine for this, such as Temporal, which began as a fork of Cadence. For a short fixed list of steps, a status column and a job are enough.
 - [Outbox Pattern](patterns/outbox.md): Saves the new state and the next tasks or timers together, so a crash cannot leave one without the other.
@@ -62,6 +68,7 @@ Most teams keep a status column on the order or request and let background jobs 
 
 ## Related pages
 - [Run background jobs with retries](background-jobs-with-retries.md)
+- [Make a request safe to repeat](make-a-request-safe-to-repeat.md)
 - [Take a payment or order and reliably tell other services](pay-and-notify.md)
 
 ## How it fits together

@@ -44,6 +44,11 @@ Most teams accept that a message can arrive more than once, give each event an i
 - Apache Kafka documentation, delivery semantics (official docs): "Otherwise, Kafka guarantees at-least-once delivery by default" The normal setup of the most known event log can deliver an event again, so the reader must handle repeats. https://kafka.apache.org/41/design/design/
 - Apache Kafka documentation, idempotent updates (official docs): "In many cases messages have a primary key and so the updates are idempotent" Writing by a unique key is described as the common way to make a repeated message harmless. https://kafka.apache.org/41/design/design/
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Segment, a product that collects customer events, now part of Twilio, 2017:** Phones lose the connection and send the same event again. Each event has an id, and a worker keeps the ids of four weeks on disk and drops repeats. The earlier version kept ids in memory and ran out of it when much data arrived at once. "approximately 0.6% of events that are ingested within a 4-week window are duplicate messages that we've already received" **For you:** Repeats from senders are normal, so give each event an id at the sender. With few events, a unique column in your database does the same work as this system. https://www.twilio.com/en-us/blog/insights/exactly-once-delivery
+- **Transloadit, a small service for processing files, 2017:** After a large change of the code, usage was counted twice for two weeks, and the invoices of 25% of customers were too high. Each part passed its own tests, but the parts together gave wrong results. They calculated the month again from stored jobs and gave credit or refunds. "Transloadit mistakenly counted every byte towards the usage of affected customers twice." **For you:** An event id does not protect against your own code counting twice. Test the whole way from event to invoice, and keep the raw events so that you can count again. https://transloadit.com/blog/2017/07/usage-calculation-bug/
+
 ## Patterns in it
 - [Idempotent Operations](patterns/idempotent-operations.md): The sender creates one id per event and reuses it for every resend. Storage keeps one row per id, or readers count distinct ids.
 - [Message Broker](patterns/message-broker.md) (optional): Stores accepted events durably and in order within a partition, so that a worker can read them again after a crash. Needed when the volume is too high to insert each event directly.
@@ -54,6 +59,8 @@ Most teams accept that a message can arrive more than once, give each event an i
 - [Orphan Cleanup](patterns/orphan-cleanup.md) (optional): Removes output files that were written but never published. It checks first that they are not in use.
 - [Dead Letter Queue](patterns/dead-letter-queue.md) (optional): Keeps events that can never be processed, so that they do not block a partition or disappear.
 - [Reconciliation](patterns/reconciliation.md) (optional): Compares accepted, stored, repeated and rejected counts, to reveal silent loss or double counting.
+- [At-Least-Once Delivery](patterns/at-least-once-delivery.md): Output is stored first and the position second, and events that are read again are recognized by their id.
+- [Consumer Group](patterns/consumer-group.md): Workers divide the partitions of the event topic. In the PostHog example, a worker does not save a position for a partition that it has given up.
 
 ## Related pages
 - [Delete everything about a user or customer, in every store, and be able to show it](delete-a-users-data-completely.md)

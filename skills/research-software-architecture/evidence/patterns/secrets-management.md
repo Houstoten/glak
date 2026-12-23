@@ -5,10 +5,13 @@ Centralize storage, rotation, and access control of credentials in a vault servi
 Also called: Vault Pattern, Credential Vaulting, Secret Store, Centralized Secrets
 
 ## Seen in these pages
+- [Back up data and prove that you can restore it](../back-up-and-prove-you-can-restore.md): Keeps the keys that decrypt backups and stored credentials in a second safe place, apart from the backups and from the system that may be lost.
 - [Build and release software through a fast and safe pipeline](../build-a-deploy-pipeline.md): Gives each job short-lived access to one environment instead of a shared permanent key.
 - [Let an AI agent run commands and change files without losing control](../let-an-ai-agent-use-tools-safely.md): Keeps passwords and keys out of the files, variables and prompts that the agent can read.
+- [Keep hidden instructions in outside text from causing harm or leaking data](../limit-prompt-injection-and-data-leaks.md): Keeps keys in the program that calls the tool. They never stand in a prompt or a tool result.
 - [Sign users in with single sign-on and keep them signed in safely](../login-and-sessions.md): Store client secrets and signing keys outside the code, and allow them to be changed.
 - [Manage settings for development, test and production](../manage-configuration-across-environments.md): Keeps passwords and keys apart from ordinary settings, with their own access rights.
+- [Organize infrastructure code for several environments](../organize-infrastructure-code.md): Keeps passwords out of the code and limits who can read the state, because the state can contain them too.
 - [Store secrets outside the code and change them without downtime](../store-and-rotate-secrets.md): Holds each secret outside the code, limits who can read it, and gives it an owner and a way to replace it.
 
 ## Problem

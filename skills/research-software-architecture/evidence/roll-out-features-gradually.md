@@ -47,6 +47,12 @@ Most ordinary changes go out with a normal deploy, without a flag. For a risky c
 - OpenFeature, evaluation API (official docs): "In the case of any error during flag evaluation, the default value will be returned" The open interface for flag tools makes a default value for errors part of every check. https://openfeature.dev/docs/reference/concepts/evaluation-api
 - GitLab development documentation, feature flags (guide): "It is not recommended to use percentage of time rollout, as each call may return inconsistent results." A public team guide prefers a stable user, group or request over a random choice for each call. https://docs.gitlab.com/development/feature_flags/
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **OpenAI, a company with an AI service and API, 2023:** A feature flag was raised in three steps and broke an important service. Nobody saw the errors during the steps. All APIs were down for 7 minutes until the cause was found and the change was taken back. "Despite a steady rollout from 1% -> 50% -> 100%, the failure was not identified until critical systems went offline." **For you:** Steps protect you only if somebody or something looks at errors between them. Decide before the start which number stops the rollout. https://status.openai.com/incidents/ggd2rt03tpck
+- **GitHub, a code hosting company, 2021:** GitHub puts risky changes behind a flag and turns them on for staff, chosen customers, or a share of accounts. They can turn one off in seconds. If a change affects how data is stored, the flag is set for the repository and not for the person, so that all its users write the same form. Old flags cost work, and they wrote a script to remove them. "Once a feature flag is fully enabled, it leaves a lot of dead code and old tests in the repository that need to be deleted." **For you:** Choose what the flag is tied to: the person for a visual change, the shared record for a data change. Plan the removal together with the flag. https://github.blog/engineering/infrastructure/ship-code-faster-safer-feature-flags/
+- **Cloudflare, a large network company, 2025:** A change went out in steps. Then a second change switched off an internal test tool through a system that reaches all servers within seconds. The off switch met a case that nobody had tried, and about 28% of the web traffic they serve was affected for about 25 minutes. "we have never before applied a killswitch to a rule with an action of “execute”" **For you:** Turning something off is also a change. Test the off state, and do not assume that a switch which works at once everywhere is safe. https://blog.cloudflare.com/5-december-2025-outage/
+
 ## Patterns in it
 - [Feature Toggle](patterns/feature-toggle.md): Chooses the old or new code path at run time, from a named flag that has an owner and a removal date.
 - [Deterministic Bucketing](patterns/deterministic-bucketing.md): Hashes the flag name and a stable id into a fixed bucket, and compares the bucket with the percentage.
@@ -56,10 +62,13 @@ Most ordinary changes go out with a normal deploy, without a flag. For a risky c
 - [Audit Log](patterns/audit-log.md) (optional): Records who changed a flag, when and to what, so an incident can be matched with a change.
 - [Expand-Contract Migration](patterns/expand-contract-migration.md) (optional): Keeps stored data readable by both code paths when the new path changes what is written, so turning the flag off stays safe.
 - [Canary Deployment](patterns/canary-deployment.md) (optional): Limits the risk of the build itself, which a flag cannot do.
+- [Metrics Collection](patterns/metrics-collection.md): Compares errors and response time between the old and the new way at each step.
+- [Trunk-Based Development](patterns/trunk-based-development.md): Lets unfinished code go into main while its flag is off for users.
 
 ## Related pages
 - [Change a public API without breaking the programs that use it](change-a-public-api-without-breaking-clients.md)
 - [Manage settings for development, test and production](manage-configuration-across-environments.md)
+- [Remove code, jobs, endpoints and columns that look unused](remove-code-that-looks-unused.md)
 - [Upgrade a major framework version or replace a dead dependency](upgrade-a-framework-or-replace-a-dependency.md)
 
 ## How it fits together

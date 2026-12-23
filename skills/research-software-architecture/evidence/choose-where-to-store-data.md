@@ -38,6 +38,12 @@ Most teams keep their main data in one relational database, usually PostgreSQL o
 - Stack Overflow Developer Survey 2025, databases (survey): "PostgreSQL 55.6% MySQL 40.5% SQLite 37.5% Microsoft SQL Server 30.1% Redis 28%" In 2025 the four most used databases were relational, and Redis came next. People could choose several, so this does not show how many teams use only one. https://survey.stackoverflow.co/2025/technology
 - Laravel documentation, Scout (search) (official docs): "For many applications, this is the simplest and most practical way to add search - no external service or additional infrastructure required." A widely used framework recommends search inside the existing relational database for many applications. https://laravel.com/docs/12.x/scout
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Tailscale, a private network product, 2022:** They kept their main data first in one JSON file, then in etcd, a key-value store that few teams use as a product database. It needed special code, above all for indexes, and only one person knew it well. They moved to SQLite, a common relational database, in one file with a continuous backup. "Every time someone else had to touch it, I had to explain it." **For you:** Count how many people on the team can work with a store. An unusual choice that one person understands becomes a limit before its speed does. https://tailscale.com/blog/database-for-2022
+- **Fathom, a website analytics product with a very small team, 2021:** Reports for their largest customers were too slow in MySQL, even from summary tables. They nearly went live with Elasticsearch and stopped a few weeks before, because too much of the application depended on SQL. They moved the analytics data to a managed store for reports that speaks the MySQL language. "MySQL would take maybe 7 minutes to process a SUM/GROUP query for them, and our dashboard requests would just time-out" **For you:** A slow report on real data is a good reason to add a store. Before you choose it, list every email, export and test that must be rewritten. The article was written less than a month after the move, so it shows no long-term result. https://usefathom.com/blog/worlds-fastest-analytics
+- **Zerodha, a stock broker in India, 2021:** For several years they ran one main PostgreSQL server and one copy, with 32 processor cores and 64 GB of memory each. Later they split the data over four servers and held close to 20 TB of trading history and reports. "It is telling of Postgres' resilience that the original setup stored and served billions of rows just fine." **For you:** Large tables alone are not a reason to leave a relational database. Zerodha writes most of its rows at night, so check that your own load is similar. https://zerodha.tech/blog/working-with-postgresql/
+
 ## Patterns in it
 - [Polyglot Persistence](patterns/polyglot-persistence.md): The choice to use different kinds of stores for different kinds of data.
 - [Search Index](patterns/search-index.md): Makes text search fast. It can be inside the relational database or in a separate search engine.
@@ -51,6 +57,7 @@ Most teams keep their main data in one relational database, usually PostgreSQL o
 - [Keep a search index in step with the database without losing or reversing changes](keep-search-in-sync-with-the-database.md)
 - [Choose how application data reaches a warehouse for reports](move-app-data-to-a-warehouse.md)
 - [Cache expensive reads without leaving stale data behind after a write](cache-with-safe-invalidation.md)
+- [Share one database, or let each part own its data](share-a-database-or-own-the-data.md)
 
 ## How it fits together
 Our summary, not evidence.

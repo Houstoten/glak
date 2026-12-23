@@ -46,6 +46,13 @@ Most teams can start with one provider's own library behind one function in thei
 - OpenAI documentation, rate limits (official docs): "For most applications, you can use the SDK defaults without installing a retry library." The provider's library already repeats temporary failures, so a second retry layer is normally not needed. https://developers.openai.com/api/docs/guides/rate-limits
 - OpenAI documentation, prompt engineering (official docs): "Pinning your production applications to specific model snapshots" The provider strongly recommends a fixed model version and tests that measure the behaviour of prompts. https://developers.openai.com/api/docs/guides/prompt-engineering
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **GoDaddy, a large seller of domains and hosting, about its customer support chat, 2024:** They put a model behind their support chat. About 1% of calls failed at the provider, some calls lasted up to 30 seconds, and one outage of several hours stopped the chat bots completely. Retries solved most failures but made customers wait longer. "We've experienced an average of 1% of our chat completions failing at the model provider" **For you:** Plan for failed and slow calls from the first day. Decide how long a user may wait before you choose the number of retries. At the time of writing they had not yet built a switch to a second provider. https://www.godaddy.com/resources/news/llm-from-the-trenches-10-lessons-learned-operationalizing-models-at-godaddy
+- **Honeycomb, a monitoring product for developers, 2023:** They built a feature that turns a question into a query. Answers took from two to more than 15 seconds, and some customers had too many fields to fit in one request. Several calls in a row did not improve the result. Their own code reads the answer and corrects it where possible. "We found no tangible improvements in the ability to generate a Honeycomb query when chaining LLM calls together." **For you:** Start with one call and ordinary code around it. Several calls in a row add their waiting times and their mistakes. https://www.honeycomb.io/blog/hard-stuff-nobody-talks-about-llm
+
+Not found: A report by a team that removed a framework (Octomind on LangChain) could not be opened.
+
 ## Patterns in it
 - [Adapter](patterns/adapter.md): Hides the request, reply, error and streaming format of one provider behind your own small interface.
 - [Timeout](patterns/timeout.md): Limits the whole call, including retries, and really stops the request when the user or job has given up.
@@ -65,6 +72,7 @@ Most teams can start with one provider's own library behind one function in thei
 - [Template Method](patterns/template-method.md): In the Discourse example, a base class handles limits, retries and records, and each provider class fills in steps such as the address and the settings.
 
 ## Related pages
+- [Get data in a fixed form from a language model, and trust only what was checked](get-reliable-structured-output-from-a-model.md)
 - [Generate and deliver scheduled reports written by an LLM](write-scheduled-reports-with-an-llm.md)
 - [Keep an outside API from leaking into the code](wrap-a-third-party-api.md)
 

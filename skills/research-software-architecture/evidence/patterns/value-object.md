@@ -5,6 +5,7 @@ Model identity-less domain concepts as immutable objects whose equality is deter
 Also called: Whole Value, DDD Value Object, Immutable Value
 
 ## Seen in these pages
+- [Sell in more countries, currencies and languages](../sell-in-more-countries.md): Keeps an amount and its currency together as one exact value. Adding two currencies is an error.
 - [Check input and data from outside systems](../validate-input-at-the-edges.md): Gives a checked value its own type, such as an email address or a money amount, so later code cannot receive an unchecked one by mistake.
 
 ## Problem

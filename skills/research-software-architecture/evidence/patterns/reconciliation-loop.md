@@ -6,6 +6,7 @@ Also called: Control Loop, Controller Pattern, Desired State Reconciliation, Lev
 
 ## Seen in these pages
 - [Run a long workflow that survives crashes](../long-running-workflow-that-survives-crashes.md): Regularly finds workflows with no pending task or timer and queues them again. Required if state and queue cannot be saved together.
+- [Organize infrastructure code for several environments](../organize-infrastructure-code.md): Compares the code with the real resources at regular times. Report differences first, and correct them automatically only where that is safe.
 - [Keep a running system matching its declared state](../reconcile-desired-state.md): Reads the full desired and real state each time, works out the difference and corrects it. Events only say when to look.
 
 ## Problem

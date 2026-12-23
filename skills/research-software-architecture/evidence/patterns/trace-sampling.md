@@ -5,6 +5,7 @@ Keep only some traces to limit cost, but decide once per trace and make every se
 Also called: Head Sampling, Tail Sampling, Parent-Based Sampling
 
 ## Seen in these pages
+- [Decide what to log, measure and raise an alarm for](../decide-what-to-log-measure-and-alert-on.md): Keeps only some of the traces to limit the cost. Counts and alarms must come from numbers that include every request.
 - [Trace a request across services](../trace-a-request-across-services.md): Decides at the first service whether to keep a trace. Later services follow that decision. Needed at volume. OpenTelemetry keeps every trace by default, which is fine for a small application.
 
 ## Problem

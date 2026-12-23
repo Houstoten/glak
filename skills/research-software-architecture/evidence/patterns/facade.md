@@ -7,6 +7,7 @@ Also called: Wrapper Interface, Simplified Interface
 ## Seen in these pages
 - [Decide which part of the code may use which other part](../limit-what-parts-may-import.md): The one public file of a part, such as api.py. Other parts use it and never the files behind it.
 - [Add a feature to messy code, or split a huge file, without breaking it](../add-a-feature-to-messy-code.md): Keeps the old public names in one place and forwards them to the new files. Needed when callers cannot all change together, such as plugins, other repositories or open branches.
+- [Split a huge file, class or function](../split-a-huge-file-or-function.md): Keeps the old file or class as the public door that passes names or calls to the new parts, so callers do not change at once.
 
 ## Problem
 Complex subsystems contain numerous interdependent objects that must be initialized in specific sequences, configured with correct parameters, and coordinated carefully. Client code that interacts directly with these subsystem classes becomes tightly coupled to implementation details, making it fragile, hard to test, and expensive to maintain.

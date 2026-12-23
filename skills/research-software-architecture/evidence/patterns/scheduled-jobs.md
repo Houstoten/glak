@@ -5,8 +5,11 @@ Start work at planned times, record each planned run as its own durable item, an
 Also called: Cron Jobs, Periodic Tasks, Distributed Cron, Job Scheduler
 
 ## Seen in these pages
+- [Back up data and prove that you can restore it](../back-up-and-prove-you-can-restore.md): Starts backups, clean-up and restore tests at set times.
+- [Build pipeline steps that can run again and fill in past days](../build-pipeline-steps-that-can-run-again.md): Gives each run its window as an input, and has a rule for missed and overlapping runs. See scheduled-jobs-across-servers.
 - [Tell people about events without flooding them](../notify-people-without-flooding-them.md): Keeps waiting notifications in the database with a due time, and sends everything due for one person together.
 - [Stop two users from booking the same thing or overwriting each other's changes](../prevent-double-booking-and-lost-edits.md): Cleans up expired holds. Correctness must not depend on this job running on time.
+- [Show reports and dashboards without slowing the live application](../reports-without-slowing-the-live-app.md): Refreshes prepared tables and saved reports in the background, away from user requests.
 - [Run a scheduled job once when several servers are up](../scheduled-jobs-across-servers.md): Keeps schedules and runs as data, and states what happens to times missed during downtime (skip, run the latest, or run all) and to a run that overlaps the previous one.
 - [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Creates one run for each customer and period, also when several servers or schedulers are up.
 

@@ -45,6 +45,12 @@ The common simple way is to limit the file size, show a preview, ask for confirm
 - django-import-export documentation, admin integration (official docs): "By default, import is a two step process, though it can be configured to be a single step process" Preview and then confirm is the default flow of a widely used import library. https://django-import-export.readthedocs.io/en/latest/admin_integration.html
 - django-import-export documentation, settings (official docs): "Using transactions makes imports safer as a failure during import won't import only part of the data set." The library loads the file as one unit by default, so a failure leaves no partial import. https://django-import-export.readthedocs.io/en/latest/installation.html
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **HubSpot, a large customer management product, 2023:** Each row of a file became messages for background workers. Rows that named the same company had to wait for each other, so one file with many repeats blocked the imports of all customers. They now write a repeated company once. One file of 500,000 rows took under 10 minutes instead of several hours. "we eliminated the bottleneck for other customers so they no longer needed to wait several hours for this edge case import to finish" **For you:** Test with a file in which one value repeats in every row. Make sure that one customer's file cannot hold up the others. https://product.hubspot.com/blog/improving-performance-import-pipeline
+- **GoSquared, a small analytics and customer data product, 2017:** Customers could upload a file, but at first the team loaded each one by hand. They learned which sizes, separators and text encodings really arrive and what makes an import fail. Then they built a background job for it, with an email at the end. "we decided to manually undertake the importing process ourselves" **For you:** Before you build the import, load the first real files yourself. This shows which checks you need. https://www.gosquared.com/blog/csv-import
+- **Lior Harel, a founder, about the import at his earlier company, 2025:** The first version made too many wrong imports and was written again from the start. The second got a preview that shows how many records will be changed and created. Undoing an import was very hard, because new records had already started other automatic work. "We thought it was going to take one engineering month, but it ended up taking one engineering year (at least)" **For you:** Show a preview before anything is saved, because undo is harder than it looks. Treat the time as a warning, not as a measure for your project. The author sells something here: The interview is on the site of OneSchema, which sells a ready-made file importer. https://www.oneschema.co/blog/building-csv-importer-lessons-learned
+
 ## Patterns in it
 - [Task Queues](patterns/task-queues.md): Runs the import outside the request, in small batches, so that a deploy interrupts seconds of work and not hours.
 - [ETL (Extract-Transform-Load)](patterns/etl.md): Separates reading, checking and loading. Rows are first copied to a staging table or to chunk files, and real data changes only after the file format was checked.
@@ -57,6 +63,7 @@ The common simple way is to limit the file size, show a preview, ask for confirm
 - [Retry](patterns/retry.md) (optional): Repeats a row or batch after a temporary fault, such as a lost connection. A row with wrong data is not retried.
 - [Direct-to-Storage Upload](patterns/direct-to-storage-upload.md) (optional): Sends the file from the browser to object storage, so large uploads do not occupy the web servers.
 - [Orphan Cleanup](patterns/orphan-cleanup.md) (optional): Deletes old files, staged rows and imports that nobody confirmed. They often hold personal data.
+- [Input Validation](patterns/input-validation.md): Checks size, columns and each row of a file before real data is changed.
 
 ## Related pages
 - [Run background jobs with retries](background-jobs-with-retries.md)

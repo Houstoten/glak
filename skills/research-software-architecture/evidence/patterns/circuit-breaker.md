@@ -5,6 +5,7 @@ Prevent cascading failures in distributed systems by wrapping remote calls in a 
 Also called: Circuit Breaker Pattern, Fault Tolerance Gate, Stability Pattern
 
 ## Seen in these pages
+- [Share one database, or let each part own its data](../share-a-database-or-own-the-data.md): Stops waiting for a database that is down, so that its failure stays in one part.
 - [Send webhooks to customers' servers reliably and safely](../send-webhooks-reliably.md): Pauses an endpoint that keeps failing, tells its owner, and tests or re-enables it later.
 - [Survive a failing dependency](../survive-a-failing-dependency.md): Stops calls after sustained failure, then tests recovery carefully before allowing full traffic. Needed when waiting for timeouts still uses up your capacity. Take the one of your platform or library before you write your own.
 - [Keep an outside API from leaking into the code](../wrap-a-third-party-api.md): Stops calling a provider that keeps failing, so its problem does not use up your workers.

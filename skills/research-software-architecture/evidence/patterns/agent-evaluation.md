@@ -6,6 +6,7 @@ Also called: Agent Evals, Trajectory Evaluation, Agentic Evaluation, Agent Testi
 
 ## Seen in these pages
 - [Connect an application to a language model and keep the model replaceable](../connect-an-app-to-language-models.md): Compares models and prompts on your own saved cases before a change is released.
+- [Find out whether a prompt or model change makes the answers better](../test-the-quality-of-model-answers.md): Runs the real feature on a fixed list of cases and gives each result a score. Such a run is often called an "eval".
 
 ## Problem
 AI agents operate through sequences of autonomous decisions — selecting tools, constructing parameters, interpreting intermediate results, and adapting plans — rather than producing single-shot responses.

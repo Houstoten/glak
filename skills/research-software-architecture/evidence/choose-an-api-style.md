@@ -41,6 +41,12 @@ REST with JSON over HTTP is the usual default, and we are very sure of this. In 
 - InfoWorld report on the 2023 Postman State of the API survey (survey): "REST remains the most-used API architecture, with 86% using it." The 2023 survey by the maker of an API tool; REST use fell slightly but stayed far ahead. https://www.infoworld.com/article/3700656/ai-is-catching-on-with-api-developers.html
 - Azure Architecture Center, API design for microservices (official docs): "Use REST over HTTP unless you need the performance benefits of a binary protocol." Microsoft gives REST as the default even between services. https://learn.microsoft.com/en-us/azure/architecture/microservices/design/api-design
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Matt Bessey, a developer who ran GraphQL in production for several years, 2024:** Outside users could write any query, so each field needed its own permission check, and each query needed a cost limit. One kind of invalid query used 2,000 times more memory than its own text. He now prefers JSON over REST with an OpenAPI description. "We would regularly find that our queries were spending more time authorising data than anything else." **For you:** If you control all clients, REST with a written description gives you types with less work. Before choosing GraphQL, plan permissions for each field and limits for each query. https://bessey.dev/blog/2024/05/24/why-im-over-graphql/
+- **GitHub, a code hosting service with many outside developers, 2016:** The REST API caused over 60% of the requests to the database servers. Outside programs often needed two or three calls for one full view. A small team first built one feature, emoji reactions, with GraphQL and then opened the API to the public. "our responses simultaneously sent too much data and didn’t include data that consumers needed" **For you:** GraphQL fits when many unknown clients need different parts of connected data. Try it on one real feature first, as GitHub did. https://github.blog/2016-09-14-the-github-graphql-api/
+- **Dropbox, a file storage company with hundreds of services in several languages, 2019:** Dropbox chose gRPC for calls between its own services, mainly because its messages were already described in protobuf. It put old and new calls behind one common interface, ran both servers at the same time, and moved one client after another. "Migration will likely take way more time than the development itself." **For you:** What you already have may decide more than a comparison of features. The reasons here are many services in many languages, so a team with one or two services does not need this. https://dropbox.tech/infrastructure/courier-dropbox-migration-to-grpc
+
 ## Patterns in it
 - [REST](patterns/rest.md): Gives each kind of data an address and uses normal HTTP methods, status codes and caching.
 - [GraphQL](patterns/graphql.md): Lets the client choose fields and linked objects from one schema.
@@ -52,9 +58,12 @@ REST with JSON over HTTP is the usual default, and we are very sure of this. In 
 - [Outbox Pattern](patterns/outbox.md): Saves a message in the same transaction as the data change, so that a crash does not lose it.
 - [API Versioning](patterns/api-versioning.md): Keeps old clients working while the API changes.
 - [Load Balancing](patterns/load-balancing.md): With gRPC, connections stay open for long, so calls must be balanced one by one, not per connection.
+- [OpenAPI Contract](patterns/openapi-contract.md): The written description that a REST API needs, as the one source for client types and a check for breaking changes.
 - [Server-Sent Events](patterns/server-sent-events.md): Advised for streams from server to browser. The Memos example uses it for live updates.
 
 ## Related pages
+- [Put nothing, a proxy, an API gateway or a backend per frontend between clients and services](choose-an-api-gateway-or-a-backend-per-frontend.md)
+- [Keep a growing HTTP API consistent](keep-an-api-consistent.md)
 - [Let parts of one application call each other directly, or through events](direct-calls-or-events.md)
 - [Keep a search index in step with the database without losing or reversing changes](keep-search-in-sync-with-the-database.md)
 

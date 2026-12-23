@@ -35,6 +35,7 @@ Delegate authentication to a trusted authorization server (identity provider) an
 ## Instead of it
 - [API Key Management](api-key-management.md): Manage the lifecycle of opaque client credentials — generation, validation, rotation, and revocation — to authenticate API consumers and enable usage tracking, access control, and quota enforcement.
 - [Session-Based Authentication](session-based-authentication.md): Authenticate users by storing session state server-side and transmitting an opaque session ID via an HTTP cookie, enabling immediate revocation and centralized security policy enforcement.
+- [SAML Single Sign-On](saml-sso.md): Let employees of a customer sign in to your product with their company account, by accepting a signed XML statement from the company's login system.
 
 ## Often used together in the pages
 [Secrets Management](secrets-management.md), [Audit Log](audit-log.md), [Bulkhead](bulkhead.md), [Reverse Proxy](reverse-proxy.md), [Database Backup and Restore](database-backup.md), [Containerization](containerization.md)

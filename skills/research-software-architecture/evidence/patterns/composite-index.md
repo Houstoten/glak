@@ -5,8 +5,10 @@ Order several columns in one index to match a query's filter and sort, so that t
 Also called: Multicolumn Index, Compound Index, Concatenated Index
 
 ## Seen in these pages
+- [Choose ids for records](../choose-record-ids.md): Keeps rows findable by time or customer when the id itself has no useful order.
 - [Find out why a page or query is slow and cut database calls](../find-and-fix-slow-queries.md): Gives an important query an index that matches its filter and its order. One index on several columns can often replace an index on only the first of them.
 - [Let clients page through a large, changing list](../paginate-large-lists.md): Provide an index on the filter columns, then the sort columns, then the tiebreaker, so that each page is a short range read. If the list has no filter and is sorted by its unique id, the primary key index already does this.
+- [Show reports and dashboards without slowing the live application](../reports-without-slowing-the-live-app.md): Lets the database read only one customer's rows for the chosen period.
 
 ## Problem
 A list such as "latest 50 open orders of this account" filters on some columns and sorts by another. With one index per column, the database either finds all matching rows and sorts them, or walks the sort order and discards rows of other accounts. Both look fast with little data. Then one large account needs seconds for its first page.

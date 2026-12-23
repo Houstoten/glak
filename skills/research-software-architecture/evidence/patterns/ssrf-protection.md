@@ -5,6 +5,7 @@ Let the server call addresses that users supply without letting them reach inter
 Also called: Server-Side Request Forgery Prevention, Safe Outbound Fetch, Egress Filtering for User-Supplied URLs
 
 ## Seen in these pages
+- [Keep hidden instructions in outside text from causing harm or leaking data](../limit-prompt-injection-and-data-leaks.md): Stops a web tool from opening internal addresses. Required when the model can choose an address.
 - [Send webhooks to customers' servers reliably and safely](../send-webhooks-reliably.md): Blocks private, loopback and cloud metadata addresses when connecting, including after DNS lookup and redirects.
 
 ## Problem

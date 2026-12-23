@@ -37,6 +37,12 @@ For a new application and one team, one deployable program plus background worke
 - Microsoft, Common web application architectures (official docs): "This approach is the simplest deployment model and serves many internal and smaller public applications very well." Microsoft describes one deployed unit as a good fit for many smaller applications. https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures
 - JRebel, 2026 Java Developer Productivity Report (survey): "Usage fell from 64% in 2025 to 51% in 2026" A 2026 survey by a seller of Java tools: microservices are named most often but less than before, and people could name more than one style. https://www.jrebel.com/resources/java-developer-productivity-report-2026/application-architecture-trends
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Segment, a product for customer data, now part of Twilio, 2018:** A small team ran a separate service for each partner that receives data, over 140 in the end. Shared libraries drifted into different versions and the operations work grew with each new service. They joined all into one service, and one engineer can now deploy it in minutes. A crash in one part can now stop all parts. "with 3 full-time engineers spending most of their time just keeping the system alive" **For you:** Do not make one service for each customer, partner or plugin. If one team owns all of them, keep one program. First make the tests fast and independent of outside systems, as they had to. https://segment.com/blog/goodbye-microservices/
+- **Ben Nadel, engineer at InVision, a design collaboration product, 2020:** The company split its program so that dozens of engineers could release without waiting for each other. Later, teams moved to a new platform and one small team inherited many of the old services. That team is merging them back one by one, and calls each merge a risk that needs careful tests. "fewer people but more repositories, more programming languages, more databases, more monitoring dashboards" **For you:** Services that fit today's teams become a burden when the teams change or shrink. Count the services per person who must look after them, and merge again when that number grows. https://www.bennadel.com/blog/3944-why-ive-been-merging-microservices-back-into-the-monolith-at-invision.htm
+- **Khan Academy, a non-profit learning site, 2021:** They had to leave Python 2 and moved from one Python program to about twenty Go services. Each service owns its data, and others read it only through its API. Changes stayed within their limit for outages. Some calls had to be changed so that one user request did not become 1,000 calls between services. "moving small numbers of fields at a time and testing with real traffic as we progressed" **For you:** A split can work when there is a strong reason and each piece moves alone under real traffic. Their reason was a forced change of language. Most teams do not have it, and the first article is closer to them. https://blog.khanacademy.org/technical-choices-behind-a-successful-rewrite-project/
+
 ## Patterns in it
 - [Modular Monolith](patterns/modular-monolith.md): The choice to keep one service and give it clear parts.
 - [Microservices](patterns/microservices.md): The choice to split into services that are deployed separately.
@@ -45,8 +51,12 @@ For a new application and one team, one deployable program plus background worke
 - [Strangler Fig](patterns/strangler-fig.md): Moves one part out at a time, with a way back, instead of splitting everything at once.
 - [Database per Service](patterns/database-per-service.md): After a split, only one service writes a table. Without this the parts still cannot change or be released alone.
 - [Timeout](patterns/timeout.md): Limits how long one service waits for another. Calls between parts did not need this in one process.
+- [Monolith](patterns/monolith.md): The choice to keep one service. The page adds clear parts inside it.
+- [Horizontal Scaling](patterns/horizontal-scaling.md): Is the first answer to load. Run more copies of the same program before splitting it.
 
 ## Related pages
+- [Share one database, or let each part own its data](share-a-database-or-own-the-data.md)
+- [Break a circular dependency between modules or services](break-a-circular-dependency.md)
 - [Decide which part of the code may use which other part](limit-what-parts-may-import.md)
 - [Merge duplicated code or leave the copies](merge-or-keep-duplicated-code.md)
 

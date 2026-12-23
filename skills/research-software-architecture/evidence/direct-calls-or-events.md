@@ -33,6 +33,14 @@ Direct function calls are the usual default inside one application, and we are f
 **The examples below:** Grafana follows the usual way by calling directly when it needs an answer. Open edX uses more events than an ordinary application because many separate apps and outside services react to the same facts.
 - Django documentation, signals (official docs): "Where possible you should opt for directly calling the handling code, rather than dispatching via a signal." A widely used framework tells its users to prefer a direct call to its own in-process events. https://docs.djangoproject.com/en/5.2/topics/signals/
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Martin Fowler, after a meeting of senior developers at the consultancy Thoughtworks, 2017:** The developers compared many client systems built with events, which were both praised and disliked. Events made parts independent and were easy to start with. When one business process ran through several events, people could often understand it only by watching the live system. "The problem is that it can be hard to see such a flow as it's not explicit in any program text." **For you:** Use an event to announce a fact. If the sender expects a certain action, or several steps form one process, write the steps as direct calls in one place. https://martinfowler.com/articles/201701-event-driven.html
+- **Chris Kiehl, a developer who led a team to a system built on stored events, 2019:** His team stored every change as an event and let other services read the same events. After a year in production, each change of an event could break its readers, and it was hard to see how the parts worked together. "In practice, this manages to somehow simultaneously be both extremely coupled and yet excruciatingly opaque." **For you:** Do not let others read your internal events. Publish a few stable events made for them. If you only want work to happen later, he says a plain queue is enough. https://chriskiehl.com/article/event-sourcing-is-hard
+- **37signals, the company behind Basecamp and HEY, 2023:** In Basecamp, code that runs automatically when a record is saved creates helper records and an audit trail. The team keeps this for small extra tasks and uses an ordinary object with direct calls when the work has several steps. "you don't want to orchestrate complex flows using callbacks" **For you:** Automatic reactions inside one application are fine for a small side task such as an audit record. Keep the main steps visible as direct calls. https://dev.37signals.com/globals-callbacks-and-other-sacrileges/
+
+Not found: No first-hand report was found from a company that replaced events with direct calls inside one application.
+
 ## Patterns in it
 - [Service Layer](patterns/service-layer.md): Gives a part one clear interface that other parts call directly.
 - [Domain Event](patterns/domain-event.md): Describes something that already happened, so other parts can react without the sender knowing them.
@@ -45,6 +53,7 @@ Direct function calls are the usual default inside one application, and we are f
 - [Mediator](patterns/mediator.md): The Grafana example on that page is the move away from a central bus that passed on requests.
 
 ## Related pages
+- [Break a circular dependency between modules or services](break-a-circular-dependency.md)
 - [Keep a search index in step with the database without losing or reversing changes](keep-search-in-sync-with-the-database.md)
 - [Tell people about events without flooding them](notify-people-without-flooding-them.md)
 - [Take a payment or order and reliably tell other services](pay-and-notify.md)

@@ -40,6 +40,12 @@ A small team with one web application usually does well with a managed platform 
 - Stack Overflow Developer Survey 2026, technology data (survey): "Kubernetes 26% Microsoft Azure 25%" In 2026, 26 percent of 10,889 respondents to the cloud development question had used Kubernetes, and 59 percent Docker. It counts developers, not applications or teams. https://survey.stackoverflow.co/2026/technology/data
 - Azure Architecture Center, choose an Azure compute service (official docs): "Low: Platform handles infrastructure" The table gives a managed web platform a low operating effort and a Kubernetes service a high one, and links Kubernetes with teams that already know it. https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/compute-decision-tree
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Unkey, a service that checks API keys for other products, 2025:** Their API ran on functions at the network edge for two years. Functions keep no memory between calls, so they added outside caches, queues and helper services. They rebuilt it as ordinary Go servers on a managed container service and report a 6 times lower response time and fewer parts. "The biggest lesson from our migration is understanding the complexity tax of working around platform limitations." **For you:** If you keep adding services only to get around the limits of functions, a normal long-running server is simpler. The authors still recommend functions for rare or irregular work. The author sells something here: Unkey now also sells a platform to deploy APIs. https://www.unkey.com/blog/serverless-exit
+- **Healthchecks.io, a service that watches scheduled jobs, described by its founder, 2022:** The product runs on nine rented servers: four for incoming traffic, three for the web application and two for PostgreSQL. System services and deploy scripts replace a container platform. The hosting bill was 484 euros a month. "Since 2017, Healthchecks.io runs on dedicated servers at Hetzner." **For you:** A small product can run for years on a few plain servers, if someone knows how to look after them. Changing to the second database server is a manual decision there, so a person must be reachable. https://blog.healthchecks.io/2022/02/healthchecks-io-hosting-setup-2022-edition/
+- **Jack Lindamood, who led infrastructure at a startup, 2024:** He looks back on four years with many tools on AWS. He would choose managed Kubernetes and a managed database again. He regrets that the team did not use functions more for ordinary work. "any system with a lot of ways to use has a lot of ways to use wrong" **For you:** This disagrees with teams that avoid Kubernetes and functions. It worked where one person had infrastructure as a job. Without such a person, start with a simpler option. https://cep.dev/posts/every-infrastructure-decision-i-endorse-or-regret-after-4-years-running-infrastructure-at-a-startup/
+
 ## Patterns in it
 - [Serverless](patterns/serverless.md): Runs short work on demand and costs little when nothing happens.
 - [Task Queues](patterns/task-queues.md): Moves slow work out of the request into a separate worker process.
@@ -47,10 +53,15 @@ A small team with one web application usually does well with a managed platform 
 - [Twelve-Factor Config](patterns/twelve-factor-config.md): Keeps settings outside the program, which makes a later move easier.
 - [Graceful Shutdown](patterns/graceful-shutdown.md): Finishes or returns work in the time the platform allows before it stops a process.
 - [Infrastructure as Code](patterns/infrastructure-as-code.md): Describes the setup in files, so that it can be reviewed and built again.
+- [Content Delivery Network (CDN)](patterns/cdn.md): In the crates.io example, answers most read traffic, so that the managed platform sees only a small part.
+- [Horizontal Scaling](patterns/horizontal-scaling.md): Makes the number of copies multiply the database connections, so the page asks for a known maximum.
+- [Database Backup and Restore](patterns/database-backup.md): On your own server you make the backups, and practise a restore on a new machine.
+- [Containerization](patterns/containerization.md): Keeps the way out open, because the same package can start on another platform.
 
 ## Related pages
 - [Run background jobs with retries](background-jobs-with-retries.md)
 - [Read from database replicas without hiding a user's own changes](read-replicas-without-stale-reads.md)
+- [Remove code, jobs, endpoints and columns that look unused](remove-code-that-looks-unused.md)
 
 ## How it fits together
 Our summary, not evidence.

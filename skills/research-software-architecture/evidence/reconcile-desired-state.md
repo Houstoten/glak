@@ -46,6 +46,12 @@ Most teams use a tool that already works this way, such as Terraform or Kubernet
 - Terraform tutorial, manage resource drift (official docs): "By default, Terraform compares your state file to real infrastructure whenever you invoke terraform plan or terraform apply." A widely used tool compares only when somebody runs it. A loop that runs all the time is not the only normal form. https://developer.hashicorp.com/terraform/tutorials/state/resource-drift
 - Kubernetes documentation, operator pattern (official docs): "If there isn't an operator in the ecosystem that implements the behavior you want, you can code your own." The advice is to look for a ready controller first and to write one only if none exists. https://kubernetes.io/docs/concepts/extend-kubernetes/operator/
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Amazon Web Services, a cloud provider, 2025:** One program made plans for address records and several workers applied them. A slow worker checked that its plan was new, waited too long, and then wrote the old plan over a newer one. A clean-up step deleted that old plan while it was in use, and the address became empty. The automation could not repair this, so people had to. "was stale by this time due to the unusually high delays in Enactor processing" **For you:** Compare the version in the same step as the write, not at the start of the run. Never let the clean-up delete the state that is in use. https://aws.amazon.com/message/101925/
+- **Fly.io, a hosting company, 2023:** Fly.io used a ready orchestrator that keeps trying until the wanted state is reached. After network trouble it moved many healthy apps to other servers, and it was too slow to start a machine during a web request. They built their own system, in which a request gets a machine at once or fails at once. "the intelligent decisions our platform made in response to stimuli were often a Mad Hatter’s tea party" **For you:** Repeated correction suits work that may wait. When a caller is waiting, answer yes or no, and do not move things because of one bad reading. A small team should not build its own orchestrator. https://fly.io/blog/carving-the-scheduler-out-of-our-orchestrator/
+- **Elastic, a company with search and monitoring products, 2025:** One request changed several resources at different moments, so failures were hard to undo. Now the code loads the current state, works out the wanted state, checks it, lists the actions, and only then runs them. This also gave them a preview without changes. It runs once for each request and not as a repeating loop. "We didn’t have a clear “commit point” where the changes were executed." **For you:** Comparing two states and making a list of actions is useful without a permanent loop. Start with that if nothing changes behind your back. https://www.elastic.co/observability-labs/blog/from-tangled-to-streamlined-how-we-made-streams-robust-by-using-reconciliation
+
 ## Patterns in it
 - [Reconciliation Loop](patterns/reconciliation-loop.md): Reads the full desired and real state each time, works out the difference and corrects it. Events only say when to look.
 - [Keyed Work Queue](patterns/keyed-work-queue.md): Queues object names, not events. Merges repeats and never gives the same name to two workers of one process at once.
@@ -60,6 +66,7 @@ Most teams use a tool that already works this way, such as Terraform or Kubernet
 ## Related pages
 - [Run a long workflow that survives crashes](long-running-workflow-that-survives-crashes.md)
 - [Run a scheduled job once when several servers are up](scheduled-jobs-across-servers.md)
+- [Keep an application usable without a connection and send the changes later](work-offline-and-sync-later.md)
 
 ## How it fits together
 Our summary, not evidence.

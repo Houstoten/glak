@@ -4,6 +4,9 @@ Capture every step of an agent run as a structured, queryable, replayable artifa
 
 Also called: Agent Trajectories, Agent Trace Capture, GenAI Tracing, Agent Run Recording, Production Trace Replay, Trajectory Tracing
 
+## Seen in these pages
+- [Find out whether a prompt or model change makes the answers better](../test-the-quality-of-model-answers.md): Keeps the steps and tool calls of a run, so that a person can see why it failed.
+
 ## In a real project: SWE-agent/SWE-agent
 SWE-agent, an agent that repairs problems in code repositories.
 

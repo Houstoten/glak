@@ -34,6 +34,7 @@ Build an object-oriented model of the business domain where each class represent
 
 ## Instead of it
 - [Active Record](active-record.md): Wrap a database table row in a domain object that combines data access and business logic, mapping each class to a table and each instance to a row.
+- [Transaction Script](transaction-script.md): Write each business action as one function that checks the input, reads and changes the data, and commits, from top to bottom.
 
 ## Needs
 - [Bounded Context](bounded-context.md): Define explicit boundaries around cohesive subdomains so each context owns its ubiquitous language, domain model, and data schema, enabling autonomous evolution and clear integration contracts.

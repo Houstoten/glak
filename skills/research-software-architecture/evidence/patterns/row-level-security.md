@@ -38,6 +38,9 @@ Enable row security on the table, which hides all rows by default, and add one p
 - Policies do not hide columns, and cannot compare old and new values of a row
 - Backups need a role that bypasses the rules
 
+## Instead of it
+- [Schema per Tenant](schema-per-tenant.md): Keep the tables of each customer in a separate schema of one shared database, so queries need no customer filter and each customer can be handled alone.
+
 ## Special form of
 - [Tenant Isolation](tenant-isolation.md): One way to separate customers: the filter is in the database, so a forgotten condition in a query does not leak rows.
 

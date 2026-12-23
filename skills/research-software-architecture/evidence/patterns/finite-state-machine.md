@@ -10,6 +10,7 @@ Also called: FSM, State Machine, Statechart, Automaton
 - [Take a payment or order and reliably tell other services](../pay-and-notify.md): Names every payment status, including "unknown", and allows only valid transitions, so a timeout is not treated as a failure.
 - [Stop two users from booking the same thing or overwriting each other's changes](../prevent-double-booking-and-lost-edits.md): Lists the allowed changes between held, booked, paid, expired and cancelled, so a late message cannot revive an old booking without a check.
 - [Accept webhooks from another company without losing, faking or repeating them](../receive-webhooks-safely.md): Rejects changes that would move an object backwards when events arrive out of order.
+- [Replace a pile of conditions or business rules](../replace-a-pile-of-conditions.md): Lists the allowed states and the changes between them. Fits when the question is what may happen next.
 - [Let users upload large files straight to object storage](../upload-large-files-directly-to-storage.md): Saves the upload as pending before the URL is issued, and moves it to ready once, after the checks.
 
 ## Problem

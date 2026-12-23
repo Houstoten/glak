@@ -35,6 +35,7 @@ Introduce horizontal separation by grouping related functionality into distinct 
 - [Architecture Fitness Function](architecture-fitness-function.md): The rule about parts must be checked by a program at every change.
 - [Clean Architecture](clean-architecture.md): Organize code into concentric layers with strictly inward-pointing dependencies, placing business logic at the center and pushing frameworks, databases, and delivery mechanisms to the periphery.
 - [Event-Driven Architecture](event-driven-architecture.md): Decouple system components by routing all inter-service communication through asynchronous events, enabling independent scaling, fault isolation, and real-time responsiveness.
+- [Feature-First Organization](feature-first-organization.md): Put all code of one feature into one folder or module, instead of one folder for each technical kind such as controllers, models and views.
 - [Hexagonal Architecture](hexagonal-architecture.md): Isolate core logic from infrastructure by defining technology-agnostic ports and pluggable adapters, enabling the system to be driven equally by users, tests, APIs, or batch scripts.
 - [Microservices](microservices.md): Structure an application as a collection of small, autonomous services organized around business capabilities, each independently deployable, scalable, and owned by a cross-functional team.
 

@@ -41,6 +41,11 @@ Most teams first run reports on the application database or on a replica. When t
 - Amazon RDS User Guide, read replicas (official docs): "Business reporting or data warehousing scenarios where you might want business reporting queries to run against a read replica, rather than your production DB instance." Reports on a replica are a standard use, before any warehouse exists. https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html
 - Azure Data Factory documentation, incremental copy (official docs): "The delta loading solution loads the changed data between an old watermark and a new watermark." Loading rows by their last changed time or a growing key is a documented standard method. https://learn.microsoft.com/en-us/azure/data-factory/tutorial-incremental-copy-overview
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **incident.io, a product for handling incidents, with ten people at that time, 2022:** The team bought ready connectors that copy its PostgreSQL database and other tools into BigQuery on a schedule. The author had built such exports before and had incidents with them. It took two weeks, and he thought the bill of the main connector was about 100 dollars a month. "From experience then, believe me when I say you don’t want to build these." **For you:** For a small company a ready connector with scheduled loads is a good first step. Check the price again, because it grows with your data. https://incident.io/blog/data-stack
+- **Shopify, a platform for online shops, 2021:** Shopify copied changed rows with scheduled queries on the column updated_at. The copy missed deleted rows and rows whose time was not updated, and it was at least an hour old. It moved to reading the change log of the database. New problems were first copies that take hours and readers that break when a table changes. "Query-based capture will miss all hard-deletes, resulting in the absence of deletions in the data lake." **For you:** Scheduled queries served Shopify for years, so begin there, but mark deleted rows and always update the time column. Move to the change log only when a report needs it. https://shopify.engineering/capturing-every-change-shopify-sharded-monolith
+
 ## Patterns in it
 - [ETL (Extract-Transform-Load)](patterns/etl.md): Copies data in repeatable steps, with a fixed time range for each run.
 - [Change Data Capture (CDC)](patterns/change-data-capture.md): Reads inserts, updates and deletes from the database log.
@@ -51,10 +56,16 @@ Most teams first run reports on the application database or on a replica. When t
 - [Snapshot Then Subscribe](patterns/snapshot-then-subscribe.md): Joins the first full copy and the later changes without a gap.
 - [Reconciliation](patterns/reconciliation.md): Compares counts and totals between source and warehouse, and reports missing rows.
 - [Read Replica](patterns/read-replica.md): Runs reports on a copy, away from user requests.
+- [Data Warehouse](patterns/data-warehouse.md): The separate reporting database that receives the application's data. The page compares the ways to fill it.
+- [Denormalization](patterns/denormalization.md): In the Cal.com example, a prepared table with copied booking data makes reports fast inside the application's own database.
+- [ELT (Extract, Load, Transform)](patterns/elt.md): Raw rows are loaded into a staging table first and are then merged into the final table inside the warehouse.
+- [Upsert](patterns/upsert.md): Merges loaded rows into the final table by key. In the PostHog example, a row is replaced only by a newer version when a version column is set.
 - [Write-Ahead Log](patterns/write-ahead-log.md): Change data capture reads the log of the source database. If the reader is slow, the log grows on the source, so the page buffers changes in files.
 
 ## Related pages
+- [Build pipeline steps that can run again and fill in past days](build-pipeline-steps-that-can-run-again.md)
 - [Keep a search index in step with the database without losing or reversing changes](keep-search-in-sync-with-the-database.md)
+- [Show reports and dashboards without slowing the live application](reports-without-slowing-the-live-app.md)
 - [Keep all data in one relational database, or move some of it to a different kind of store](choose-where-to-store-data.md)
 
 ## How it fits together

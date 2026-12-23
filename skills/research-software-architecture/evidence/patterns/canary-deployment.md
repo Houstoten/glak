@@ -7,6 +7,7 @@ Also called: Canary Release, Incremental Rollout, Phased Rollout, Progressive De
 ## Seen in these pages
 - [Build and release software through a fast and safe pipeline](../build-a-deploy-pipeline.md): Sends a small part of the traffic to the new version first. It is useful only with enough traffic and good measurements.
 - [Roll out features gradually](../roll-out-features-gradually.md): Limits the risk of the build itself, which a flag cannot do.
+- [Find out whether a prompt or model change makes the answers better](../test-the-quality-of-model-answers.md): Gives the new version to a few users first, because the test cases never cover everything.
 - [Upgrade a major framework version or replace a dead dependency](../upgrade-a-framework-or-replace-a-dependency.md): Gives the new version to a small part of the traffic first, so problems that tests miss affect few users.
 
 ## Problem

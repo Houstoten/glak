@@ -5,6 +5,7 @@ Decide access with rules over attributes of the user, the resource, the action a
 Also called: ABAC, Policy-Based Access Control
 
 ## Seen in these pages
+- [Choose ids for records](../choose-record-ids.md): Adds the rule that a role alone cannot express, such as "only orders of your own account".
 - [Control what each user can do with roles](../role-based-permissions.md): The page names this as the model to use instead when access depends on attributes such as document state or time, because roles alone would multiply.
 
 ## In a real project: mattermost/mattermost

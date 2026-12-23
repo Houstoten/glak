@@ -45,6 +45,13 @@ The usual way is to declare the input fields with the validation of the web fram
 - OWASP Input Validation Cheat Sheet (guide): "Use your framework's validators or a schema validator to enforce field rules." A security guide used by many teams recommends the validation that the framework already has. https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html
 - Pydantic documentation, configuration (official docs): "Whether to ignore, allow, or forbid extra data during model initialization. Defaults to 'ignore'." The validation library used by FastAPI drops unknown fields unless you ask it to refuse them. https://docs.pydantic.dev/latest/api/config/
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Cloudflare, a network and hosting company, 2025:** A database change made an internal query return duplicate rows, so a generated settings file became too large. The program that read it had a limit of 200 entries. It noticed the problem but treated it as impossible and crashed, and customers' sites returned errors. "Hardening ingestion of Cloudflare-generated configuration files in the same way we would for user-generated input" **For you:** Treat files made by your own other systems as outside data when another program reads them. A size check is only half of the work. Decide what happens when it fails, for example keep the last good file. https://blog.cloudflare.com/18-november-2025-outage/
+- **Google Cloud, a hosting platform, 2025:** A settings change with empty fields was saved and copied to all regions within seconds. The service that checks each API request read the empty fields, had no error handling for them, and crashed again and again in all regions. "This policy data contained unintended blank fields." **For you:** Check required fields when data is saved, not only when it is read, because one bad row then reaches every reader. Test new code with empty and missing values before you switch it on. https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW
+
+Not found: A small or medium company that reports what happened after it added checks for requests, webhooks or partner data. Both reports are about data from the company's own systems.
+
 ## Patterns in it
 - [Data Transfer Object](patterns/data-transfer-object.md): The typed input object. It describes the allowed shape and limits, and is separate from the database model, so a client cannot set internal fields.
 - [Domain Model](patterns/domain-model.md): Holds the business rules, which need current data or the current user and cannot be decided from the input alone.
@@ -53,6 +60,14 @@ The usual way is to declare the input fields with the validation of the web fram
 - [Webhook Signature Verification](patterns/webhook-signature-verification.md) (optional): Proves who sent a webhook. This runs on the raw bytes before parsing and does not replace checking the content.
 - [Problem Details](patterns/problem-details.md) (optional): Gives all errors one format, with a stable code and the field that is wrong.
 - [Dead Letter Queue](patterns/dead-letter-queue.md) (optional): Keeps partner messages that could not be read, so they can be processed after a fix.
+- [Global Error Handler](patterns/global-error-handler.md): Gives wrong input and business conflicts different answers in one format, so that expected errors do not look like crashes.
+- [Input Validation](patterns/input-validation.md): The whole page: size limit, typed parsing at the entry, clear errors, and stored-data rules in the business code.
+
+## Related pages
+- [Handle bad records and source data that changes](handle-bad-records-and-changed-source-data.md)
+- [Handle errors the same way in the whole application](handle-errors-consistently.md)
+- [Get data in a fixed form from a language model, and trust only what was checked](get-reliable-structured-output-from-a-model.md)
+- [Keep a growing HTTP API consistent](keep-an-api-consistent.md)
 
 ## How it fits together
 Our summary, not evidence.

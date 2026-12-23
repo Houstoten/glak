@@ -5,6 +5,7 @@ Spread requests over several interchangeable instances, so that no instance is o
 Also called: Load Balancer, Server Pool, Request Distribution, Client-Side Load Balancing
 
 ## Seen in these pages
+- [Put nothing, a proxy, an API gateway or a backend per frontend between clients and services](../choose-an-api-gateway-or-a-backend-per-frontend.md): Spreads requests over several copies, also of the gateway itself.
 - [Choose an API style: REST, GraphQL, gRPC or messages](../choose-an-api-style.md): With gRPC, connections stay open for long, so calls must be balanced one by one, not per connection.
 - [Restart without dropping requests](../restart-without-dropping-requests.md): Sends new requests only to ready instances. It is needed as soon as more than one instance serves the traffic.
 

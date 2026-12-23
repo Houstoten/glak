@@ -45,6 +45,13 @@ For edits, the usual way is a version column that the framework checks when it s
 - Rails API, optimistic locking (official docs): "Active Record supports optimistic locking if the lock_version field is present." In Rails the team only adds one column to get this check. https://api.rubyonrails.org/classes/ActiveRecord/Locking/Optimistic.html
 - PostgreSQL documentation, range types (official docs): "That constraint will prevent any overlapping values from existing in the table at the same time" PostgreSQL shows a constraint on a reservation table as the way to refuse overlapping times. https://www.postgresql.org/docs/current/rangetypes.html
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **Konstantin, who makes Pronto, a small booking product, 2026:** The code looked for a free slot and then saved the booking. A database trigger did not help either, because it could not see a booking that was not committed yet. Bookings without a chosen staff member passed the check. A lock per slot solved it, and five attempts at the same time no longer produced a double booking. "It falls apart under real concurrency, because the check and the insert are two separate steps." **For you:** Test with several bookings at the same moment, and also with empty fields, because an empty value can pass a rule without an error. https://www.indiehackers.com/post/two-customers-almost-booked-the-same-appointment-slot-in-my-saas-heres-the-one-line-bug-that-caused-it-c3db6243d6
+- **Shopify, a product for online shops, 2026:** Holds during checkout were in Redis and the stock was in MySQL. The two could not change together, so shops could sell too much or too little. Shopify moved the holds into MySQL with one row per unit, so buyers do not wait for the same row. It fixed the order of locks after deadlocks and ran both systems side by side before the change. "your existing database might already be enough" **For you:** Keep the hold and the stock in one database; one row per unit is needed only when many people buy the same item at once. https://shopify.engineering/scaling-inventory-reservations
+
+Not found: A first-hand report about lost edits, where two people changed the same record. We found only guides and product documentation.
+
 ## Patterns in it
 - [Pessimistic Locking](patterns/pessimistic-locking.md): Makes others wait while one transaction checks what is free and takes it. Needed when the limit is a count or a sum that no constraint can express.
 - [Optimistic Concurrency Control](patterns/optimistic-concurrency-control.md): Gives each record a version number. A save with an old number is refused, so a slow editor cannot erase a newer change. No lock is held while somebody types.

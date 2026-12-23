@@ -43,6 +43,14 @@ The usual way in most languages is to pass the data of one request or job as an 
 - Go documentation, package context (official docs): "Do not store Contexts inside a struct type; instead, pass a Context explicitly to each function that needs it." The Go rule for request data is to pass it openly and not to keep it on a shared object. https://pkg.go.dev/context
 - Python documentation, contextvars (official docs): "Context managers that have state should use Context Variables instead of threading.local() to prevent their state from bleeding to other code unexpectedly, when used in concurrent code." Python offers context variables as the normal tool when state cannot be passed as an argument. https://docs.python.org/3/library/contextvars.html
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **A developer at monday.com, a product for planning work, 2025:** A service that writes reports with AI kept the id of the current document on an object shared by all requests. With about 200 reports a day on up to about 60 servers nobody noticed. A load test with up to 16 users at once made requests fail, because they mixed the ids of two reports. "Every pod kept exactly one WorkdocsAPIService, so concurrent reports overrode each other’s workdocId." **For you:** Low traffic hides this fault, so run a test with two jobs at the same time on the same server, and keep job data out of shared objects. https://engineering.monday.com/?p=11354
+- **OpenAI, the maker of ChatGPT, 2023:** A cancelled request left its answer in a shared Redis connection, and the next request could read it. Some users saw chat titles of others. Payment details of 1.2% of the ChatGPT Plus subscribers active in a nine-hour window may have been visible. OpenAI fixed the library and now checks that cached data belongs to the user who asks. "the next response that’s dequeued for an unrelated request can receive data left behind in the connection" **For you:** Your own code can be right and a shared connection can still mix users, so store the owner with cached data and check it when you read. https://openai.com/index/march-20-chatgpt-outage/
+- **GitHub, a service for hosting code, 2021:** GitHub moved some work to a background thread to make pages faster. The thread kept a reference to an object that the web server used again for each request, and a few users were signed in as somebody else. GitHub removed the thread, made the server create a new object for each request, and signed all users out. "Because the Rack environment is the same object for all requests, the controller found Request #2’s session cookie." **For you:** When you add a thread or async work to an old application, look first for objects that are used again from one request to the next. https://github.blog/engineering/how-we-found-and-fixed-a-rare-race-condition-in-our-session-handling/
+
+Not found: A report by a team that charged customers wrongly because parallel model calls were counted together. The reports here are about mixed data, not about mixed costs.
+
 ## Patterns in it
 - [Dependency Injection](patterns/dependency-injection.md): Passes the job object explicitly, so that no function has to look for the current job in shared state.
 - [Tenant Isolation](patterns/tenant-isolation.md): Puts the customer into every cache key and checks the owner when shared data is read.
@@ -53,7 +61,9 @@ The usual way in most languages is to pass the data of one request or job as an 
 - [Reconciliation](patterns/reconciliation.md) (optional): Compares the recorded cost of a day with the bill of the provider and shows missing records.
 
 ## Related pages
+- [Show reports and dashboards without slowing the live application](reports-without-slowing-the-live-app.md)
 - [Connect an application to a language model and keep the model replaceable](connect-an-app-to-language-models.md)
+- [Decide what to log, measure and raise an alarm for](decide-what-to-log-measure-and-alert-on.md)
 - [Delete everything about a user or customer, in every store, and be able to show it](delete-a-users-data-completely.md)
 
 ## How it fits together

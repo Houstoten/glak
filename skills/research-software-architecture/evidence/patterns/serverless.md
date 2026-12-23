@@ -33,6 +33,8 @@ Split application responsibilities across two complementary abstractions. First,
 
 ## Instead of it
 - [Modular Monolith](modular-monolith.md): Organize a single-deployment-unit application into loosely coupled, domain-oriented modules with enforced boundaries and stable facade APIs.
+- [Monolith](monolith.md): Build and release the whole application as one unit, so that parts call each other directly and usually share one database.
+- [N-Tier Architecture](n-tier-architecture.md): Run the user interface, the business logic and the data store as separate parts on the network, so that each can be scaled and protected on its own.
 - [Server-Side Rendering (SSR)](server-side-rendering.md): Generate complete HTML on the server for each request, delivering fully rendered pages that are immediately visible, crawlable, and accessible before client-side JavaScript executes.
 - [Task Queues](task-queues.md): Decouple work submission from execution by buffering tasks in a persistent queue and dispatching them to a scalable pool of competing workers that process items asynchronously off the request path.
 - [Event Loop](event-loop.md): Continuously monitor an event queue and dispatch each incoming event to its registered handler on a single thread, enabling high-concurrency non-blocking I/O without thread-per-connection overhead.

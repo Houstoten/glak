@@ -32,6 +32,7 @@ Extract all shared state from individual components into a single centralized st
 - Asynchronous flows require middleware such as thunks or sagas adding conceptual layers beyond the core pattern
 
 ## Instead of it
+- [Model-View-ViewModel](mvvm.md): Put the state and behaviour of a screen into a view model without user interface code.
 - [Finite State Machine](finite-state-machine.md): Model an entity as occupying one of a finite set of named states with well-defined transitions triggered by events, replacing conditional spaghetti with a declarative behavior description.
 - [State](state.md): Allow an object to alter its behavior when its internal state changes by delegating state-specific work to discrete state objects behind a common interface.
 - [Hooks Pattern](hooks-pattern.md): Extract and reuse stateful logic in function-based UI components through composable primitives managing state, effects, and lifecycle without class inheritance or wrapper hierarchies.

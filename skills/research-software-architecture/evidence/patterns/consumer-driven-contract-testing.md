@@ -34,6 +34,7 @@ Split one integration test into two halves that share a file. In the consumer's 
 
 ## Instead of it
 - [API Versioning](api-versioning.md): Consumers are unknown or outside your control.
+- [End-to-End Testing](end-to-end-testing.md): Drive the running application the way a user does, usually in a real browser, to check that the most important journeys work through all parts together.
 
 ## Often used together in the pages
 [Adapter](adapter.md), [Dependency Injection](dependency-injection.md), [Architecture Fitness Function](architecture-fitness-function.md), [Integration Testing](integration-testing.md), [End-to-End Testing](end-to-end-testing.md), [Test-Driven Development](test-driven-development.md)

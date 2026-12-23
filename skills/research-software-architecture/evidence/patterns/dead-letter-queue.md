@@ -7,6 +7,8 @@ Also called: Dead Letter Channel, DLQ, Dead Letter Topic, Poison Message Queue
 ## Seen in these pages
 - [Run background jobs with retries](../background-jobs-with-retries.md): Keeps jobs that ran out of attempts, with the last error, so a person can inspect and replay them. A final "dead" status in the jobs table also does this.
 - [Delete everything about a user or customer, in every store, and be able to show it](../delete-a-users-data-completely.md): Holds steps that failed too many times, so that a person can see and restart them.
+- [Handle bad records and source data that changes](../handle-bad-records-and-changed-source-data.md): Holds the rows that were set aside, with the reason, the source and the time, until they are repaired or given up.
+- [Handle errors the same way in the whole application](../handle-errors-consistently.md): Keeps a job that failed after its last attempt in a visible place, so that somebody can repair and repeat it.
 - [Import a large file from a user in the background and report the bad rows](../import-a-large-file-from-a-user.md): Keeps each rejected row with its number, its original values and the reason. The user downloads these rows, corrects them and imports only them. A "failed" status in the staging table is enough.
 - [Take in a stream of events and count each one once, even after crashes and resends](../ingest-events-without-double-counting.md): Keeps events that can never be processed, so that they do not block a partition or disappear.
 - [Keep a search index in step with the database without losing or reversing changes](../keep-search-in-sync-with-the-database.md): Sets aside a document that the index always rejects, so that it does not block others.

@@ -41,14 +41,25 @@ The usual setup is mainly unit and request-level tests, a few browser tests for 
 - TechRepublic report on the JetBrains State of Developer Ecosystem 2023 (survey): "Unit tests still make up the biggest piece of the testing puzzle, reportedly present in 63% of the software projects" In 2023, unit tests were the type that respondents reported most often. https://www.techrepublic.com/article/jetbrains-state-of-developer-ecosystem-2023-automated-testing-wins/
 - Rails Guides, testing (official docs): "For most features, integration tests provide a better balance of coverage and maintainability." Rails recommends browser tests only for important journeys and integration tests for most features. https://guides.rubyonrails.org/testing.html
 
+## What teams reported
+Written by the teams or people themselves. We checked the words, not the results.
+- **David Heinemeier Hansson of 37signals, about the email service HEY, 2024:** HEY had about 300 tests that drive a browser. They were slow and often failed without a real fault. The company decided to keep only a much smaller number, test the rules at lower levels, and check the interface by hand. "I've wasted far more time getting system tests to work reliably than I have seen dividends from bugs caught." **For you:** Keep a few browser tests that show that the application starts and the main paths work. Testing by hand needs people with time for it, so do not copy that part without a plan. https://world.hey.com/dhh/system-tests-have-failed-d90af718
+- **Shopify, an online shop platform, about its largest mobile app, 2026:** The tests failed so often that Shopify took them out of the checks for pull requests. It then built its own layer that forces a check after every step and finds buttons on the screen as a user does. Successful test runs rose from 50% to 98%, and the tests block again. "it was blocking more good PRs than bad ones" **For you:** Unstable tests often come from fixed waiting times and missing checks, not from the level itself. A small team can forbid fixed waits and run each new test several times, without building such a tool. https://shopify.engineering/mobile-e2e-testing
+- **Spotify, a music service with many small services, 2018:** For small services the team wrote mostly tests that start the service with a real database and call its API. A test run took seconds instead of milliseconds. A failure was harder to trace. Complex parts, such as reading build logs, kept their own small tests. "Now we are able to refactor the internals without touching any tests." **For you:** If your code is mostly requests and stored data, start with tests through the API. Add unit tests where one piece has many cases. https://engineering.atspotify.com/2018/1/testing-of-microservices
+
 ## Patterns in it
 - [Dependency Injection](patterns/dependency-injection.md): Passes the clock, database and outside clients into the code, so that more behaviour can be tested at a cheap level.
 - [Consumer-Driven Contract Testing](patterns/consumer-driven-contract-testing.md): Checks the agreement between two services without starting both in one end-to-end test.
 - [Architecture Fitness Function](patterns/architecture-fitness-function.md): Checks a rule about the whole repository. Such a check depends on every file, so it must run outside test selection.
+- [End-to-End Testing](patterns/end-to-end-testing.md): The small group of browser tests for journeys such as sign-up, login and payment.
+- [Integration Testing](patterns/integration-testing.md): The choice "mostly integration tests through the public API", with Zulip as the example.
+- [Test-Driven Development](patterns/test-driven-development.md): Supplies one rule of that page, that a new test has been seen to fail for the reason it was written.
 
 ## Related pages
 - [Test code that needs a database or an outside service](test-code-that-needs-a-database-or-service.md)
 - [Add a feature to messy code, or split a huge file, without breaking it](add-a-feature-to-messy-code.md)
+- [Break a circular dependency between modules or services](break-a-circular-dependency.md)
+- [Split a huge file, class or function](split-a-huge-file-or-function.md)
 
 ## How it fits together
 Our summary, not evidence.

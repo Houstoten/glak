@@ -37,6 +37,7 @@ Divide the application into three distinct, loosely-coupled components with well
 - [Modular Monolith](modular-monolith.md): Organize a single-deployment-unit application into loosely coupled, domain-oriented modules with enforced boundaries and stable facade APIs.
 - [Unidirectional Data Flow](unidirectional-data-flow.md): Enforce a single-direction cycle for all state mutations through actions, dispatch, store update, and view re-render so data flows predictably and cascading update chains are structurally impossible.
 - [Jamstack](jamstack.md): Decouple frontend delivery from backend logic by pre-rendering markup at build time and serving it from a CDN, with dynamic functionality provided through JavaScript and APIs.
+- [Model-View-ViewModel](mvvm.md): Put the state and behaviour of a screen into a view model without user interface code.
 
 ## Special form of
 - [Layered Architecture](layered-architecture.md): Organize application components into horizontal layers with strict downward dependencies, isolating presentation, business logic, and data access concerns.

@@ -5,6 +5,7 @@ Authorize one specific action once with a short-lived secret that is bound to it
 Also called: One-Time Token, One-Time Code, Magic Link Token
 
 ## Seen in these pages
+- [Let support see what a customer sees](../let-support-see-what-a-customer-sees.md): Makes a login link work once. Needed only when a visit starts with a link.
 - [Sign users in with single sign-on and keep them signed in safely](../login-and-sessions.md): Hand a finished login to another host or application with a short-lived code that can be used once.
 
 ## Problem
