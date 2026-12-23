@@ -32,6 +32,7 @@ Keep parts of one codebase from depending on each other's internals, so that eac
 ## Patterns in it
 - [Layered Architecture](patterns/layered-architecture.md): Gives the parts an order, so that a rule can say which may import which.
 - [Modular Monolith](patterns/modular-monolith.md): Keeps parts of one program separate, each with its own public interface.
+- [Architecture Fitness Function](patterns/architecture-fitness-function.md): Runs the rule as an automatic check in the build. Kafka uses Checkstyle and Open edX uses import-linter.
 - [Facade](patterns/facade.md): The one public file of a part, such as api.py. Other parts use it and never the files behind it.
 
 ## Related pages

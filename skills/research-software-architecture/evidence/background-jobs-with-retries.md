@@ -50,6 +50,7 @@ Use the established job library of your language or framework, such as Sidekiq, 
 - [Timeout](patterns/timeout.md): Limits the total run time of one attempt. Heartbeats alone do not stop a job that hangs while its process is alive.
 
 ## Related pages
+- [Import a large file from a user in the background and report the bad rows](import-a-large-file-from-a-user.md)
 - [Accept webhooks from another company without losing, faking or repeating them](receive-webhooks-safely.md)
 - [Run a long workflow that survives crashes](long-running-workflow-that-survives-crashes.md)
 - [Take a payment or order and reliably tell other services](pay-and-notify.md)

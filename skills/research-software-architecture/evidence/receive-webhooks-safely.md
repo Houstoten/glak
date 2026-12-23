@@ -56,6 +56,7 @@ Verify the signature, then do the work and insert the provider's event id under 
 - [Take a payment or order and reliably tell other services](pay-and-notify.md)
 - [Send webhooks to customers' servers reliably and safely](send-webhooks-reliably.md)
 - [Run background jobs with retries](background-jobs-with-retries.md)
+- [Import a large file from a user in the background and report the bad rows](import-a-large-file-from-a-user.md)
 
 ## How it fits together
 Our summary, not evidence.

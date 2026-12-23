@@ -52,6 +52,7 @@ Fetch the data again every 15 to 60 seconds and when the tab gets focus, using a
 - [Server-Sent Events](patterns/server-sent-events.md): The page names it as a way to fill the channel role when data flows only from server to browser.
 
 ## Related pages
+- [Let several people edit the same document at the same time](edit-one-document-together.md)
 - [Take a payment or order and reliably tell other services](pay-and-notify.md)
 - [Keep a search index in step with the database without losing or reversing changes](keep-search-in-sync-with-the-database.md)
 - [Run background jobs with retries](background-jobs-with-retries.md)

@@ -1,0 +1,26 @@
+# Load Balancing
+
+Spread requests over several interchangeable instances, so that no instance is overloaded while others are idle and the loss of one is hardly noticed.
+
+Also called: Load Balancer, Server Pool, Request Distribution, Client-Side Load Balancing
+
+## Problem
+Ten instances run, but two are at full CPU and time out while the other eight have little to do. Clients keep long HTTP/2 or gRPC connections, and the balancer chose an instance only once, when each connection was opened. New instances added during the peak get almost nothing.
+
+## How it works
+Put a choice in front of the instances and make it for each unit of work. A layer 4 balancer chooses per connection; it is cheap and works for any protocol, but one busy connection stays on one instance. A layer 7 balancer reads the protocol and chooses per request. The choice can also be made in the client, which saves a hop but puts instance lists, health and the algorithm in every client. Round robin is fine when requests cost about the same. When they differ, use the number of unfinished requests: pick two instances at random and take the one with fewer.
+
+## Fits when
+- Two or more instances can each serve any request, with shared state kept outside of them
+- Instances are added, replaced or lost while traffic continues
+- A few long connections carry many requests, which needs balancing per request
+
+## Leave it out when
+- Only one instance may do the work, such as a database primary; use failover
+- Each instance owns part of the data; route by key with sharding or consistent-hashing
+- The work can wait; let instances take jobs from a queue with competing-consumers, which needs no guess about load
+- The shared database is the bottleneck; more instances behind a balancer only add load to it
+
+## Costs
+- The balancer is in the path of every request and adds a hop, a timeout and a place to misconfigure
+- An instance that fails fast looks idle and attracts more traffic in every least-loaded method

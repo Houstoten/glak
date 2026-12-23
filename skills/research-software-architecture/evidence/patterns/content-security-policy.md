@@ -1,0 +1,26 @@
+# Content Security Policy
+
+Tell the browser which scripts a page may run, so that an injected script stays inactive even when an output-encoding bug exists.
+
+Also called: CSP, Strict CSP, Nonce-Based Script Policy
+
+## Problem
+One template forgets to escape a value and an attacker's script runs in the page of every visitor. To the browser it looks the same as your own code. Many sites send a policy that would not help: it contains 'unsafe-inline', or it lists large script hosts on which an attacker can find a usable file.
+
+## How it works
+Send a Content-Security-Policy header that trusts single script tags and not whole hosts. For pages built per request, create a new random nonce for each response, put it in the header and on every script tag that your templates write. An injected tag does not know the value, and inline event attributes and javascript: links are blocked as well. For static pages list the hash of each inline script instead. Add 'strict-dynamic', so that a trusted script may load further scripts; browsers that support it then ignore host lists and 'unsafe-inline' in script-src.
+
+## Fits when
+- Pages show user content or act for a signed-in user
+- You can change the templates or the build, so that scripts get a nonce or a hash
+- The page must not be framed by other sites; frame-ancestors is useful even without a script policy
+
+## Leave it out when
+- As the only answer to a known injection bug; fix the bug
+- Responses are JSON for programs and are never opened as pages; a correct content type matters more there
+- A nonce policy on pages from a shared cache; use hashes, or every visitor gets the same nonce
+- One policy for all applications of a company; each application needs its own
+
+## Costs
+- Inline event attributes and javascript links must be rewritten
+- Reports are noisy, since browser extensions also cause them

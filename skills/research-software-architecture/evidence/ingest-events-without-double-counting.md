@@ -49,7 +49,9 @@ Have the sender create an event id. Insert each event into a PostgreSQL table wi
 - [Reconciliation](patterns/reconciliation.md) (optional): Compares accepted, stored, repeated and rejected counts, to reveal silent loss or double counting.
 
 ## Related pages
+- [Delete everything about a user or customer, in every store, and be able to show it](delete-a-users-data-completely.md)
 - [Fill or copy a large live table safely](backfill-a-large-table.md)
+- [Import a large file from a user in the background and report the bad rows](import-a-large-file-from-a-user.md)
 
 ## How it fits together
 Our summary, not evidence.

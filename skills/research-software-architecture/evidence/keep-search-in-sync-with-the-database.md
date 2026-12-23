@@ -38,6 +38,7 @@ Copy every committed create, edit and delete from the main database to a search 
 Use the database's built-in search, such as a PostgreSQL generated tsvector column with a GIN index. The index then changes in the same transaction as the row, and there is nothing to synchronise. Move to a separate index only when you need its features. The usual next step is a job that updates the index after the change is saved, plus a regular full rebuild that repairs missed changes. Go further only when a gap until the next rebuild does harm.
 
 ## Patterns in it
+- [Search Index](patterns/search-index.md): Answers searches from a copy that can be deleted and built again. The database stays the only source of truth.
 - [Outbox Pattern](patterns/outbox.md) (optional): Records "record X changed" in the same transaction as the change. A database trigger writing to a log table also works. Needed when a missing update is not acceptable until the next full rebuild.
 - [Idempotent Operations](patterns/idempotent-operations.md): Treats a change as "refresh record X". The worker reads the current row and writes the whole document under the record's id, or deletes it.
 - [Optimistic Concurrency Control](patterns/optimistic-concurrency-control.md): Gives each document the row's version. The index rejects a write older than what it already holds.
@@ -53,6 +54,7 @@ Use the database's built-in search, such as a PostgreSQL generated tsvector colu
 
 ## Related pages
 - [Take a payment or order and reliably tell other services](pay-and-notify.md)
+- [Delete everything about a user or customer, in every store, and be able to show it](delete-a-users-data-completely.md)
 
 ## How it fits together
 Our summary, not evidence.

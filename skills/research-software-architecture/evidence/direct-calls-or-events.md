@@ -40,6 +40,7 @@ Decide how one part of an application asks another part for something, or tells 
 
 ## Related pages
 - [Keep a search index in step with the database without losing or reversing changes](keep-search-in-sync-with-the-database.md)
+- [Tell people about events without flooding them](notify-people-without-flooding-them.md)
 - [Take a payment or order and reliably tell other services](pay-and-notify.md)
 
 ## How it fits together

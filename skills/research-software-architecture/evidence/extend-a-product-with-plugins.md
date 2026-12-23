@@ -50,6 +50,9 @@ Offer an HTTP API and webhooks, so that extensions run on their authors' servers
 - [Lazy Activation](patterns/lazy-activation.md) (optional): Starts a plugin only when an event that it declared happens, so that unused plugins cost little.
 - [Fail Open or Fail Closed](patterns/fail-open-or-closed.md) (optional): Decides for each hook what a missing answer means. Make it required if any hook allows or denies an action; such a hook must deny.
 
+## Related pages
+- [Let an AI agent run commands and change files without losing control](let-an-ai-agent-use-tools-safely.md)
+
 ## How it fits together
 Our summary, not evidence.
 1. Find plugin packages and read their manifests without running any plugin code.

@@ -51,6 +51,7 @@ Store one role column (admin, member, viewer) and keep one function, can(user, a
 
 ## Related pages
 - [Keep each customer's data separate in one shared application](isolate-customer-data.md)
+- [Let an AI agent run commands and change files without losing control](let-an-ai-agent-use-tools-safely.md)
 
 ## How it fits together
 Our summary, not evidence.

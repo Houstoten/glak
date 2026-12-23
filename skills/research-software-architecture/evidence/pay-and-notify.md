@@ -52,6 +52,7 @@ The usual way: use the provider's hosted checkout, complete the order when its s
 - [Publish After Commit](patterns/publish-after-commit.md) (optional): Sends the event in a callback after the commit, as Saleor does. It prevents early events but loses them in a crash, so use it only for events that you can afford to lose.
 - [Webhooks](patterns/webhooks.md) (optional): Tells systems outside your own about the result over HTTP, with saved retries. Saleor and Hyperswitch notify other systems this way.
 - [Webhook Signature Verification](patterns/webhook-signature-verification.md) (optional): Checks that a message about a payment really comes from the provider. Required if you accept such messages.
+- [Choreography](patterns/choreography.md): Shipping, email and accounting react to the stored payment event, and the payment code does not call them.
 - [Polling Publisher](patterns/polling-publisher.md): The relay reads unsent outbox rows, publishes them, and marks each one sent only after confirmation.
 
 ## Related pages

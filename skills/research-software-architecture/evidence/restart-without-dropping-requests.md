@@ -43,6 +43,7 @@ Run two instances behind a load balancer. On SIGTERM, fail the readiness check, 
 - [Rolling Deployment](patterns/rolling-deployment.md): Keeps enough ready instances at every moment. On a single host, socket-handoff can take its place.
 - [Timeout](patterns/timeout.md): Limits the whole drain, so one stuck request or peer cannot block the restart.
 - [Retry](patterns/retry.md): Lets the client or proxy resend a request that was refused before any work was done.
+- [Load Balancing](patterns/load-balancing.md) (optional): Sends new requests only to ready instances. It is needed as soon as more than one instance serves the traffic.
 - [Socket Handoff](patterns/socket-handoff.md) (optional): Passes the open listening socket to the new process, so the port never closes during a restart on one host.
 - [Idempotent Operations](patterns/idempotent-operations.md) (optional): Makes it safe to resend a request that was cut off after it may have run.
 - [Service Registry](patterns/service-registry.md) (optional): Removes the instance from discovery when there is no load balancer that polls readiness.

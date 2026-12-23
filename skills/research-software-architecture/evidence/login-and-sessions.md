@@ -48,7 +48,11 @@ Use a maintained OpenID Connect library with one provider, your framework's serv
 - [Secrets Management](patterns/secrets-management.md) (optional): Store client secrets and signing keys outside the code, and allow them to be changed.
 - [Rate Limiting](patterns/rate-limiting.md) (optional): Slow down repeated login attempts and token guesses.
 - [Audit Log](patterns/audit-log.md) (optional): Record sign-ins, failures, account links and session revocations, without logging the tokens.
+- [CSRF Protection](patterns/csrf-protection.md): A random state value bound to the browser stops another site from finishing a login in it, and the session cookie uses SameSite.
 - [Token-Based Authentication (JWT)](patterns/jwt-authentication.md): The identity token from the login provider is a JWT. The page checks its signature, issuer, audience and expiry before it creates a session.
+
+## Related pages
+- [Let an AI agent run commands and change files without losing control](let-an-ai-agent-use-tools-safely.md)
 
 ## How it fits together
 Our summary, not evidence.

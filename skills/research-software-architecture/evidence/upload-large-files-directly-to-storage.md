@@ -46,8 +46,10 @@ Accept the upload in the application with a strict size limit and stream it to s
 - [Rate Limiting](patterns/rate-limiting.md): Limits how many URLs and how much space one user can claim, because the bytes no longer pass through your servers.
 - [Multipart Upload](patterns/multipart-upload.md) (optional): Splits a very large file into parts, so that only a failed part is sent again.
 - [Task Queues](patterns/task-queues.md) (optional): Runs slow checks such as malware scanning and image processing after "finish", before the file is shown.
+- [XSS Prevention](patterns/xss-prevention.md) (optional): Stops an uploaded HTML or SVG file from running as a page of your site. Needed when other people can open the files.
 
 ## Related pages
+- [Import a large file from a user in the background and report the bad rows](import-a-large-file-from-a-user.md)
 - [Accept webhooks from another company without losing, faking or repeating them](receive-webhooks-safely.md)
 
 ## How it fits together

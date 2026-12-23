@@ -34,6 +34,7 @@ Decide whether parts of a system should be deployed separately or stay in one pr
 - [Modular Monolith](patterns/modular-monolith.md): The choice to keep one service and give it clear parts.
 - [Microservices](patterns/microservices.md): The choice to split into services that are deployed separately.
 - [Bounded Context](patterns/bounded-context.md): Decides where a line between parts goes. Each part owns one area of the business, as in GitLab's list of allowed areas.
+- [Architecture Fitness Function](patterns/architecture-fitness-function.md): Checks the lines between parts in the build, so that one service with clear parts stays that way.
 - [Strangler Fig](patterns/strangler-fig.md): Moves one part out at a time, with a way back, instead of splitting everything at once.
 - [Database per Service](patterns/database-per-service.md): After a split, only one service writes a table. Without this the parts still cannot change or be released alone.
 - [Timeout](patterns/timeout.md): Limits how long one service waits for another. Calls between parts did not need this in one process.

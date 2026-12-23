@@ -47,6 +47,8 @@ The usual way is an expiry time of some minutes, plus deleting the key after the
 - [Read Replica](patterns/read-replica.md) (optional): If fills read from replicas, their lag decides how long a purge must hold off new values. Otherwise fills must read the primary.
 
 ## Related pages
+- [Keep all data in one relational database, or move some of it to a different kind of store](choose-where-to-store-data.md)
+- [Delete everything about a user or customer, in every store, and be able to show it](delete-a-users-data-completely.md)
 - [Take a payment or order and reliably tell other services](pay-and-notify.md)
 
 ## How it fits together

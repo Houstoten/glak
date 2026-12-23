@@ -49,6 +49,9 @@ Use one on/off setting plus an allowlist of account ids, read through a short ca
 - [Expand-Contract Migration](patterns/expand-contract-migration.md) (optional): Keeps stored data readable by both code paths when the new path changes what is written, so turning the flag off stays safe.
 - [Canary Deployment](patterns/canary-deployment.md) (optional): Limits the risk of the build itself, which a flag cannot do.
 
+## Related pages
+- [Change a public API without breaking the programs that use it](change-a-public-api-without-breaking-clients.md)
+
 ## How it fits together
 Our summary, not evidence.
 1. Define the flag in code with a name, owner, type, safe default and planned removal date. Never use the name of an old flag again, because old servers or stored rules may still react to it. Merge the new path switched off. Make sure the old path can read anything the new path writes.

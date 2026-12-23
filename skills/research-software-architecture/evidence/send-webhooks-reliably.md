@@ -55,6 +55,7 @@ Offer an events API that customers read with a cursor. If you must send, save ea
 - [Take a payment or order and reliably tell other services](pay-and-notify.md)
 - [Accept webhooks from another company without losing, faking or repeating them](receive-webhooks-safely.md)
 - [Run background jobs with retries](background-jobs-with-retries.md)
+- [Delete everything about a user or customer, in every store, and be able to show it](delete-a-users-data-completely.md)
 
 ## How it fits together
 Our summary, not evidence.
