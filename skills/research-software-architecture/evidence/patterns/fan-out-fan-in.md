@@ -6,6 +6,7 @@ Also called: Scatter-Gather, Map-Reduce, Parallel Dispatch and Aggregate, Concur
 
 ## Seen in these pages
 - [Build and release software through a fast and safe pipeline](../build-a-deploy-pipeline.md): Splits the full tests into parallel groups of similar length.
+- [Know when an item that passes through several services is finished](../know-when-an-item-is-finished-across-services.md): Starts parallel steps and joins their results against a saved list.
 - [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Gathers facts for several sections in parallel before one writing step.
 
 ## In a real project: assafelovic/gpt-researcher

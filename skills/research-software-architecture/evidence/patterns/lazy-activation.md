@@ -7,6 +7,7 @@ Also called: Lazy Loading, Activation Events, On-Demand Activation, Demand-Start
 ## Seen in these pages
 - [Make a web application load faster and keep it fast](../cut-load-time-and-bundle-size.md): Loads the code for a page, dialog or editor only when it is needed.
 - [Let other people extend your product without breaking it](../extend-a-product-with-plugins.md): Starts a plugin only when an event that it declared happens, so that unused plugins cost little.
+- [Run background work in a desktop app](../run-a-background-process-in-a-desktop-app.md): Starts or loads the heavy part on first use. An idle limit stops it again.
 
 ## Problem
 A product with many plugins, modules or local services pays for all of them at start-up, although one user needs only a few. Start-up gets slower with each addition, and idle components hold memory and connections.

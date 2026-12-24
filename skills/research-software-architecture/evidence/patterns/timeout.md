@@ -14,12 +14,14 @@ Also called: Deadline, Deadline Propagation, Request Time Budget
 - [Let other people extend your product without breaking it](../extend-a-product-with-plugins.md): Limits how long the core waits for one plugin call, so that a stuck plugin does not hold the core's own work.
 - [Find out why a page or query is slow and cut database calls](../find-and-fix-slow-queries.md): Stops one bad query from holding a connection and slowing everybody else.
 - [Get data in a fixed form from a language model, and trust only what was checked](../get-reliable-structured-output-from-a-model.md): Ends a call that takes too long, so that a form or a job does not wait forever.
+- [Know when an item that passes through several services is finished](../know-when-an-item-is-finished-across-services.md): Gives each step a saved deadline.
 - [Let an AI agent run commands and change files without losing control](../let-an-ai-agent-use-tools-safely.md): Ends commands that hang, and treats an approval that nobody answers as a refusal.
 - [Run a long workflow that survives crashes](../long-running-workflow-that-survives-crashes.md): Saves a deadline with every step sent to a worker, so a step whose worker died or hangs is noticed.
 - [Take a payment or order and reliably tell other services](../pay-and-notify.md): Limits the wait for the provider. After it, the payment is unknown and not failed.
 - [Rate-limit a public API](../rate-limit-a-public-api.md): Bounds the call to the counter store, so a slow store cannot stall every API request.
 - [Show reports and dashboards without slowing the live application](../reports-without-slowing-the-live-app.md): Ends a report query after a fixed time, so it cannot hold a connection and other resources for long.
 - [Restart without dropping requests](../restart-without-dropping-requests.md): Limits the whole drain, so one stuck request or peer cannot block the restart.
+- [Run background work in a desktop app](../run-a-background-process-in-a-desktop-app.md): Finds a second process that is alive but no longer answers.
 - [Sell in more countries, currencies and languages](../sell-in-more-countries.md): Needed with an outside tax service. It limits the wait, with a decision about what checkout does when it does not answer.
 - [Shed load under pressure](../shed-load-under-pressure.md): Gives each request a deadline measured from arrival, and drops work whose caller has already stopped waiting.
 - [Survive a failing dependency](../survive-a-failing-dependency.md): Bounds each attempt and the whole operation, including retries and backoff. Cancels the work, and passes the time left to the dependency where it can use it.

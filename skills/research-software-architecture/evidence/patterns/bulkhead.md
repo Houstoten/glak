@@ -5,6 +5,8 @@ Isolate components into independent resource pools so that failure or exhaustion
 Also called: Bulkhead Pattern, Partition Isolation, Cell-Based Architecture, Resource Compartmentalization
 
 ## Seen in these pages
+- [Use a hosted service, or run ready-made open-source software on your own server](../run-ready-made-software-on-your-own-server.md): Memory, disk and log limits for each application, so that one cannot stop its neighbours.
+- [Absorb a flood of messages without losing any or blocking normal work](../absorb-a-flood-of-messages.md): Gives bulk and live work separate queues, workers and limits.
 - [Show reports and dashboards without slowing the live application](../reports-without-slowing-the-live-app.md): Gives reports their own small number of connections and workers, so normal requests always have some left.
 - [Send webhooks to customers' servers reliably and safely](../send-webhooks-reliably.md): Limits concurrent sends per customer or endpoint, so that one slow endpoint cannot use every worker. Needed when many customers share the same workers. Start with a short timeout and a limit per endpoint.
 - [Shed load under pressure](../shed-load-under-pressure.md): Gives each traffic class its own share of capacity, so one class cannot use it all. Needed when different kinds of work share the same workers.

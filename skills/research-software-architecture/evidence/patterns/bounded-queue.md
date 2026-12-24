@@ -5,6 +5,8 @@ Hold short bursts in a queue with a hard limit on size and on waiting time, and 
 Also called: Bounded Buffer, Fixed-Size Queue, Queue Limit
 
 ## Seen in these pages
+- [Absorb a flood of messages without losing any or blocking normal work](../absorb-a-flood-of-messages.md): Sets a limit in messages or bytes for each queue, and a chosen behaviour when it is reached.
+- [Run background work in a desktop app](../run-a-background-process-in-a-desktop-app.md): Limits waiting work. For frames, keep only the newest.
 - [Shed load under pressure](../shed-load-under-pressure.md): Absorbs short bursts, with a hard limit on length or bytes and on waiting time.
 - [Trace a request across services](../trace-a-request-across-services.md): Holds finished spans in limited memory until export, and drops them when it is full. The export part of OpenTelemetry already has one. Build it only in your own exporter.
 

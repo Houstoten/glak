@@ -5,6 +5,7 @@ Limit execution of a function or request handler to at most once per fixed time 
 Also called: Throttling, Rate Throttle, Execution Throttle, Function Throttle
 
 ## Seen in these pages
+- [Run background work in a desktop app](../run-a-background-process-in-a-desktop-app.md): Limits how often progress, sound levels or pictures go to the window.
 - [Split data across servers and move it safely](../shard-and-rebalance.md): Limits how many parts move at once and how fast, so moves do not take capacity from users.
 
 ## Problem

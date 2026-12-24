@@ -6,6 +6,7 @@ Also called: Docker, Dockerize the App, Container Image, Containers, Dockerfile
 
 ## Seen in these pages
 - [Choose where to run an application: one server, managed platform, Kubernetes or functions](../choose-where-to-run-an-application.md): Keeps the way out open, because the same package can start on another platform.
+- [Use a hosted service, or run ready-made open-source software on your own server](../run-ready-made-software-on-your-own-server.md): Packs the application with its libraries, so that several can share a server. Data must be outside the container.
 - [Build and release software through a fast and safe pipeline](../build-a-deploy-pipeline.md): Is the one build that is tested and then moved from test to production.
 - [Test code that needs a database or an outside service](../test-code-that-needs-a-database-or-service.md): Starts a real database of the same version as production for the tests.
 

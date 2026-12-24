@@ -5,6 +5,7 @@ Centralize storage, rotation, and access control of credentials in a vault servi
 Also called: Vault Pattern, Credential Vaulting, Secret Store, Centralized Secrets
 
 ## Seen in these pages
+- [Use a hosted service, or run ready-made open-source software on your own server](../run-ready-made-software-on-your-own-server.md): Keeps the server login, backup key and domain login where two people can reach them without this server.
 - [Back up data and prove that you can restore it](../back-up-and-prove-you-can-restore.md): Keeps the keys that decrypt backups and stored credentials in a second safe place, apart from the backups and from the system that may be lost.
 - [Build and release software through a fast and safe pipeline](../build-a-deploy-pipeline.md): Gives each job short-lived access to one environment instead of a shared permanent key.
 - [Let an AI agent run commands and change files without losing control](../let-an-ai-agent-use-tools-safely.md): Keeps passwords and keys out of the files, variables and prompts that the agent can read.

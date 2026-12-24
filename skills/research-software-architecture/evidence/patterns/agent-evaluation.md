@@ -5,6 +5,7 @@ Assess AI agent performance across multi-step trajectories by measuring tool cal
 Also called: Agent Evals, Trajectory Evaluation, Agentic Evaluation, Agent Testing, Multi-Step Agent Assessment
 
 ## Seen in these pages
+- [Give an AI agent your knowledge or tools](../give-an-ai-agent-knowledge-and-tools.md): Tests with real questions whether the agent finds the right piece and gives a better result.
 - [Connect an application to a language model and keep the model replaceable](../connect-an-app-to-language-models.md): Compares models and prompts on your own saved cases before a change is released.
 - [Find out whether a prompt or model change makes the answers better](../test-the-quality-of-model-answers.md): Runs the real feature on a fixed list of cases and gives each result a score. Such a run is often called an "eval".
 

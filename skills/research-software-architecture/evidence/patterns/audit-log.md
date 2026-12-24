@@ -14,6 +14,7 @@ Also called: Audit Trail, Audit Logging, Change Log, Activity Log
 - [Keep hidden instructions in outside text from causing harm or leaking data](../limit-prompt-injection-and-data-leaks.md): Records which text was read, which tool was called, for whom, and who agreed.
 - [Sign users in with single sign-on and keep them signed in safely](../login-and-sessions.md): Record sign-ins, failures, account links and session revocations, without logging the tokens.
 - [Manage settings for development, test and production](../manage-configuration-across-environments.md): Records who changed a run-time setting, when, and the old and new value. Leave out the value of secrets.
+- [Measure what each item, request or customer costs](../measure-what-each-item-or-customer-costs.md): Keeps one row per paid attempt. Later price corrections are added beside the first amount.
 - [Replace a pile of conditions or business rules](../replace-a-pile-of-conditions.md): For rules stored as data, records who changed which rule and which version decided a case.
 - [Control what each user can do with roles](../role-based-permissions.md): Record role changes and refused actions, with the rule or role that decided.
 - [Roll out features gradually](../roll-out-features-gradually.md): Records who changed a flag, when and to what, so an incident can be matched with a change.

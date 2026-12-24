@@ -7,6 +7,7 @@ Also called: Dataset Contract, Dataset Interface, Model Contract, Producer-Consu
 ## Seen in these pages
 - [Share one database, or let each part own its data](../share-a-database-or-own-the-data.md): Says which columns other parts and reports may rely on, and what happens before they change.
 - [Handle bad records and source data that changes](../handle-bad-records-and-changed-source-data.md): Writes down fields, types, meaning and notice of changes together with the producing team. It needs a producer who agrees.
+- [Keep a copy of your data in another team's or company's system up to date](../keep-a-copy-in-another-system-up-to-date.md): Writes down fields, empty and missing values, versions, deletes, limits and confirmations.
 
 ## In a real project: mozilla-services/mozilla-pipeline-schemas
 The JSON Schemas for all data that Firefox and other Mozilla products send to Mozilla's data pipeline.

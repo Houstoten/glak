@@ -66,6 +66,7 @@ Written by the teams or people themselves. We checked the words, not the results
 - [Run a scheduled job once when several servers are up](scheduled-jobs-across-servers.md)
 - [Elect one leader among several servers](elect-one-leader.md)
 - [Let other people extend your product without breaking it](extend-a-product-with-plugins.md)
+- [Know when an item that passes through several services is finished](know-when-an-item-is-finished-across-services.md)
 
 ## How it fits together
 Our summary, not evidence.

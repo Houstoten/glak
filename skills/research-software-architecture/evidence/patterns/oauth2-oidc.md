@@ -5,6 +5,7 @@ Delegate authentication to a trusted identity provider and authorize scoped acce
 Also called: OAuth2, OIDC, OpenID Connect, OAuth 2.0 Authorization Framework, Federated Identity with OAuth
 
 ## Seen in these pages
+- [Use a hosted service, or run ready-made open-source software on your own server](../run-ready-made-software-on-your-own-server.md): Lets people sign in with the company account, so that a leaver loses access in one place. Some free editions leave it out.
 - [Sign users in with single sign-on and keep them signed in safely](../login-and-sessions.md): Send the user to the identity provider, tie the reply to the browser that started the login (state), and validate the identity that comes back (signature, issuer, audience and expiry).
 - [Store secrets outside the code and change them without downtime](../store-and-rotate-secrets.md): Lets a build or a server prove who it is and receive a short-lived token, so no long-lived key is stored.
 

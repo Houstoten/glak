@@ -61,6 +61,7 @@ Written by the teams or people themselves. We checked the words, not the results
 - [Orphan Cleanup](patterns/orphan-cleanup.md) (optional): After a restore, finds files without a database row and rows without a file. Its delay before deleting files must be longer than the age of the oldest backup you may restore. After a restore it must only report, because files uploaded since the backup have no row either.
 
 ## Related pages
+- [Use a hosted service, or run ready-made open-source software on your own server](run-ready-made-software-on-your-own-server.md)
 - [Build and release software through a fast and safe pipeline](build-a-deploy-pipeline.md)
 - [Let an AI agent run commands and change files without losing control](let-an-ai-agent-use-tools-safely.md)
 - [Keep hidden instructions in outside text from causing harm or leaking data](limit-prompt-injection-and-data-leaks.md)

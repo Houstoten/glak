@@ -5,6 +5,7 @@ Keep a system in its declared state by repeatedly comparing what is wanted with 
 Also called: Control Loop, Controller Pattern, Desired State Reconciliation, Level-Triggered Control
 
 ## Seen in these pages
+- [Know when an item that passes through several services is finished](../know-when-an-item-is-finished-across-services.md): Regularly finds and closes or repairs overdue items.
 - [Run a long workflow that survives crashes](../long-running-workflow-that-survives-crashes.md): Regularly finds workflows with no pending task or timer and queues them again. Required if state and queue cannot be saved together.
 - [Organize infrastructure code for several environments](../organize-infrastructure-code.md): Compares the code with the real resources at regular times. Report differences first, and correct them automatically only where that is safe.
 - [Keep a running system matching its declared state](../reconcile-desired-state.md): Reads the full desired and real state each time, works out the difference and corrects it. Events only say when to look.

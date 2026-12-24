@@ -67,6 +67,7 @@ Not found: A product company that describes an undo button for users on business
 
 ## Related pages
 - [Keep a search index in step with the database without losing or reversing changes](keep-search-in-sync-with-the-database.md)
+- [Know when an item that passes through several services is finished](know-when-an-item-is-finished-across-services.md)
 - [Run a long workflow that survives crashes](long-running-workflow-that-survives-crashes.md)
 - [Share one database, or let each part own its data](share-a-database-or-own-the-data.md)
 

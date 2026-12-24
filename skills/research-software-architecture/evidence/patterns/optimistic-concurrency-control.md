@@ -7,7 +7,9 @@ Also called: Optimistic Locking, Optimistic Offline Lock, Version-Based Concurre
 ## Seen in these pages
 - [Elect one leader among several servers](../elect-one-leader.md): Makes taking and renewing the lock a conditional write, so only one of several racing candidates succeeds.
 - [Take in a stream of events and count each one once, even after crashes and resends](../ingest-events-without-double-counting.md): Accepts new output only if the stored position equals the position where that worker started. This stops an old or duplicate worker. Treat it as required if repeats are not also removed by event id.
+- [Keep a copy of your data in another team's or company's system up to date](../keep-a-copy-in-another-system-up-to-date.md): The receiver refuses a version lower than the one it has.
 - [Keep a search index in step with the database without losing or reversing changes](../keep-search-in-sync-with-the-database.md): Gives each document the row's version. The index rejects a write older than what it already holds.
+- [Know when an item that passes through several services is finished](../know-when-an-item-is-finished-across-services.md): Lets one writer close the item. A row lock is an equal substitute.
 - [Run a long workflow that survives crashes](../long-running-workflow-that-survives-crashes.md): Saves progress only if the workflow has not changed since it was loaded, so two servers cannot both advance it.
 - [Stop two users from booking the same thing or overwriting each other's changes](../prevent-double-booking-and-lost-edits.md): Gives each record a version number. A save with an old number is refused, so a slow editor cannot erase a newer change. No lock is held while somebody types.
 - [Read from database replicas without hiding a user's own changes](../read-replicas-without-stale-reads.md): Reject a write if the row has changed since it was read. Reading from the primary does not stop two writers from overwriting each other.

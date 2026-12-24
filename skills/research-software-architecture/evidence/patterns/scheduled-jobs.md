@@ -7,6 +7,7 @@ Also called: Cron Jobs, Periodic Tasks, Distributed Cron, Job Scheduler
 ## Seen in these pages
 - [Back up data and prove that you can restore it](../back-up-and-prove-you-can-restore.md): Starts backups, clean-up and restore tests at set times.
 - [Build pipeline steps that can run again and fill in past days](../build-pipeline-steps-that-can-run-again.md): Gives each run its window as an input, and has a rule for missed and overlapping runs. See scheduled-jobs-across-servers.
+- [Measure what each item, request or customer costs](../measure-what-each-item-or-customer-costs.md): Fetches late prices, finds unfinished rows and builds daily totals.
 - [Tell people about events without flooding them](../notify-people-without-flooding-them.md): Keeps waiting notifications in the database with a due time, and sends everything due for one person together.
 - [Stop two users from booking the same thing or overwriting each other's changes](../prevent-double-booking-and-lost-edits.md): Cleans up expired holds. Correctness must not depend on this job running on time.
 - [Show reports and dashboards without slowing the live application](../reports-without-slowing-the-live-app.md): Refreshes prepared tables and saved reports in the background, away from user requests.

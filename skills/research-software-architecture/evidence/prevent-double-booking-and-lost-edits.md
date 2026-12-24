@@ -65,6 +65,7 @@ Not found: A first-hand report about lost edits, where two people changed the sa
 - [Take a payment or order and reliably tell other services](pay-and-notify.md)
 - [Accept webhooks from another company without losing, faking or repeating them](receive-webhooks-safely.md)
 - [Run a scheduled job once when several servers are up](scheduled-jobs-across-servers.md)
+- [Know when an item that passes through several services is finished](know-when-an-item-is-finished-across-services.md)
 
 ## How it fits together
 Our summary, not evidence.

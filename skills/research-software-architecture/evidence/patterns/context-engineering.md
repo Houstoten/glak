@@ -4,6 +4,9 @@ Design dynamic systems that curate and deliver the right information, tools, and
 
 Also called: Context Window Management, Context Architecture, Context Curation, LLM Context Design
 
+## Seen in these pages
+- [Give an AI agent your knowledge or tools](../give-an-ai-agent-knowledge-and-tools.md): Decides what the agent always sees, what it finds by name, and what it reads only when needed.
+
 ## In a real project: Aider-AI/aider
 Aider, a coding assistant for the terminal.
 

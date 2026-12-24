@@ -7,6 +7,7 @@ Also called: Insert or Update, ON CONFLICT DO UPDATE, ON DUPLICATE KEY UPDATE, M
 ## Seen in these pages
 - [Choose how application data reaches a warehouse for reports](../move-app-data-to-a-warehouse.md): Merges loaded rows into the final table by key. In the PostHog example, a row is replaced only by a newer version when a version column is set.
 - [Build pipeline steps that can run again and fill in past days](../build-pipeline-steps-that-can-run-again.md): Replaces rows by key when a whole day cannot be calculated again. It does not remove rows that disappeared.
+- [Keep a copy of your data in another team's or company's system up to date](../keep-a-copy-in-another-system-up-to-date.md): The receiver writes by your permanent id, so a repeat does not make a second record.
 - [Make a request safe to repeat](../make-a-request-safe-to-repeat.md): Claims the key with "insert, on conflict do nothing" in one statement, when the keys are in the database.
 - [Show reports and dashboards without slowing the live application](../reports-without-slowing-the-live-app.md): Writes a prepared row by its key and replaces the old values, so a repeated refresh gives the same result.
 - [Change a live database schema without stopping the application](../zero-downtime-schema-change.md): In the Mastodon example, the backfill writes batches with an upsert on a unique key, so it can run again after a crash.

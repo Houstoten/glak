@@ -67,8 +67,10 @@ Not found: No first-hand report was found from a small company that deletes data
 - [Priority Queue](patterns/priority-queue.md): The Mastodon example sends delete messages to followers and relays through the normal queue and to all other servers through a low-priority queue.
 
 ## Related pages
+- [Keep a copy of your data in another team's or company's system up to date](keep-a-copy-in-another-system-up-to-date.md)
 - [Keep an application usable without a connection and send the changes later](work-offline-and-sync-later.md)
 - [Keep a search index in step with the database without losing or reversing changes](keep-search-in-sync-with-the-database.md)
+- [Know when an item that passes through several services is finished](know-when-an-item-is-finished-across-services.md)
 
 ## How it fits together
 Our summary, not evidence.

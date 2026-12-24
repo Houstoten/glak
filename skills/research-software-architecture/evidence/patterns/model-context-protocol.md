@@ -5,6 +5,7 @@ Standardize communication between AI applications and external tools via a unive
 Also called: MCP, MCP Protocol, AI Tool Integration Protocol
 
 ## Seen in these pages
+- [Give an AI agent your knowledge or tools](../give-an-ai-agent-knowledge-and-tools.md): Lets different clients call the same tools. Leave it out if files or an existing command are enough.
 - [Let an AI agent run commands and change files without losing control](../let-an-ai-agent-use-tools-safely.md): In the Cline example, tools from outside servers arrive through this protocol, and the VS Code extension approves them automatically by default.
 
 ## In a real project: github/github-mcp-server

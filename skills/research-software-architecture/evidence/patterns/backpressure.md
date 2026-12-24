@@ -5,6 +5,7 @@ Let a slower consumer limit how fast its producer sends, so work in progress sta
 Also called: Flow Control, Credit-Based Flow Control, Bounded Buffering
 
 ## Seen in these pages
+- [Absorb a flood of messages without losing any or blocking normal work](../absorb-a-flood-of-messages.md): Makes the bulk sender wait while its queue is long. Otherwise an import can fill the broker, which then stops all senders.
 - [Fill or copy a large live table safely](../backfill-a-large-table.md): Check replica lag and database load between batches, and pause until they recover.
 - [Take in a stream of events and count each one once, even after crashes and resends](../ingest-events-without-double-counting.md): Limits batches in progress when storage is slow, so that workers do not run out of memory.
 - [Show changes in open browser tabs at once, without gaps after a lost connection](../push-live-updates-to-browsers.md): Limits the events waiting for each connection. When the limit is reached, closes that connection instead of slowing the others. Needed when messages are large or frequent, or many clients are slow.

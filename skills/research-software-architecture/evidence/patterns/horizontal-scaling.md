@@ -7,6 +7,7 @@ Also called: Scale Out, More Instances, Stateless Service, Replicas of the Appli
 ## Seen in these pages
 - [Choose where to run an application: one server, managed platform, Kubernetes or functions](../choose-where-to-run-an-application.md): Makes the number of copies multiply the database connections, so the page asks for a known maximum.
 - [Split a service into several, or keep one with clear parts](../split-or-keep-one-service.md): Is the first answer to load. Run more copies of the same program before splitting it.
+- [Absorb a flood of messages without losing any or blocking normal work](../absorb-a-flood-of-messages.md): Adds consumers when the backlog grows, up to a maximum that the database and paid services can carry.
 - [Shed load under pressure](../shed-load-under-pressure.md): Adds capacity. Rejecting work covers the time until new copies are ready.
 
 ## In a real project: alphagov/forms-deploy

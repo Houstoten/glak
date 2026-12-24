@@ -67,6 +67,7 @@ Written by the teams or people themselves. We checked the words, not the results
 - [Distributed Lock](patterns/distributed-lock.md) (optional): Lets one server at a time decide about a workflow, to save work. Conductor uses it. It can expire too early, so the save must still be conditional.
 
 ## Related pages
+- [Know when an item that passes through several services is finished](know-when-an-item-is-finished-across-services.md)
 - [Run background jobs with retries](background-jobs-with-retries.md)
 - [Make a request safe to repeat](make-a-request-safe-to-repeat.md)
 - [Take a payment or order and reliably tell other services](pay-and-notify.md)

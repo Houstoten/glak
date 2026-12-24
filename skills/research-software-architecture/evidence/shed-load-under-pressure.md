@@ -64,6 +64,7 @@ Written by the teams or people themselves. We checked the words, not the results
 - [Horizontal Scaling](patterns/horizontal-scaling.md): Adds capacity. Rejecting work covers the time until new copies are ready.
 
 ## Related pages
+- [Absorb a flood of messages without losing any or blocking normal work](absorb-a-flood-of-messages.md)
 - [Show reports and dashboards without slowing the live application](reports-without-slowing-the-live-app.md)
 - [Survive a failing dependency](survive-a-failing-dependency.md)
 

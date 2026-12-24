@@ -64,7 +64,10 @@ Written by the teams or people themselves. We checked the words, not the results
 - [Semantic Versioning](patterns/semantic-versioning.md): Tells plugin authors which versions of the product their plugin fits.
 
 ## Related pages
+- [Run background work in a desktop app](run-a-background-process-in-a-desktop-app.md)
 - [Let an AI agent run commands and change files without losing control](let-an-ai-agent-use-tools-safely.md)
+- [Know when an item that passes through several services is finished](know-when-an-item-is-finished-across-services.md)
+- [Give an AI agent your knowledge or tools](give-an-ai-agent-knowledge-and-tools.md)
 
 ## How it fits together
 Our summary, not evidence.

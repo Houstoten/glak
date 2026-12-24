@@ -67,6 +67,7 @@ Written by the teams or people themselves. We checked the words, not the results
 - [Run a long workflow that survives crashes](long-running-workflow-that-survives-crashes.md)
 - [Run a scheduled job once when several servers are up](scheduled-jobs-across-servers.md)
 - [Keep an application usable without a connection and send the changes later](work-offline-and-sync-later.md)
+- [Know when an item that passes through several services is finished](know-when-an-item-is-finished-across-services.md)
 
 ## How it fits together
 Our summary, not evidence.

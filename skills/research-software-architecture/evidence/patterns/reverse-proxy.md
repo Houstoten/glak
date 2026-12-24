@@ -6,6 +6,7 @@ Also called: nginx in front of the app, Web Server in Front of the Application, 
 
 ## Seen in these pages
 - [Put nothing, a proxy, an API gateway or a backend per frontend between clients and services](../choose-an-api-gateway-or-a-backend-per-frontend.md): Receives all requests, handles HTTPS and passes them to the application. Often the only entry you need.
+- [Use a hosted service, or run ready-made open-source software on your own server](../run-ready-made-software-on-your-own-server.md): One entry point that handles HTTPS and passes requests to applications that listen only on the server itself.
 - [Rate-limit a public API](../rate-limit-a-public-api.md): Sets the header with the client address. The limit may use that address only if your own proxy wrote it.
 - [Restart without dropping requests](../restart-without-dropping-requests.md): Must notice that an instance is stopping before that instance closes its connections.
 

@@ -64,6 +64,7 @@ Written by the teams or people themselves. We checked the words, not the results
 
 ## Related pages
 - [Delete everything about a user or customer, in every store, and be able to show it](delete-a-users-data-completely.md)
+- [Absorb a flood of messages without losing any or blocking normal work](absorb-a-flood-of-messages.md)
 - [Fill or copy a large live table safely](backfill-a-large-table.md)
 - [Import a large file from a user in the background and report the bad rows](import-a-large-file-from-a-user.md)
 

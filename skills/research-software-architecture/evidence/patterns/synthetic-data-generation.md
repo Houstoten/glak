@@ -4,6 +4,9 @@ Construct training, preference, and evaluation datasets by prompting language mo
 
 Also called: LLM-Generated Training Data, Self-Instruct Data, Evol-Instruct Pipeline, Persona-Driven Data Synthesis, Teacher-Authored Corpus, Synthetic Instruction Tuning Data
 
+## Seen in these pages
+- [Build a dataset for training or fine-tuning a model, and know when it is good enough](../build-a-dataset-for-training-a-model.md): Lets a model write rows where real ones are rare. Each is marked as generated.
+
 ## In a real project: instructlab/sdg
 InstructLab SDG, the part of the InstructLab project that makes training data for language models. The repository is now archived.
 

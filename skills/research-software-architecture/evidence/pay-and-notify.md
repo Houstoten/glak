@@ -75,6 +75,7 @@ Not found: A report about a lost or doubled event to other systems after a payme
 ## Related pages
 - [Accept webhooks from another company without losing, faking or repeating them](receive-webhooks-safely.md)
 - [Keep a search index in step with the database without losing or reversing changes](keep-search-in-sync-with-the-database.md)
+- [Know when an item that passes through several services is finished](know-when-an-item-is-finished-across-services.md)
 - [Run background jobs with retries](background-jobs-with-retries.md)
 
 ## How it fits together

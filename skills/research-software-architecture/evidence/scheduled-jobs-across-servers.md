@@ -65,6 +65,7 @@ Written by the teams or people themselves. We checked the words, not the results
 - [Elect one leader among several servers](elect-one-leader.md)
 - [Run a long workflow that survives crashes](long-running-workflow-that-survives-crashes.md)
 - [Accept webhooks from another company without losing, faking or repeating them](receive-webhooks-safely.md)
+- [Measure what each item, request or customer costs](measure-what-each-item-or-customer-costs.md)
 
 ## How it fits together
 Our summary, not evidence.

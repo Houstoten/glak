@@ -9,6 +9,7 @@ Also called: Correlation Identifier, Request Correlation, Transaction ID Propaga
 - [Decide what to log, measure and raise an alarm for](../decide-what-to-log-measure-and-alert-on.md): Gives every request and job an id and puts it in each log line, so that all lines of one failure can be found together.
 - [Handle errors the same way in the whole application](../handle-errors-consistently.md): Gives the user a short id to quote, which support can find in the log.
 - [Keep parallel jobs, their data and their costs apart](../keep-parallel-jobs-and-their-costs-apart.md): Carries the job id into logs and into work in other threads and processes.
+- [Know when an item that passes through several services is finished](../know-when-an-item-is-finished-across-services.md): Carries the item id and run id in every message and log line.
 - [Show who changed what, and undo it](../show-who-changed-what-and-undo-it.md): Gives all changes of one request or job the same id, so that they can be shown and undone together.
 - [Trace a request across services](../trace-a-request-across-services.md): Carries the trace id, parent span id and sampling flag across every network call, thread and message.
 

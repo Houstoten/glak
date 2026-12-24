@@ -6,6 +6,7 @@ Also called: Durable Workflow, Crash-Proof Execution, Persistent Workflow, Workf
 
 ## Seen in these pages
 - [Delete everything about a user or customer, in every store, and be able to show it](../delete-a-users-data-completely.md): Runs the steps as one saved workflow that continues after a crash. It can replace your own progress table.
+- [Know when an item that passes through several services is finished](../know-when-an-item-is-finished-across-services.md): A workflow engine starts the steps and waits for them. See long-running-workflow-that-survives-crashes.
 - [Run a long workflow that survives crashes](../long-running-workflow-that-survives-crashes.md): Saves every step result and rebuilds the workflow's position from saved data after a crash. Use an existing engine for this, such as Temporal, which began as a fork of Cadence. For a short fixed list of steps, a status column and a job are enough.
 - [Split data across servers and move it safely](../shard-and-rebalance.md): Saves each step of a move, so a new coordinator continues or cancels it after a crash.
 - [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Runs the few coarse stages, each with its own timeout and retry rule. A plain job with a saved state per stage also works.

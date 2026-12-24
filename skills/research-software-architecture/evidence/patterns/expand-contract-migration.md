@@ -11,6 +11,7 @@ Also called: Key Rotation With Overlap, Parallel Change, Expand and Contract, Ze
 - [Share one database, or let each part own its data](../share-a-database-or-own-the-data.md): Moves tables while old and new code run together.
 - [Build and release software through a fast and safe pipeline](../build-a-deploy-pipeline.md): Splits a breaking database change into several releases, so that the previous version keeps working and can be brought back.
 - [Change a public API without breaking the programs that use it](../change-a-public-api-without-breaking-clients.md): Sets the order of work. Add the new form, move the clients, and only then remove the old form.
+- [Keep a copy of your data in another team's or company's system up to date](../keep-a-copy-in-another-system-up-to-date.md): Orders a format change so that old and new releases work together.
 - [Manage settings for development, test and production](../manage-configuration-across-environments.md): Renames or removes a setting in steps, so old and new versions of the application both work during a deploy.
 - [Remove code, jobs, endpoints and columns that look unused](../remove-code-that-looks-unused.md): Needed for every column or table. First no running code reads or writes it, then it is dropped in a later release.
 - [Roll out features gradually](../roll-out-features-gradually.md): Keeps stored data readable by both code paths when the new path changes what is written, so turning the flag off stays safe.

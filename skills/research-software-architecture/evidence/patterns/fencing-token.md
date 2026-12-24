@@ -9,6 +9,7 @@ Also called: Fencing Epoch, Ownership Epoch, Sequencer, Generation Number
 - [Elect one leader among several servers](../elect-one-leader.md): Marks each term of leadership, so the receiver or the storage can refuse commands from an earlier leader.
 - [Import a large file from a user in the background and report the bad rows](../import-a-large-file-from-a-user.md): Gives each run a new id and ignores jobs from an older run. Needed when a person or a timer can restart an import whose old job may still be alive.
 - [Run a long workflow that survives crashes](../long-running-workflow-that-survives-crashes.md): Adds a growing ownership number to every write. Required once a server owns a group of workflows and keeps their state in memory.
+- [Measure what each item, request or customer costs](../measure-what-each-item-or-customer-costs.md): Numbers the owners of a claim, so that a late worker cannot overwrite a newer result.
 - [Run a scheduled job once when several servers are up](../scheduled-jobs-across-servers.md): Stops a paused former owner from writing after another server took over the run.
 - [Split data across servers and move it safely](../shard-and-rebalance.md): Gives each ownership period a number, so late commands, writes and reports from an earlier period are refused by whoever knows the newer number.
 

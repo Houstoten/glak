@@ -70,6 +70,7 @@ Not found: A report with numbers about lost or late updates before and after an 
 - [Take a payment or order and reliably tell other services](pay-and-notify.md)
 - [Choose how application data reaches a warehouse for reports](move-app-data-to-a-warehouse.md)
 - [Delete everything about a user or customer, in every store, and be able to show it](delete-a-users-data-completely.md)
+- [Keep a copy of your data in another team's or company's system up to date](keep-a-copy-in-another-system-up-to-date.md)
 
 ## How it fits together
 Our summary, not evidence.

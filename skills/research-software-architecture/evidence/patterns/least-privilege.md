@@ -5,6 +5,7 @@ Give each person, program and token only the rights needed for its task, for as 
 Also called: Principle of Least Privilege, PoLP, Minimum Permissions, Read-Only by Default, Scoped Permissions
 
 ## Seen in these pages
+- [Give an AI agent your knowledge or tools](../give-an-ai-agent-knowledge-and-tools.md): Gives a tool or server only the rights of the current user, and read access unless it must write.
 - [Share one database, or let each part own its data](../share-a-database-or-own-the-data.md): Gives each part a login that can reach only its own tables.
 - [Back up data and prove that you can restore it](../back-up-and-prove-you-can-restore.md): Gives the application and the backup job only the rights they need, so neither can delete old backups.
 - [Build and release software through a fast and safe pipeline](../build-a-deploy-pipeline.md): Jobs start without rights and get only what they need, and jobs for pull requests can only read.

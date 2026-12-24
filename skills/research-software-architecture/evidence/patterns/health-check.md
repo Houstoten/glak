@@ -9,6 +9,7 @@ Also called: Health Endpoint Monitoring, Health Check API, Liveness and Readines
 - [Decide what to log, measure and raise an alarm for](../decide-what-to-log-measure-and-alert-on.md): Tells the platform whether an instance can take traffic. It does not show that users succeed, so also check a real action from outside.
 - [Elect one leader among several servers](../elect-one-leader.md): Restarts a leader that holds the role but can no longer renew it or make progress.
 - [Let other people extend your product without breaking it](../extend-a-product-with-plugins.md): Finds plugins whose process is alive but no longer answers.
+- [Know when an item that passes through several services is finished](../know-when-an-item-is-finished-across-services.md): Shows whether a worker makes progress, not only that it runs.
 - [Read from database replicas without hiding a user's own changes](../read-replicas-without-stale-reads.md): Measure reachability and lag, stop using a replica whose lag exceeds the lifetime of a write record, and bring it back when it recovers.
 - [Restart without dropping requests](../restart-without-dropping-requests.md): Reports "not ready" as soon as stopping begins, and "ready" only when a new instance can really serve.
 

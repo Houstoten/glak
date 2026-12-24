@@ -12,6 +12,7 @@ Also called: Retry Pattern, Automatic Retry, Retry with Backoff, Transient Fault
 - [Get data in a fixed form from a language model, and trust only what was checked](../get-reliable-structured-output-from-a-model.md): Repeats a call after a network or server error, with a limit shared with the correction above.
 - [Handle errors the same way in the whole application](../handle-errors-consistently.md): Repeats only temporary failures of work that is safe to repeat, in one place.
 - [Import a large file from a user in the background and report the bad rows](../import-a-large-file-from-a-user.md): Repeats a row or batch after a temporary fault, such as a lost connection. A row with wrong data is not retried.
+- [Keep a copy of your data in another team's or company's system up to date](../keep-a-copy-in-another-system-up-to-date.md): Repeats temporary failures with growing delays and respects Retry-After.
 - [Keep a search index in step with the database without losing or reversing changes](../keep-search-in-sync-with-the-database.md): Keeps a change until the index confirms it, and tries again with increasing delays.
 - [Run a long workflow that survives crashes](../long-running-workflow-that-survives-crashes.md): Runs a failed or timed-out step again after a saved delay, up to a limit.
 - [Make a request safe to repeat](../make-a-request-safe-to-repeat.md): Needed when the client tries again by itself. It tries again with the same key after a timeout, waits longer each time, and stops at a limit.

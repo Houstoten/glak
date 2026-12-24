@@ -5,6 +5,7 @@ Put each user or account into a fixed numbered bucket by hashing a stable id wit
 Also called: Percentage Rollout, Sticky Percentage Rollout, Hash-Based Assignment, Hash and Partition
 
 ## Seen in these pages
+- [Build a dataset for training or fine-tuning a model, and know when it is good enough](../build-a-dataset-for-training-a-model.md): Chooses the split from a hash of the group id, so a group stays there when rows are added. A saved list of ids also works.
 - [Roll out features gradually](../roll-out-features-gradually.md): Hashes the flag name and a stable id into a fixed bucket, and compares the bucket with the percentage.
 
 ## Problem

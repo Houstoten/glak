@@ -6,6 +6,7 @@ Also called: Backups, Point-in-Time Recovery, PITR, pg_dump, Disaster Recovery, 
 
 ## Seen in these pages
 - [Choose where to run an application: one server, managed platform, Kubernetes or functions](../choose-where-to-run-an-application.md): On your own server you make the backups, and practise a restore on a new machine.
+- [Use a hosted service, or run ready-made open-source software on your own server](../run-ready-made-software-on-your-own-server.md): Copies the data to another account or supplier and proves it with a restore.
 - [Back up data and prove that you can restore it](../back-up-and-prove-you-can-restore.md): Keeps copies of the database outside its server and includes practising the restore.
 - [Remove code, jobs, endpoints and columns that look unused](../remove-code-that-looks-unused.md): The only way back after stored data was dropped. Test that the needed table can be restored from it.
 - [Replace a legacy module without a big-bang switch](../replace-a-legacy-module-gradually.md): A copy taken before the final move of data, so the old state can be restored.

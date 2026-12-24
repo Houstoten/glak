@@ -8,6 +8,7 @@ Also called: Idempotency Key, Safe Retry, Deduplication Key, Idempotent Consumer
 - [Let parts of one application call each other directly, or through events](../direct-calls-or-events.md): Makes a second delivery of a stored event harmless.
 - [Choose how application data reaches a warehouse for reports](../move-app-data-to-a-warehouse.md): Makes a repeated load give the same rows, by merging on a key and a version.
 - [Structure a mobile app: modules, state, offline data and shared code](../structure-a-mobile-app.md): Makes a queued change safe to send again after a crash.
+- [Absorb a flood of messages without losing any or blocking normal work](../absorb-a-flood-of-messages.md): Makes a message that is sent again harmless. Needed before any replay.
 - [Answer questions from your own documents, with sources](../answer-questions-from-your-documents.md): Makes indexing a document again replace its old passages. The content hash is saved only after the index write succeeds.
 - [Fill or copy a large live table safely](../backfill-a-large-table.md): Make a repeated batch harmless and stop it from replacing a newer value written by live traffic.
 - [Run background jobs with retries](../background-jobs-with-retries.md): Makes a second or overlapping run of the same job harmless, using a key that stays the same across all attempts.
@@ -19,8 +20,10 @@ Also called: Idempotency Key, Safe Retry, Deduplication Key, Idempotent Consumer
 - [Import a large file from a user in the background and report the bad rows](../import-a-large-file-from-a-user.md): Gives each row a fixed identity, such as import id and row number, and matches existing records by a natural key, so a repeated step changes nothing.
 - [Take in a stream of events and count each one once, even after crashes and resends](../ingest-events-without-double-counting.md): The sender creates one id per event and reuses it for every resend. Storage keeps one row per id, or readers count distinct ids.
 - [Keep a search index in step with the database without losing or reversing changes](../keep-search-in-sync-with-the-database.md): Treats a change as "refresh record X". The worker reads the current row and writes the whole document under the record's id, or deletes it.
+- [Know when an item that passes through several services is finished](../know-when-an-item-is-finished-across-services.md): Keeps one result per item, run and step, so repeats change nothing.
 - [Run a long workflow that survives crashes](../long-running-workflow-that-survives-crashes.md): Makes repeated steps and repeated completion messages harmless, using a key per workflow and step.
 - [Make a request safe to repeat](../make-a-request-safe-to-repeat.md): Gives every intended action one key. The same key leads to one effect and the same answer.
+- [Measure what each item, request or customer costs](../measure-what-each-item-or-customer-costs.md): One key per item and step stops a second paid call, and one key per attempt stops a second cost row.
 - [Tell people about events without flooding them](../notify-people-without-flooding-them.md): Keeps a record per person, event and channel, and checks it before sending, so a second trigger or a retry does not send again.
 - [Take a payment or order and reliably tell other services](../pay-and-notify.md): One key per logical payment, enforced by a unique constraint and sent to the provider. Consumers also skip event ids they have already handled.
 - [Stop two users from booking the same thing or overwriting each other's changes](../prevent-double-booking-and-lost-edits.md): Makes a double click, a client retry or a repeated payment message return the first result, not a second booking.

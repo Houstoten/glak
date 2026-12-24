@@ -6,6 +6,7 @@ Also called: Supervisor, Process Manager, Automatic Restart with Backoff
 
 ## Seen in these pages
 - [Let other people extend your product without breaking it](../extend-a-product-with-plugins.md): Notices that a plugin process died, cleans it up, and restarts it with a delay and a limit. Needed only when plugins run in their own process.
+- [Run background work in a desktop app](../run-a-background-process-in-a-desktop-app.md): Restarts a dead part with a delay and a limit. Needed as soon as there is a second process.
 
 ## Problem
 Processes die from bugs, memory limits and bad input. If nobody watches, a feature disappears silently until a person restarts it. A simple restart loop is not enough. When the cause is permanent, such as a wrong setting, it starts the process many times per second, fills the logs and hides the fault.

@@ -10,6 +10,7 @@ Also called: Graceful Termination, Connection Draining, Zero-Downtime Shutdown, 
 - [Elect one leader among several servers](../elect-one-leader.md): Stops the work first and then releases the lease, so a planned restart does not wait for expiry.
 - [Show changes in open browser tabs at once, without gaps after a lost connection](../push-live-updates-to-browsers.md): Closes connections in small groups during a deployment.
 - [Restart without dropping requests](../restart-without-dropping-requests.md): Runs the stop sequence in order. Announce, keep serving, stop accepting, drain, clean up, exit.
+- [Run background work in a desktop app](../run-a-background-process-in-a-desktop-app.md): Stops new work, saves what is needed, and ends every child process within a time limit.
 - [Trace a request across services](../trace-a-request-across-services.md): Sends the spans still in the buffer, within a time limit, before a planned exit.
 
 ## Problem

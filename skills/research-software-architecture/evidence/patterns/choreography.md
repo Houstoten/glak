@@ -5,6 +5,7 @@ Run a process across several services without a central coordinator: each servic
 Also called: Event Choreography, Choreography-Based Saga, Decentralized Workflow
 
 ## Seen in these pages
+- [Know when an item that passes through several services is finished](../know-when-an-item-is-finished-across-services.md): Services react to each other's messages. One owner still decides the end.
 - [Take a payment or order and reliably tell other services](../pay-and-notify.md): Shipping, email and accounting react to the stored payment event, and the payment code does not call them.
 
 ## In a real project: openedx/openedx-platform

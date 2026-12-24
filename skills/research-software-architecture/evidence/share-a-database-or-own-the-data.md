@@ -66,6 +66,7 @@ Written by the teams or people themselves. We checked the words, not the results
 ## Related pages
 - [Split a service into several, or keep one with clear parts](split-or-keep-one-service.md)
 - [Show who changed what, and undo it](show-who-changed-what-and-undo-it.md)
+- [Keep a copy of your data in another team's or company's system up to date](keep-a-copy-in-another-system-up-to-date.md)
 - [Merge duplicated code or leave the copies](merge-or-keep-duplicated-code.md)
 
 ## How it fits together

@@ -71,6 +71,7 @@ Written by the teams or people themselves. We checked the words, not the results
 
 ## Related pages
 - [Keep hidden instructions in outside text from causing harm or leaking data](limit-prompt-injection-and-data-leaks.md)
+- [Give an AI agent your knowledge or tools](give-an-ai-agent-knowledge-and-tools.md)
 
 ## How it fits together
 Our summary, not evidence.

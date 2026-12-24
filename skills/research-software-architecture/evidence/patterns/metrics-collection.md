@@ -5,6 +5,7 @@ Record numbers about the running system at short intervals, so that trends are v
 Also called: Application Metrics, Prometheus Metrics, Monitoring, Time Series Metrics, Golden Signals, Grafana Dashboards
 
 ## Seen in these pages
+- [Absorb a flood of messages without losing any or blocking normal work](../absorb-a-flood-of-messages.md): Shows for each lane the age of the oldest message and the messages refused, expired or dropped.
 - [Change a public API without breaking the programs that use it](../change-a-public-api-without-breaking-clients.md): Counts which old forms are still used, so that removal is not a guess.
 - [Decide what to log, measure and raise an alarm for](../decide-what-to-log-measure-and-alert-on.md): Records numbers at short intervals, such as requests, failures and time needed. Charts and alarms use them.
 - [Remove code, jobs, endpoints and columns that look unused](../remove-code-that-looks-unused.md): Counts the uses over a long time, when single log lines are too many or are deleted too early.

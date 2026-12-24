@@ -69,6 +69,7 @@ Written by the teams or people themselves. We checked the words, not the results
 - [Run a long workflow that survives crashes](long-running-workflow-that-survives-crashes.md)
 - [Run a scheduled job once when several servers are up](scheduled-jobs-across-servers.md)
 - [Elect one leader among several servers](elect-one-leader.md)
+- [Measure what each item, request or customer costs](measure-what-each-item-or-customer-costs.md)
 
 ## How it fits together
 Our summary, not evidence.

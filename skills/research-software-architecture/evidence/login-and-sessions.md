@@ -70,6 +70,7 @@ Not found: A report by a small team that moved from its own login to a hosted se
 ## Related pages
 - [Let support see what a customer sees](let-support-see-what-a-customer-sees.md)
 - [Store secrets outside the code and change them without downtime](store-and-rotate-secrets.md)
+- [Use a hosted service, or run ready-made open-source software on your own server](run-ready-made-software-on-your-own-server.md)
 - [Let an AI agent run commands and change files without losing control](let-an-ai-agent-use-tools-safely.md)
 
 ## How it fits together

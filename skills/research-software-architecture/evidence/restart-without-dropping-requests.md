@@ -66,6 +66,7 @@ Written by the teams or people themselves. We checked the words, not the results
 - [Elect one leader among several servers](elect-one-leader.md)
 - [Run background jobs with retries](background-jobs-with-retries.md)
 - [Show changes in open browser tabs at once, without gaps after a lost connection](push-live-updates-to-browsers.md)
+- [Know when an item that passes through several services is finished](know-when-an-item-is-finished-across-services.md)
 
 ## How it fits together
 Our summary, not evidence.

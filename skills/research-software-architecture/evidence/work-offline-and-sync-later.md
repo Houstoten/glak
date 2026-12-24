@@ -69,6 +69,7 @@ Written by the teams or people themselves. We checked the words, not the results
 ## Related pages
 - [Let several people edit the same document at the same time](edit-one-document-together.md)
 - [Delete everything about a user or customer, in every store, and be able to show it](delete-a-users-data-completely.md)
+- [Keep a copy of your data in another team's or company's system up to date](keep-a-copy-in-another-system-up-to-date.md)
 - [Keep a search index in step with the database without losing or reversing changes](keep-search-in-sync-with-the-database.md)
 
 ## How it fits together

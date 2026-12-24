@@ -75,6 +75,7 @@ Not found: A company that reports on generating and sending reports by a model t
 ## Related pages
 - [Connect an application to a language model and keep the model replaceable](connect-an-app-to-language-models.md)
 - [Delete everything about a user or customer, in every store, and be able to show it](delete-a-users-data-completely.md)
+- [Know when an item that passes through several services is finished](know-when-an-item-is-finished-across-services.md)
 - [Get data in a fixed form from a language model, and trust only what was checked](get-reliable-structured-output-from-a-model.md)
 
 ## How it fits together

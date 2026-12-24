@@ -11,6 +11,7 @@ Also called: Wrapper, Translator
 - [Change a public API without breaking the programs that use it](../change-a-public-api-without-breaking-clients.md): Converts between the old form and one internal form at the edge, so the business code exists only once.
 - [Connect an application to a language model and keep the model replaceable](../connect-an-app-to-language-models.md): Hides the request, reply, error and streaming format of one provider behind your own small interface.
 - [Get data in a fixed form from a language model, and trust only what was checked](../get-reliable-structured-output-from-a-model.md): Hides how each provider takes a schema and reports a refusal. Needed with more than one provider.
+- [Measure what each item, request or customer costs](../measure-what-each-item-or-customer-costs.md): One function or small proxy per paid service makes the call and records usage, so business code cannot forget it.
 - [Sell in more countries, currencies and languages](../sell-in-more-countries.md): Changes amounts, addresses and country codes into the form that each payment, tax or delivery service expects.
 - [Test code that needs a database or an outside service](../test-code-that-needs-a-database-or-service.md): Keeps all calls to one outside service behind a small interface in your own terms. This is the place to swap in a fake and to run contract checks.
 - [Keep an outside API from leaking into the code](../wrap-a-third-party-api.md): One class per provider behind the same interface. Needed when there are really two providers.

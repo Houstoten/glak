@@ -5,6 +5,7 @@ Employ a capable large language model to assess the quality of outputs produced 
 Also called: LLM-as-a-Judge, LLM Evaluator, AI Judge, Model-Based Evaluation
 
 ## Seen in these pages
+- [Build a dataset for training or fine-tuning a model, and know when it is good enough](../build-a-dataset-for-training-a-model.md): Scores more rows than people can read, after its scores were compared with people.
 - [Connect an application to a language model and keep the model replaceable](../connect-an-app-to-language-models.md): The Discourse example compares prompts or models on the same cases and lets a model pick the winner.
 - [Find out whether a prompt or model change makes the answers better](../test-the-quality-of-model-answers.md): Lets another model score answers that code cannot check, with a written rule. Its scores need checking too.
 - [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Checks quality with a model, after its marks have been compared with those of your experts.

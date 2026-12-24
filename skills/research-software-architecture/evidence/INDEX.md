@@ -37,6 +37,7 @@ Each line is a page with real projects, followed by the ways people ask for it. 
 - [Keep an outside API from leaking into the code](wrap-a-third-party-api.md): adapter; vendor lock-in; switch provider; SDK used everywhere
 - [Accept webhooks from another company without losing, faking or repeating them](receive-webhooks-safely.md): incoming webhooks; signature check; same webhook twice
 - [Send webhooks to customers' servers reliably and safely](send-webhooks-reliably.md): outgoing webhooks; notify customers' servers; retries to customers
+- [Keep a copy of your data in another team's or company's system up to date](keep-a-copy-in-another-system-up-to-date.md): send only changed records; sync data to a partner; we resend everything every time; full resync; their copy is out of date; they answered 200 but the record is missing; compress messages
 - [Rate-limit a public API](rate-limit-a-public-api.md): rate limiting; quota; abuse; too many requests; status 429
 - [Keep a growing HTTP API consistent](keep-an-api-consistent.md): every endpoint looks different; API guidelines; error format; naming; OpenAPI; filter and sort parameters
 - [Put nothing, a proxy, an API gateway or a backend per frontend between clients and services](choose-an-api-gateway-or-a-backend-per-frontend.md): API gateway; BFF; reverse proxy; one entry point; mobile and web need different data
@@ -48,8 +49,11 @@ Each line is a page with real projects, followed by the ways people ask for it. 
 - [Run a long workflow that survives crashes](long-running-workflow-that-survives-crashes.md): Temporal; saga; durable workflow; multi-step process; resume after a crash; split activities
 - [Take a payment or order and reliably tell other services](pay-and-notify.md): payment; order; event lost after commit; outbox; dual write; idempotency key
 - [Take in a stream of events and count each one once, even after crashes and resends](ingest-events-without-double-counting.md): event stream; Kafka; exactly once; analytics events; duplicates
+- [Absorb a flood of messages without losing any or blocking normal work](absorb-a-flood-of-messages.md): queue is full; messages are dropped; import blocks all other jobs; replay a million events; backlog or lag keeps growing; how many workers; autoscaling workers
+- [Know when an item that passes through several services is finished](know-when-an-item-is-finished-across-services.md): stuck in processing; are all parallel steps done; two places show different totals; item never gets a result; worker looks healthy but does nothing; processing status
 - [Tell people about events without flooding them](notify-people-without-flooding-them.md): notifications; email digest; too many emails; alert fatigue
 - [Keep parallel jobs, their data and their costs apart](keep-parallel-jobs-and-their-costs-apart.md): data of one customer in another's result; shared state in async code; race between requests; cost per job is wrong
+- [Measure what each item, request or customer costs](measure-what-each-item-or-customer-costs.md): cost per request; cost per customer; track OpenAI spend; our cost numbers do not match the invoice; two workers paid for the same call
 
 ## Data and storage
 - [Keep all data in one relational database, or move some of it to a different kind of store](choose-where-to-store-data.md): which database; Postgres or Mongo; add Redis or Elasticsearch; relational or document
@@ -84,8 +88,10 @@ Each line is a page with real projects, followed by the ways people ask for it. 
 - [Generate and deliver scheduled reports written by an LLM](write-scheduled-reports-with-an-llm.md): LLM report pipeline; reports service; generated newsletter or digest; wrong numbers in generated text
 - [Answer questions from your own documents, with sources](answer-questions-from-your-documents.md): RAG; chat with documents; vector search; cite sources
 - [Let an AI agent run commands and change files without losing control](let-an-ai-agent-use-tools-safely.md): agent tools; sandbox; approval; prompt injection; agent runs commands
+- [Give an AI agent your knowledge or tools](give-an-ai-agent-knowledge-and-tools.md): MCP server or skill; AGENTS.md or CLAUDE.md; Claude Code plugin; the agent does not use my skill; give the agent our internal docs; share prompts and skills with the team
 - [Get data in a fixed form from a language model, and trust only what was checked](get-reliable-structured-output-from-a-model.md): model returns broken JSON; structured output; JSON schema; parse the answer
 - [Find out whether a prompt or model change makes the answers better](test-the-quality-of-model-answers.md): evals; LLM as judge; prompt regression; did the new prompt make it worse; measure answer quality
+- [Build a dataset for training or fine-tuning a model, and know when it is good enough](build-a-dataset-for-training-a-model.md): fine-tuning data; train and test split; data leak between splits; label or generate training data; clean the dataset; dataset versions
 - [Keep hidden instructions in outside text from causing harm or leaking data](limit-prompt-injection-and-data-leaks.md): prompt injection; jailbreak; model leaks data; untrusted text in the prompt
 
 ## Frontend and mobile
@@ -95,6 +101,7 @@ Each line is a page with real projects, followed by the ways people ask for it. 
 - [Show changes in open browser tabs at once, without gaps after a lost connection](push-live-updates-to-browsers.md): websocket; server-sent events; live updates; real time
 - [Let several people edit the same document at the same time](edit-one-document-together.md): collaborative editing; CRDT; Google Docs style; merge edits
 - [Structure a mobile app: modules, state, offline data and shared code](structure-a-mobile-app.md): Android or iOS architecture; MVVM; offline in the app; share code between platforms
+- [Run background work in a desktop app](run-a-background-process-in-a-desktop-app.md): Mac or Windows app uses too much memory; tray or menu bar app; daemon or helper process; runs only while needed; allow only one instance; unload the model when idle
 - [Keep an application usable without a connection and send the changes later](work-offline-and-sync-later.md): offline mode; sync conflicts; no connection; local first; PWA
 
 ## Testing
@@ -113,6 +120,7 @@ Each line is a page with real projects, followed by the ways people ask for it. 
 
 ## Release and hosting
 - [Choose where to run an application: one server, managed platform, Kubernetes or functions](choose-where-to-run-an-application.md): Kubernetes or a server; serverless; PaaS; hosting; containers
+- [Use a hosted service, or run ready-made open-source software on your own server](run-ready-made-software-on-your-own-server.md): self-hosted or cloud service; host it ourselves; open-source alternative; run a wiki or chat ourselves; SaaS is too expensive
 - [Build and release software through a fast and safe pipeline](build-a-deploy-pipeline.md): CI/CD; GitHub Actions; slow build; automate deployment; supply chain
 - [Roll out features gradually](roll-out-features-gradually.md): feature flag; canary; rollback; dark launch
 - [Manage settings for development, test and production](manage-configuration-across-environments.md): settings; environment variables; staging differs from production
