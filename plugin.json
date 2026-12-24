@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "glak",
+  "version": "0.11.1",
+  "description": "Researches software architecture decisions for building new software and refactoring old code, using linked examples from real open-source projects. Returns a short decision note and changes no files.",
+  "author": {
+    "name": "Ivan Husarov",
+    "url": "https://github.com/Houstoten"
+  },
+  "homepage": "https://github.com/Houstoten/glak",
+  "repository": "https://github.com/Houstoten/glak",
+  "license": "Apache-2.0",
+  "keywords": [
+    "architecture",
+    "research",
+    "refactoring",
+    "patterns"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "glak",
+        "shortDescription": "Research before you build",
+        "longDescription": "Researches software architecture decisions for building new software and refactoring old code, using linked examples from real open-source projects. Returns a short decision note and changes no files.",
+        "developerName": "Ivan Husarov",
+        "category": "Productivity",
+        "capabilities": [],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png",
+        "websiteURL": "https://github.com/Houstoten/glak",
+        "supportURL": "https://github.com/Houstoten/glak/issues",
+        "privacyPolicyURL": "https://github.com/Houstoten/glak/blob/main/PRIVACY.md"
+      }
+    }
+  }
+}
