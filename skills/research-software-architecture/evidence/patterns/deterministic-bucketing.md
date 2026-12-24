@@ -31,6 +31,7 @@ Join a salt, normally the flag's name, with the id, hash the result with a speci
 
 ## Instead of it
 - [Feature Toggle](feature-toggle.md): Everybody, or a named group, gets it at once.
+- [Seeded Randomness](seeded-randomness.md): Take all random choices from generators that start from a recorded number, the seed, so that a run can be repeated exactly while different seeds still give variety.
 
 ## Often used together in the pages
 [Human-in-the-Loop (Approval Gate)](human-in-the-loop.md), [LLM as Judge](llm-as-judge.md), [Synthetic Data Generation](synthetic-data-generation.md), [Checkpointing](checkpointing.md), [Reconciliation](reconciliation.md), [Input Validation](input-validation.md)

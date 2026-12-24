@@ -44,6 +44,7 @@ Decompose the user interface into a tree of encapsulated components, each respon
 
 ## Instead of it
 - [Model-View-Controller](model-view-controller.md): Take pages made from server templates when they have little behaviour in the browser.
+- [Entity Component System](entity-component-system.md): Describe each object as an id with separate pieces of data, and put behaviour in systems that run over all objects that have the needed data.
 - [Layered Architecture](layered-architecture.md): Organize application components into horizontal layers with strict downward dependencies, isolating presentation, business logic, and data access concerns.
 
 ## Often used together in the pages

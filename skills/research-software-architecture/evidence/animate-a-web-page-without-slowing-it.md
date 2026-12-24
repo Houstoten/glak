@@ -71,6 +71,11 @@ Not found: We found no company report that measured the battery use of a decorat
 - [Image Optimization](patterns/image-optimization.md) (optional): Delivers the still version as a small picture. It is the first thing shown and the thing shown when nothing may move.
 - [End-to-End Testing](patterns/end-to-end-testing.md) (optional): Opens the page in a real browser with a fixed seed and clock, and compares pictures. Also checks that links under the effect can be clicked.
 - [Metrics Collection](patterns/metrics-collection.md) (optional): Compares interaction delay and layout shift of real visitors with and without the animation.
+- [Fixed Time Step](patterns/fixed-time-step.md): Only for drawings that calculate each state from the one before, such as particles. They then look the same at 60 and 120 pictures in a second.
+- [Seeded Randomness](patterns/seeded-randomness.md): Makes a generated drawing equal for the same seed and time, so that picture tests are stable and a strange picture can be repeated.
+- [Visual Regression Testing](patterns/visual-regression-testing.md): Compares one chosen frame, drawn with a fixed seed and time, and also the still version.
+- [Pause When Out of View](patterns/pause-when-out-of-view.md): Stops the drawing loop when the animation is scrolled away or the tab is hidden, and restarts it without a jump and without undoing a pause by the visitor.
+- [Reduced Motion and a Pause Button](patterns/reduced-motion.md): Shows the still version to people who asked for less movement, and gives everybody a visible button for movement that starts by itself.
 
 ## Related pages
 - [Choose how to organise the code of a game](structure-a-game.md)

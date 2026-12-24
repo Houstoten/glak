@@ -61,6 +61,7 @@ Not found: A first-hand report by a small team that lost messages because of a l
 - [Dead Letter Queue](patterns/dead-letter-queue.md) (optional): Keeps messages that failed or were pushed out.
 - [Horizontal Scaling](patterns/horizontal-scaling.md) (optional): Adds consumers when the backlog grows, up to a maximum that the database and paid services can carry.
 - [Reconciliation](patterns/reconciliation.md) (optional): Compares the ids in the source (an outbox table, a file) with the results.
+- [Autoscaling](patterns/autoscaling.md): Sets the number of queue workers from the backlog, with a maximum that the database can carry.
 
 ## Related pages
 - [Shed load under pressure](shed-load-under-pressure.md)

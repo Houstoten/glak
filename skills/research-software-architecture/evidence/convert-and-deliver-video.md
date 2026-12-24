@@ -71,6 +71,7 @@ Written by the teams or people themselves. We checked the words, not the results
 - [Idempotent Operations](patterns/idempotent-operations.md) (optional): Lets the same upload message or job arrive twice without a second video or bill.
 - [Heartbeat and Lease](patterns/heartbeat-lease.md) (optional): Gives a job to another worker when the first one is silent for too long.
 - [Orphan Cleanup](patterns/orphan-cleanup.md) (optional): Removes unfinished uploads, temporary parts, and files of deleted videos.
+- [Adaptive Bitrate Streaming](patterns/adaptive-bitrate-streaming.md): Lets the player choose between the prepared qualities for each segment, so that a changing connection lowers the quality and does not stop the video.
 
 ## Related pages
 - [Import a large file from a user in the background and report the bad rows](import-a-large-file-from-a-user.md)

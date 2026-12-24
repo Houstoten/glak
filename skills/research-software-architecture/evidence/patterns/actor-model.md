@@ -42,3 +42,4 @@ Decompose a system into independent lightweight entities called actors. Each act
 - [Optimistic Concurrency Control](optimistic-concurrency-control.md): Take a version check in the database when edits rarely meet and no state has to stay in memory.
 - [Event Loop](event-loop.md): Continuously monitor an event queue and dispatch each incoming event to its registered handler on a single thread, enabling high-concurrency non-blocking I/O without thread-per-connection overhead.
 - [WebSocket](websocket.md): Establish a persistent full-duplex channel over a single TCP connection, enabling bidirectional real-time data exchange between client and server without repeated HTTP overhead.
+- [Lock-Free Ring Buffer](lock-free-ring-buffer.md): Pass data from exactly one thread to exactly one other through a fixed block of memory, so that neither side ever waits for a lock.

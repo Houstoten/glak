@@ -36,6 +36,7 @@ Move prompts out of application code into a dedicated registry where every save 
 
 ## Instead of it
 - [Canary Deployment](canary-deployment.md): Reduce release risk by routing a small percentage of production traffic to the new version, monitoring metrics, and incrementally promoting or rolling back based on observed health.
+- [Model Registry](model-registry.md): Give every trained or downloaded model a fixed version with its files, origin and test results, and let a named pointer say which version is in use.
 
 ## Often used together in the pages
 [LLM as Judge](llm-as-judge.md), [Structured Output](structured-output.md), [Retry](retry.md), [Timeout](timeout.md), [Agent Evaluation](agent-evaluation.md), [Guardrails](guardrails.md)

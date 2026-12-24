@@ -60,11 +60,20 @@ Written by the teams or people themselves. We checked the words, not the results
 - [Snapshot Then Subscribe](patterns/snapshot-then-subscribe.md): Gives a late or returning player one full state and then every change after it, with no gap.
 - [Heartbeat and Lease](patterns/heartbeat-lease.md): Notices a lost player within a known time and keeps the place in the match for a limited time.
 - [Semantic Versioning](patterns/semantic-versioning.md): Compares the protocol and content versions before a player joins. For lockstep and rollback the whole rules code must match.
+- [Client-Side Prediction and Reconciliation](patterns/client-side-prediction.md) (optional): Shows the player's own action at once and corrects it when the server answers. Leave it out in slow games.
 - [Throttle](patterns/throttle.md) (optional): Sends far or unimportant objects less often. Needed when there are many objects or players.
 - [Checkpointing](patterns/checkpointing.md) (optional): Keeps recent states, so that rollback can go back a few steps, and a crashed match can continue.
 - [Single-Use Token](patterns/single-use-token.md) (optional): The matchmaker gives each player a short ticket for one match, and the game server checks it. Needed when matchmaking and game servers are separate.
 - [Optimistic Concurrency Control](patterns/optimistic-concurrency-control.md) (optional): For turn-based play, refuses a move that was made on an older turn.
 - [Metrics Collection](patterns/metrics-collection.md): Records delay, corrections, lost messages, state differences, step time and bytes for each player.
+- [Authoritative Server](patterns/authoritative-server.md): Checks each action, moves the one valid state forward, and sends it to the players.
+- [Fixed Time Step](patterns/fixed-time-step.md): Gives every action and state message a step number that means the same on all machines.
+- [Seeded Randomness](patterns/seeded-randomness.md): Gives all machines the same random events in lockstep and rollback, with a separate stream for effects.
+- [Deterministic Lockstep](patterns/deterministic-lockstep.md): Is the way that page names for thousands of units: all run the same rules and only actions are sent.
+- [Interest Management](patterns/interest-management.md): Sends each client only the state that this player may know, and stops traffic from growing with the whole world.
+- [Matchmaking](patterns/matchmaking.md): Forms the group, chooses a region near all players, reserves a server and gives out the short tickets.
+- [Rollback Netcode](patterns/rollback-netcode.md): Is the way that page names for two to four players with exact timing: guess late inputs and repeat the steps when the guess was wrong.
+- [Snapshot Interpolation](patterns/snapshot-interpolation.md): Shows other players slightly in the past, between two known states.
 
 ## Related pages
 - [Animate a web page without slowing it down](animate-a-web-page-without-slowing-it.md)

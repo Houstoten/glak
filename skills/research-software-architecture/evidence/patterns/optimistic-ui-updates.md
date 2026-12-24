@@ -36,6 +36,7 @@ Decouple user-facing feedback from the network round-trip by maintaining two lay
 ## Instead of it
 - [Debounce](debounce.md): Delay execution of a function until a specified quiet period elapses since the last invocation, collapsing bursts of rapid calls into a single effective call.
 - [Throttle](throttle.md): Limit execution of a function or request handler to at most once per fixed time window, ensuring predictable cadence and preventing resource exhaustion from high-frequency event streams.
+- [Client-Side Prediction and Reconciliation](client-side-prediction.md): Show the player's own actions at once by running the shared rules locally, then correct the guess from each server state by repeating the inputs the server has not seen.
 
 ## Often used together in the pages
 [Offline-First Architecture](offline-first.md), [Conflict-Free Replicated Data Type](crdt.md), [Soft Delete](soft-delete.md), [Idempotent Operations](idempotent-operations.md), [Component-Based Architecture](component-based-architecture.md), [Redux (Centralized Store)](redux.md)

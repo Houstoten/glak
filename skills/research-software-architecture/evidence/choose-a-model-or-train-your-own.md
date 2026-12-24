@@ -63,6 +63,7 @@ Written by the teams or people themselves. We checked the words, not the results
 - [Human-in-the-Loop (Approval Gate)](patterns/human-in-the-loop.md): Checks the test labels and takes the cases that no option answers with enough confidence.
 - [Production Regression Detection](patterns/production-regression-detection.md): Shows when answers get worse after a change of model, prompt or input.
 - [Architecture Decision Records](patterns/architecture-decision-records.md): Records the test results, prices with their date, licences, and what would make you decide again.
+- [Model Registry](patterns/model-registry.md): Keeps the origin, licence and test result of each model, so that the choice can be checked and repeated.
 
 ## Related pages
 - [Find out whether a prompt or model change makes the answers better](test-the-quality-of-model-answers.md)

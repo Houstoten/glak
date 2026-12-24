@@ -61,6 +61,7 @@ Written by the teams or people themselves. We checked the words, not the results
 - [Retry](patterns/retry.md): On the client side, waits for Retry-After with backoff and jitter instead of returning at once.
 - [Backpressure](patterns/backpressure.md) (optional): Slows senders on long-lived connections by not reading, instead of rejecting.
 - [Rate Limiting](patterns/rate-limiting.md) (optional): Adds fixed quotas per caller, which apply even when the server is not overloaded.
+- [Autoscaling](patterns/autoscaling.md): Adds servers while refused requests protect the ones that already run. Refused requests must count as load.
 - [Horizontal Scaling](patterns/horizontal-scaling.md): Adds capacity. Rejecting work covers the time until new copies are ready.
 
 ## Related pages

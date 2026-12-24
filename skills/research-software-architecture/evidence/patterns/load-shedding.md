@@ -34,6 +34,8 @@ Put an admission check in front of the expensive work. Compare a local signal of
 ## Instead of it
 - [Rate Limiting](rate-limiting.md): Each caller gets a known share.
 - [Backpressure](backpressure.md): Let a slower consumer limit how fast its producer sends, so work in progress stays within a fixed bound instead of piling up in buffers.
+- [Voice Stealing](voice-stealing.md): Play at most a fixed number of sounds at once.
+- [Autoscaling](autoscaling.md): Let a program compare the measured load with a target for each copy of a service, and add or remove copies between a fixed minimum and maximum.
 
 ## Often used together in the pages
 [Autoscaling](autoscaling.md), [Bounded Queue](bounded-queue.md), [Fair Queuing](fair-queuing.md), [Continuous Batching](continuous-batching.md), [GGUF Quantization](gguf-quantization.md), [Scale to Zero](scale-to-zero.md)

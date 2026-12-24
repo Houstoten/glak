@@ -67,6 +67,8 @@ Not found: No report by a team with its full cost for a dubbed minute, including
 - [Audit Log](patterns/audit-log.md) (optional): Keeps who allowed a voice to be copied, for what use and when it was withdrawn. Required if you clone voices.
 - [Agent Cost Budgeting](patterns/agent-cost-budgeting.md) (optional): Counts the cost for each finished minute and stops a job that would become too expensive.
 - [Direct-to-Storage Upload](patterns/direct-to-storage-upload.md) (optional): Sends large files straight to storage, not through the application server.
+- [Speaker Diarization](patterns/speaker-diarization.md): Tells which person speaks each line, so that subtitles and new voices belong to the right speaker.
+- [Audio Bus Ducking](patterns/audio-bus-ducking.md): Turns the original sound down under a new voice, in the simple version without a separated background.
 
 ## Related pages
 - [Import a large file from a user in the background and report the bad rows](import-a-large-file-from-a-user.md)

@@ -61,6 +61,7 @@ Written by the teams or people themselves. We checked the words, not the results
 Not found: We found no detailed first-hand report about customer-facing batch inference on spot machines with measured losses and savings.
 
 ## Patterns in it
+- [Continuous Batching](patterns/continuous-batching.md): Lets the GPU work on several requests together. Serving programs for language models add and remove requests while others are still running.
 - [Bounded Queue](patterns/bounded-queue.md): Limits how many requests may wait, so that a burst cannot create an endless delay.
 - [Load Shedding](patterns/load-shedding.md): Refuses new requests early and clearly when the limit is reached, so that the caller can retry later or elsewhere.
 - [Health Check](patterns/health-check.md): Reports ready only after the model is loaded and has answered one test request.
@@ -73,6 +74,9 @@ Not found: We found no detailed first-hand report about customer-facing batch in
 - [Automated Rollback](patterns/automated-rollback.md) (optional): Returns to the last good version when errors, speed or test answers get worse.
 - [Fair Queuing](patterns/fair-queuing.md) (optional): Gives each customer a fair share of the GPU, so that one large order does not block the others.
 - [GGUF Quantization](patterns/gguf-quantization.md) (optional): One way to store the numbers of a model with less precision, so that it fits into less memory. Test the quality again afterwards.
+- [Autoscaling](patterns/autoscaling.md): Chooses the number of model servers from running or waiting requests, not from GPU use.
+- [Scale to Zero](patterns/scale-to-zero.md): Stops the last model server after a quiet time, if the measured cold start fits the users.
+- [Model Registry](patterns/model-registry.md): Makes the same version name always mean the same files, so that new and old machines answer alike.
 
 ## Related pages
 - [Absorb a flood of messages without losing any or blocking normal work](absorb-a-flood-of-messages.md)

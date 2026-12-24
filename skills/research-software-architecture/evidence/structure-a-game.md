@@ -59,6 +59,9 @@ Written by the teams or people themselves. We checked the words, not the results
 - [Plugin Architecture](patterns/plugin-architecture.md): Gives mods fixed places to add content or rules. Needed only if you support mods.
 - [Expand-Contract Migration](patterns/expand-contract-migration.md): Changes the save format in small steps, so that saves of players still load.
 - [Integration Testing](patterns/integration-testing.md): Runs real rules for many steps without a window, and compares the result.
+- [Entity Component System](patterns/entity-component-system.md): Is one of the choices on that page: for thousands of similar objects, or many rules that combine freely.
+- [Fixed Time Step](patterns/fixed-time-step.md): Runs movement, physics and rules in equal steps, apart from drawing, with a limit on late steps.
+- [Seeded Randomness](patterns/seeded-randomness.md): Lets a test without a window run many steps with random events and compare the end with a stored result.
 
 ## Related pages
 - [Animate a web page without slowing it down](animate-a-web-page-without-slowing-it.md)

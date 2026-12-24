@@ -43,6 +43,7 @@ WebRTC solves these problems through a layered protocol architecture exposed via
 
 ## Instead of it
 - [WebSocket](websocket.md): Take that for text and data through your server. It is much simpler if you do not need live audio or video.
+- [Adaptive Bitrate Streaming](adaptive-bitrate-streaming.md): Store a video or sound in several qualities, cut into short matching segments, so that the player can choose a quality for each segment that fits the connection at that moment.
 - [gRPC](grpc.md): Enable high-performance typed service-to-service communication via HTTP/2 and Protocol Buffers binary serialization with automatic polyglot code generation from .proto contract definitions.
 - [Server-Sent Events](server-sent-events.md): Push real-time updates from server to client over a persistent unidirectional HTTP connection using the browser-native EventSource API and text/event-stream protocol.
 

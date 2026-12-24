@@ -43,3 +43,4 @@ Wrap the target function in a debounce guard that defers execution until a confi
 - [Keyed Work Queue](keyed-work-queue.md): Queue the names of things that need attention, merge repeated names, and never give one name to two workers at the same time.
 - [Optimistic UI Updates](optimistic-ui-updates.md): Reflect user actions in the UI before server confirmation, then reconcile with the actual response or roll back on failure, eliminating perceived latency and creating instant responsiveness.
 - [Request Batching](request-batching.md): Collect individual data requests within a brief execution window and dispatch them as a single batched operation, reducing round trips and solving the N+1 query problem.
+- [Turn Detection](turn-detection.md): Decide when a person who speaks has finished and wants an answer, so that an assistant neither cuts them off in a pause nor makes them wait after every sentence.

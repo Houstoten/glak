@@ -60,6 +60,7 @@ Written by the teams or people themselves. We checked the words, not the results
 - [Hexagonal Architecture](patterns/hexagonal-architecture.md): The small interface around one outside service on that page is a single port of this pattern. The page does not ask for the whole structure.
 - [Containerization](patterns/containerization.md): Starts a real database of the same version as production for the tests.
 - [Integration Testing](patterns/integration-testing.md): Explains the real database, separation of tests, and replacements for outside services.
+- [Seeded Randomness](patterns/seeded-randomness.md): Supplies the random source that is passed into the code, and prints its seed when a test fails.
 
 ## Related pages
 - [Choose a mix of unit, integration and end-to-end tests, and keep it stable and fast](choose-a-mix-of-tests.md)

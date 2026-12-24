@@ -36,6 +36,7 @@ Intercept individual data requests and accumulate them within a collection windo
 - Large batch sizes increase memory consumption and may exceed database parameter limits such as PostgreSQL IN clause bounds
 
 ## Instead of it
+- [Continuous Batching](continuous-batching.md): When a model makes its output step by step, choose the group of requests again before every step, so that finished ones leave and waiting ones join at once.
 - [Debounce](debounce.md): Delay execution of a function until a specified quiet period elapses since the last invocation, collapsing bursts of rapid calls into a single effective call.
 
 ## Often used together in the pages

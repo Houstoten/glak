@@ -70,6 +70,7 @@ Not found: No independent comparison of one speech model with a chain on the sam
 - [Conversation History Management](patterns/conversation-history-management.md): Saves the words that were really played, not the whole text that the model wrote.
 - [Distributed Tracing](patterns/distributed-tracing.md): Records the time of each stage for each turn, so that you can see where the delay comes from.
 - [Agent Evaluation](patterns/agent-evaluation.md): Replays recorded and simulated conversations and checks the finished task, the delay and the interruptions.
+- [Turn Detection](patterns/turn-detection.md): Decides when the person has finished, so that the answer is quick but does not cut off a pause in a sentence.
 
 ## Related pages
 - [Translate and dub video or audio](translate-and-dub-video-or-audio.md)

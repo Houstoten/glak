@@ -37,6 +37,7 @@ Introduce a throttle wrapper that gates execution so the underlying function run
 ## Instead of it
 - [Optimistic UI Updates](optimistic-ui-updates.md): Reflect user actions in the UI before server confirmation, then reconcile with the actual response or roll back on failure, eliminating perceived latency and creating instant responsiveness.
 - [Debounce](debounce.md): Delay execution of a function until a specified quiet period elapses since the last invocation, collapsing bursts of rapid calls into a single effective call.
+- [Interest Management](interest-management.md): On the server, decide again and again which objects each client needs and may know, and send only those, with a clear message when an object appears or vanishes.
 
 ## Often used together in the pages
 [Fixed Time Step](fixed-time-step.md), [Metrics Collection](metrics-collection.md), [Seeded Randomness](seeded-randomness.md), [Lazy Activation](lazy-activation.md), [Heartbeat and Lease](heartbeat-lease.md), [Event Loop](event-loop.md)

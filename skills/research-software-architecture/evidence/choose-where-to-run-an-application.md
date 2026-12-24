@@ -55,6 +55,7 @@ Written by the teams or people themselves. We checked the words, not the results
 - [Infrastructure as Code](patterns/infrastructure-as-code.md): Describes the setup in files, so that it can be reviewed and built again.
 - [Content Delivery Network (CDN)](patterns/cdn.md): In the crates.io example, answers most read traffic, so that the managed platform sees only a small part.
 - [Horizontal Scaling](patterns/horizontal-scaling.md): Makes the number of copies multiply the database connections, so the page asks for a known maximum.
+- [Scale to Zero](patterns/scale-to-zero.md): Explains what the choice of functions gives and costs, which is no idle cost and a slower first request.
 - [Database Backup and Restore](patterns/database-backup.md): On your own server you make the backups, and practise a restore on a new machine.
 - [Containerization](patterns/containerization.md): Keeps the way out open, because the same package can start on another platform.
 

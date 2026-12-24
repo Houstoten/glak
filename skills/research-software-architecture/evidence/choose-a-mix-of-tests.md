@@ -54,6 +54,7 @@ Written by the teams or people themselves. We checked the words, not the results
 - [End-to-End Testing](patterns/end-to-end-testing.md): The small group of browser tests for journeys such as sign-up, login and payment.
 - [Integration Testing](patterns/integration-testing.md): The choice "mostly integration tests through the public API", with Zulip as the example.
 - [Test-Driven Development](patterns/test-driven-development.md): Supplies one rule of that page, that a new test has been seen to fail for the reason it was written.
+- [Visual Regression Testing](patterns/visual-regression-testing.md): Covers the look of shared components, which unit and integration tests cannot see. A person approves each new picture.
 
 ## Related pages
 - [Test code that needs a database or an outside service](test-code-that-needs-a-database-or-service.md)

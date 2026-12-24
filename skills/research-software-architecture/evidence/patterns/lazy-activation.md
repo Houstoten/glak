@@ -33,6 +33,7 @@ Each component declares in static data what it offers and which events need it. 
 
 ## Instead of it
 - [Dependency Injection](dependency-injection.md): The part is always needed, and only its creation should be replaceable.
+- [Scale to Zero](scale-to-zero.md): Stop the last copy of a service or worker after a quiet time, and start it again when the next request or job arrives, without losing that request.
 
 ## Often used together in the pages
 [Metrics Collection](metrics-collection.md), [Code Splitting](code-splitting.md), [Image Optimization](image-optimization.md), [Finite State Machine](finite-state-machine.md), [Visual Regression Testing](visual-regression-testing.md), [Pause When Out of View](pause-when-out-of-view.md)

@@ -36,6 +36,7 @@ Introduce an asynchronous messaging subsystem — a message broker or event bus 
 
 ## Instead of it
 - [Mediator](mediator.md): Define an intermediary object that encapsulates how a set of objects interact, promoting loose coupling by preventing direct references between colleagues and centralizing their coordination logic.
+- [Interest Management](interest-management.md): On the server, decide again and again which objects each client needs and may know, and send only those, with a clear message when an object appears or vanishes.
 - [Request-Reply](request-reply.md): Get an answer through a message broker by sending a request with a reply address and an id, and matching the reply to the request by that id.
 - [Webhooks](webhooks.md): Tell another organisation's system about an event by sending a signed HTTP request to a URL it registered, and retry until it confirms receipt.
 
