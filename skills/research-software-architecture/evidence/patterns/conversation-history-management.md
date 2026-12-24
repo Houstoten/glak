@@ -4,6 +4,9 @@ Manage how prior messages in multi-turn LLM sessions are stored, compressed, and
 
 Also called: Chat History Management, Context Window Management, Conversation Memory, Chat Memory Management, Message History Reduction
 
+## Seen in these pages
+- [Talk with a voice assistant in real time](../talk-with-a-voice-assistant-in-real-time.md): Saves the words that were really played, not the whole text that the model wrote.
+
 ## In a real project: onyx-dot-app/onyx
 Onyx, a self-hosted chat and search tool for the documents of a company.
 

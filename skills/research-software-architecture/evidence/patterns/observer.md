@@ -6,6 +6,8 @@ Also called: Publish-Subscribe (in-process), Dependents, Event-Subscriber, Liste
 
 ## Seen in these pages
 - [Let parts of one application call each other directly, or through events](../direct-calls-or-events.md): The form of events inside one process. Listeners register for an event and are called one after another, as in both examples.
+- [Choose how to organise the code of a game](../structure-a-game.md): Lets a part report that something happened, such as "coin collected", without knowing who listens. Godot calls this a signal.
+- [Animate a web page without slowing it down](../animate-a-web-page-without-slowing-it.md): Listens to three signals, which are the element in view, the tab hidden and the reduced motion setting. Each can change while the page is open.
 - [Break a circular dependency between modules or services](../break-a-circular-dependency.md): The lower part keeps a list of registered parts and calls each one, without knowing their names. Grafana's folder service does this when a folder is deleted together with its alert rules.
 - [Keep a running system matching its declared state](../reconcile-desired-state.md): Watches for changes, so the loop reacts in moments and does not wait for the next full pass.
 

@@ -9,6 +9,7 @@ Also called: Key Rotation With Overlap, Parallel Change, Expand and Contract, Ze
 - [Merge duplicated code or leave the copies](../merge-or-keep-duplicated-code.md): Moves stored data out of a shared model in steps, while old records can still be read.
 - [Keep related projects in one repository, or in several](../one-repository-or-several.md): Changes something shared across several repositories in safe steps. Add the new form, move each user, then remove the old form.
 - [Share one database, or let each part own its data](../share-a-database-or-own-the-data.md): Moves tables while old and new code run together.
+- [Choose how to organise the code of a game](../structure-a-game.md): Changes the save format in small steps, so that saves of players still load.
 - [Build and release software through a fast and safe pipeline](../build-a-deploy-pipeline.md): Splits a breaking database change into several releases, so that the previous version keeps working and can be brought back.
 - [Change a public API without breaking the programs that use it](../change-a-public-api-without-breaking-clients.md): Sets the order of work. Add the new form, move the clients, and only then remove the old form.
 - [Keep a copy of your data in another team's or company's system up to date](../keep-a-copy-in-another-system-up-to-date.md): Orders a format change so that old and new releases work together.

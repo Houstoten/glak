@@ -74,6 +74,7 @@ Not found: A report by a team that removed a framework (Octomind on LangChain) c
 ## Related pages
 - [Get data in a fixed form from a language model, and trust only what was checked](get-reliable-structured-output-from-a-model.md)
 - [Generate and deliver scheduled reports written by an LLM](write-scheduled-reports-with-an-llm.md)
+- [Translate and dub video or audio](translate-and-dub-video-or-audio.md)
 - [Keep an outside API from leaking into the code](wrap-a-third-party-api.md)
 
 ## How it fits together

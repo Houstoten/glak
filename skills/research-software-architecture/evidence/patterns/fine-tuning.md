@@ -4,6 +4,9 @@ Adapt a pre-trained foundation model to a specific task or domain by continuing 
 
 Also called: Model Fine-Tuning, LLM Fine-Tuning, Transfer Learning for LLMs, Domain Adaptation, Parameter-Efficient Fine-Tuning, PEFT
 
+## Seen in these pages
+- [Choose a ready-made model, adapt an open one, or train your own](../choose-a-model-or-train-your-own.md): Adapts an existing model with your own checked examples, once simpler steps have reached their limit.
+
 ## In a real project: blakeblackshear/frigate
 Frigate, a video recorder for security cameras that recognises objects on the user's own computer.
 

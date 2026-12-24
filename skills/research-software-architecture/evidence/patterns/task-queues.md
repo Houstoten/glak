@@ -9,6 +9,7 @@ Also called: Job Queue, Work Queue, Background Job Queue, Distributed Task Queue
 - [Put business logic in controllers, services, models or the database](../where-business-logic-lives.md): Runs slow work later. The job loads data and calls the same service or model method that other callers use.
 - [Answer questions from your own documents, with sources](../answer-questions-from-your-documents.md): Reads, splits and indexes documents in the background, with retries and a visible status.
 - [Run background jobs with retries](../background-jobs-with-retries.md): Stores each job durably before the request reports success, and hands it to a worker later.
+- [Convert uploaded videos and deliver them](../convert-and-deliver-video.md): Runs conversion outside the web request and shows the state of each job.
 - [Import a large file from a user in the background and report the bad rows](../import-a-large-file-from-a-user.md): Runs the import outside the request, in small batches, so that a deploy interrupts seconds of work and not hours.
 - [Keep each customer's data separate in one shared application](../isolate-customer-data.md): Carry the tenant id as an explicit job argument, so that workers restore the scope.
 - [Let support see what a customer sees](../let-support-see-what-a-customer-sees.md): Carries both identities with each background job, also when the job is tried again.
@@ -16,8 +17,10 @@ Also called: Job Queue, Work Queue, Background Job Queue, Distributed Task Queue
 - [Read from database replicas without hiding a user's own changes](../read-replicas-without-stale-reads.md): Carry the write position, or a "read from primary" flag, to background jobs that act on fresh rows.
 - [Accept webhooks from another company without losing, faking or repeating them](../receive-webhooks-safely.md): Runs the work outside the HTTP request, so that the reply stays fast.
 - [Remove code, jobs, endpoints and columns that look unused](../remove-code-that-looks-unused.md): Keeps the old job's code until all queued and delayed copies have been processed.
+- [Run models on your own or rented GPUs](../run-models-on-your-own-gpus.md): Holds batch work and other work that nobody waits for, so that a machine can stop without losing it.
 - [Run a scheduled job once when several servers are up](../scheduled-jobs-across-servers.md): Runs the work in separate workers, so the scheduler only creates runs and a slow job cannot delay other schedules.
 - [Send webhooks to customers' servers reliably and safely](../send-webhooks-reliably.md): Sends from background workers. An unfinished task becomes available again if its worker dies.
+- [Translate and dub video or audio](../translate-and-dub-video-or-audio.md): Runs the long work in the background, with progress, retries and a way to stop.
 - [Let users upload large files straight to object storage](../upload-large-files-directly-to-storage.md): Runs slow checks such as malware scanning and image processing after "finish", before the file is shown.
 
 ## Problem

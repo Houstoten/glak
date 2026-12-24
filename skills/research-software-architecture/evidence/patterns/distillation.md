@@ -4,6 +4,9 @@ Train a small student model to mimic a larger teacher model's output distributio
 
 Also called: Model Distillation, Knowledge Distillation, Teacher-Student Training, Soft-Target Distillation, Response Distillation, Logit Distillation
 
+## Seen in these pages
+- [Choose a ready-made model, adapt an open one, or train your own](../choose-a-model-or-train-your-own.md): Uses a large model to teach a small one that is fast enough for the real place of use.
+
 ## In a real project: zed-industries/zed
 Zed, a code editor. Its edit prediction feature suggests the next change while you type.
 

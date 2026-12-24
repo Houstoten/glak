@@ -65,8 +65,10 @@ Not found: A product company's own account of moving uploads to signed URLs, wit
 - [Image Optimization](patterns/image-optimization.md): Makes smaller versions in a background job after the upload has finished.
 
 ## Related pages
+- [Convert uploaded videos and deliver them](convert-and-deliver-video.md)
 - [Import a large file from a user in the background and report the bad rows](import-a-large-file-from-a-user.md)
 - [Accept webhooks from another company without losing, faking or repeating them](receive-webhooks-safely.md)
+- [Translate and dub video or audio](translate-and-dub-video-or-audio.md)
 
 ## How it fits together
 Our summary, not evidence.

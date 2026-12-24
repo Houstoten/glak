@@ -6,10 +6,13 @@ Also called: Application Metrics, Prometheus Metrics, Monitoring, Time Series Me
 
 ## Seen in these pages
 - [Absorb a flood of messages without losing any or blocking normal work](../absorb-a-flood-of-messages.md): Shows for each lane the age of the oldest message and the messages refused, expired or dropped.
+- [Animate a web page without slowing it down](../animate-a-web-page-without-slowing-it.md): Compares interaction delay and layout shift of real visitors with and without the animation.
 - [Change a public API without breaking the programs that use it](../change-a-public-api-without-breaking-clients.md): Counts which old forms are still used, so that removal is not a guess.
 - [Decide what to log, measure and raise an alarm for](../decide-what-to-log-measure-and-alert-on.md): Records numbers at short intervals, such as requests, failures and time needed. Charts and alarms use them.
+- [Keep players in sync in a multiplayer game](../keep-players-in-sync.md): Records delay, corrections, lost messages, state differences, step time and bytes for each player.
 - [Remove code, jobs, endpoints and columns that look unused](../remove-code-that-looks-unused.md): Counts the uses over a long time, when single log lines are too many or are deleted too early.
 - [Roll out features gradually](../roll-out-features-gradually.md): Compares errors and response time between the old and the new way at each step.
+- [Run models on your own or rented GPUs](../run-models-on-your-own-gpus.md): Records waiting time, time to the first output, memory for running requests, refusals and finished results.
 - [Trace a request across services](../trace-a-request-across-services.md): Answers questions about totals, and shows how many spans were sent or lost.
 
 ## In a real project: rust-lang/crates.io

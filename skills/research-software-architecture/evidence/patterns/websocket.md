@@ -7,6 +7,7 @@ Also called: WebSocket Protocol, WS, WSS, RFC 6455
 ## Seen in these pages
 - [Let several people edit the same document at the same time](../edit-one-document-together.md): Carries edits in both directions with little delay. Polling is a slower substitute and needs the same rules.
 - [Show changes in open browser tabs at once, without gaps after a lost connection](../push-live-updates-to-browsers.md): Keeps a channel open from server to browser. Server-sent events or long polling can fill this role when data flows one way.
+- [Talk with a voice assistant in real time](../talk-with-a-voice-assistant-in-real-time.md): Carries sound between servers, for example from a telephone provider that streams calls.
 
 ## Problem
 Traditional HTTP follows a request-response paradigm where the client must initiate every exchange, the connection closes after each response, and each new request carries full headers. This creates three critical problems for real-time applications.

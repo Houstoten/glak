@@ -5,6 +5,7 @@ Decompose a complex task into a fixed sequence of focused LLM calls where each s
 Also called: Sequential Pipeline, Sequential Orchestration, Linear Delegation, Multi-Step Prompt Pipeline
 
 ## Seen in these pages
+- [Translate and dub video or audio](../translate-and-dub-video-or-audio.md): Separates a faithful translation from the later step that makes it shorter or more natural.
 - [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Separates planning the queries from writing the text in the PostHog AI subscriptions, with checks in code between them.
 
 ## In a real project: PostHog/posthog

@@ -6,6 +6,7 @@ Also called: E2E Tests, Browser Tests, UI Tests, System Tests, Playwright Tests,
 
 ## Seen in these pages
 - [Choose a mix of unit, integration and end-to-end tests, and keep it stable and fast](../choose-a-mix-of-tests.md): The small group of browser tests for journeys such as sign-up, login and payment.
+- [Animate a web page without slowing it down](../animate-a-web-page-without-slowing-it.md): Opens the page in a real browser with a fixed seed and clock, and compares pictures. Also checks that links under the effect can be clicked.
 
 ## In a real project: PostHog/posthog
 PostHog, a product analytics application with a web frontend, a backend and several data stores.

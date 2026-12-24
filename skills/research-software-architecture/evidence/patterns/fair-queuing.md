@@ -5,6 +5,7 @@ Share scarce capacity between clients by queuing each one separately and serving
 Also called: Fair Scheduling, Flow Queuing, Deficit Round Robin, Noisy Neighbor Protection
 
 ## Seen in these pages
+- [Run models on your own or rented GPUs](../run-models-on-your-own-gpus.md): Gives each customer a fair share of the GPU, so that one large order does not block the others.
 - [Shed load under pressure](../shed-load-under-pressure.md): Shares a class's capacity between clients, so a noisy client mostly delays itself. Needed when one customer can fill the queue for all others.
 
 ## Problem

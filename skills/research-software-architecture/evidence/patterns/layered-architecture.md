@@ -6,6 +6,7 @@ Also called: Horizontal Layering
 
 ## Seen in these pages
 - [Decide which part of the code may use which other part](../limit-what-parts-may-import.md): Gives the parts an order, so that a rule can say which may import which.
+- [Choose how to organise the code of a game](../structure-a-game.md): Keeps the rules below drawing, sound and input. Drawing reads the state and never changes it.
 
 ## Problem
 As applications grow in complexity, entangling user interface logic, business rules, and data access into a single undifferentiated codebase creates cascading change propagation, where modifications in one concern ripple unpredictably into others. Testing requires standing up the entire stack because no single concern can be exercised in isolation.

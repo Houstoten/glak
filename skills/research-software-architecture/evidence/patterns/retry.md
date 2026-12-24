@@ -8,6 +8,7 @@ Also called: Retry Pattern, Automatic Retry, Retry with Backoff, Transient Fault
 - [Fill or copy a large live table safely](../backfill-a-large-table.md): Repeat a batch after a deadlock or timeout, with a limit, then stop and report.
 - [Run background jobs with retries](../background-jobs-with-retries.md): Runs a failed job again after a growing, randomised delay, up to a fixed number of attempts.
 - [Connect an application to a language model and keep the model replaceable](../connect-an-app-to-language-models.md): Repeats short failures in exactly one layer, with a small limit and growing waits.
+- [Convert uploaded videos and deliver them](../convert-and-deliver-video.md): Repeats temporary failures a few times and stops at once for a broken file.
 - [Delete everything about a user or customer, in every store, and be able to show it](../delete-a-users-data-completely.md): Repeats a failed step with a delay, and reports it to a person when it keeps failing.
 - [Get data in a fixed form from a language model, and trust only what was checked](../get-reliable-structured-output-from-a-model.md): Repeats a call after a network or server error, with a limit shared with the correction above.
 - [Handle errors the same way in the whole application](../handle-errors-consistently.md): Repeats only temporary failures of work that is safe to repeat, in one place.

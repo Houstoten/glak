@@ -66,6 +66,7 @@ Written by the teams or people themselves. We checked the words, not the results
 ## Related pages
 - [Connect an application to a language model and keep the model replaceable](connect-an-app-to-language-models.md)
 - [Generate and deliver scheduled reports written by an LLM](write-scheduled-reports-with-an-llm.md)
+- [Convert uploaded videos and deliver them](convert-and-deliver-video.md)
 - [Keep an outside API from leaking into the code](wrap-a-third-party-api.md)
 
 ## How it fits together

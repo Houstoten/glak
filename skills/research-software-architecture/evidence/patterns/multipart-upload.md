@@ -5,6 +5,7 @@ Send a large file as numbered parts that can be uploaded in parallel and repeate
 Also called: Chunked Upload, Resumable Upload in Parts
 
 ## Seen in these pages
+- [Convert uploaded videos and deliver them](../convert-and-deliver-video.md): Sends a file in parts, so that a lost connection does not restart the whole upload.
 - [Let users upload large files straight to object storage](../upload-large-files-directly-to-storage.md): Splits a very large file into parts, so that only a failed part is sent again.
 
 ## Problem

@@ -7,8 +7,10 @@ Also called: Lease, Heartbeat, Renewable Lease, Visibility Timeout
 ## Seen in these pages
 - [Answer questions from your own documents, with sources](../answer-questions-from-your-documents.md): Lets one worker at a time write a document's passages, and makes a worker stop when it loses its turn. It cannot stop a write that was already sent. Needed only when several workers index at the same time.
 - [Run background jobs with retries](../background-jobs-with-retries.md): Makes a worker's claim on a job expire, so a job held by a dead worker returns to the queue. The heartbeat part is needed only when jobs can outlast a short lease.
+- [Convert uploaded videos and deliver them](../convert-and-deliver-video.md): Gives a job to another worker when the first one is silent for too long.
 - [Elect one leader among several servers](../elect-one-leader.md): Gives leadership an end time, so a dead leader is replaced and a cut-off leader knows when to stop.
 - [Import a large file from a user in the background and report the bad rows](../import-a-large-file-from-a-user.md): Records when the import last made progress, so an import whose worker died can be found and continued.
+- [Keep players in sync in a multiplayer game](../keep-players-in-sync.md): Notices a lost player within a known time and keeps the place in the match for a limited time.
 - [Run a long workflow that survives crashes](../long-running-workflow-that-survives-crashes.md): Gives one server temporary ownership of a workflow or a group of workflows, which reduces conflicts and is needed for cached state. Heartbeats from a long step also show a dead worker before the step's full timeout.
 - [Make a request safe to repeat](../make-a-request-safe-to-repeat.md): Lets a claim expire, so that a crash in the middle does not block the key forever.
 - [Measure what each item, request or customer costs](../measure-what-each-item-or-customer-costs.md): Lets a claim end after a crash, so that another worker can continue.

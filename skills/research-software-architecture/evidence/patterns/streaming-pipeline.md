@@ -6,6 +6,7 @@ Also called: Real-Time Data Pipeline, Stream Processing Pipeline, Data Streaming
 
 ## Seen in these pages
 - [Choose how application data reaches a warehouse for reports](../move-app-data-to-a-warehouse.md): Moves events continuously, with a buffer for times when the warehouse is down.
+- [Talk with a voice assistant in real time](../talk-with-a-voice-assistant-in-real-time.md): Passes small pieces between listening, thinking and speaking, so that no stage waits for the whole result of the one before.
 
 ## Problem
 Organizations generate continuous flows of data from IoT sensors, application logs, user clickstreams, financial transactions, and operational databases. Traditional batch ETL processes introduce latency measured in hours, rendering data stale by the time it reaches consumers.

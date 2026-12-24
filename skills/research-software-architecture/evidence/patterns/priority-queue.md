@@ -5,6 +5,7 @@ Start urgent queued work before less urgent work, while keeping a limit on how l
 Also called: Prioritized Task Queue, Queue per Priority
 
 ## Seen in these pages
+- [Convert uploaded videos and deliver them](../convert-and-deliver-video.md): Makes the first playable quality before the others, and new uploads before old videos.
 - [Delete everything about a user or customer, in every store, and be able to show it](../delete-a-users-data-completely.md): The Mastodon example sends delete messages to followers and relays through the normal queue and to all other servers through a low-priority queue.
 
 ## In a real project: kubernetes-sigs/controller-runtime

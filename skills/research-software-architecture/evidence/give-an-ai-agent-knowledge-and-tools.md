@@ -59,6 +59,7 @@ Written by the teams or people themselves. We checked the words, not the results
 
 ## Related pages
 - [Let an AI agent run commands and change files without losing control](let-an-ai-agent-use-tools-safely.md)
+- [Talk with a voice assistant in real time](talk-with-a-voice-assistant-in-real-time.md)
 - [Let other people extend your product without breaking it](extend-a-product-with-plugins.md)
 
 ## How it fits together

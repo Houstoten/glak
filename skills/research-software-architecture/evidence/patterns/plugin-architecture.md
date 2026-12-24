@@ -6,6 +6,7 @@ Also called: Microkernel Architecture, Extension Point Architecture, Add-in Arch
 
 ## Seen in these pages
 - [Give an AI agent your knowledge or tools](../give-an-ai-agent-knowledge-and-tools.md): Packs skills and tools to install, update and switch off together.
+- [Choose how to organise the code of a game](../structure-a-game.md): Gives mods fixed places to add content or rules. Needed only if you support mods.
 - [Let other people extend your product without breaking it](../extend-a-product-with-plugins.md): Defines named extension points and a manifest for each plugin. The core calls plugins only through these points.
 
 ## Problem

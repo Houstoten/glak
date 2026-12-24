@@ -5,6 +5,8 @@ Limit execution of a function or request handler to at most once per fixed time 
 Also called: Throttling, Rate Throttle, Execution Throttle, Function Throttle
 
 ## Seen in these pages
+- [Animate a web page without slowing it down](../animate-a-web-page-without-slowing-it.md): Draws less often than the screen refreshes. A slow background often looks fine at 20 to 30 frames a second, which is our judgement.
+- [Keep players in sync in a multiplayer game](../keep-players-in-sync.md): Sends far or unimportant objects less often. Needed when there are many objects or players.
 - [Run background work in a desktop app](../run-a-background-process-in-a-desktop-app.md): Limits how often progress, sound levels or pictures go to the window.
 - [Split data across servers and move it safely](../shard-and-rebalance.md): Limits how many parts move at once and how fast, so moves do not take capacity from users.
 

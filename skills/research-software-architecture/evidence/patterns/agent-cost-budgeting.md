@@ -7,6 +7,7 @@ Also called: LLM Budget Enforcement, Token Spend Caps, Agent Cost Guardrails, Pe
 ## Seen in these pages
 - [Keep parallel jobs, their data and their costs apart](../keep-parallel-jobs-and-their-costs-apart.md): Limits spend per job or customer, based on the same records.
 - [Let an AI agent run commands and change files without losing control](../let-an-ai-agent-use-tools-safely.md): Stops a run after a set number of steps or amount of money, also when the model repeats the same call. Make it required for runs that nobody watches.
+- [Translate and dub video or audio](../translate-and-dub-video-or-audio.md): Counts the cost for each finished minute and stops a job that would become too expensive.
 
 ## Problem
 Generative-agent traffic is uniquely prone to cost runaway. ReAct-style loops append every observation to the next prompt, so token consumption per run grows roughly quadratically in the number of steps, and a single misbehaving agent left unattended can burn through hundreds or thousands of dollars overnight.

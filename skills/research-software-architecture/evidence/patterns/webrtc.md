@@ -4,6 +4,9 @@ Enable direct peer-to-peer audio, video, and arbitrary data exchange between bro
 
 Also called: Web Real-Time Communication, RTCPeerConnection, Peer-to-Peer Media, WebRTC API
 
+## Seen in these pages
+- [Talk with a voice assistant in real time](../talk-with-a-voice-assistant-in-real-time.md): Carries sound between a browser or app and the server over changing networks. The usual choice for browsers and apps.
+
 ## In a real project: jitsi/lib-jitsi-meet
 The browser library behind the Jitsi Meet video meetings, written in TypeScript.
 

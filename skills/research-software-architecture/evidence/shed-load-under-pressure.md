@@ -65,6 +65,7 @@ Written by the teams or people themselves. We checked the words, not the results
 
 ## Related pages
 - [Absorb a flood of messages without losing any or blocking normal work](absorb-a-flood-of-messages.md)
+- [Run models on your own or rented GPUs](run-models-on-your-own-gpus.md)
 - [Show reports and dashboards without slowing the live application](reports-without-slowing-the-live-app.md)
 - [Survive a failing dependency](survive-a-failing-dependency.md)
 

@@ -5,7 +5,9 @@ Let clients send file bytes straight to object storage with a short-lived, narro
 Also called: Presigned URL Upload, Signed URL Upload, Valet Key Upload
 
 ## Seen in these pages
+- [Convert uploaded videos and deliver them](../convert-and-deliver-video.md): Sends large uploads past the web server, straight to storage.
 - [Import a large file from a user in the background and report the bad rows](../import-a-large-file-from-a-user.md): Sends the file from the browser to object storage, so large uploads do not occupy the web servers.
+- [Translate and dub video or audio](../translate-and-dub-video-or-audio.md): Sends large files straight to storage, not through the application server.
 - [Let users upload large files straight to object storage](../upload-large-files-directly-to-storage.md): Gives the client a signed URL that can write one object, at a key chosen by the server, for a short time.
 
 ## Problem

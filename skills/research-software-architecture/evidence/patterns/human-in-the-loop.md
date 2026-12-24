@@ -5,11 +5,14 @@ Insert human approval checkpoints into AI agent workflows at critical decision p
 Also called: HITL, Approval Gate, Human Checkpoint, Maker-Checker Gate
 
 ## Seen in these pages
+- [Choose a ready-made model, adapt an open one, or train your own](../choose-a-model-or-train-your-own.md): Checks the test labels and takes the cases that no option answers with enough confidence.
 - [Build a dataset for training or fine-tuning a model, and know when it is good enough](../build-a-dataset-for-training-a-model.md): People write the labelling rule, confirm the test rows and read a sample of every batch.
 - [Get data in a fixed form from a language model, and trust only what was checked](../get-reliable-structured-output-from-a-model.md): Lets a person confirm results that failed a check or that are costly when wrong.
 - [Let an AI agent run commands and change files without losing control](../let-an-ai-agent-use-tools-safely.md): Shows a person the exact command or change before a risky action runs, and waits for yes or no.
 - [Keep hidden instructions in outside text from causing harm or leaking data](../limit-prompt-injection-and-data-leaks.md): Shows the exact action to a person before something is sent, published, paid or deleted. Required as soon as the model can start such an action.
+- [Talk with a voice assistant in real time](../talk-with-a-voice-assistant-in-real-time.md): Asks the person to confirm names, numbers and actions that are hard to undo, and can hand the call to a colleague.
 - [Find out whether a prompt or model change makes the answers better](../test-the-quality-of-model-answers.md): People write or confirm the expected results, read the misses, and mark a sample to test the judge.
+- [Translate and dub video or audio](../translate-and-dub-video-or-audio.md): Lets a person correct the transcript and the translation before speech is made, and listen to the marked lines after it.
 
 ## Problem
 Autonomous AI agents equipped with tool-calling capabilities can execute actions with real-world consequences that are difficult or impossible to reverse. An agent that misinterprets a prompt may delete production data, transfer funds to the wrong account, or deploy a broken configuration.

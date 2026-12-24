@@ -68,6 +68,7 @@ Not found: A company that removed tracing or found that nobody used it. We found
 ## Related pages
 - [Decide what to log, measure and raise an alarm for](decide-what-to-log-measure-and-alert-on.md)
 - [Find out why a page or query is slow and cut database calls](find-and-fix-slow-queries.md)
+- [Talk with a voice assistant in real time](talk-with-a-voice-assistant-in-real-time.md)
 - [Handle errors the same way in the whole application](handle-errors-consistently.md)
 
 ## How it fits together

@@ -5,6 +5,7 @@ Stratify ML data into bronze, silver, and gold tiers with explicit promotion gat
 Also called: ML Data Tiering, Medallion for ML, Bronze Silver Gold Datasets, Data Quality Stratification, Tiered Training Corpora, Gold Eval Quarantine
 
 ## Seen in these pages
+- [Choose a ready-made model, adapt an open one, or train your own](../choose-a-model-or-train-your-own.md): Keeps the cases for training, for choosing and for the final check apart.
 - [Find out whether a prompt or model change makes the answers better](../test-the-quality-of-model-answers.md): Splits the cases into a small set that must always pass and a larger one that is followed over time.
 
 ## In a real project: common-voice/common-voice

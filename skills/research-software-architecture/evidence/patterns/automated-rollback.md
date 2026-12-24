@@ -6,6 +6,7 @@ Also called: Auto Rollback, Rollback on Failure, Deployment Circuit Breaker, Rol
 
 ## Seen in these pages
 - [Build and release software through a fast and safe pipeline](../build-a-deploy-pipeline.md): Does by itself what the page describes as deploying the previous digest again after a failed check.
+- [Run models on your own or rented GPUs](../run-models-on-your-own-gpus.md): Returns to the last good version when errors, speed or test answers get worse.
 - [Change a live database schema without stopping the application](../zero-downtime-schema-change.md): Is safe only if the old code can still work with the changed database.
 
 ## In a real project: tuist/tuist

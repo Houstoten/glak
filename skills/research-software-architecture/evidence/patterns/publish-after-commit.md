@@ -6,6 +6,7 @@ Also called: After-Commit Hook, On-Commit Callback, Transaction-Bound Event
 
 ## Seen in these pages
 - [Let parts of one application call each other directly, or through events](../direct-calls-or-events.md): Sends the event only when the change is saved, so that nobody reacts to a change that was undone.
+- [Convert uploaded videos and deliver them](../convert-and-deliver-video.md): Shows a quality to viewers only when all its files are complete and checked.
 - [Keep a search index in step with the database without losing or reversing changes](../keep-search-in-sync-with-the-database.md): Wakes the worker only once the change is visible. It is a hint and can be lost, so it does not replace the outbox.
 - [Tell people about events without flooding them](../notify-people-without-flooding-them.md): Starts the notification work only after the event is saved, so nobody is told about something that was rolled back.
 - [Take a payment or order and reliably tell other services](../pay-and-notify.md): Sends the event in a callback after the commit, as Saleor does. It prevents early events but loses them in a crash, so use it only for events that you can afford to lose.

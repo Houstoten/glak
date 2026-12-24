@@ -6,9 +6,11 @@ Also called: Request Validation, Schema Validation, Validate at the Boundary, Pa
 
 ## Seen in these pages
 - [Build a dataset for training or fine-tuning a model, and know when it is good enough](../build-a-dataset-for-training-a-model.md): Checks form, length and allowed labels, and counts what it removes.
+- [Convert uploaded videos and deliver them](../convert-and-deliver-video.md): Probes the real content of the file and checks length, size, picture size and streams before long work starts.
 - [Get data in a fixed form from a language model, and trust only what was checked](../get-reliable-structured-output-from-a-model.md): Checks the values in ordinary code, because an answer in the right form can still be wrong.
 - [Handle bad records and source data that changes](../handle-bad-records-and-changed-source-data.md): Checks columns, types, required values and ranges before a row reaches the clean tables.
 - [Import a large file from a user in the background and report the bad rows](../import-a-large-file-from-a-user.md): Checks size, columns and each row of a file before real data is changed.
+- [Keep players in sync in a multiplayer game](../keep-players-in-sync.md): The server checks each action against the rules, the player's rights, sizes and rate.
 - [Keep hidden instructions in outside text from causing harm or leaking data](../limit-prompt-injection-and-data-leaks.md): Checks every value in a tool call in ordinary code, because the model may have copied it from hostile text.
 - [Replace a pile of conditions or business rules](../replace-a-pile-of-conditions.md): For rules stored as data, refuses unknown operators and wrong values when a rule is saved.
 - [Check input and data from outside systems](../validate-input-at-the-edges.md): The whole page: size limit, typed parsing at the entry, clear errors, and stored-data rules in the business code.

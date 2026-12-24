@@ -7,6 +7,7 @@ Also called: SemVer, Major.Minor.Patch, Version Numbers of a Library, Breaking C
 ## Seen in these pages
 - [Give an AI agent your knowledge or tools](../give-an-ai-agent-knowledge-and-tools.md): Tells users whether a change can break them.
 - [Let other people extend your product without breaking it](../extend-a-product-with-plugins.md): Tells plugin authors which versions of the product their plugin fits.
+- [Keep players in sync in a multiplayer game](../keep-players-in-sync.md): Compares the protocol and content versions before a player joins. For lockstep and rollback the whole rules code must match.
 - [Upgrade a major framework version or replace a dead dependency](../upgrade-a-framework-or-replace-a-dependency.md): Shows where breaking changes are expected. The page goes through one major version at a time.
 
 ## In a real project: eslint/eslint

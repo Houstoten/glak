@@ -64,6 +64,7 @@ Not found: A first-hand report by a small team that lost messages because of a l
 
 ## Related pages
 - [Shed load under pressure](shed-load-under-pressure.md)
+- [Run models on your own or rented GPUs](run-models-on-your-own-gpus.md)
 - [Take in a stream of events and count each one once, even after crashes and resends](ingest-events-without-double-counting.md)
 - [Send webhooks to customers' servers reliably and safely](send-webhooks-reliably.md)
 

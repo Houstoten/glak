@@ -5,6 +5,7 @@ Reject excess work early and cheaply when a server nears its capacity, so the wo
 Also called: Overload Protection, Admission Control, Prioritized Load Shedding
 
 ## Seen in these pages
+- [Run models on your own or rented GPUs](../run-models-on-your-own-gpus.md): Refuses new requests early and clearly when the limit is reached, so that the caller can retry later or elsewhere.
 - [Shed load under pressure](../shed-load-under-pressure.md): Refuses work at the door when a measured limit (concurrency, bytes or queue age) is reached. Refuses new, optional work before work that is critical or already partly done.
 
 ## Problem

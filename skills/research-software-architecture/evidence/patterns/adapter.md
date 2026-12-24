@@ -6,6 +6,7 @@ Also called: Wrapper, Translator
 
 ## Seen in these pages
 - [Adopt a language, framework or library, or write it yourself](../adopt-a-framework-or-library.md): Puts your own small interface in front of the library, so that fewer files know about it. Use it where leaving would be expensive, not around every package.
+- [Choose a ready-made model, adapt an open one, or train your own](../choose-a-model-or-train-your-own.md): Gives the feature one small interface, such as "classify this text", so that the option behind it can change.
 - [Add tests to code that nobody understands before changing it](../add-tests-to-code-nobody-understands.md): Puts one thin layer around an outside service, so the test replaces that layer and not the logic you want to record.
 - [Add types, a linter or strict checks to an old codebase step by step](../add-types-or-strict-checks-gradually.md): Puts a small typed wrapper around a library that has no types, so that unchecked values do not spread through your code.
 - [Change a public API without breaking the programs that use it](../change-a-public-api-without-breaking-clients.md): Converts between the old form and one internal form at the edge, so the business code exists only once.

@@ -7,6 +7,7 @@ Also called: Constrained Decoding, Guided Generation, Grammar-Constrained Genera
 ## Seen in these pages
 - [Connect an application to a language model and keep the model replaceable](../connect-an-app-to-language-models.md): Asks for a fixed shape when code reads the reply. Your code still checks it.
 - [Get data in a fixed form from a language model, and trust only what was checked](../get-reliable-structured-output-from-a-model.md): Sends a schema, which is a description of the allowed fields and types, and asks the provider to keep the answer in that form.
+- [Translate and dub video or audio](../translate-and-dub-video-or-audio.md): Gets the translation back with the number of each line, so that lines cannot be lost or moved without a sign.
 - [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Lets the model fill only its own fields. Numbers and fixed layout come from code.
 
 ## Problem

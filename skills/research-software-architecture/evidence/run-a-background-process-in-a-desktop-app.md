@@ -64,6 +64,8 @@ Not found: We searched for a company that moved background work back from a sepa
 ## Related pages
 - [Let other people extend your product without breaking it](extend-a-product-with-plugins.md)
 - [Trace a request across services](trace-a-request-across-services.md)
+- [Animate a web page without slowing it down](animate-a-web-page-without-slowing-it.md)
+- [Run models on your own or rented GPUs](run-models-on-your-own-gpus.md)
 
 ## How it fits together
 Our summary, not evidence.

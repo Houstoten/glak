@@ -12,6 +12,7 @@ Also called: Health Endpoint Monitoring, Health Check API, Liveness and Readines
 - [Know when an item that passes through several services is finished](../know-when-an-item-is-finished-across-services.md): Shows whether a worker makes progress, not only that it runs.
 - [Read from database replicas without hiding a user's own changes](../read-replicas-without-stale-reads.md): Measure reachability and lag, stop using a replica whose lag exceeds the lifetime of a write record, and bring it back when it recovers.
 - [Restart without dropping requests](../restart-without-dropping-requests.md): Reports "not ready" as soon as stopping begins, and "ready" only when a new instance can really serve.
+- [Run models on your own or rented GPUs](../run-models-on-your-own-gpus.md): Reports ready only after the model is loaded and has answered one test request.
 
 ## Problem
 A running service instance may appear operational at the process level — port open, PID alive — yet be unable to handle requests. Connection pools exhaust, threads deadlock, caches corrupt, or critical dependencies become unreachable.

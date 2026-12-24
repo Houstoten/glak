@@ -71,7 +71,9 @@ Written by the teams or people themselves. We checked the words, not the results
 
 ## Related pages
 - [Keep hidden instructions in outside text from causing harm or leaking data](limit-prompt-injection-and-data-leaks.md)
+- [Translate and dub video or audio](translate-and-dub-video-or-audio.md)
 - [Give an AI agent your knowledge or tools](give-an-ai-agent-knowledge-and-tools.md)
+- [Talk with a voice assistant in real time](talk-with-a-voice-assistant-in-real-time.md)
 
 ## How it fits together
 Our summary, not evidence.

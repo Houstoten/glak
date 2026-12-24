@@ -63,8 +63,10 @@ Written by the teams or people themselves. We checked the words, not the results
 - [Canary Deployment](patterns/canary-deployment.md) (optional): Gives the new version to a few users first, because the test cases never cover everything.
 
 ## Related pages
+- [Choose a ready-made model, adapt an open one, or train your own](choose-a-model-or-train-your-own.md)
 - [Connect an application to a language model and keep the model replaceable](connect-an-app-to-language-models.md)
 - [Generate and deliver scheduled reports written by an LLM](write-scheduled-reports-with-an-llm.md)
+- [Talk with a voice assistant in real time](talk-with-a-voice-assistant-in-real-time.md)
 
 ## How it fits together
 Our summary, not evidence.

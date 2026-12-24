@@ -21,6 +21,7 @@ Also called: Audit Trail, Audit Logging, Change Log, Activity Log
 - [Send webhooks to customers' servers reliably and safely](../send-webhooks-reliably.md): Records each attempt with its time, status and shortened response, with secrets removed.
 - [Show who changed what, and undo it](../show-who-changed-what-and-undo-it.md): Keeps one entry for each change with who, what, when and from where. The application only adds entries.
 - [Store secrets outside the code and change them without downtime](../store-and-rotate-secrets.md): Records who read or changed a secret, without the value. After a leak this tells you what to check.
+- [Translate and dub video or audio](../translate-and-dub-video-or-audio.md): Keeps who allowed a voice to be copied, for what use and when it was withdrawn. Required if you clone voices.
 
 ## Problem
 Systems that maintain only current state lose the history of how they arrived there. When an incident occurs, teams cannot determine who changed which data, when the change happened, or why it was made. Operational application logs are often sampled, rotated, or lack the structured context needed to reconstruct past events.

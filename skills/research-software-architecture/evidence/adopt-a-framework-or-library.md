@@ -53,6 +53,7 @@ Written by the teams or people themselves. We checked the words, not the results
 - [Architecture Decision Records](patterns/architecture-decision-records.md): Records which library is the standard for a need and why, so that teams do not each add their own.
 
 ## Related pages
+- [Choose a ready-made model, adapt an open one, or train your own](choose-a-model-or-train-your-own.md)
 - [Add tests to code that nobody understands before changing it](add-tests-to-code-nobody-understands.md)
 - [Add types, a linter or strict checks to an old codebase step by step](add-types-or-strict-checks-gradually.md)
 - [Change a public API without breaking the programs that use it](change-a-public-api-without-breaking-clients.md)

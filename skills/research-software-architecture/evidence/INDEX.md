@@ -93,6 +93,8 @@ Each line is a page with real projects, followed by the ways people ask for it. 
 - [Find out whether a prompt or model change makes the answers better](test-the-quality-of-model-answers.md): evals; LLM as judge; prompt regression; did the new prompt make it worse; measure answer quality
 - [Build a dataset for training or fine-tuning a model, and know when it is good enough](build-a-dataset-for-training-a-model.md): fine-tuning data; train and test split; data leak between splits; label or generate training data; clean the dataset; dataset versions
 - [Keep hidden instructions in outside text from causing harm or leaking data](limit-prompt-injection-and-data-leaks.md): prompt injection; jailbreak; model leaks data; untrusted text in the prompt
+- [Choose a ready-made model, adapt an open one, or train your own](choose-a-model-or-train-your-own.md): which model should I use; API or open model; fine-tune or prompt; train my own classifier; do I need AI for this; may I use this model commercially; compare model prices; the model is being retired; keep data private
+- [Run models on your own or rented GPUs](run-models-on-your-own-gpus.md): self-host an LLM; vLLM out of memory; GPU cold start; scale to zero; spot GPU and checkpoints; batch inference; GPU sits idle; rent or buy GPUs; cost per token; limit GPU use per customer
 
 ## Frontend and mobile
 - [Build a single-page app, render pages on a server, or build static pages](choose-where-pages-are-rendered.md): SPA or SSR; Next.js; static site; SEO
@@ -103,6 +105,14 @@ Each line is a page with real projects, followed by the ways people ask for it. 
 - [Structure a mobile app: modules, state, offline data and shared code](structure-a-mobile-app.md): Android or iOS architecture; MVVM; offline in the app; share code between platforms
 - [Run background work in a desktop app](run-a-background-process-in-a-desktop-app.md): Mac or Windows app uses too much memory; tray or menu bar app; daemon or helper process; runs only while needed; allow only one instance; unload the model when idle
 - [Keep an application usable without a connection and send the changes later](work-offline-and-sync-later.md): offline mode; sync conflicts; no connection; local first; PWA
+- [Animate a web page without slowing it down](animate-a-web-page-without-slowing-it.md): animated background; ASCII art animation; hover effect; scroll animation; CSS or canvas or WebGL; animation is choppy; reduced motion; particles; Lottie; page gets slow or drains the battery
+
+## Audio, images, video and games
+- [Talk with a voice assistant in real time](talk-with-a-voice-assistant-in-real-time.md): voice agent; voice bot; talk to AI; phone call assistant; speech to speech; interrupt the assistant; turn detection; voice answer takes too long
+- [Translate and dub video or audio](translate-and-dub-video-or-audio.md): dub a video; AI dubbing; translate a video; voice-over; clone a voice; translate subtitles; automatic subtitles; transcribe and translate; speech does not fit the time
+- [Convert uploaded videos and deliver them](convert-and-deliver-video.md): users upload videos; transcode with ffmpeg; HLS streaming; several video qualities; video thumbnails; ffmpeg job is stuck; GPU video encoding; private video links; video service or build it
+- [Choose how to organise the code of a game](structure-a-game.md): game architecture; Godot or Unity or own engine; ECS or objects; scenes and nodes; game loop; fixed time step; old saves break; modding; test game logic without graphics; items in data files
+- [Keep players in sync in a multiplayer game](keep-players-in-sync.md): multiplayer game; netcode; authoritative server; client prediction; rubber banding; lockstep; desync; rollback; reconnect or join late; stop cheating; matchmaking; turn-based multiplayer
 
 ## Testing
 - [Choose a mix of unit, integration and end-to-end tests, and keep it stable and fast](choose-a-mix-of-tests.md): unit or integration or end-to-end; flaky tests; slow test suite; test coverage

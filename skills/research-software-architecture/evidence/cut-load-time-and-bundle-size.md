@@ -61,6 +61,9 @@ Written by the teams or people themselves. We checked the words, not the results
 - [Code Splitting](patterns/code-splitting.md): Splits the code by route, and then large parts that open after a click. That page also covers failed files and size checks.
 - [Image Optimization](patterns/image-optimization.md): Gives images a fitting size and reserved space, and loads only the lower ones later.
 
+## Related pages
+- [Animate a web page without slowing it down](animate-a-web-page-without-slowing-it.md)
+
 ## How it fits together
 Our summary, not evidence.
 1. Measure real users first: when the main content appears, how fast the page reacts to a click, and how much the layout jumps. Look at slow devices and not only at the average.

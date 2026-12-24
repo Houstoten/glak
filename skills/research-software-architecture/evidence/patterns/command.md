@@ -5,6 +5,8 @@ Encapsulate a request as a standalone object binding receiver, action, and argum
 Also called: Action, Transaction, Command Object
 
 ## Seen in these pages
+- [Choose how to organise the code of a game](../structure-a-game.md): Describes a player's action as data. The same action can come from a key, a computer player, a test, a replay or the network. Leave it out in a small action game.
+- [Keep players in sync in a multiplayer game](../keep-players-in-sync.md): The client sends what the player wants to do, with a step number. It does not send results such as "I hit" or "I have 100 gold".
 - [Split a huge file, class or function](../split-a-huge-file-or-function.md): Turns one very long function into a small class for one action. Local variables become fields, and the steps can then become methods. This can be a useful middle step.
 
 ## In a real project: rails/rails

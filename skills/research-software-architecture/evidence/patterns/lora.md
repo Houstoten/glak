@@ -4,6 +4,9 @@ Adapt a large model by training small extra matrices while its own weights stay 
 
 Also called: LoRA, Low-Rank Adaptation, QLoRA, LoRA Adapter, Adapter Weights, Adapter Fine-Tuning
 
+## Seen in these pages
+- [Choose a ready-made model, adapt an open one, or train your own](../choose-a-model-or-train-your-own.md): Trains a small addition instead of the whole model. This is the cheaper first try at fine-tuning.
+
 ## In a real project: invoke-ai/InvokeAI
 InvokeAI, an application that makes images with open models on the user's own computer.
 

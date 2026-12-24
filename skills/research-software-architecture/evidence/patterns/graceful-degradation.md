@@ -9,6 +9,8 @@ Also called: Fallback Response, Soft Dependency, Degraded Mode
 - [Connect an application to a language model and keep the model replaceable](../connect-an-app-to-language-models.md): Says what the user sees when no model answers.
 - [Handle errors the same way in the whole application](../handle-errors-consistently.md): Returns the parts that work, with a mark for the part that failed.
 - [Survive a failing dependency](../survive-a-failing-dependency.md): Defines the answer given without the dependency, such as a default, stale data or a fast error.
+- [Talk with a voice assistant in real time](../talk-with-a-voice-assistant-in-real-time.md): Decides what the person hears when a stage fails, such as a short spoken apology, a second provider or a transfer to a person.
+- [Translate and dub video or audio](../translate-and-dub-video-or-audio.md): Offers subtitles or a simple voice when separating the background or copying a voice fails.
 
 ## Problem
 A page or an API response is built from many calls, but only a few are essential. If any failure fails the whole response, a broken recommendation service takes down checkout. Timeouts and circuit breakers do not solve this. They turn a slow error into a fast error, and somebody must still decide what the user gets.

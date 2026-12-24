@@ -6,6 +6,7 @@ Also called: CBA, Component Architecture, Component-Oriented Architecture, UI Co
 
 ## Seen in these pages
 - [Choose where frontend state lives, and whether you need a state library](../choose-where-frontend-state-lives.md): The first choice on that page keeps state in the component that uses it and passes it down to its children.
+- [Choose how to organise the code of a game](../structure-a-game.md): Builds a game object from small parts, such as health, movement and weapon, instead of a deep tree of classes. The catalogue entry describes user interfaces; the idea of small parts is the same.
 - [Split a huge file, class or function](../split-a-huge-file-or-function.md): For screens, gives each visible part its own file, state and inputs.
 
 ## In a real project: WordPress/gutenberg

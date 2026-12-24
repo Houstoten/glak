@@ -65,6 +65,7 @@ Not found: A company that regrets its wrapper or removed it, and a dated report 
 - [Survive a failing dependency](survive-a-failing-dependency.md)
 - [Run background jobs with retries](background-jobs-with-retries.md)
 - [Connect an application to a language model and keep the model replaceable](connect-an-app-to-language-models.md)
+- [Convert uploaded videos and deliver them](convert-and-deliver-video.md)
 
 ## How it fits together
 Our summary, not evidence.

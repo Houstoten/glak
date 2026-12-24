@@ -13,7 +13,10 @@ Also called: Progress Checkpoint, Saved Position, Resumable Processing
 - [Import a large file from a user in the background and report the bad rows](../import-a-large-file-from-a-user.md): Saves the result of each row or batch in the same transaction as the data it changed, so a restart continues with the rows that are left.
 - [Take in a stream of events and count each one once, even after crashes and resends](../ingest-events-without-double-counting.md): Saves the reading position together with the output, in one transaction. If that is impossible, saves it only after the output is stored. Needed when you read from a stream. Saving the position in the same transaction as the result is the stronger way. The usual way is to accept that an event may come twice and to ignore known ids.
 - [Keep a copy of your data in another team's or company's system up to date](../keep-a-copy-in-another-system-up-to-date.md): Remembers, for each record, the last version that the receiver confirmed as stored.
+- [Keep players in sync in a multiplayer game](../keep-players-in-sync.md): Keeps recent states, so that rollback can go back a few steps, and a crashed match can continue.
 - [Let an AI agent run commands and change files without losing control](../let-an-ai-agent-use-tools-safely.md): Saves the project files before the agent changes them. The saved state is used here to go back, not to continue after a crash.
+- [Run models on your own or rented GPUs](../run-models-on-your-own-gpus.md): Saves progress outside the machine. It is required for long jobs and for machines that the provider may take back.
+- [Translate and dub video or audio](../translate-and-dub-video-or-audio.md): Saves the result of every step and every spoken line, so that a restart does not pay for them again.
 - [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Saves the result of the expensive stage, so that a retry does not pay for it again.
 
 ## Problem

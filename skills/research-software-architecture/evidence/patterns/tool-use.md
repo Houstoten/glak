@@ -7,6 +7,7 @@ Also called: Function Calling, Tool Calling, LLM Function Invocation, Agent Tool
 ## Seen in these pages
 - [Give an AI agent your knowledge or tools](../give-an-ai-agent-knowledge-and-tools.md): Gives an action a name, typed inputs and a clear error. Needed only for actions and live data.
 - [Let an AI agent run commands and change files without losing control](../let-an-ai-agent-use-tools-safely.md): Gives every tool a name and typed arguments. The model can only ask for a call; the program decides and runs it.
+- [Talk with a voice assistant in real time](../talk-with-a-voice-assistant-in-real-time.md): Looks up data or performs actions. Slow tools need a spoken sign that work is going on.
 
 ## Problem
 Large language models are fundamentally constrained by their training data and text-generation capabilities. They cannot access real-time information, perform precise computations, modify external systems, or interact with APIs and databases.

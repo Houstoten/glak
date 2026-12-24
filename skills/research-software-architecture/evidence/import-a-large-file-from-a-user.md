@@ -66,6 +66,7 @@ Written by the teams or people themselves. We checked the words, not the results
 - [Input Validation](patterns/input-validation.md): Checks size, columns and each row of a file before real data is changed.
 
 ## Related pages
+- [Convert uploaded videos and deliver them](convert-and-deliver-video.md)
 - [Run background jobs with retries](background-jobs-with-retries.md)
 - [Accept webhooks from another company without losing, faking or repeating them](receive-webhooks-safely.md)
 - [Let users upload large files straight to object storage](upload-large-files-directly-to-storage.md)

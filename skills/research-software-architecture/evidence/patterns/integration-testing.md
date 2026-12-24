@@ -6,6 +6,7 @@ Also called: Integration Tests, API Tests, Database Tests, Service Tests, Testco
 
 ## Seen in these pages
 - [Choose a mix of unit, integration and end-to-end tests, and keep it stable and fast](../choose-a-mix-of-tests.md): The choice "mostly integration tests through the public API", with Zulip as the example.
+- [Choose how to organise the code of a game](../structure-a-game.md): Runs real rules for many steps without a window, and compares the result.
 - [Test code that needs a database or an outside service](../test-code-that-needs-a-database-or-service.md): Explains the real database, separation of tests, and replacements for outside services.
 
 ## In a real project: zulip/zulip

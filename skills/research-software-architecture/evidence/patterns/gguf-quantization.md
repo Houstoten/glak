@@ -4,6 +4,9 @@ Package an LLM as a single quantized binary file consumable by llama.cpp-class r
 
 Also called: GGUF, GGML Quantization, k-quants, llama.cpp Quantization, Local LLM Quantization
 
+## Seen in these pages
+- [Run models on your own or rented GPUs](../run-models-on-your-own-gpus.md): One way to store the numbers of a model with less precision, so that it fits into less memory. Test the quality again afterwards.
+
 ## In a real project: acon96/home-llm
 Home LLM, a Home Assistant integration that controls a house with a local language model. The project also trains its own small models.
 

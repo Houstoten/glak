@@ -5,9 +5,12 @@ Assess AI agent performance across multi-step trajectories by measuring tool cal
 Also called: Agent Evals, Trajectory Evaluation, Agentic Evaluation, Agent Testing, Multi-Step Agent Assessment
 
 ## Seen in these pages
+- [Choose a ready-made model, adapt an open one, or train your own](../choose-a-model-or-train-your-own.md): Runs the same test cases against every option, including plain rules, before one is chosen.
 - [Give an AI agent your knowledge or tools](../give-an-ai-agent-knowledge-and-tools.md): Tests with real questions whether the agent finds the right piece and gives a better result.
 - [Connect an application to a language model and keep the model replaceable](../connect-an-app-to-language-models.md): Compares models and prompts on your own saved cases before a change is released.
+- [Talk with a voice assistant in real time](../talk-with-a-voice-assistant-in-real-time.md): Replays recorded and simulated conversations and checks the finished task, the delay and the interruptions.
 - [Find out whether a prompt or model change makes the answers better](../test-the-quality-of-model-answers.md): Runs the real feature on a fixed list of cases and gives each result a score. Such a run is often called an "eval".
+- [Translate and dub video or audio](../translate-and-dub-video-or-audio.md): Measures text errors, lost meaning and timing on the same set of recordings when you change a model.
 
 ## Problem
 AI agents operate through sequences of autonomous decisions — selecting tools, constructing parameters, interpreting intermediate results, and adapting plans — rather than producing single-shot responses.

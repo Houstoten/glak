@@ -8,6 +8,7 @@ Also called: Optimistic Locking, Optimistic Offline Lock, Version-Based Concurre
 - [Elect one leader among several servers](../elect-one-leader.md): Makes taking and renewing the lock a conditional write, so only one of several racing candidates succeeds.
 - [Take in a stream of events and count each one once, even after crashes and resends](../ingest-events-without-double-counting.md): Accepts new output only if the stored position equals the position where that worker started. This stops an old or duplicate worker. Treat it as required if repeats are not also removed by event id.
 - [Keep a copy of your data in another team's or company's system up to date](../keep-a-copy-in-another-system-up-to-date.md): The receiver refuses a version lower than the one it has.
+- [Keep players in sync in a multiplayer game](../keep-players-in-sync.md): For turn-based play, refuses a move that was made on an older turn.
 - [Keep a search index in step with the database without losing or reversing changes](../keep-search-in-sync-with-the-database.md): Gives each document the row's version. The index rejects a write older than what it already holds.
 - [Know when an item that passes through several services is finished](../know-when-an-item-is-finished-across-services.md): Lets one writer close the item. A row lock is an equal substitute.
 - [Run a long workflow that survives crashes](../long-running-workflow-that-survives-crashes.md): Saves progress only if the workflow has not changed since it was loaded, so two servers cannot both advance it.

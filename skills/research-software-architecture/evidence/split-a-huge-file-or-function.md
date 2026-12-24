@@ -64,6 +64,7 @@ Not found: A company that split one huge file in a product with many users and m
 ## Related pages
 - [Add a feature to messy code, or split a huge file, without breaking it](add-a-feature-to-messy-code.md)
 - [Decide which part of the code may use which other part](limit-what-parts-may-import.md)
+- [Choose how to organise the code of a game](structure-a-game.md)
 - [Choose a mix of unit, integration and end-to-end tests, and keep it stable and fast](choose-a-mix-of-tests.md)
 
 ## How it fits together

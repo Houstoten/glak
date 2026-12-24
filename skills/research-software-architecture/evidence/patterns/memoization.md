@@ -4,6 +4,9 @@ Cache the return values of pure functions keyed by their input arguments so repe
 
 Also called: Function Caching, Result Caching, Tabulation, Function Memoization
 
+## Seen in these pages
+- [Animate a web page without slowing it down](../animate-a-web-page-without-slowing-it.md): Draws repeated shapes or letters once, and copies the finished picture on each frame.
+
 ## In a real project: django/django
 Django, a web framework for Python.
 

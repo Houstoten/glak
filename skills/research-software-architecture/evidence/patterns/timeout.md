@@ -10,6 +10,7 @@ Also called: Deadline, Deadline Propagation, Request Time Budget
 - [Run background jobs with retries](../background-jobs-with-retries.md): Limits the total run time of one attempt. Heartbeats alone do not stop a job that hangs while its process is alive.
 - [Break a circular dependency between modules or services](../break-a-circular-dependency.md): Between services, limits how long each remaining call may wait.
 - [Connect an application to a language model and keep the model replaceable](../connect-an-app-to-language-models.md): Limits the whole call, including retries, and really stops the request when the user or job has given up.
+- [Convert uploaded videos and deliver them](../convert-and-deliver-video.md): Ends a conversion that makes no more progress, together with the process it started.
 - [Elect one leader among several servers](../elect-one-leader.md): Limits every call to the lock store, so a silent store cannot keep the leader waiting past its renewal deadline.
 - [Let other people extend your product without breaking it](../extend-a-product-with-plugins.md): Limits how long the core waits for one plugin call, so that a stuck plugin does not hold the core's own work.
 - [Find out why a page or query is slow and cut database calls](../find-and-fix-slow-queries.md): Stops one bad query from holding a connection and slowing everybody else.
@@ -25,6 +26,7 @@ Also called: Deadline, Deadline Propagation, Request Time Budget
 - [Sell in more countries, currencies and languages](../sell-in-more-countries.md): Needed with an outside tax service. It limits the wait, with a decision about what checkout does when it does not answer.
 - [Shed load under pressure](../shed-load-under-pressure.md): Gives each request a deadline measured from arrival, and drops work whose caller has already stopped waiting.
 - [Survive a failing dependency](../survive-a-failing-dependency.md): Bounds each attempt and the whole operation, including retries and backoff. Cancels the work, and passes the time left to the dependency where it can use it.
+- [Talk with a voice assistant in real time](../talk-with-a-voice-assistant-in-real-time.md): Limits the wait for the end of a turn, for a transcript, for a model and for a tool.
 - [Trace a request across services](../trace-a-request-across-services.md): Ends an export that gets no answer, so a silent collector does not hold memory or the sender.
 - [Keep an outside API from leaking into the code](../wrap-a-third-party-api.md): Limits how long a call may take, including the total time of a slow answer.
 - [Generate and deliver scheduled reports written by an LLM](../write-scheduled-reports-with-an-llm.md): Limits each stage and each model call.

@@ -5,6 +5,7 @@ Run code that may crash, hang or leak in its own operating system process and ta
 Also called: Out-of-Process Execution, Multi-Process Architecture, Subprocess Plugins
 
 ## Seen in these pages
+- [Convert uploaded videos and deliver them](../convert-and-deliver-video.md): Runs the video program apart from the web server, with limits for time, memory, disk and network, because uploaded files can be hostile.
 - [Let other people extend your product without breaking it](../extend-a-product-with-plugins.md): Runs plugin code in another process and talks to it by messages, so that a crash stays outside the core. Limit its memory and CPU too, because the machine is still shared. Needed when you do not know or cannot trust the authors of the plugins.
 - [Let an AI agent run commands and change files without losing control](../let-an-ai-agent-use-tools-safely.md): Runs each command in its own process. For this job the process also needs operating system limits on the files and network it can reach.
 - [Keep hidden instructions in outside text from causing harm or leaking data](../limit-prompt-injection-and-data-leaks.md): Runs code from the model in a closed environment without keys and with a short list of allowed addresses.

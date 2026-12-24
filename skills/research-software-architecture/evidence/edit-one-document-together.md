@@ -68,6 +68,7 @@ Written by the teams or people themselves. We checked the words, not the results
 ## Related pages
 - [Keep an application usable without a connection and send the changes later](work-offline-and-sync-later.md)
 - [Show changes in open browser tabs at once, without gaps after a lost connection](push-live-updates-to-browsers.md)
+- [Talk with a voice assistant in real time](talk-with-a-voice-assistant-in-real-time.md)
 - [Choose how application data reaches a warehouse for reports](move-app-data-to-a-warehouse.md)
 
 ## How it fits together

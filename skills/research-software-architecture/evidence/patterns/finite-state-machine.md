@@ -5,6 +5,8 @@ Model an entity as occupying one of a finite set of named states with well-defin
 Also called: FSM, State Machine, Statechart, Automaton
 
 ## Seen in these pages
+- [Choose how to organise the code of a game](../structure-a-game.md): Keeps the allowed states of a character or of the whole game clear, such as menu, playing and paused.
+- [Animate a web page without slowing it down](../animate-a-web-page-without-slowing-it.md): Keeps one state, such as still, running or paused, so that a pause by the visitor is not undone when the element scrolls back into view.
 - [Let other people extend your product without breaking it](../extend-a-product-with-plugins.md): Tracks starting, running, failed and stopped for each plugin. Calls are routed only to running plugins. A simple on and off setting is enough for plugins inside the main program.
 - [Import a large file from a user in the background and report the bad rows](../import-a-large-file-from-a-user.md): Names the states of the import, such as waiting for confirmation, running, finished, finished with errors and failed, and the state of each row.
 - [Know when an item that passes through several services is finished](../know-when-an-item-is-finished-across-services.md): Lists the states, says which are final, and allows only valid changes.
@@ -12,6 +14,7 @@ Also called: FSM, State Machine, Statechart, Automaton
 - [Stop two users from booking the same thing or overwriting each other's changes](../prevent-double-booking-and-lost-edits.md): Lists the allowed changes between held, booked, paid, expired and cancelled, so a late message cannot revive an old booking without a check.
 - [Accept webhooks from another company without losing, faking or repeating them](../receive-webhooks-safely.md): Rejects changes that would move an object backwards when events arrive out of order.
 - [Replace a pile of conditions or business rules](../replace-a-pile-of-conditions.md): Lists the allowed states and the changes between them. Fits when the question is what may happen next.
+- [Talk with a voice assistant in real time](../talk-with-a-voice-assistant-in-real-time.md): Keeps one clear state, such as listening, thinking, speaking or interrupted, and decides which events may change it.
 - [Let users upload large files straight to object storage](../upload-large-files-directly-to-storage.md): Saves the upload as pending before the URL is issued, and moves it to ready once, after the checks.
 
 ## Problem

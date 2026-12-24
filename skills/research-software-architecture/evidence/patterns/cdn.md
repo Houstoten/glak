@@ -6,6 +6,7 @@ Also called: CDN, Content Delivery Network, Edge Cache, Edge Caching, CloudFront
 
 ## Seen in these pages
 - [Choose where to run an application: one server, managed platform, Kubernetes or functions](../choose-where-to-run-an-application.md): In the crates.io example, answers most read traffic, so that the managed platform sees only a small part.
+- [Convert uploaded videos and deliver them](../convert-and-deliver-video.md): Delivers the many small files near the viewer, so that your own server does not send each one again.
 - [Rate-limit a public API](../rate-limit-a-public-api.md): Can offer a simple built-in limit before a request reaches the application.
 
 ## In a real project: rust-lang/crates.io

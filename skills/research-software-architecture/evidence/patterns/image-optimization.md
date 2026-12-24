@@ -5,6 +5,7 @@ Send each visitor an image in about the size it is shown, in a well-compressed f
 Also called: Responsive Images, srcset, Thumbnails, Image Resizing, Lazy Loading Images, WebP and AVIF
 
 ## Seen in these pages
+- [Animate a web page without slowing it down](../animate-a-web-page-without-slowing-it.md): Delivers the still version as a small picture. It is the first thing shown and the thing shown when nothing may move.
 - [Make a web application load faster and keep it fast](../cut-load-time-and-bundle-size.md): Gives images a fitting size and reserved space, and loads only the lower ones later.
 - [Let users upload large files straight to object storage](../upload-large-files-directly-to-storage.md): Makes smaller versions in a background job after the upload has finished.
 

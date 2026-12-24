@@ -13,6 +13,7 @@ Also called: Idempotency Key, Safe Retry, Deduplication Key, Idempotent Consumer
 - [Fill or copy a large live table safely](../backfill-a-large-table.md): Make a repeated batch harmless and stop it from replacing a newer value written by live traffic.
 - [Run background jobs with retries](../background-jobs-with-retries.md): Makes a second or overlapping run of the same job harmless, using a key that stays the same across all attempts.
 - [Build pipeline steps that can run again and fill in past days](../build-pipeline-steps-that-can-run-again.md): Makes a repeated run replace its own earlier output, by partition or by key. It never adds the same rows a second time.
+- [Convert uploaded videos and deliver them](../convert-and-deliver-video.md): Lets the same upload message or job arrive twice without a second video or bill.
 - [Delete everything about a user or customer, in every store, and be able to show it](../delete-a-users-data-completely.md): Allows one open request per account, and makes "already gone" count as success when a step runs twice.
 - [Let several people edit the same document at the same time](../edit-one-document-together.md): Lets a client send an edit again after a lost answer without applying it twice.
 - [Elect one leader among several servers](../elect-one-leader.md): Lets a new leader repeat a step that the old leader may or may not have finished.
@@ -32,9 +33,12 @@ Also called: Idempotency Key, Safe Retry, Deduplication Key, Idempotent Consumer
 - [Keep a running system matching its declared state](../reconcile-desired-state.md): Makes every correction safe to repeat after a crash or a timeout.
 - [Replace a pile of conditions or business rules](../replace-a-pile-of-conditions.md): Makes a repeated outside call, such as a payment, have its effect only once.
 - [Restart without dropping requests](../restart-without-dropping-requests.md): Makes it safe to resend a request that was cut off after it may have run.
+- [Run models on your own or rented GPUs](../run-models-on-your-own-gpus.md): Makes a repeated part of a batch replace its old result instead of adding a second one.
 - [Run a scheduled job once when several servers are up](../scheduled-jobs-across-servers.md): Gives each run a fixed key (job name plus scheduled time) with a unique constraint, so creating it twice has no effect. The job uses the same key for its own effects, so a run that is taken over does not repeat them.
 - [Send webhooks to customers' servers reliably and safely](../send-webhooks-reliably.md): Gives each event one id that stays the same on every attempt, so that receivers can ignore repeats.
 - [Survive a failing dependency](../survive-a-failing-dependency.md): Makes a repeated attempt safe when the first one succeeded but its answer was lost.
+- [Talk with a voice assistant in real time](../talk-with-a-voice-assistant-in-real-time.md): Makes an action safe when an interruption or a retry starts it again. Required if the assistant books, pays or sends.
+- [Translate and dub video or audio](../translate-and-dub-video-or-audio.md): Uses a saved line again only if its text, voice, model and settings are the same.
 - [Let users upload large files straight to object storage](../upload-large-files-directly-to-storage.md): Makes "start" and "finish" safe to repeat, so that a lost response does not lose or duplicate a file.
 - [Keep an application usable without a connection and send the changes later](../work-offline-and-sync-later.md): Gives each change an id made on the device, so that sending it twice has the effect of sending it once.
 - [Keep an outside API from leaking into the code](../wrap-a-third-party-api.md): Gives each write a fixed key, so a repeated call after a lost answer does not charge or record twice.

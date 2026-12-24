@@ -4,6 +4,9 @@ Send each request to the cheapest model that can handle it; escalate to a strong
 
 Also called: LLM Router, LLM Cascade, Model Router, Cost-Aware Model Routing, Tiered Inference Routing, Cascade-and-Escalate
 
+## Seen in these pages
+- [Choose a ready-made model, adapt an open one, or train your own](../choose-a-model-or-train-your-own.md): Lets a cheap model or rule settle the clear cases and sends only the unclear ones to an expensive model.
+
 ## In a real project: google-gemini/gemini-cli
 Gemini CLI, a coding agent for the terminal.
 

@@ -4,6 +4,9 @@ Continuously monitor an event queue and dispatch each incoming event to its regi
 
 Also called: Reactor Loop, Message Loop, Run Loop, Event Dispatcher Loop
 
+## Seen in these pages
+- [Animate a web page without slowing it down](../animate-a-web-page-without-slowing-it.md): Explains the limit. Script, layout and input share one main thread, so a long frame delays a click.
+
 ## In a real project: redis/redis
 Redis, an in-memory data store.
 

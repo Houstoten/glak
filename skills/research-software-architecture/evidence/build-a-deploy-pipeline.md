@@ -71,6 +71,7 @@ Not found: We searched for a small company that told how a bad release was found
 
 ## Related pages
 - [Remove code, jobs, endpoints and columns that look unused](remove-code-that-looks-unused.md)
+- [Run models on your own or rented GPUs](run-models-on-your-own-gpus.md)
 - [Manage settings for development, test and production](manage-configuration-across-environments.md)
 - [Roll out features gradually](roll-out-features-gradually.md)
 

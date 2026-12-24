@@ -6,6 +6,7 @@ Also called: ADR, ADRs, Architectural Decision Record, Decision Log, Decision Re
 
 ## Seen in these pages
 - [Adopt a language, framework or library, or write it yourself](../adopt-a-framework-or-library.md): Records which library is the standard for a need and why, so that teams do not each add their own.
+- [Choose a ready-made model, adapt an open one, or train your own](../choose-a-model-or-train-your-own.md): Records the test results, prices with their date, licences, and what would make you decide again.
 - [Decide which part of the code may use which other part](../limit-what-parts-may-import.md): Open edX wrote its rule for calls between apps, and the reason, as a decision record in the repository.
 
 ## In a real project: backstage/backstage
