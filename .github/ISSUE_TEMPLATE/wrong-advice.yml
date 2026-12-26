@@ -1,0 +1,22 @@
+name: Wrong or unfitting advice
+description: glak recommended something that did not fit your project.
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Leave out private code, names and customers.
+  - type: textarea
+    id: asked
+    attributes:
+      label: What did you ask your agent?
+    validations:
+      required: true
+  - type: textarea
+    id: advice
+    attributes:
+      label: What did glak recommend, and why does it not fit?
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Your agent and the version of glak

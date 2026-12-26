@@ -1,0 +1,14 @@
+name: Something else
+description: glak did not start, started when it should not, or something is broken.
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: This issue is public. Leave out private code and names.
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Your agent, operating system and the version of glak
