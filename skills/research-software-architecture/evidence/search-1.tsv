@@ -1,0 +1,2021 @@
+S	a after all an and any are as at be before but by can do does for from get had has have he how i if in into is it its just more my no not of on one or our out over she should so some than that the their them then there they this to two up us very was we were what when which who will with would you your
+D	1	page	adopt-a-framework-or-library: Adopt a language, framework or library, or write it yourself
+D	2	page	choose-a-mix-of-tests: Choose a mix of unit, integration and end-to-end tests, and keep it stable and fast
+D	3	page	choose-a-model-or-train-your-own: Choose a ready-made model, adapt an open one, or train your own
+D	4	page	choose-an-api-gateway-or-a-backend-per-frontend: Put nothing, a proxy, an API gateway or a backend per frontend between clients and services
+D	5	page	choose-an-api-style: Choose an API style: REST, GraphQL, gRPC or messages
+D	6	page	choose-record-ids: Choose ids for records
+D	7	page	choose-where-frontend-state-lives: Choose where frontend state lives, and whether you need a state library
+D	8	page	choose-where-pages-are-rendered: Build a single-page app, render pages on a server, or build static pages
+D	9	page	choose-where-to-run-an-application: Choose where to run an application: one server, managed platform, Kubernetes or functions
+D	10	page	choose-where-to-store-data: Keep all data in one relational database, or move some of it to a different kind of store
+D	11	page	direct-calls-or-events: Let parts of one application call each other directly, or through events
+D	12	page	give-an-ai-agent-knowledge-and-tools: Give an AI agent your knowledge or tools
+D	13	page	limit-what-parts-may-import: Decide which part of the code may use which other part
+D	14	page	merge-or-keep-duplicated-code: Merge duplicated code or leave the copies
+D	15	page	move-app-data-to-a-warehouse: Choose how application data reaches a warehouse for reports
+D	16	page	one-repository-or-several: Keep related projects in one repository, or in several
+D	17	page	run-ready-made-software-on-your-own-server: Use a hosted service, or run ready-made open-source software on your own server
+D	18	page	share-a-database-or-own-the-data: Share one database, or let each part own its data
+D	19	page	split-or-keep-one-service: Split a service into several, or keep one with clear parts
+D	20	page	structure-a-game: Choose how to organise the code of a game
+D	21	page	structure-a-mobile-app: Structure a mobile app: modules, state, offline data and shared code
+D	22	page	where-business-logic-lives: Put business logic in controllers, services, models or the database
+D	23	page	absorb-a-flood-of-messages: Absorb a flood of messages without losing any or blocking normal work
+D	24	page	add-a-feature-to-messy-code: Add a feature to messy code, or split a huge file, without breaking it
+D	25	page	add-tests-to-code-nobody-understands: Add tests to code that nobody understands before changing it
+D	26	page	add-types-or-strict-checks-gradually: Add types, a linter or strict checks to an old codebase step by step
+D	27	page	animate-a-web-page-without-slowing-it: Animate a web page without slowing it down
+D	28	page	answer-questions-from-your-documents: Answer questions from your own documents, with sources
+D	29	page	back-up-and-prove-you-can-restore: Back up data and prove that you can restore it
+D	30	page	backfill-a-large-table: Fill or copy a large live table safely
+D	31	page	background-jobs-with-retries: Run background jobs with retries
+D	32	page	break-a-circular-dependency: Break a circular dependency between modules or services
+D	33	page	build-a-dataset-for-training-a-model: Build a dataset for training or fine-tuning a model, and know when it is good enough
+D	34	page	build-a-deploy-pipeline: Build and release software through a fast and safe pipeline
+D	35	page	build-pipeline-steps-that-can-run-again: Build pipeline steps that can run again and fill in past days
+D	36	page	cache-with-safe-invalidation: Cache expensive reads without leaving stale data behind after a write
+D	37	page	change-a-public-api-without-breaking-clients: Change a public API without breaking the programs that use it
+D	38	page	connect-an-app-to-language-models: Connect an application to a language model and keep the model replaceable
+D	39	page	convert-and-deliver-video: Convert uploaded videos and deliver them
+D	40	page	cut-load-time-and-bundle-size: Make a web application load faster and keep it fast
+D	41	page	decide-what-to-log-measure-and-alert-on: Decide what to log, measure and raise an alarm for
+D	42	page	delete-a-users-data-completely: Delete everything about a user or customer, in every store, and be able to show it
+D	43	page	edit-one-document-together: Let several people edit the same document at the same time
+D	44	page	elect-one-leader: Elect one leader among several servers
+D	45	page	extend-a-product-with-plugins: Let other people extend your product without breaking it
+D	46	page	find-and-fix-slow-queries: Find out why a page or query is slow and cut database calls
+D	47	page	get-reliable-structured-output-from-a-model: Get data in a fixed form from a language model, and trust only what was checked
+D	48	page	handle-bad-records-and-changed-source-data: Handle bad records and source data that changes
+D	49	page	handle-errors-consistently: Handle errors the same way in the whole application
+D	50	page	import-a-large-file-from-a-user: Import a large file from a user in the background and report the bad rows
+D	51	page	ingest-events-without-double-counting: Take in a stream of events and count each one once, even after crashes and resends
+D	52	page	isolate-customer-data: Keep each customer's data separate in one shared application
+D	53	page	keep-a-copy-in-another-system-up-to-date: Keep a copy of your data in another team's or company's system up to date
+D	54	page	keep-an-api-consistent: Keep a growing HTTP API consistent
+D	55	page	keep-parallel-jobs-and-their-costs-apart: Keep parallel jobs, their data and their costs apart
+D	56	page	keep-players-in-sync: Keep players in sync in a multiplayer game
+D	57	page	keep-search-in-sync-with-the-database: Keep a search index in step with the database without losing or reversing changes
+D	58	page	know-when-an-item-is-finished-across-services: Know when an item that passes through several services is finished
+D	59	page	let-an-ai-agent-use-tools-safely: Let an AI agent run commands and change files without losing control
+D	60	page	let-support-see-what-a-customer-sees: Let support see what a customer sees
+D	61	page	limit-prompt-injection-and-data-leaks: Keep hidden instructions in outside text from causing harm or leaking data
+D	62	page	login-and-sessions: Sign users in with single sign-on and keep them signed in safely
+D	63	page	long-running-workflow-that-survives-crashes: Run a long workflow that survives crashes
+D	64	page	make-a-request-safe-to-repeat: Make a request safe to repeat
+D	65	page	manage-configuration-across-environments: Manage settings for development, test and production
+D	66	page	measure-what-each-item-or-customer-costs: Measure what each item, request or customer costs
+D	67	page	notify-people-without-flooding-them: Tell people about events without flooding them
+D	68	page	organize-infrastructure-code: Organize infrastructure code for several environments
+D	69	page	paginate-large-lists: Let clients page through a large, changing list
+D	70	page	pay-and-notify: Take a payment or order and reliably tell other services
+D	71	page	prevent-double-booking-and-lost-edits: Stop two users from booking the same thing or overwriting each other's changes
+D	72	page	push-live-updates-to-browsers: Show changes in open browser tabs at once, without gaps after a lost connection
+D	73	page	rate-limit-a-public-api: Rate-limit a public API
+D	74	page	read-replicas-without-stale-reads: Read from database replicas without hiding a user's own changes
+D	75	page	receive-webhooks-safely: Accept webhooks from another company without losing, faking or repeating them
+D	76	page	reconcile-desired-state: Keep a running system matching its declared state
+D	77	page	remove-code-that-looks-unused: Remove code, jobs, endpoints and columns that look unused
+D	78	page	replace-a-legacy-module-gradually: Replace a legacy module without a big-bang switch
+D	79	page	replace-a-pile-of-conditions: Replace a pile of conditions or business rules
+D	80	page	reports-without-slowing-the-live-app: Show reports and dashboards without slowing the live application
+D	81	page	restart-without-dropping-requests: Restart without dropping requests
+D	82	page	role-based-permissions: Control what each user can do with roles
+D	83	page	roll-out-features-gradually: Roll out features gradually
+D	84	page	run-a-background-process-in-a-desktop-app: Run background work in a desktop app
+D	85	page	run-models-on-your-own-gpus: Run models on your own or rented GPUs
+D	86	page	scheduled-jobs-across-servers: Run a scheduled job once when several servers are up
+D	87	page	sell-in-more-countries: Sell in more countries, currencies and languages
+D	88	page	send-webhooks-reliably: Send webhooks to customers' servers reliably and safely
+D	89	page	shard-and-rebalance: Split data across servers and move it safely
+D	90	page	shed-load-under-pressure: Shed load under pressure
+D	92	page	show-who-changed-what-and-undo-it: Show who changed what, and undo it
+D	93	page	split-a-huge-file-or-function: Split a huge file, class or function
+D	94	page	store-and-rotate-secrets: Store secrets outside the code and change them without downtime
+D	95	page	survive-a-failing-dependency: Survive a failing dependency
+D	96	page	talk-with-a-voice-assistant-in-real-time: Talk with a voice assistant in real time
+D	97	page	test-code-that-needs-a-database-or-service: Test code that needs a database or an outside service
+D	98	page	test-the-quality-of-model-answers: Find out whether a prompt or model change makes the answers better
+D	99	page	trace-a-request-across-services: Trace a request across services
+D	100	page	translate-and-dub-video-or-audio: Translate and dub video or audio
+D	101	page	upgrade-a-framework-or-replace-a-dependency: Upgrade a major framework version or replace a dead dependency
+D	102	page	upload-large-files-directly-to-storage: Let users upload large files straight to object storage
+D	103	page	validate-input-at-the-edges: Check input and data from outside systems
+D	104	page	work-offline-and-sync-later: Keep an application usable without a connection and send the changes later
+D	105	page	wrap-a-third-party-api: Keep an outside API from leaking into the code
+D	106	page	write-scheduled-reports-with-an-llm: Generate and deliver scheduled reports written by an LLM
+D	107	page	zero-downtime-schema-change: Change a live database schema without stopping the application
+D	108	pattern	advanced-rag: Enhance naive RAG with query optimization, multi-strategy retrieval, and post-retrieval reranking to improve answer accuracy and reduce hallucination in production systems.
+D	109	pattern	agent-cost-budgeting: Enforce hard and soft monetary or token budgets on LLM and agent traffic per tenant, feature, user, and model so that runaway loops cannot exhaust spend before alerts can react.
+D	110	pattern	agent-evaluation: Assess AI agent performance across multi-step trajectories by measuring tool call accuracy, reasoning quality, and task completion to ensure sound intermediate decisions.
+D	111	pattern	agent-long-term-memory: Give LLM agents persistent memory across sessions by storing episodic, semantic, and procedural memories outside the context window with in-turn retrieval and post-turn consolidation.
+D	112	pattern	agent-to-agent-protocol: Standardize how autonomous AI agents discover capabilities, delegate tasks, and exchange multimodal messages across vendor and framework boundaries via an open JSON-RPC 2.0 protocol.
+D	113	pattern	agentic-loop: Drive autonomous AI agent behavior through an iterative cycle of reasoning about state, executing an action, and observing the result until the objective is met or a termination condition fires.
+D	114	pattern	agentic-rag: Embed autonomous agents into the retrieval-augmented generation pipeline to iteratively plan queries, route across heterogeneous sources, validate context, and self-correct before generation.
+D	115	pattern	automatic-prompt-optimization: Search the space of candidate instructions and bootstrapped few-shot demos against a held-out metric, compiling the winning bundle into the program so prompts stop being hand-iterated.
+D	116	pattern	chain-of-thought: Elicit multi-step reasoning from large language models by structuring prompts with intermediate derivation steps, decomposing complex problems into auditable sub-computations before the final answer.
+D	117	pattern	constitutional-ai: Align LLM behavior by having the model critique and revise its own outputs against explicit natural-language principles, replacing human preference annotation with AI-generated feedback.
+D	118	pattern	context-caching: Cache pre-computed attention KV tensors from repeated prompt prefixes so subsequent LLM requests skip redundant computation, reducing API cost and time-to-first-token latency.
+D	119	pattern	context-compression: Reduce tokens in an LLM context window by filtering, summarizing, or pruning content, lowering inference cost and latency while preserving information needed for accurate responses.
+D	120	pattern	context-engineering: Design dynamic systems that curate and deliver the right information, tools, and memory to an LLM's context window at the right time and format, enabling reliable multi-step agent behavior.
+D	121	pattern	continuous-batching: When a model makes its output step by step, choose the group of requests again before every step, so that finished ones leave and waiting ones join at once.
+D	122	pattern	conversation-history-management: Manage how prior messages in multi-turn LLM sessions are stored, compressed, and selectively fed to the model, keeping token usage within the context window while preserving conversational coherence.
+D	123	pattern	dataset-tiering: Stratify ML data into bronze, silver, and gold tiers with explicit promotion gates so each pipeline stage draws from data with appropriate quality guarantees and eval-gold cannot leak into training.
+D	124	pattern	distillation: Train a small student model to mimic a larger teacher model's output distribution, transferring task-specific quality into a faster, cheaper model.
+D	125	pattern	embeddings: Map unstructured data to dense numerical vectors where semantic similarity corresponds to geometric proximity, enabling machines to compare meaning through distance operations.
+D	126	pattern	fan-out-fan-in: Distribute independent subtasks to parallel workers and aggregate their results, reducing latency and increasing confidence through concurrent multi-perspective or redundant processing.
+D	127	pattern	few-shot-prompting: Steer a language model toward desired output behavior by embedding a small number of input-output demonstration pairs directly in the prompt, enabling in-context learning without parameter updates.
+D	128	pattern	fine-tuning-on-trajectories: Distill logged production agent or LLM trajectories into supervised fine-tuning data, training a smaller student model that matches the teacher on a narrow task at a fraction of the cost.
+D	129	pattern	fine-tuning: Adapt a pre-trained foundation model to a specific task or domain by continuing training on a curated dataset, modifying internal weights for consistently aligned outputs.
+D	130	pattern	function-calling-tuning: Supervised fine-tuning of a small open-weights model on verified tool-call examples so it emits schema-conformant function calls at frontier-model reliability and a fraction of cost.
+D	131	pattern	generator-critic: Separate generation and evaluation into two decoupled LLM roles that iterate through structured feedback until outputs satisfy acceptance criteria or an iteration budget is exhausted.
+D	132	pattern	gguf-quantization: Package an LLM as a single quantized binary file consumable by llama.cpp-class runtimes so it fits on CPU, Apple Silicon, and consumer GPUs without losing meaningful quality.
+D	133	pattern	graph-rag: Augment LLM generation by building knowledge graphs from source documents and traversing entity relationships for multi-hop reasoning and global summarization beyond flat vector retrieval.
+D	134	pattern	guardrails: Apply layered validation at LLM input and output boundaries to prevent adversarial manipulation, unsafe content generation, data leakage, and format violations.
+D	135	pattern	hallucination-detection: Verify that LLM-generated content is faithful to provided source material and factually grounded by decomposing output into atomic claims and evaluating each claim against available evidence.
+D	136	pattern	handoff: Transfer full conversational control from one AI agent to a specialized peer agent at runtime, enabling dynamic multi-agent routing without a centralized orchestrator retaining ownership.
+D	137	pattern	human-in-the-loop: Insert human approval checkpoints into AI agent workflows at critical decision points, preventing high-risk or irreversible actions from executing without explicit human authorization.
+D	138	pattern	llm-as-judge: Employ a capable large language model to assess the quality of outputs produced by another LLM system, using structured rubrics and scoring criteria to approximate human judgment at scale.
+D	139	pattern	lora: Adapt a large model by training small extra matrices while its own weights stay fixed, so that training needs less memory and each variant is a small file.
+D	140	pattern	model-cascade-routing: Send each request to the cheapest model that can handle it; escalate to a stronger model only when a router or post-hoc verifier judges the cheap-model output insufficient.
+D	141	pattern	model-context-protocol: Standardize communication between AI applications and external tools via a universal JSON-RPC 2.0 protocol layer that eliminates bespoke integration wiring.
+D	142	pattern	model-gateway: Centralize access to multiple LLM providers behind a unified proxy that enforces governance, routes requests intelligently, and tracks cost across all model interactions.
+D	143	pattern	orchestrator-worker: Decompose complex tasks at runtime via a central orchestrator that delegates subtasks to specialized parallel workers, collects results, and synthesizes a unified output iteratively.
+D	144	pattern	permission-aware-retrieval: Search only documents that the person asking may read now, and enforce it in code before any text reaches a model, a cache or the screen.
+D	145	pattern	plan-and-execute: Decompose complex tasks into an explicit multi-step plan before execution, then delegate each step to a specialized executor, enabling strategic coherence and optional adaptive replanning.
+D	146	pattern	production-regression-detection: Continuously replay a frozen canary set of production-representative inputs against the live system after every change and alert on per-category quality drops from a stored baseline.
+D	147	pattern	prompt-chaining: Decompose a complex task into a fixed sequence of focused LLM calls where each step processes the previous output, trading latency for accuracy, controllability, and auditability.
+D	148	pattern	prompt-versioning: Treat each prompt as a versioned immutable artifact bundled with its model and sampling parameters, fetched at runtime by a mutable label so rollout, A/B testing, eval gating, and rollback happen without redeploying code.
+D	149	pattern	rag: Augment large language model generation with relevant information retrieved from external knowledge sources at inference time, producing factually grounded responses without retraining the model.
+D	150	pattern	re-ranking: Refine a first-stage candidate set by scoring each query-document pair through a cross-attention transformer, promoting the most relevant results to the top.
+D	151	pattern	react-agent: Interleave explicit reasoning traces with tool-invoked actions in an iterative loop, enabling an LLM agent to plan, gather external data, and adapt its strategy from observed results.
+D	152	pattern	red-teaming: Systematically probe AI systems with adversarial inputs to discover safety vulnerabilities, jailbreaks, prompt injections, bias, and harmful outputs before deployment.
+D	153	pattern	reflection: Improve LLM outputs through iterative generate-critique-refine cycles, enabling an agent to evaluate its own work against quality criteria and produce progressively better results without retraining.
+D	154	pattern	role-prompting: Assign a persona to a language model via the system message, steering tone, vocabulary, reasoning depth, and domain focus toward the assigned role.
+D	155	pattern	self-correction-loop: Enable LLM agents to iteratively detect and fix errors in their own output by grounding the verification step in deterministic executable feedback rather than subjective self-critique.
+D	156	pattern	semantic-chunking: Split documents into variable-length segments by detecting topical transitions through embedding similarity, producing chunks that each capture a coherent semantic unit for retrieval and generation.
+D	157	pattern	source-citations: Link parts of a generated answer to the passages that the model was given, using identifiers that code checks, so that readers can open the source.
+D	158	pattern	speaker-diarization: Find out who spoke when in a recording with several voices, so that each sentence of a transcript or a translation belongs to the right speaker.
+D	159	pattern	structured-output: Force language model outputs to conform to a predefined schema by restricting token-level generation, guaranteeing machine-parseable, schema-compliant responses.
+D	160	pattern	supervisor-agent: Maintain persistent oversight of worker agents throughout their lifecycle, managing delegation, monitoring execution, and orchestrating recovery for multi-agent workflows.
+D	161	pattern	synthetic-data-generation: Construct training, preference, and evaluation datasets by prompting language models to generate examples under explicit diversity, verification, and decontamination controls.
+D	162	pattern	tiled-inference: Run a model on overlapping pieces of an input that is too large for memory, and join the results so that no border between the pieces is visible.
+D	163	pattern	tool-use: Enable LLMs to invoke external functions and APIs at runtime by generating structured tool-call output, separating reasoning from execution through a validated dispatch layer.
+D	164	pattern	trajectory-logs: Capture every step of an agent run as a structured, queryable, replayable artifact that drives debugging, evaluation, and downstream model training from a single instrumentation pass.
+D	165	pattern	tree-of-thought: Explore multiple reasoning paths as a tree of intermediate thoughts, using LLM self-evaluation and classical search algorithms to enable backtracking and deliberate problem solving.
+D	166	pattern	turn-detection: Decide when a person who speaks has finished and wants an answer, so that an assistant neither cuts them off in a pause nor makes them wait after every sentence.
+D	167	pattern	zero-shot-prompting: Instruct a language model to perform a task using only a natural language directive and no demonstration examples, relying on pre-trained knowledge to infer the correct response.
+D	168	pattern	authoritative-server: Let one server run the rules of a shared live session.
+D	169	pattern	bounded-context: Define explicit boundaries around cohesive subdomains so each context owns its ubiquitous language, domain model, and data schema, enabling autonomous evolution and clear integration contracts.
+D	170	pattern	branch-by-abstraction: Replace a module inside a running codebase in small releases by putting old and new implementations behind one interface.
+D	171	pattern	clean-architecture: Organize code into concentric layers with strictly inward-pointing dependencies, placing business logic at the center and pushing frameworks, databases, and delivery mechanisms to the periphery.
+D	172	pattern	connection-pooling: Maintain a cache of reusable database connections to eliminate per-request connection overhead and enforce resource limits on downstream datastores.
+D	173	pattern	cqrs: Separate read and write operations into distinct models, allowing each to be optimized, scaled, and evolved independently.
+D	174	pattern	database-per-service: Assign each microservice its own private data store, ensuring loose coupling, independent deployability, and technology autonomy at the persistence layer.
+D	175	pattern	durable-execution: Execute long-running multi-step processes as journaled workflows that resume from the last checkpoint after any crash, redeploy, or outage without redoing completed work.
+D	176	pattern	entity-component-system: Describe each object as an id with separate pieces of data, and put behaviour in systems that run over all objects that have the needed data.
+D	177	pattern	event-driven-architecture: Decouple system components by routing all inter-service communication through asynchronous events, enabling independent scaling, fault isolation, and real-time responsiveness.
+D	178	pattern	event-sourcing: Store all changes to application state as an immutable, append-only sequence of domain events, enabling full state reconstruction, temporal queries, and a complete audit trail.
+D	179	pattern	eventual-consistency: Allow temporary data divergence across distributed replicas in exchange for higher availability, lower latency, and partition tolerance, guaranteeing convergence given sufficient time.
+D	180	pattern	feature-first-organization: Put all code of one feature into one folder or module, instead of one folder for each technical kind such as controllers, models and views.
+D	181	pattern	global-error-handler: Handle errors that nobody caught in one place, so that each is recorded once and the client gets a safe answer in one format.
+D	182	pattern	hexagonal-architecture: Isolate core logic from infrastructure by defining technology-agnostic ports and pluggable adapters, enabling the system to be driven equally by users, tests, APIs, or batch scripts.
+D	183	pattern	keyed-work-queue: Queue the names of things that need attention, merge repeated names, and never give one name to two workers at the same time.
+D	184	pattern	layered-architecture: Organize application components into horizontal layers with strict downward dependencies, isolating presentation, business logic, and data access concerns.
+D	185	pattern	micro-frontends: Decompose a monolithic frontend into independently developed, tested, and deployed units owned by autonomous teams, composed into a unified user experience at runtime or build time.
+D	186	pattern	microservices: Structure an application as a collection of small, autonomous services organized around business capabilities, each independently deployable, scalable, and owned by a cross-functional team.
+D	187	pattern	middleware: Structure request processing as an ordered pipeline of composable functions that can inspect, transform, or short-circuit requests before reaching the core handler.
+D	188	pattern	model-view-controller: Separate an application into Model, View, and Controller components so that data, presentation, and input handling can evolve and be tested independently.
+D	189	pattern	modular-monolith: Organize a single-deployment-unit application into loosely coupled, domain-oriented modules with enforced boundaries and stable facade APIs.
+D	190	pattern	monolith: Build and release the whole application as one unit, so that parts call each other directly and usually share one database.
+D	191	pattern	mvvm: Put the state and behaviour of a screen into a view model without user interface code.
+D	192	pattern	n-tier-architecture: Run the user interface, the business logic and the data store as separate parts on the network, so that each can be scaled and protected on its own.
+D	193	pattern	offline-first: Treat the local device as the primary data source, guaranteeing application functionality during network unavailability and synchronizing changes with remote services when connectivity resumes.
+D	194	pattern	plugin-architecture: Keep a small core that defines extension points, and let separately built and released plugins add features through them without changes to the core.
+D	195	pattern	process-isolation: Run code that may crash, hang or leak in its own operating system process and talk to it only by messages, so that its failure becomes an error in the core instead of the end of the core.
+D	196	pattern	reconciliation-loop: Keep a system in its declared state by repeatedly comparing what is wanted with what exists and taking the next small step to close the difference.
+D	197	pattern	saga: Coordinate distributed transactions across multiple services using a sequence of local transactions with compensating actions to maintain data consistency without two-phase commit.
+D	198	pattern	server-side-rendering: Generate complete HTML on the server for each request, delivering fully rendered pages that are immediately visible, crawlable, and accessible before client-side JavaScript executes.
+D	199	pattern	serverless: Delegate infrastructure management to cloud providers, running business logic in ephemeral event-triggered functions and managed services to eliminate server provisioning.
+D	200	pattern	service-oriented-architecture: Build a system from a few larger services, each with a published interface, so that several applications can use the same business function.
+D	201	pattern	shared-database: Let several applications or services use the same database, so that they see the same data at once and can change it in one transaction.
+D	202	pattern	streaming-pipeline: Continuously ingest, transform, and deliver data from distributed sources to downstream consumers in near-real-time through a multi-stage, partitioned processing topology.
+D	203	pattern	twelve-factor-config: Externalize all deployment-varying configuration into environment variables, enforcing strict separation between code and config so the same codebase runs unchanged across any environment.
+D	204	pattern	autoscaling: Let a program compare the measured load with a target for each copy of a service, and add or remove copies between a fixed minimum and maximum.
+D	205	pattern	backpressure: Let a slower consumer limit how fast its producer sends, so work in progress stays within a fixed bound instead of piling up in buffers.
+D	206	pattern	bounded-queue: Hold short bursts in a queue with a hard limit on size and on waiting time, and define what happens to work that does not fit.
+D	207	pattern	bulkhead: Isolate components into independent resource pools so that failure or exhaustion in one partition cannot cascade into others, preserving system availability through compartmentalization.
+D	208	pattern	cdn: Serve files and public responses from servers near the users, so that pages load faster and most requests never reach your own servers.
+D	209	pattern	circuit-breaker: Prevent cascading failures in distributed systems by wrapping remote calls in a state-tracking proxy that short-circuits requests to failing dependencies.
+D	210	pattern	consistent-hashing: Map keys to a changing set of nodes so that every client computes the same owner, and adding or removing a node moves only about that node's share of the keys.
+D	211	pattern	correlation-id-propagation: Thread a unique identifier through every service call, message, and log entry in a distributed transaction so the full request journey can be reconstructed from scattered telemetry.
+D	212	pattern	distributed-cache: Store frequently accessed data in memory across multiple networked nodes to reduce read latency, decrease backend load, and scale horizontally beyond single-machine limits.
+D	213	pattern	distributed-lock: Let one process at a time work on a shared resource across machines, using an expiring lock from a shared store and a fencing token that the resource checks.
+D	214	pattern	distributed-tracing: Provide end-to-end visibility into request flow across service boundaries by propagating trace context and recording span timing through every hop.
+D	215	pattern	failover: Move a role that only one node may hold to a prepared standby when that node fails, without two nodes holding it at the same time.
+D	216	pattern	fair-queuing: Share scarce capacity between clients by queuing each one separately and serving the queues in turn, so a busy client mostly delays itself.
+D	217	pattern	fencing-token: Number each period of ownership, and have the protected resource refuse requests from an earlier period, so a former owner cannot change data after it was replaced.
+D	218	pattern	graceful-degradation: Decide in advance which reduced answer to give when an optional dependency fails or capacity runs short, so the main function keeps working.
+D	219	pattern	heartbeat-lease: Give a process a claim that ends by itself unless the process keeps renewing it, so that work held by a crashed or unreachable process becomes free again.
+D	220	pattern	hedged-requests: When a repeatable request is slower than usual, send a second copy to another replica, use the first good answer and cancel the other.
+D	221	pattern	horizontal-scaling: Handle more load by running more identical copies of the application behind a load balancer, instead of moving it to a bigger machine.
+D	222	pattern	leader-election: Let equal instances agree on one that performs a coordinating role for a limited term, and replace it automatically when it fails.
+D	223	pattern	load-balancing: Spread requests over several interchangeable instances, so that no instance is overloaded while others are idle and the loss of one is hardly noticed.
+D	224	pattern	load-shedding: Reject excess work early and cheaply when a server nears its capacity, so the work it accepts still finishes in time to be useful.
+D	225	pattern	outlier-ejection: Watch real traffic to each instance and take one that does clearly worse than its peers out of load balancing for a limited time.
+D	226	pattern	retry-budget: Cap retries as a small share of all current calls to a dependency, so retries hide rare faults but cannot multiply load during an outage.
+D	227	pattern	retry: Transparently re-attempt failed operations caused by transient faults in remote calls, using configurable backoff and jitter to balance recovery probability against downstream load.
+D	228	pattern	reverse-proxy: Put one web server in front of the application servers, so that HTTPS, static files, routing and slow clients are handled in one place.
+D	229	pattern	scale-to-zero: Stop the last copy of a service or worker after a quiet time, and start it again when the next request or job arrives, without losing that request.
+D	230	pattern	service-mesh: Deploy coordinated sidecar proxies alongside microservices to handle discovery, load balancing, mTLS, observability, and resiliency as a shared infrastructure layer.
+D	231	pattern	sidecar: Deploy auxiliary components as co-located but process-isolated containers alongside the primary application to encapsulate cross-cutting concerns with language independence and shared lifecycle.
+D	232	pattern	strangler-fig: Incrementally migrate a legacy system by introducing a routing facade that progressively shifts traffic from old components to new services, enabling continuous operation and reducing migration risk.
+D	233	pattern	timeout: Bound how long a caller waits for an operation, and pass the time left down the call chain, so a slow dependency cannot hold resources without limit.
+D	234	pattern	atomic-read-modify-write: Send the store one operation that reads the current value, decides and writes the result as a single step, so concurrent callers cannot act on the same old value.
+D	235	pattern	audit-log: Record every state-changing operation as an immutable append-only entry capturing who, what, when, and why to provide a verifiable trail for compliance, debugging, and accountability.
+D	236	pattern	bloom-filter: Answer "certainly not in the set" or "maybe in the set" from a small bit array, so that most lookups for missing keys never reach the slow store.
+D	237	pattern	cache-aside: Reduce data store load and read latency by having the application check a cache before querying the persistent store, populating the cache on misses and invalidating it on writes.
+D	238	pattern	change-data-capture: Capture row-level database mutations from the transaction log and propagate them as an ordered event stream to downstream consumers in near real-time, eliminating dual-write hazards and batch ETL latency.
+D	239	pattern	checkpointing: Save how far a long scan, stream or computation has got, so that a restart continues from there and neither skips nor double-counts work.
+D	240	pattern	composite-index: Order several columns in one index to match a query's filter and sort, so that the database reads one short range instead of scanning or sorting.
+D	241	pattern	content-addressable-storage: Name each stored blob by a cryptographic hash of its bytes, so that a name always means the same content, equal content is stored once, and every reader can check it.
+D	242	pattern	crdt: Store data in a form whose copies can be changed separately and merged in any order, so that all copies become equal without a central server deciding.
+D	243	pattern	data-contract: Write down and check automatically what a dataset promises to its users, such as columns, meaning, quality, freshness and owner, so a change at the source does not break them silently.
+D	244	pattern	data-warehouse: Bring data from several systems into one separate database built for large analytical queries, so reports agree with each other and do not slow down the applications.
+D	245	pattern	database-backup: Keep copies of the database outside its server and practise restoring them, so a deletion, a bad release or a lost machine costs minutes of data and not all of it.
+D	246	pattern	denormalization: Store a copy or a precomputed result next to the row that needs it, so that a frequent read avoids joins and counts, and accept the work of keeping the copy correct.
+D	247	pattern	document-store: Store each record as one nested document, often JSON, that holds what the application reads together, so that a whole object is loaded and saved in one operation.
+D	248	pattern	dual-write: Keep an old and a new copy of the same data current during a migration by writing every change to both, while exactly one of them is authoritative.
+D	249	pattern	elt: Load source data into the warehouse almost unchanged and transform it there with SQL, so that a changed rule can be applied to all history without asking the source again.
+D	250	pattern	etl: Move data from heterogeneous sources into a unified destination by extracting raw data, transforming it in an intermediate layer, and loading curated results into an analytical store.
+D	251	pattern	expand-contract-migration: Change a schema or shared interface without downtime by adding the new form, moving data and callers to it, and removing the old form only when nothing uses it.
+D	252	pattern	live-shard-migration: Move one part of the data to another server while it is in use, so that every accepted write arrives and only one server accepts writes at any moment.
+D	253	pattern	materialized-view: Pre-compute and persist query results as read-optimized data structures so that complex joins, aggregations, or cross-service queries resolve instantly without re-executing at read time.
+D	254	pattern	medallion-architecture: Pass analytical data through named layers, usually raw, cleaned and ready for reports, so that everyone knows how far a table can be trusted and each layer can be rebuilt.
+D	255	pattern	operational-transformation: Let several people edit one document at once by adjusting each change to the changes accepted before it, in an order that a server decides.
+D	256	pattern	optimistic-concurrency-control: Detect conflicting concurrent modifications at commit time by comparing version markers rather than holding locks, enabling lock-free read access and retrying only when stale writes are discovered.
+D	257	pattern	orphan-cleanup: Find stored things that no live record needs, such as abandoned uploads, and delete them without ever deleting something that is still being created or used.
+D	258	pattern	pessimistic-locking: Lock data before reading it for a change, so that competing transactions wait or fail at once instead of overwriting each other or redoing finished work.
+D	259	pattern	polyglot-persistence: Use more than one kind of data store in a system, each for the access it is good at, with one clear owner for every fact.
+D	260	pattern	quorum: Accept an operation only when enough replicas confirm it that any two such groups share a member, so the system works through failures without losing or contradicting decisions.
+D	261	pattern	read-replica: Serve reads that tolerate some delay from copies of the primary database, while all writes and freshness-critical reads stay on the primary.
+D	262	pattern	read-through-cache: Delegate data retrieval on cache misses to the cache itself via a loader component, so the application always reads from the cache without managing population logic.
+D	263	pattern	read-your-writes-consistency: Make sure that after a user or job has written something, its own later reads include that write, even when reads are served from copies that lag behind.
+D	264	pattern	reconciliation: Compare two records of the same facts, in two stores or in ours and a provider's, and repair or report every difference.
+D	265	pattern	repository: Mediate between the domain and data mapping layers using a collection-like interface for accessing and persisting aggregate roots, decoupling domain logic from persistence infrastructure.
+D	266	pattern	schema-per-tenant: Keep the tables of each customer in a separate schema of one shared database, so queries need no customer filter and each customer can be handled alone.
+D	267	pattern	search-index: Answer text searches from a separate structure that maps words to documents, and keep it as a rebuildable copy of the main database.
+D	268	pattern	sharding: Distribute data across multiple storage nodes via horizontal partitioning keyed on a stable attribute, enabling near-linear scalability beyond single-node capacity and throughput limits.
+D	269	pattern	slowly-changing-dimension: Decide for each descriptive column in reporting data whether a change replaces the old value or adds a new row with a period of validity, so that reports about the past can stay correct.
+D	270	pattern	snowflake-id: Let many machines create unique 64-bit ids without asking each other, with the creation time in the high bits so that ids sort roughly by age.
+D	271	pattern	soft-delete: Mark database records as logically deleted via a flag or timestamp instead of physically removing them, preserving data for recovery, auditing, and referential integrity.
+D	272	pattern	star-schema: Arrange reporting data as fact tables that hold events and numbers, surrounded by dimension tables that describe them, so that reports are simple to write and give consistent results.
+D	273	pattern	two-phase-commit: Make one transaction commit in several databases or shards, or in none, by asking each to promise first and then recording one durable decision.
+D	274	pattern	unit-of-work: Track all objects modified during a business transaction, coordinate persisting those changes as a single atomic operation, and detect concurrency conflicts from simultaneous writes.
+D	275	pattern	upsert: Insert a row, or update it if a row with the same key exists, in one database statement, so that parallel requests and repeated loads do not fail or create duplicates.
+D	276	pattern	virtual-partitions: Split keys into a fixed number of parts, far more than there are servers, and map parts to servers in a table, so that growth moves whole parts and never re-hashes keys.
+D	277	pattern	write-ahead-log: Make a description of each change durable in an append-only log before changing the main data, so a crash can be repaired by replaying the log.
+D	278	pattern	write-through-cache: Synchronously write every data mutation to both the cache and the backing store so the cache always holds the latest committed state, trading write latency for guaranteed read consistency.
+D	279	pattern	automated-rollback: Let the deployment system notice that a new version is unhealthy and return to the last good version by itself, without waiting for a person.
+D	280	pattern	blue-green-deployment: Eliminate deployment downtime by maintaining two identical production environments and switching traffic atomically between them, enabling instant rollback to the previous version.
+D	281	pattern	canary-deployment: Reduce release risk by routing a small percentage of production traffic to the new version, monitoring metrics, and incrementally promoting or rolling back based on observed health.
+D	282	pattern	ci-cd-pipeline: Check every change automatically, and take the same tested build to each environment by script, so that a release is frequent and ordinary.
+D	283	pattern	containerization: Package the application with its runtime and libraries in one image that starts the same way on a laptop, in tests and in production.
+D	284	pattern	deterministic-bucketing: Put each user or account into a fixed numbered bucket by hashing a stable id with the flag's name, so that a percentage always selects the same ones and a higher percentage only adds more.
+D	285	pattern	feature-toggle: Decouple feature release from code deployment by wrapping functionality behind runtime-configurable conditional checks, enabling gradual rollout, instant kill-switch, and A/B experimentation.
+D	286	pattern	gitops: Use Git as the single source of truth for declarative infrastructure and application configuration, with automated agents that continuously reconcile actual system state toward the desired state.
+D	287	pattern	immutable-infrastructure: Never change a running server or container. Build a new image with the change, start new copies from it, and remove the old ones.
+D	288	pattern	infrastructure-as-code: Define computing infrastructure through version-controlled source code rather than manual processes, enabling automated provisioning, drift detection, and repeatable deployments across environments.
+D	289	pattern	parallel-run: Run a new implementation on real requests beside the old one, return only the old result, and record how the two differ.
+D	290	pattern	rolling-deployment: Replace running instances a few at a time, waiting for each new one to be ready, so that enough instances always serve traffic.
+D	291	pattern	socket-handoff: Give the open listening socket of a running server to its replacement on the same host, so that the port accepts connections during the whole restart.
+D	292	pattern	abstract-factory: Provide an interface for creating families of related objects without specifying their concrete classes, ensuring that products created together are compatible.
+D	293	pattern	active-record: Wrap a database table row in a domain object that combines data access and business logic, mapping each class to a table and each instance to a row.
+D	294	pattern	actor-model: Structure concurrent systems as isolated lightweight actors that communicate exclusively through asynchronous message passing, eliminating shared mutable state.
+D	295	pattern	adapter: Convert the interface of an existing class into a different interface that clients expect, enabling collaboration between components with incompatible interfaces without modifying their source code.
+D	296	pattern	aggregate-root: Designate a single root entity as the sole entry point for all mutations within a cluster of related domain objects, enforcing transactional consistency and business invariants atomically.
+D	297	pattern	anti-corruption-layer: Implement a translation boundary between two subsystems with incompatible domain models, shielding the host system's ubiquitous language from foreign semantics, protocols, and data structures.
+D	298	pattern	audio-bus-ducking: Lower a whole group of sounds, such as the music, while something more important plays, and raise it smoothly afterwards, so that speech can be understood.
+D	299	pattern	builder: Separate the construction of a complex object from its representation so that the same step-by-step process can produce different configurations and product types.
+D	300	pattern	chain-of-responsibility: Decouple request senders from receivers by passing requests along a chain of handlers, where each handler either processes the request or forwards it to the next.
+D	301	pattern	command: Encapsulate a request as a standalone object binding receiver, action, and arguments, enabling parameterized invocation, queued execution, undo/redo, and uniform cross-cutting decoration.
+D	302	pattern	data-mapper: Use a separate layer to move data between objects and tables, so that the objects contain business code and do not know how they are stored.
+D	303	pattern	data-transfer-object: Carry data across process or network boundaries in a single coarse-grained container, reducing remote call overhead and decoupling internal domain models from external API contracts.
+D	304	pattern	decorator: Attach additional responsibilities to an object dynamically by wrapping it in decorator objects sharing the same interface, providing a flexible alternative to subclassing.
+D	305	pattern	dependency-injection: Supply an object's dependencies externally through its constructor or setter rather than letting it create them internally, decoupling classes from concrete implementations and enabling testability.
+D	306	pattern	domain-event: Capture meaningful state changes within domain aggregates as immutable event objects, enabling decoupled side-effect handling and cross-boundary communication.
+D	307	pattern	domain-model: Encapsulate business logic within an object model whose classes mirror real-world domain concepts, distributing behavior and data across interconnected entities.
+D	308	pattern	event-loop: Continuously monitor an event queue and dispatch each incoming event to its registered handler on a single thread, enabling high-concurrency non-blocking I/O without thread-per-connection overhead.
+D	309	pattern	facade: Provide a unified, simplified interface to a complex subsystem, shielding clients from internal dependencies and reducing coupling between consumers and the subsystem's many classes.
+D	310	pattern	factory: Define an interface for creating objects in a superclass, allowing subclasses to determine which concrete class to instantiate, decoupling client code from specific product implementations.
+D	311	pattern	finite-state-machine: Model an entity as occupying one of a finite set of named states with well-defined transitions triggered by events, replacing conditional spaghetti with a declarative behavior description.
+D	312	pattern	fixed-time-step: Move a game or simulation forward in equal, numbered steps, and draw as often as the screen allows, so that results do not depend on the picture rate.
+D	313	pattern	iterator: Provide a way to access elements of an aggregate object sequentially without exposing its underlying representation, decoupling traversal logic from collection structure.
+D	314	pattern	lock-free-ring-buffer: Pass data from exactly one thread to exactly one other through a fixed block of memory, so that neither side ever waits for a lock.
+D	315	pattern	mediator: Define an intermediary object that encapsulates how a set of objects interact, promoting loose coupling by preventing direct references between colleagues and centralizing their coordination logic.
+D	316	pattern	observer: Define a one-to-many dependency so that when a subject changes state, all registered observers are automatically notified and updated, enabling loose coupling and dynamic subscription.
+D	317	pattern	optimistic-ui-updates: Reflect user actions in the UI before server confirmation, then reconcile with the actual response or roll back on failure, eliminating perceived latency and creating instant responsiveness.
+D	318	pattern	proxy: Provide a surrogate or placeholder for another object to control access, manage lifecycle, or add cross-cutting behavior without altering the real subject's interface or implementation.
+D	319	pattern	result-type: Return either a value or an expected error from a function, so that the caller sees in the type that it can fail and must decide what to do.
+D	320	pattern	service-layer: Define an application boundary with a service layer that coordinates use-case responses, manages transactions, and delegates domain logic to domain objects.
+D	321	pattern	singleton: Ensure a class produces exactly one instance throughout the application lifetime and provide a globally accessible entry point with lazy initialization.
+D	322	pattern	state: Allow an object to alter its behavior when its internal state changes by delegating state-specific work to discrete state objects behind a common interface.
+D	323	pattern	strategy: Define a family of interchangeable algorithms, encapsulate each behind a common interface, and allow runtime selection so the algorithm varies independently of the clients that use it.
+D	324	pattern	template-method: Define the skeleton of an algorithm in a base class method, deferring specific steps to subclasses so they can customize behavior without altering the overall algorithm structure.
+D	325	pattern	thread-pool: Run many short tasks on a limited set of reused threads fed from a queue, so that the program does work at the same time without creating a thread for each task.
+D	326	pattern	transaction-script: Write each business action as one function that checks the input, reads and changes the data, and commits, from top to bottom.
+D	327	pattern	value-object: Model identity-less domain concepts as immutable objects whose equality is determined entirely by the values of their constituent properties, eliminating aliasing bugs and primitive obsession.
+D	328	pattern	voice-stealing: Play at most a fixed number of sounds at once.
+D	329	pattern	architecture-decision-records: Write each important technical decision, with its reason and results, in a short numbered file next to the code, so that later readers know why it was made.
+D	330	pattern	architecture-fitness-function: Turn an architecture decision into an automatic check that fails when a change breaks it, so that the decision stays true without relying on reviewers.
+D	331	pattern	centralized-logging: Send the logs of every process to one searchable store, so that people can follow a problem without logging in to servers.
+D	332	pattern	consumer-driven-contract-testing: Let each consumer of an API record what it really uses, and let the provider check every version against these records before it is deployed.
+D	333	pattern	end-to-end-testing: Drive the running application the way a user does, usually in a real browser, to check that the most important journeys work through all parts together.
+D	334	pattern	graceful-shutdown: Intercept termination signals, stop accepting new connections, drain in-flight requests within a bounded deadline, release resources, and exit cleanly for zero-downtime deployments.
+D	335	pattern	health-check: Expose dedicated HTTP endpoints that report a service's operational status so orchestrators, load balancers, and monitoring systems can detect failures and route traffic only to healthy instances.
+D	336	pattern	hysteresis: Start an automatic action at one level and stop it at a clearly different one, so that noise or the action's own effect does not switch it on and off again and again.
+D	337	pattern	integration-testing: Test several real parts of an application together, such as an HTTP handler, its logic and its database, to find mistakes in how they are connected.
+D	338	pattern	metrics-collection: Record numbers about the running system at short intervals, so that trends are visible and alerts can fire, at a cost that grows little with traffic.
+D	339	pattern	model-registry: Give every trained or downloaded model a fixed version with its files, origin and test results, and let a named pointer say which version is in use.
+D	340	pattern	monorepo: House multiple projects and shared libraries in a single version-controlled repository, enabling atomic cross-project changes and eliminating internal dependency versioning overhead.
+D	341	pattern	opentelemetry: Instrument applications with the vendor-neutral OpenTelemetry framework to emit correlated traces, metrics, and logs through a unified pipeline decoupled from backend storage.
+D	342	pattern	polyrepo: Keep each project in its own repository with its own access rights, build and releases, and connect projects only through versioned packages and APIs.
+D	343	pattern	process-supervision: Let a small parent start a process, notice when it ends, clean up after it, and restart it with a growing delay and a limit, so that it either comes back or is clearly shown as failed.
+D	344	pattern	seeded-randomness: Take all random choices from generators that start from a recorded number, the seed, so that a run can be repeated exactly while different seeds still give variety.
+D	345	pattern	semantic-versioning: Give each release of a library a number in three parts that tells users whether an update may break their code.
+D	346	pattern	slo-based-alerting: Agree how reliable a service must be for its users, and wake somebody only when failures use up the allowed amount too quickly.
+D	347	pattern	structured-logging: Emit log events as machine-parsable key-value records with a consistent schema, enabling automated indexing, querying, correlation, and aggregation across distributed services.
+D	348	pattern	test-driven-development: Write one small failing test for the next piece of behaviour, make it pass with simple code, then clean up, and repeat until the list of cases is empty.
+D	349	pattern	trace-sampling: Keep only some traces to limit cost, but decide once per trace and make every service follow, so that each kept trace is complete.
+D	350	pattern	trunk-based-development: Everyone merges small changes into one main branch at least about once a day, so that work is combined early and main can always be released.
+D	351	pattern	visual-regression-testing: Compare new pictures of the interface with approved ones, so that an unplanned change of its look is seen before release, and a person decides if it was intended.
+D	352	pattern	client-side-rendering: Render UI entirely in the browser by executing JavaScript that builds and updates the DOM dynamically, enabling single-page applications with seamless navigation and rich interactivity.
+D	353	pattern	code-splitting: Divide the JavaScript of a web application into files that load when a page or feature needs them, so that the first visit downloads and runs less code.
+D	354	pattern	component-based-architecture: Structure user interfaces as compositions of self-contained, reusable components that encapsulate markup, behavior, and styling behind well-defined prop and event interfaces.
+D	355	pattern	design-system: Give all screens one set of named style values, tested interface components and rules for using them, so that they look and behave alike and a change is made once.
+D	356	pattern	error-boundary: Catch rendering errors in a component subtree and display fallback UI instead of crashing the entire application, enabling graceful degradation of independent UI sections.
+D	357	pattern	hooks-pattern: Extract and reuse stateful logic in function-based UI components through composable primitives managing state, effects, and lifecycle without class inheritance or wrapper hierarchies.
+D	358	pattern	image-optimization: Send each visitor an image in about the size it is shown, in a well-compressed format and at the right moment, so that pages load quickly without visible loss.
+D	359	pattern	internationalization: Keep user-facing text and formats outside the program logic, so that translators can add languages and regions without code changes.
+D	360	pattern	jamstack: Decouple frontend delivery from backend logic by pre-rendering markup at build time and serving it from a CDN, with dynamic functionality provided through JavaScript and APIs.
+D	361	pattern	pause-when-out-of-view: Stop drawing, playing and asking the server while an element is scrolled away or its tab is hidden, and continue correctly when it can be seen again.
+D	362	pattern	react-server-components: Render React components on the server and stream serialized output to the client without shipping component code, reducing bundles while composing freely with interactive client components.
+D	363	pattern	reduced-motion: Give people control over movement: start still if their device asks for less motion, and show everybody a button that pauses movement which starts by itself.
+D	364	pattern	redux: Centralize application state into a single immutable store mutated exclusively through dispatched actions processed by pure reducers, producing predictable and reproducible state transitions.
+D	365	pattern	responsive-design: Serve one page whose layout adapts to the width available, so that phones, tablets, large screens and zoomed windows all get usable content from the same code.
+D	366	pattern	service-worker-caching: Intercept network requests via a browser-side programmable proxy to serve cached responses, enabling offline operation, faster load times, and per-resource caching strategies for web applications.
+D	367	pattern	static-site-generation: Pre-render pages to static HTML at build time so they can be served from a CDN without per-request server computation, maximizing load performance and scalability.
+D	368	pattern	unidirectional-data-flow: Enforce a single-direction cycle for all state mutations through actions, dispatch, store update, and view re-render so data flows predictably and cascading update chains are structurally impossible.
+D	369	pattern	virtualized-list: Create screen elements only for the rows near the visible part of a long list, so that scrolling stays smooth with thousands of rows.
+D	370	pattern	adaptive-bitrate-streaming: Store a video or sound in several qualities, cut into short matching segments, so that the player can choose a quality for each segment that fits the connection at that moment.
+D	371	pattern	api-gateway: Provide a unified entry point that routes, aggregates, and secures client requests to backend microservices, decoupling consumers from internal service topology and protocol details.
+D	372	pattern	api-versioning: Manage breaking changes in an API contract by introducing explicit version identifiers so that existing consumers continue to function while new consumers adopt updated representations and behaviors.
+D	373	pattern	at-least-once-delivery: Send a message again until the receiver confirms that its work is saved, so that a crash cannot lose it, and accept that the same message sometimes arrives more than once.
+D	374	pattern	backend-for-frontend: Dedicate a separate backend service to each frontend client type, tailoring API responses, aggregation logic, and platform optimizations to that client's data and latency needs.
+D	375	pattern	choreography: Run a process across several services without a central coordinator: each service reacts to events, does its own step, and publishes what happened.
+D	376	pattern	client-side-prediction: Show the player's own actions at once by running the shared rules locally, then correct the guess from each server state by repeating the inputs the server has not seen.
+D	377	pattern	competing-consumers: Let several identical consumers take messages from one queue, so that each message goes to one of them and more consumers give more throughput.
+D	378	pattern	consumer-group: Let the instances of one application share the partitions of a log such as Kafka, with one reader for each partition, so that work is divided while the order within a partition stays.
+D	379	pattern	cursor-based-pagination: Navigate large result sets using opaque cursor pointers instead of numeric offsets, delivering constant-time page retrieval and stable results under concurrent data mutations.
+D	380	pattern	dead-letter-queue: Isolate undeliverable or unprocessable messages into a secondary queue so the primary processing pipeline continues unblocked while failed messages await investigation and remediation.
+D	381	pattern	deterministic-lockstep: Keep several machines equal by sending only the players' actions.
+D	382	pattern	direct-to-storage-upload: Let clients send file bytes straight to object storage with a short-lived, narrow permission, while the application keeps control of who may upload, what is accepted and when a file becomes usable.
+D	383	pattern	graphql: Expose a strongly-typed, single-endpoint API that lets clients declaratively request exactly the data they need, eliminating over-fetching and under-fetching across diverse consumers.
+D	384	pattern	grpc: Enable high-performance typed service-to-service communication via HTTP/2 and Protocol Buffers binary serialization with automatic polyglot code generation from .proto contract definitions.
+D	385	pattern	idempotent-operations: Ensure an operation produces the same result regardless of how many times it executes, enabling safe retries and duplicate message handling in distributed systems.
+D	386	pattern	inbox: Save each incoming message in your own database under its unique id before confirming it, so that it is neither lost nor applied twice.
+D	387	pattern	interest-management: On the server, decide again and again which objects each client needs and may know, and send only those, with a clear message when an object appears or vanishes.
+D	388	pattern	matchmaking: Collect players who want to play in a queue, form groups that fit in skill, connection and version, and accept a less exact fit the longer somebody waits.
+D	389	pattern	message-broker: Route, persist, and deliver messages between decoupled producers and consumers through a centralized intermediary that handles queuing, topic-based fan-out, delivery guarantees, and backpressure.
+D	390	pattern	multipart-upload: Send a large file as numbered parts that can be uploaded in parallel and repeated one by one, then join them into one object with a single final request.
+D	391	pattern	offset-based-pagination: Return a long list in numbered pages by skipping the rows of earlier pages, so people can jump to any page and see how many there are.
+D	392	pattern	openapi-contract: Describe an HTTP API in one machine-readable file, and use that file for documentation, generated clients and checks of every change.
+D	393	pattern	outbox: Guarantee atomic publication of domain events by writing outbound messages to a database outbox table within the same transaction as business data.
+D	394	pattern	polling-publisher: Move messages from an outbox table to a broker with a loop that reads unsent rows, sends them, and removes each row only after the broker has confirmed it.
+D	395	pattern	priority-queue: Start urgent queued work before less urgent work, while keeping a limit on how long the less urgent work can wait.
+D	396	pattern	problem-details: Return every HTTP API error in one standard JSON shape with a stable type, so that clients can react to the kind of error without reading its text.
+D	397	pattern	publish-after-commit: Send an event or start a job only after the database transaction that caused it has committed, so nobody acts on a change that was rolled back or is not visible yet.
+D	398	pattern	publish-subscribe: Decouple event producers from consumers by routing messages through a broker that fans out each published message to all interested subscribers asynchronously.
+D	399	pattern	push-notifications: Reach a user's device while the app is closed by sending a short message through the push service of the browser or phone maker, and treat it as a hint that can be lost.
+D	400	pattern	request-reply: Get an answer through a message broker by sending a request with a reply address and an id, and matching the reply to the request by that id.
+D	401	pattern	rest: Define a uniform, stateless, resource-oriented interface over HTTP so that distributed components communicate via self-descriptive messages without coupling to each other's internals.
+D	402	pattern	resumable-event-stream: Number events and keep recent ones, so that a client returning after a lost connection gets exactly what it missed or is told to load the full state again.
+D	403	pattern	rollback-netcode: Let each player's own action count at once.
+D	404	pattern	scheduled-jobs: Start work at planned times, record each planned run as its own durable item, and state what happens when a run is missed, repeated or still going.
+D	405	pattern	schema-registry: Keep the versions of all message formats in one shared service that rejects incompatible changes, so that producers and consumers of a topic can be released at different times.
+D	406	pattern	server-sent-events: Push real-time updates from server to client over a persistent unidirectional HTTP connection using the browser-native EventSource API and text/event-stream protocol.
+D	407	pattern	service-registry: Maintain a centralized database of service instance network locations so that clients and routers can discover healthy endpoints at runtime without hard-coded addresses.
+D	408	pattern	snapshot-interpolation: Draw remote things a short, fixed time in the past, between two received states, so that motion is smooth although states arrive rarely, unevenly or not at all.
+D	409	pattern	snapshot-then-subscribe: Join a full read of the current state to a live stream of changes so that no change is lost between them and none is applied twice.
+D	410	pattern	task-queues: Decouple work submission from execution by buffering tasks in a persistent queue and dispatching them to a scalable pool of competing workers that process items asynchronously off the request path.
+D	411	pattern	token-bucket: Regulate request throughput by maintaining a bucket of tokens replenished at a fixed rate, allowing controlled bursts up to bucket capacity while enforcing a long-term average rate limit.
+D	412	pattern	transactional-email: Send an email that belongs to one user action once in normal operation, and keep track of it until the receiving side accepts or refuses it.
+D	413	pattern	webhook-signature-verification: Prove that a webhook came from the expected sender, unchanged and recent, by checking a signature over its exact bytes before using anything in it.
+D	414	pattern	webhooks: Tell another organisation's system about an event by sending a signed HTTP request to a URL it registered, and retry until it confirms receipt.
+D	415	pattern	webrtc: Enable direct peer-to-peer audio, video, and arbitrary data exchange between browsers using standardized APIs with built-in NAT traversal and encryption.
+D	416	pattern	websocket: Establish a persistent full-duplex channel over a single TCP connection, enabling bidirectional real-time data exchange between client and server without repeated HTTP overhead.
+D	418	pattern	cache-invalidation: After a committed change, make every cached copy built from the old data unusable, and stop slow cache fills from putting that old data back.
+D	419	pattern	cache-stampede-prevention: When a hot cache entry is missing or about to expire, let a small, fixed number of callers rebuild it while the others wait briefly or use a recent value.
+D	420	pattern	caching: Store copies of frequently accessed data in fast-access memory to reduce latency, decrease backend load, and improve throughput for read-heavy workloads.
+D	421	pattern	debounce: Delay execution of a function until a specified quiet period elapses since the last invocation, collapsing bursts of rapid calls into a single effective call.
+D	423	pattern	hybrid-search: Combine sparse keyword retrieval and dense vector retrieval into a single query pipeline, fusing their ranked results to achieve both lexical precision and semantic recall.
+D	424	pattern	lazy-activation: Register a component from its description only, and start its code when the first event that it declared happens, so that unused components cost almost nothing.
+D	425	pattern	memoization: Cache the return values of pure functions keyed by their input arguments so repeated calls with identical inputs return instantly without recomputation.
+D	427	pattern	request-batching: Collect individual data requests within a brief execution window and dispatch them as a single batched operation, reducing round trips and solving the N+1 query problem.
+D	428	pattern	stale-while-revalidate: For a limited time after a cache entry stops being fresh, return it at once and refresh it in the background, so that callers rarely wait for the source.
+D	429	pattern	throttle: Limit execution of a function or request handler to at most once per fixed time window, ensuring predictable cadence and preventing resource exhaustion from high-frequency event streams.
+D	430	pattern	vector-search: Retrieve semantically similar items from large collections by encoding data as dense vectors and traversing approximate nearest neighbor indexes in sub-linear time.
+D	431	pattern	api-key-management: Manage the lifecycle of opaque client credentials — generation, validation, rotation, and revocation — to authenticate API consumers and enable usage tracking, access control, and quota enforcement.
+D	432	pattern	attribute-based-access-control: Decide access with rules over attributes of the user, the resource, the action and the situation, so one rule covers many cases that would otherwise need many roles.
+D	433	pattern	authorization-code-pkce: Bind each OAuth 2.0 authorization code to the originating public client via a cryptographic verifier-challenge pair, preventing intercepted codes from being exchanged for tokens.
+D	434	pattern	client-credentials-flow: Let a program without a user log in with its own identity and get a short-lived access token that is limited to the APIs and actions it needs.
+D	435	pattern	code-signing: Let a publisher sign a software package, and refuse to run it unless the signature comes from a publisher trusted for that package and every file is unchanged.
+D	436	pattern	content-security-policy: Tell the browser which scripts a page may run, so that an injected script stays inactive even when an output-encoding bug exists.
+D	437	pattern	cors: Tell browsers which other websites may read the answers of your API, by response headers with a short list of allowed origins.
+D	438	pattern	csrf-protection: Refuse state-changing requests that another site made a signed-in user's browser send, by checking where the request came from and not only who it belongs to.
+D	439	pattern	external-identity-linking: Map an identity from an external provider to one local account by the provider and its permanent subject id, and link to an existing account only after proof of ownership.
+D	440	pattern	fail-open-or-closed: Decide in advance, for each check, whether the guarded action proceeds or stops when the check cannot give an answer, and make that choice visible.
+D	441	pattern	input-validation: Check data from outside once where it enters, against declared types and limits, and pass only a typed, known value to the rest of the code.
+D	442	pattern	jwt-authentication: Authenticate and authorize requests across distributed services using signed, self-contained JSON Web Tokens that services verify independently without querying a central session store.
+D	443	pattern	least-privilege: Give each person, program and token only the rights needed for its task, for as short a time as needed, so a mistake or a stolen login does little harm.
+D	444	pattern	magic-link: Sign a user in without a password by mailing a short-lived link that works once and only in the browser that asked for it.
+D	445	pattern	mutual-tls: Let both ends of a TLS connection prove who they are with certificates, so that a service knows its caller without a shared password or key in the request.
+D	446	pattern	oauth2-oidc: Delegate authentication to a trusted identity provider and authorize scoped access to protected resources via tokens, enabling single sign-on and federated identity across trust boundaries.
+D	447	pattern	passkeys: Sign users in with a key pair whose private half never reaches your server and that the browser uses only on your domain, so there is no secret to phish or to leak.
+D	448	pattern	privilege-escalation-prevention: Let people delegate access, but refuse any change that would give somebody permissions the person making the change does not hold or may not explicitly grant.
+D	449	pattern	rate-limiting: Control the frequency of client requests to a service within a time window, protecting infrastructure from overload, abuse, and resource exhaustion while ensuring fair access across consumers.
+D	450	pattern	rbac: Control system access by assigning users to named roles that encapsulate permissions, reducing administrative complexity and enforcing least privilege through organizational role-to-permission mappings.
+D	451	pattern	refresh-token-rotation: Issue a new single-use refresh token on every access token renewal and revoke the entire token family when reuse of an old token is detected, shrinking the compromise window from days to minutes.
+D	452	pattern	row-level-security: Attach access rules to tables, so the database itself decides which rows each user may read or change, whatever query arrives.
+D	453	pattern	saml-sso: Let employees of a customer sign in to your product with their company account, by accepting a signed XML statement from the company's login system.
+D	454	pattern	secrets-management: Centralize storage, rotation, and access control of credentials in a vault service providing encryption, dynamic secret generation, and lease-based access to eliminate secret sprawl.
+D	455	pattern	session-based-authentication: Authenticate users by storing session state server-side and transmitting an opaque session ID via an HTTP cookie, enabling immediate revocation and centralized security policy enforcement.
+D	456	pattern	single-use-token: Authorize one specific action once with a short-lived secret that is bound to its purpose and recipient and is consumed in one atomic step.
+D	457	pattern	ssrf-protection: Let the server call addresses that users supply without letting them reach internal services, by checking the actual address of every connection.
+D	458	pattern	subscription-authorization: Deliver each live event only to connections whose user may see it at that moment, not to everyone who was allowed when the connection opened.
+D	459	pattern	tenant-isolation: Limit every access to the resources of one verified tenant, enforced below the application code, so that a forgotten filter returns nothing instead of another customer's data.
+D	460	pattern	totp-two-factor: Ask for a short code from an authenticator app after the password, so that a stolen password alone does not open the account.
+D	461	pattern	web-application-firewall: Inspect HTTP requests before they reach the application and block those that match rules for known attacks, bad sources or too many requests.
+D	462	pattern	xss-prevention: Make sure that data from outside is always shown as data and never run as code in a user's browser, by treating it correctly at the place where it enters the page.
+D	463	pattern	zero-trust-architecture: Eliminate implicit network trust by continuously verifying identity, device health, and context for every access request before granting least-privilege access to individual resources.
+T	000	23:2.08 87:2.01 99:2.11
+T	10	25:2.14 46:2.10 87:2.01 99:2.11
+T	100	33:1.75 66:1.88 73:1.81 90:1.82 102:1.89
+T	1041	6:2.91
+T	1042	6:2.91
+T	11	46:2.83
+T	128	6:2.91
+T	144	20:2.47
+T	15	60:2.44 72:2.29
+T	17	4:2.70
+T	20	25:2.53 98:2.46
+T	200	46:2.27 49:3.30 53:5.75
+T	201	46:2.83
+T	2017	13:3.09
+T	202	16:2.84 53:2.37
+T	2023	2:2.30 5:2.45
+T	2025	27:2.46
+T	2026	19:2.51 20:1.98 98:2.24
+T	2147483647	6:2.91
+T	264	39:2.52
+T	27	95:2.81
+T	2fa	460:8.69
+T	2pc	273:8.85
+T	2xx	75:5.93
+T	30	20:2.18 81:2.48
+T	300	25:2.88
+T	34	14:3.03
+T	35	29:2.74
+T	36	87:2.71
+T	3d	27:2.17
+T	40	27:1.97 47:2.31 87:2.17
+T	400	103:4.32
+T	403	52:2.76
+T	422	103:4.32
+T	429	73:6.67 90:2.44
+T	50	33:3.32 87:2.17 98:2.24
+T	500	23:1.95 49:1.83 73:1.91 87:1.89 93:5.10
+T	502	81:5.28
+T	503	81:2.48 90:2.44
+T	60	16:2.40 47:2.14 60:2.06 72:1.93
+T	63	2:2.62
+T	64	6:6.50 270:9.18
+T	645	416:8.85
+T	70	98:2.79
+T	75	87:2.71
+T	76	87:2.71
+T	7807	396:8.50
+T	86	5:2.78
+T	87	98:2.79
+T	9457	49:2.63 396:8.50
+T	99	73:2.75
+T	a2a	112:10.53
+T	aac	39:2.52
+T	abac	432:10.32
+T	abandon	71:2.40 102:2.53 257:9.34
+T	ability	20:2.47
+T	abl	7:1.72 20:1.47 28:1.68 42:3.98 82:4.04 83:3.54 94:1.62 107:1.64
+T	about	5:1.66 6:0.82 11:1.31 14:0.85 15:0.79 17:0.77 18:0.78 22:1.20 25:0.81 27:0.69 28:0.79 29:0.77 31:0.74 32:1.65 33:0.75 40:0.80 41:1.66 42:1.96 48:1.61 49:1.15 54:0.77 55:0.82 59:1.18 67:2.25 68:0.78 70:1.63 80:0.75 88:1.80 89:0.77 96:0.73 102:0.81 113:3.34 210:3.91 269:3.52 338:3.64 350:3.45 358:3.54 414:4.00 419:3.60
+T	abov	18:2.45 27:2.17
+T	abr	370:8.55
+T	abroad	87:3.70 104:2.52
+T	absent	17:5.87
+T	absorb	23:6.75
+T	abstract	292:10.55
+T	abstraction	1:3.07 14:4.89 24:2.74 25:2.90 78:3.48 101:3.58 170:10.62
+T	abus	73:7.41 449:5.52
+T	accent	96:2.60
+T	accept	9:0.97 18:0.91 21:0.89 26:0.89 31:1.36 32:0.91 36:1.39 38:0.88 39:1.84 42:2.20 51:1.46 58:1.37 62:1.40 63:0.87 73:1.40 74:0.95 75:2.55 76:0.90 81:2.22 86:0.87 89:2.30 90:1.41 94:0.90 97:0.89 102:1.45 103:0.92 224:3.55 246:3.35 252:4.69 255:3.55 260:3.55 291:3.53 334:3.33 373:3.22 382:3.23 388:3.55 412:3.53 453:3.31
+T	acceptabl	3:1.60 9:1.85 15:1.75 42:1.71 73:1.71 80:3.61 107:1.72
+T	acceptanc	131:5.25
+T	acces	4:1.78 6:2.29 8:1.21 19:1.33 25:1.22 28:1.20 36:1.80 41:1.18 43:1.15 45:1.20 59:1.16 60:1.82 62:1.17 68:2.51 72:1.11 82:3.55 94:1.16 142:2.55 144:4.17 184:3.06 256:2.58 259:2.77 293:2.82 313:3.12 318:2.96 342:2.85 420:2.79 431:2.62 432:5.14 434:4.35 437:4.08 446:2.57 448:2.70 449:2.70 450:4.64 451:2.43 452:2.75 454:3.72 458:4.29 459:2.61 463:3.56
+T	access	212:4.44 265:4.79 420:4.81
+T	accessibl	198:4.60 321:5.41 363:7.09
+T	accident	37:2.10 41:2.07 54:4.71 73:2.04
+T	account	9:1.49 29:2.95 42:3.94 60:3.96 61:1.39 62:4.05 64:2.06 69:1.42 70:2.11 76:2.15 83:3.24 104:1.44 284:4.26 439:8.35 453:4.32 460:4.46
+T	accountability	235:5.61
+T	accrual	225:8.59
+T	accumulator	312:8.73
+T	accuracy	108:4.31 110:4.40 147:4.55
+T	accurat	119:5.30
+T	achiev	423:5.03
+T	ack	373:8.41
+T	acknowledg	373:9.91
+T	acl	144:7.73 297:7.92
+T	acros	18:4.76 19:2.06 32:1.81 73:3.85 89:4.59 99:4.46 110:2.67 111:2.44 112:2.70 114:2.61 142:2.67 179:2.72 197:2.97 203:2.76 212:2.70 213:2.97 214:2.82 268:2.96 288:2.88 303:2.76 307:2.76 347:2.76 375:3.00 383:2.89 442:2.56 446:2.70 449:2.83
+T	act	52:1.57 56:1.43 60:2.44 61:1.56 70:2.38 74:1.65 103:1.59 105:1.68 106:1.61 113:7.74 151:6.90 234:4.22 397:4.58
+T	action	12:1.54 20:0.93 21:1.02 22:2.87 34:2.88 38:1.57 41:1.62 47:1.09 51:1.10 56:1.86 59:1.59 60:1.62 61:1.04 63:1.56 71:1.03 72:1.54 82:2.94 92:1.09 93:1.66 96:0.98 99:1.07 113:2.60 137:2.82 151:4.94 197:3.07 282:4.44 301:5.13 317:2.90 326:4.79 336:4.25 364:2.76 368:2.65 376:2.80 381:4.23 403:4.21 412:3.06 432:2.95 434:2.65 440:2.83 456:3.03
+T	activ	20:1.47 22:2.55 44:3.11 61:1.63 65:1.71 81:1.67 89:1.63 102:1.71 215:7.36 222:7.52 293:9.17
+T	activation	27:2.56 40:3.49 45:2.85 84:3.39 85:2.60 424:10.79
+T	activerecord	293:8.83
+T	activity	63:7.14 235:8.71
+T	actor	92:4.43 294:10.88
+T	actual	286:4.50 317:4.62 457:4.42
+T	adapt	3:6.52 129:3.97 139:4.00 151:4.41 365:4.04
+T	adaptation	129:7.40 139:9.09
+T	adapter	1:2.45 3:2.61 25:2.81 26:2.19 37:2.77 38:3.27 47:2.31 66:2.79 87:2.70 97:2.69 105:4.04 139:8.80 182:8.79 295:8.28
+T	adaptiv	39:3.50 114:6.30 145:4.04 226:6.71 370:7.81
+T	add	1:0.71 5:0.24 7:0.25 10:0.69 12:0.23 13:0.40 15:0.24 20:0.21 22:0.37 23:0.46 24:0.66 25:0.62 26:0.72 27:0.56 28:0.24 31:0.23 32:0.37 33:0.50 35:0.23 36:0.24 37:0.46 38:0.65 39:0.22 40:0.38 41:0.24 45:0.65 46:0.52 47:0.38 48:0.36 49:0.23 50:0.24 51:0.25 52:0.45 53:0.36 54:0.51 55:0.25 56:0.22 57:0.24 59:0.24 60:0.24 63:0.23 64:0.23 66:0.56 67:0.38 69:0.59 70:0.23 71:0.37 74:0.25 75:0.24 76:0.24 79:0.23 80:0.36 83:0.46 84:0.37 85:0.34 86:0.23 87:0.50 88:0.25 89:0.45 90:0.37 92:0.25 93:0.38 94:0.24 95:0.51 97:0.36 98:0.24 99:0.38 100:0.23 101:0.26 102:0.38 103:0.24 104:0.38 105:0.39 107:0.37 194:6.43 204:3.70 210:3.91 251:3.57 269:3.52 284:3.64 318:4.13 359:3.77
+T	addition	33:2.66
+T	additional	304:6.29
+T	additiv	107:2.76
+T	addres	4:1.15 5:1.18 6:1.24 7:1.23 37:1.20 38:1.77 39:1.07 48:1.12 49:1.12 61:2.22 62:1.17 65:1.23 73:1.17 77:2.48 88:2.89 92:1.23 103:1.19 400:8.34 457:4.74
+T	address	4:2.37 87:5.12 241:8.50 407:4.81 457:4.42
+T	addressabl	34:4.34 241:9.30
+T	adjust	255:5.79
+T	admin	60:5.64 82:5.68 88:2.10 92:2.15
+T	administrativ	450:5.13
+T	administrator	29:1.80 38:1.75 45:1.86 60:1.82 80:1.76 82:4.23
+T	admission	224:8.85
+T	adopt	1:7.29 372:5.28
+T	adr	329:9.86
+T	advanc	8:5.16 28:3.48 86:2.13 108:8.52 218:4.94 440:4.50
+T	adversarial	134:4.81 152:9.16
+T	advic	18:1.45 21:1.42 25:1.51 27:1.29 34:1.48 38:1.40 41:1.46 60:1.45 78:1.48 85:1.31 181:8.24
+T	advis	33:1.85 38:1.85 75:1.96 94:2.95 106:1.98
+T	advisory	44:2.77
+T	affect	2:1.94 16:2.40 24:1.99 78:2.10
+T	afraid	25:7.33
+T	afterward	36:4.68 59:2.18 60:2.22 298:5.82
+T	again	7:1.22 9:1.23 10:0.94 12:0.53 15:0.57 17:0.56 23:0.57 25:1.21 27:0.50 28:0.57 30:1.29 31:1.03 35:1.55 39:1.00 40:0.57 47:0.58 48:1.25 50:0.86 51:1.09 53:1.04 56:0.51 63:1.39 64:1.62 65:0.58 67:0.89 68:0.56 70:0.54 71:0.85 72:1.02 74:0.90 75:0.57 76:0.86 80:0.54 86:0.84 88:1.07 89:0.55 90:0.56 92:0.90 93:0.58 94:0.86 95:0.57 98:0.56 100:0.55 105:0.60 106:1.07 121:3.65 219:3.73 229:3.63 249:3.34 336:5.15 361:3.49 373:3.38 387:4.91 402:3.59 403:3.81
+T	against	36:1.48 44:1.51 46:1.54 49:1.43 56:1.38 79:1.43 86:1.45 94:1.49 97:1.47 105:1.61 115:3.44 117:3.59 135:3.60 146:3.30 153:3.52 227:3.79 332:3.75 441:3.66
+T	age	6:2.16 23:2.08 29:2.03 104:2.13 270:5.36
+T	agent	3:2.72 12:4.85 13:2.53 38:2.26 55:2.42 59:4.79 60:1.51 96:4.06 98:3.68 100:3.16 109:5.29 110:5.75 111:5.66 112:5.67 113:5.20 114:4.68 120:2.78 126:4.41 128:4.52 136:5.82 137:2.77 143:4.46 145:5.19 151:5.09 153:2.69 155:2.60 160:5.88 163:4.36 164:5.52 286:2.78
+T	agent2agent	112:8.41
+T	agentic	59:4.22 110:6.69 111:6.36 113:7.05 114:8.46
+T	aggregat	22:4.29 126:6.68 265:4.15 296:7.94 306:6.92 313:4.66 371:3.96
+T	aggregation	253:4.44 331:6.94 347:4.30 374:4.65
+T	agnostic	182:5.73
+T	ago	77:2.71
+T	agr	14:1.99 44:1.82 48:1.73 61:1.81 68:1.83 100:1.77
+T	agre	2:1.94 37:2.10 58:4.29 80:4.30 222:4.94 244:4.60 346:4.44
+T	agreement	243:8.57
+T	ahead	15:3.47 29:3.40 30:2.23 277:9.50
+T	ai	3:4.64 12:4.31 38:4.70 59:4.39 96:4.66 100:4.72 110:3.19 112:3.22 113:3.00 117:5.86 134:5.18 136:3.35 137:3.25 138:5.24 141:5.72 142:5.13 143:5.24 152:6.19
+T	airflow	35:7.18
+T	alarm	29:2.41 41:7.44
+T	alert	23:2.84 32:1.81 41:4.99 48:1.73 49:1.73 67:4.81 109:3.84 146:3.86 338:4.26 346:8.52
+T	algorithm	78:2.82 165:4.44 323:6.56 324:6.25 411:6.73
+T	alias	5:2.78 327:5.64
+T	align	117:4.76 129:4.50
+T	alignment	117:8.41
+T	alik	14:2.67 68:2.45 355:5.28
+T	aliv	81:4.33
+T	allocation	328:8.90
+T	allow	4:1.41 16:1.69 27:1.29 32:1.44 38:2.17 48:1.38 59:1.42 61:1.44 82:2.29 84:3.76 104:1.50 173:3.73 179:3.42 310:3.73 312:3.63 322:3.94 323:4.01 346:3.38 411:3.38 437:5.81 458:3.65
+T	allowlist	83:4.36
+T	almost	12:2.09 84:2.17 89:2.20 249:4.69 424:5.06
+T	alon	2:2.64 13:2.65 14:1.95 24:1.14 28:1.20 32:1.17 64:1.11 69:1.20 71:1.16 74:1.23 82:1.86 85:1.06 86:1.13 89:1.17 93:2.55 97:1.15 101:1.26 266:4.58 460:5.06
+T	along	300:5.88
+T	alongsid	230:5.19 231:5.30
+T	aloud	96:2.60
+T	already	1:1.15 2:0.65 3:1.23 7:0.72 11:0.77 22:0.69 26:1.27 28:0.70 30:0.69 31:1.02 36:0.67 37:0.70 38:1.03 39:0.62 42:1.05 44:1.46 48:0.65 60:0.69 61:0.68 63:1.02 67:1.09 71:0.67 72:0.64 75:1.31 76:0.68 77:0.67 83:1.31 85:0.98 86:0.66 87:0.67 90:1.06 93:1.09 95:0.69 97:0.67 102:1.09 103:0.69 105:0.73
+T	also	2:1.34 3:0.61 4:0.63 5:0.65 6:0.68 8:0.67 18:0.65 19:0.74 21:1.48 22:1.01 24:0.63 27:1.50 29:1.00 32:0.65 33:0.63 37:0.66 40:1.40 43:1.37 44:0.65 46:0.66 53:0.98 55:0.68 57:0.65 60:0.65 61:1.00 63:0.62 64:0.61 71:0.64 73:1.00 77:1.37 82:0.67 86:0.62 92:0.68 93:0.67 95:0.66 99:0.67 100:0.64 107:1.00
+T	alter	92:2.90 318:5.11 322:5.17 324:4.89
+T	alternativ	17:6.36 62:2.43 304:6.29
+T	although	10:1.45 13:1.45 24:1.26 36:1.28 53:2.72 70:1.27 73:1.29 76:1.29 81:1.32 94:1.28 95:1.32 96:1.22 97:1.27 98:3.00 408:5.79
+T	alway	12:1.15 14:1.33 21:1.19 22:1.22 27:1.08 44:1.22 50:1.20 59:1.19 63:1.17 69:1.24 70:1.18 81:1.23 85:1.10 96:1.14 97:1.19 98:1.23 241:3.77 262:3.73 278:3.62 284:3.64 290:4.15 350:3.45 462:3.75 463:5.72
+T	amazon	29:2.74
+T	among	24:1.76 29:1.80 41:1.83 44:4.42 64:1.72 93:1.89
+T	amount	48:2.11 66:2.29 87:5.05 346:5.25
+T	analytic	15:5.41 42:2.04 51:5.46 80:5.32 244:8.57
+T	analytical	244:4.60 250:4.35 254:4.42
+T	android	21:7.04 104:2.52
+T	animat	27:8.19
+T	animation	27:8.52 361:7.75 363:7.61
+T	ann	430:8.24
+T	annotation	117:5.25
+T	announc	5:2.07 37:3.23 67:2.13 101:2.19
+T	another	3:0.86 5:0.59 6:0.94 8:0.60 11:1.71 13:0.66 14:1.18 18:1.25 20:0.53 25:0.61 30:0.59 32:0.59 33:0.57 43:0.58 44:1.25 46:0.92 48:0.56 49:0.56 50:0.58 52:1.71 53:1.66 54:0.58 55:1.71 57:0.59 60:0.59 62:0.91 64:0.87 74:0.94 75:1.44 76:0.91 79:0.56 80:0.57 81:0.60 86:0.88 87:0.58 88:0.60 93:0.61 94:0.58 97:1.34 99:0.93 100:1.23 102:0.61 138:3.82 220:4.13 252:3.96 318:4.27 414:4.13 438:3.78 459:3.76
+T	answer	3:1.54 4:1.37 5:0.94 7:0.97 8:0.62 11:0.68 12:0.57 14:0.66 16:0.70 21:0.59 25:0.63 28:1.85 32:0.93 33:0.58 41:0.61 42:0.93 44:0.60 47:1.82 48:0.57 49:1.55 53:1.64 54:0.93 55:0.97 61:1.46 64:0.89 67:0.62 70:0.59 71:1.27 73:0.60 78:1.15 82:0.62 83:0.95 85:1.41 87:0.59 90:0.60 95:1.54 96:1.78 98:1.87 103:1.39 104:0.62 105:1.43 106:0.62 108:3.13 116:3.38 157:5.85 166:3.51 181:3.10 218:3.58 220:3.58 236:3.40 267:3.35 400:3.30 437:3.16 440:3.26
+T	anthropic	38:7.51
+T	anti	48:3.76 78:3.23 103:3.21 105:4.04 264:8.18 297:8.50
+T	anybody	43:5.81
+T	anyon	44:1.65 48:1.56 62:2.53 74:3.58 75:1.67 82:3.55 88:1.68 94:1.62
+T	anyth	1:2.31 13:2.29 25:2.14 76:2.05 413:5.88
+T	anyway	5:2.45 93:2.53
+T	anywher	31:2.33 49:2.32
+T	apart	33:2.13 55:5.49 56:2.02
+T	api	2:1.34 3:2.44 4:2.72 5:2.83 8:0.93 13:1.53 18:0.91 21:1.38 22:2.09 37:2.82 38:2.35 44:0.91 45:2.11 48:0.86 54:2.83 64:1.66 69:1.43 73:2.66 74:0.95 77:2.19 88:0.93 94:2.66 95:0.92 103:0.92 104:1.44 105:2.43 118:2.53 163:2.57 182:2.85 189:2.82 303:2.68 332:2.73 335:4.19 337:4.23 342:2.89 360:4.65 371:5.09 372:5.48 374:2.89 383:5.15 392:5.42 396:2.66 401:5.02 406:2.74 415:4.62 431:5.50 434:2.48 437:2.56 449:4.30
+T	apn	399:8.76
+T	apo	115:8.22
+T	app	4:2.37 5:1.98 8:2.83 11:2.83 12:0.98 15:2.75 17:1.04 21:3.33 30:1.05 37:2.00 38:2.70 39:0.95 54:1.04 59:1.03 64:0.99 67:2.57 68:1.05 75:2.24 79:0.99 84:3.32 96:2.33 134:3.88 228:6.22 283:6.61 399:4.15 434:5.99 460:6.83
+T	appear	3:1.03 20:0.99 39:1.01 40:1.14 42:1.10 43:1.08 47:1.15 50:1.10 51:1.16 61:1.10 76:1.10 79:1.05 81:1.13 83:1.14 92:1.77 94:1.09 103:1.73 104:1.14 105:1.18 387:5.58
+T	append	178:4.92 235:4.74 277:4.92
+T	appl	132:5.33
+T	appli	30:2.78 249:4.38 386:4.97 409:4.74
+T	application	4:0.62 8:1.00 9:1.85 11:1.82 15:1.93 16:0.74 17:0.63 18:1.35 19:0.72 22:0.64 29:1.53 34:0.65 38:1.81 40:1.78 41:1.54 43:0.62 45:0.65 49:1.58 52:1.74 54:0.63 57:0.64 58:0.95 60:1.46 62:1.35 64:0.60 65:1.49 71:0.63 75:0.65 77:0.62 80:1.81 81:0.64 82:0.65 86:0.61 90:0.98 94:1.60 101:1.58 102:1.56 104:1.83 105:1.50 107:1.84 141:2.24 178:2.34 184:2.52 186:2.29 188:2.33 189:2.28 190:4.33 192:3.34 193:2.13 200:2.11 201:2.20 221:3.85 228:3.69 231:2.35 232:3.48 237:2.21 244:2.19 247:2.13 262:2.20 283:2.42 286:2.14 320:4.22 321:2.58 333:2.09 337:2.15 338:3.41 341:2.19 352:3.68 353:2.08 356:2.21 364:2.09 366:2.05 378:2.21 382:2.12 396:3.42 412:3.55 420:3.53 459:2.14 461:3.83
+T	apply	5:1.94 22:1.93 52:1.92 79:1.83 82:3.05
+T	appointment	71:2.73
+T	approach	18:2.78
+T	appropriat	123:4.72
+T	approv	61:2.42 102:2.53 351:5.33
+T	approval	34:2.26 59:6.06 61:3.41 137:10.39
+T	approximat	138:4.57 236:7.32 430:7.56
+T	arbitrary	415:5.52
+T	architectur	1:2.23 2:1.46 3:1.44 7:1.58 11:1.67 12:1.46 13:2.60 14:1.63 16:1.71 18:1.87 19:1.68 20:2.85 21:2.56 24:1.49 26:1.83 32:1.86 37:1.89 40:1.89 45:1.89 54:1.86 93:2.14 97:1.50 101:1.94 120:3.92 145:3.91 171:5.09 173:4.09 177:4.99 180:3.77 182:4.36 184:4.52 186:4.69 189:4.04 190:3.98 192:5.04 193:4.71 194:5.12 195:4.02 200:4.69 202:3.95 207:4.04 254:4.69 259:4.04 329:4.18 330:4.99 354:4.95 360:4.67 364:3.87 368:3.78 401:4.01 463:4.19
+T	architectural	329:7.57 330:7.69
+T	archiv	17:4.70 89:2.20 103:2.25
+T	area	387:8.69
+T	argument	26:2.16 52:2.22 55:2.33 301:5.48 425:5.30
+T	around	1:1.94 25:1.79 32:3.96 66:1.78 68:1.73 83:1.77 97:1.68 169:5.06 186:5.16
+T	arrang	20:5.53 272:5.49
+T	array	236:5.55
+T	arriv	7:1.03 21:0.97 23:2.11 30:0.99 31:0.94 35:2.37 39:0.90 41:0.99 51:1.58 64:0.93 67:1.57 70:1.49 72:0.93 73:0.98 75:2.28 76:0.98 84:0.97 90:2.10 101:1.05 102:2.31 103:1.00 104:1.90 105:1.05 229:4.30 252:4.28 373:4.01 408:4.41 452:4.28
+T	arrival	90:2.77
+T	art	27:6.96
+T	artifact	148:4.40 164:4.25 435:7.44
+T	ascii	27:6.96
+T	asid	10:2.76 31:1.57 33:1.58 36:3.47 46:3.15 48:3.40 52:3.10 82:3.16 237:10.29
+T	ask	4:0.63 5:1.39 6:0.68 11:1.47 15:0.66 17:0.65 18:0.65 21:0.64 24:0.63 27:1.41 28:1.51 31:0.62 38:0.63 39:0.59 40:0.67 41:0.65 42:1.22 47:0.68 48:0.62 50:0.64 52:1.00 55:0.68 59:0.64 60:1.82 61:1.38 64:0.61 67:0.67 75:0.66 77:0.64 79:1.19 80:0.63 82:0.67 84:0.64 85:0.59 88:0.67 92:1.42 93:1.03 96:0.61 106:0.67 144:3.68 249:3.54 270:3.66 273:3.95 361:3.70 363:3.57 444:3.91 460:3.81
+T	asp	4:2.16 54:2.20 82:2.28
+T	assembl	106:2.84
+T	assertion	453:8.55
+T	asses	110:4.72 138:4.91
+T	assessment	110:8.37
+T	assign	67:2.52 82:2.51 154:6.33 174:4.53 450:4.33
+T	assignment	284:8.48
+T	assistant	28:2.26 61:4.17 96:7.02 166:5.73
+T	async	55:7.53 410:8.33
+T	asynchronou	56:2.22 74:2.55 177:4.76 294:4.69 389:7.26
+T	asynchronous	398:5.06 410:4.67
+T	atomic	35:1.88 43:3.59 64:3.51 71:2.94 73:4.08 135:3.60 234:7.29 273:6.05 274:3.87 279:5.75 340:4.00 393:3.85 456:3.89
+T	atomical	280:4.93 296:5.19
+T	attach	304:5.71 452:5.08
+T	attack	61:4.26 461:5.20
+T	attacker	29:4.34 45:2.10 62:4.71 88:2.10
+T	attempt	31:2.16 38:2.17 39:1.32 42:1.44 55:2.32 64:3.59 66:1.50 70:1.41 88:1.48 95:2.76 104:1.50 227:5.55
+T	attention	118:4.29 150:3.92 183:4.71
+T	attribut	6:3.91 82:4.69 268:5.22 432:8.85
+T	attribution	157:8.93
+T	audio	96:2.29 100:6.32 298:8.61 415:5.01
+T	audit	38:1.77 41:1.83 42:2.21 55:2.29 59:1.80 60:2.23 61:1.81 62:1.81 65:1.88 66:2.55 79:2.15 82:1.86 83:1.86 88:1.85 92:3.32 94:1.80 100:2.19 178:4.92 235:9.13 271:4.74
+T	auditability	147:5.38
+T	auditabl	116:5.52
+T	auditor	92:8.18
+T	augment	108:6.32 111:6.07 114:6.84 133:6.82 149:8.24
+T	auth	60:2.77 433:6.95 442:6.91 455:7.09
+T	authenticat	431:4.53 442:4.21 455:4.42
+T	authentication	60:3.77 62:5.91 413:6.10 431:5.81 434:5.59 442:7.20 445:6.08 446:3.59 455:7.27 460:6.38
+T	authenticator	460:9.34
+T	author	14:1.99 37:3.91 45:3.48 64:1.72 92:1.90 104:1.88 161:7.82
+T	authoris	70:2.70
+T	authoritativ	56:6.64 78:2.48 168:9.51 248:5.36
+T	authority	168:8.95
+T	authoriz	442:4.21 446:4.44 456:4.81
+T	authorization	43:4.13 62:4.18 72:4.03 137:4.04 433:7.18 446:6.42 450:6.33 458:8.25
+T	auto	6:7.35 279:8.41
+T	automat	34:6.22 85:3.17 107:3.42 279:6.94 286:4.06 288:4.28 330:6.47 347:4.11
+T	automatic	13:1.36 14:1.33 20:1.09 23:1.23 27:1.08 29:2.57 40:1.25 44:1.22 52:1.21 54:1.87 85:1.10 88:1.24 89:1.21 90:1.22 98:1.23 100:3.15 115:6.65 204:5.66 215:5.77 227:5.74 330:3.53 336:3.96 343:5.85 370:5.66 384:3.57
+T	automatical	34:5.94 222:4.68 243:4.35 282:4.14 316:4.68
+T	automation	88:2.83
+T	automaton	311:8.80
+T	autonomou	112:3.84 113:3.58 114:3.72 169:4.08 185:4.28 186:4.17
+T	autonomy	174:5.36
+T	autoscal	23:6.11 85:3.17 90:3.43 204:10.25
+T	auxiliary	231:5.85
+T	availability	179:4.48 207:4.79 215:7.36
+T	availabl	31:1.84 37:1.97 48:1.83 50:1.91 135:4.46 179:7.15 365:4.27
+T	averag	83:2.50 98:2.46 411:5.25
+T	avif	358:8.35
+T	avoid	8:1.98 32:1.92 37:3.02 88:4.14 94:1.90 246:5.47
+T	avro	405:8.48
+T	await	380:5.33
+T	awak	86:2.65
+T	awar	28:4.66 61:4.58 140:6.49 144:7.35 156:7.86 361:6.83
+T	away	1:2.04 25:1.89 27:1.62 68:1.83 80:1.76 101:4.00 361:5.41
+T	aws	461:8.37
+T	azur	100:4.20
+T	back	3:1.40 7:1.09 17:0.68 19:1.86 21:0.67 22:0.69 25:0.71 29:1.73 32:1.45 34:1.75 35:1.04 36:1.56 40:1.59 45:0.70 46:1.47 56:1.51 65:0.71 70:1.27 72:1.41 73:1.45 74:0.72 75:0.70 77:1.28 78:1.80 79:0.65 83:0.70 84:0.67 89:0.68 90:0.69 92:1.69 96:0.64 97:1.04 100:0.67 101:0.73 104:0.71 107:1.66 168:4.04 278:3.62 279:5.75 281:3.79 317:3.73 343:3.93 397:3.91 418:3.87
+T	backend	4:6.00 5:3.19 16:2.40 85:1.86 192:5.67 199:6.16 212:3.59 341:3.71 360:3.83 371:6.29 374:7.25 420:3.89
+T	backfill	35:6.76 107:3.76
+T	background	9:2.24 11:1.14 19:1.15 21:0.99 22:2.34 27:2.87 31:2.42 39:1.46 41:1.02 50:2.65 52:2.33 63:1.52 67:1.05 70:0.99 71:1.00 77:1.00 84:2.44 88:1.04 92:1.06 99:1.04 100:2.55 102:1.05 361:7.22 410:7.04 428:7.92
+T	backlog	23:7.61
+T	backof	227:8.45 343:8.00
+T	backpressur	23:2.84 30:3.45 51:2.92 72:3.30 90:4.99 107:2.80 205:8.58 389:4.95
+T	backtrack	165:5.55
+T	backup	9:3.24 17:3.49 18:1.65 29:4.96 77:3.07 78:2.58 94:1.62 101:1.75 220:8.07 245:9.24
+T	bad	4:1.27 20:1.16 31:1.24 34:3.18 38:1.25 43:1.27 48:3.51 49:1.23 50:3.83 53:1.26 56:1.19 76:1.29 95:1.32 103:3.41 245:4.48 279:7.11 461:4.40
+T	bak	287:8.48
+T	balanc	4:3.82 5:3.19 36:2.02 81:3.22 223:8.24 225:4.37 227:4.44 230:4.58
+T	balancer	4:3.69 81:3.81 221:5.00 223:7.32 335:4.46
+T	band	56:7.02 264:8.18 336:8.16
+T	bang	78:8.06
+T	bank	70:2.70
+T	bar	7:2.55 84:6.64
+T	bas	6:2.68 7:1.83 20:2.01 28:1.16 30:2.16 41:1.77 46:2.18 54:1.76 56:2.98 60:1.77 62:2.42 69:2.91 76:1.14 82:2.92 83:1.80 87:1.12 93:1.81 101:1.85 117:3.42 127:3.43 133:3.35 138:3.48 154:3.49 156:3.38 177:3.55 179:3.44 180:3.32 200:3.42 204:3.48 205:3.59 207:3.56 238:3.36 256:3.43 281:2.26 284:3.45 286:4.30 294:3.53 324:2.36 346:3.70 349:3.57 350:3.64 353:3.40 354:3.74 357:2.25 375:3.62 379:4.09 388:3.60 389:2.22 391:3.75 432:4.20 436:3.55 442:3.62 450:4.32 454:2.26 455:4.13 460:3.53
+T	baselin	26:2.69 146:4.83
+T	basement	104:2.86
+T	basical	179:8.46
+T	batch	5:1.89 15:1.24 23:1.90 30:2.80 46:2.33 50:1.20 51:1.95 57:1.89 58:2.25 66:1.26 67:1.26 74:1.27 82:1.92 85:3.61 99:1.91 121:7.92 182:4.19 238:3.72 250:6.10 427:8.03
+T	battery	27:5.74 84:5.05
+T	bearer	442:8.18
+T	beat	5:2.45 86:2.34
+T	becaus	2:0.63 8:0.69 23:0.68 24:0.65 25:0.69 27:0.59 31:0.64 33:0.64 35:0.65 42:0.66 43:0.65 47:0.69 48:1.22 52:0.67 59:0.66 61:0.66 62:0.66 64:0.63 67:0.69 69:0.68 71:0.66 74:0.70 75:0.68 76:1.26 79:0.63 80:0.65 81:0.68 82:0.69 86:1.00 87:0.65 90:1.03 94:0.66 95:0.68 97:0.65 98:0.67 101:0.71 104:0.69
+T	becom	1:0.87 2:0.73 4:0.76 7:1.82 8:0.80 11:0.87 14:1.73 20:1.10 25:0.81 26:1.18 27:0.69 31:0.74 35:0.76 36:0.76 38:0.75 43:0.76 50:0.77 53:0.75 54:0.77 58:0.75 59:1.18 67:0.80 69:1.22 71:0.77 78:0.79 80:0.75 83:1.23 90:1.20 93:0.81 95:1.80 99:0.80 100:0.76 195:4.48 219:4.63 242:4.00 382:4.22
+T	been	2:1.82 14:2.11 82:1.98 98:1.94 107:1.92
+T	begin	38:1.98 39:2.96 61:2.04 80:2.00
+T	begun	38:2.66
+T	behav	22:2.44 38:2.35 355:5.28
+T	behavior	113:3.07 117:3.30 120:3.35 127:3.31 307:3.38 311:3.59 318:3.80 322:3.84 324:3.63 354:3.38 372:3.31
+T	behaviour	1:1.51 2:3.19 22:2.08 23:1.36 24:3.66 25:3.56 32:1.34 37:2.11 65:1.40 78:2.11 79:1.28 93:1.39 97:1.31 176:5.29 191:4.69 348:4.31
+T	behind	1:1.17 4:1.02 8:1.65 23:1.06 32:1.04 36:2.52 38:1.01 39:1.50 42:2.21 61:1.04 73:1.04 74:1.67 76:1.04 78:1.06 80:1.01 81:1.06 85:1.49 89:1.04 93:1.08 97:1.02 107:1.61 142:3.55 170:4.25 221:4.04 263:3.81 285:3.79 322:4.18 323:4.25 354:3.68
+T	being	3:3.21 7:1.31 9:1.35 21:2.64 26:1.90 33:1.21 35:1.23 48:1.19 60:1.26 64:1.19 81:1.28 82:2.71 87:1.23 92:1.32 98:1.27 115:4.02 257:4.46 428:4.50 433:4.02
+T	believ	37:2.10 42:2.04 65:2.14 103:2.08
+T	belong	4:2.82 7:1.41 18:1.35 32:2.07 41:1.35 47:1.40 52:1.34 55:1.41 68:1.35 82:2.13 92:1.41 102:1.40 104:2.13 158:5.03 412:4.87 438:4.53
+T	below	4:1.68 5:1.73 9:1.85 47:1.79 77:1.69 81:1.75 85:1.56 459:5.33
+T	besid	38:2.35 54:2.42 289:5.73
+T	bespok	141:5.58
+T	best	5:2.45 28:2.48 259:8.76
+T	beta	83:2.84
+T	better	31:1.84 33:2.89 60:1.93 89:1.91 98:4.89 153:5.15
+T	between	4:2.23 5:0.82 7:0.86 11:0.92 12:0.77 14:2.25 15:0.83 16:2.24 21:2.13 24:0.79 28:0.83 30:0.82 31:1.22 32:2.24 33:2.11 43:0.80 46:0.84 55:2.17 58:0.79 62:0.81 64:0.77 69:2.15 72:0.77 73:1.26 76:0.81 79:0.78 86:0.78 89:1.73 94:0.81 141:3.07 162:3.04 203:2.97 204:2.98 216:3.01 265:3.12 280:3.00 295:3.47 297:3.11 302:3.00 309:3.37 315:3.41 389:3.01 408:3.19 409:3.09 415:3.04 416:3.19
+T	beyond	133:4.04 212:4.20 268:4.60 448:6.90
+T	beyondcorp	463:8.37
+T	bff	4:7.18 371:7.75 374:9.26
+T	bia	152:5.15
+T	bidirectional	416:5.79
+T	big	29:1.91 78:5.61 79:3.98 89:5.03 93:3.06
+T	bigger	221:5.91
+T	biggest	42:2.74
+T	bigquery	15:7.28
+T	bill	39:1.57 51:3.36 59:1.70 66:4.68 85:1.56 86:1.65 102:2.75
+T	binary	132:4.83 384:4.88
+T	bind	301:5.48 433:4.56
+T	bit	6:6.85 236:4.69 270:8.14 285:7.32
+T	bitrat	39:3.98 370:9.22
+T	black	280:8.57
+T	blam	2:2.62
+T	blank	40:4.36
+T	blob	241:9.30
+T	block	2:0.99 11:1.17 17:1.04 19:1.18 23:3.04 25:1.09 27:0.93 41:1.05 46:2.42 48:0.99 49:1.91 60:1.98 64:0.99 71:1.03 73:1.04 79:0.99 86:1.56 90:1.05 93:2.44 95:1.06 101:1.11 308:4.30 314:4.16 437:6.66 461:4.16
+T	blocker	17:2.76
+T	blog	8:2.84
+T	bloom	236:9.32
+T	blu	68:4.29 280:10.26
+T	blurry	39:2.52
+T	board	20:1.98 43:3.37 72:2.09
+T	bob	171:8.62
+T	book	64:2.09 71:6.59 96:3.26
+T	bookkeeper	80:2.68
+T	boot	32:2.76
+T	bootstrap	115:5.03
+T	border	24:2.68 162:5.52
+T	bot	96:7.08
+T	both	5:1.54 6:0.70 8:0.69 18:0.67 19:0.76 21:0.65 22:1.03 24:0.65 28:1.05 29:0.66 30:0.67 32:0.67 34:0.68 35:0.65 43:0.65 44:1.03 47:0.69 54:0.66 55:0.70 60:1.26 63:0.64 64:0.99 66:0.69 68:1.04 69:0.68 71:1.02 73:1.03 75:1.04 76:0.66 79:1.22 80:0.65 86:0.64 95:0.68 96:0.98 101:1.31 103:0.68 106:0.69 107:1.62 248:7.64 278:4.24 423:4.02 445:4.68
+T	bottleneck	31:2.65
+T	bottom	326:5.15
+T	bought	15:2.81
+T	bound	14:2.08 18:1.95 19:2.13 23:2.39 24:1.89 30:1.26 31:1.20 32:1.94 84:2.34 85:2.22 86:1.20 90:2.67 95:1.27 96:2.28 99:2.41 169:7.29 205:6.68 206:7.37 233:4.15 334:3.84 397:6.21 456:4.02
+T	boundary	1:2.31 13:5.57 40:3.95 49:3.06 112:3.14 134:3.17 169:6.18 189:3.39 214:3.29 296:5.27 297:5.61 303:3.22 306:3.45 320:3.54 356:6.44 441:5.09 446:3.14
+T	brain	44:7.24
+T	branch	1:2.45 2:1.37 24:2.18 25:2.31 34:2.77 59:2.21 63:2.66 78:2.77 79:2.15 93:1.50 101:3.61 170:8.85 350:9.12
+T	break	2:0.99 5:1.05 6:1.10 12:0.98 14:1.14 16:1.22 20:2.63 21:1.02 24:2.70 26:2.19 32:2.53 34:1.64 36:1.59 37:3.12 41:1.05 45:2.75 54:2.39 93:1.08 94:1.03 99:2.25 102:1.08 225:6.55 243:4.15 330:4.06 345:6.95 372:4.02
+T	breaker	18:3.89 88:3.23 95:6.04 105:3.34 109:6.78 209:8.75 279:7.11
+T	breakpoint	365:8.24
+T	bridg	266:7.47 459:7.69
+T	brief	419:4.79 427:4.63
+T	bring	62:2.21 72:4.56 104:4.80 244:5.44
+T	broad	3:2.57
+T	broadcast	72:4.08
+T	broken	2:1.27 11:1.51 17:1.34 29:2.84 39:3.14 41:1.35 47:3.56 50:1.33 67:1.39 83:1.38 88:2.89 97:1.31 102:1.40
+T	broker	5:3.65 23:3.67 31:2.88 51:4.20 70:2.92 389:8.21 394:6.34 398:4.46 400:4.30
+T	bronz	123:7.87 254:7.61
+T	browser	2:3.02 4:1.15 7:1.88 8:3.19 27:2.06 39:2.59 40:1.21 43:1.15 49:1.12 50:1.17 61:1.81 62:2.22 70:1.15 71:1.16 72:3.17 96:2.63 333:5.55 352:5.60 366:3.13 399:3.47 406:3.38 415:3.38 436:3.45 437:3.16 438:3.28 444:3.51 447:3.62 462:3.36
+T	bucket	29:1.71 33:3.18 65:1.80 68:3.27 73:2.65 83:4.01 102:2.75 226:7.04 276:6.92 284:7.69 411:8.69
+T	budget	38:1.75 55:2.92 59:3.40 95:3.89 96:1.71 100:2.76 109:7.42 131:3.84 226:6.91 233:6.53 330:6.21 346:6.16
+T	buffer	99:4.36 205:6.68 206:6.27 314:7.15 384:6.49 408:7.20 409:6.15 410:3.64
+T	bug	14:2.60 22:1.58 24:2.37 25:2.51 26:1.53 29:3.32 35:1.54 93:1.63 107:1.57 327:5.11 436:5.11
+T	build	1:2.11 4:0.76 8:2.31 11:0.87 13:1.75 16:1.35 19:0.88 20:1.37 21:0.76 24:1.17 26:1.76 31:0.74 33:1.86 34:2.39 35:2.27 39:2.08 43:0.76 45:1.22 46:0.79 54:0.77 59:0.76 60:0.78 63:0.74 65:2.00 68:1.21 77:0.76 78:0.79 88:0.79 94:1.88 98:0.78 99:0.80 100:1.18 133:3.26 185:3.77 190:3.54 200:3.38 282:5.83 287:3.43 342:3.75 352:3.42 360:3.61 367:5.84
+T	builder	299:11.18
+T	built	1:2.05 9:1.30 10:1.36 20:1.09 26:1.18 32:1.21 34:2.61 52:1.21 57:1.22 69:1.24 73:1.21 77:1.19 80:1.18 82:1.25 90:1.22 102:1.26 194:4.55 244:4.35 415:4.41 418:4.53
+T	bulk	22:2.06 23:3.92 50:5.36 92:2.15
+T	bulkhead	17:2.80 23:3.46 80:3.37 88:3.48 90:3.44 95:3.47 207:10.37
+T	bullet	20:2.47
+T	bump	345:8.44
+T	bundl	40:6.43 67:6.00 115:3.84 148:3.97 330:6.47 353:6.37 362:4.32
+T	burden	83:2.84
+T	burn	346:8.41
+T	burst	81:2.81 206:4.92 411:7.69 421:4.81
+T	bus	11:6.61 100:3.69 200:7.63 298:8.61
+T	busines	4:1.53 5:1.58 15:1.60 22:3.99 31:2.35 43:1.54 79:4.68 80:3.29 105:1.68 171:3.29 184:3.75 186:3.41 192:3.07 199:3.60 200:3.14 274:3.39 293:3.45 296:3.43 302:3.25 307:3.22 326:5.40 393:3.37
+T	bust	418:8.76
+T	busy	5:1.52 43:1.47 46:2.37 59:1.48 67:1.56 84:1.48 85:1.36 90:1.51 96:1.41 102:1.57 216:5.47
+T	button	42:1.56 60:2.44 64:4.46 71:1.55 82:1.62 92:2.52 96:1.48 104:1.63 363:9.55
+T	buy	1:5.58 85:5.20 87:3.13 96:1.93
+T	buyer	71:2.73
+T	buz	67:2.86
+T	byt	102:6.00 241:4.67 382:4.46 413:4.97
+T	cabl	72:4.08
+T	cach	5:1.15 7:2.48 8:2.46 10:2.31 21:1.12 36:3.71 40:2.80 42:2.76 46:2.65 52:3.23 55:2.22 73:2.42 80:2.39 82:2.66 83:2.46 87:1.73 89:1.13 104:1.81 118:6.46 144:3.09 172:5.42 208:5.63 212:6.39 237:6.39 246:4.93 262:6.42 278:6.36 366:6.42 418:6.31 419:6.18 420:6.45 425:6.00 428:5.37
+T	caddy	4:2.70
+T	cadenc	429:5.70
+T	cai	117:8.41
+T	calculat	4:1.77 27:1.62 35:1.78 80:1.76 85:1.64 87:1.78 403:5.91
+T	calculation	14:2.67 87:2.38
+T	call	4:0.98 5:0.72 9:1.03 11:1.41 12:0.69 18:0.47 19:0.53 22:1.07 24:0.86 25:0.74 26:0.45 31:0.45 32:0.99 33:0.45 36:0.46 37:0.73 38:1.29 41:1.22 45:0.73 46:1.36 51:0.49 54:0.46 55:1.10 57:0.47 58:0.45 59:0.71 61:0.72 63:1.05 64:0.44 66:1.40 68:0.72 70:0.87 71:0.46 73:0.88 75:0.47 76:0.46 77:0.71 78:0.48 79:0.44 81:0.47 82:0.48 90:0.47 95:1.41 96:1.26 97:1.27 99:0.74 101:0.50 102:0.48 105:1.25 106:1.26 107:0.47 110:2.92 130:6.17 147:3.02 163:6.04 190:3.09 209:3.17 211:3.02 226:3.22 227:3.12 233:3.30 303:3.02 384:5.61 421:5.53 425:3.29 457:2.94
+T	callback	75:6.41 397:7.98 414:9.28
+T	caller	11:1.70 19:1.71 22:1.51 32:1.50 73:4.45 77:1.48 78:4.35 79:2.24 85:2.15 95:2.87 233:4.15 234:3.73 251:3.69 319:3.65 419:3.73 428:3.98 445:4.13
+T	cam	33:5.00 38:2.14 82:2.28 413:5.33 438:4.86
+T	camera	21:3.71
+T	campaign	146:8.04
+T	canary	34:3.69 83:5.32 85:2.75 98:3.00 101:3.13 146:7.95 281:9.35
+T	cancel	38:2.14 50:2.20 96:2.08 220:5.85
+T	cancell	5:2.23 50:2.20 89:2.20
+T	candidat	44:4.28 115:4.56 150:4.21
+T	cannot	5:0.46 12:0.43 14:0.50 17:0.45 21:0.45 22:0.70 26:0.69 27:0.40 29:1.04 32:0.70 33:0.44 35:0.44 37:0.98 39:0.41 42:1.04 43:0.44 44:0.45 45:0.46 48:0.67 50:0.85 51:0.48 53:0.95 54:0.96 56:0.41 57:0.46 59:0.69 60:0.46 61:0.70 62:0.45 63:0.44 64:0.43 65:0.47 70:0.69 73:0.45 74:0.48 75:0.71 76:0.45 77:1.03 78:0.71 79:0.67 80:0.84 83:0.47 85:0.41 88:0.46 89:0.45 90:0.46 92:0.48 94:0.45 95:0.46 98:0.46 100:0.44 102:0.47 103:0.46 109:3.19 123:3.13 207:3.75 217:3.79 226:3.79 233:3.90 234:3.50 373:3.48 440:3.53
+T	canva	27:7.34
+T	cap	109:7.27 226:5.19
+T	capability	112:4.76 186:5.16
+T	capabl	138:5.41
+T	capacity	73:2.04 80:2.00 90:3.89 95:3.21 216:4.17 218:4.46 224:4.41 268:4.39 411:4.01
+T	captur	10:2.76 15:4.68 18:2.55 30:3.51 57:2.55 70:2.49 89:2.53 92:2.63 128:5.80 156:3.75 164:6.54 235:4.10 238:7.52 306:4.21
+T	car	14:3.03
+T	card	20:1.63 22:1.82 31:1.74 63:1.74 72:1.71 105:1.94
+T	careles	40:2.84
+T	carry	52:2.05 61:4.35 89:2.04 90:2.06 303:5.38
+T	cas	1:1.77 3:3.49 14:2.60 24:1.52 38:1.51 49:1.50 77:1.54 79:4.40 98:4.00 241:6.59 320:4.51 326:6.35 348:3.89 432:4.23
+T	cascad	3:3.56 42:2.41 140:8.40 207:4.53 209:4.50 368:3.98
+T	cash	79:2.62
+T	catalog	339:7.30 359:7.30 407:7.42
+T	catch	49:6.50 86:2.13 89:2.20 356:5.49
+T	category	146:4.83
+T	cattl	287:8.48
+T	caught	181:5.06
+T	caus	4:0.99 10:1.13 12:0.96 19:1.72 31:0.97 32:1.01 38:0.98 41:2.34 44:1.02 46:2.18 47:1.62 49:1.51 57:1.02 61:2.46 70:0.99 72:0.95 75:1.03 76:1.56 81:1.59 83:1.04 90:1.02 93:1.05 227:5.03 397:5.19
+T	cba	354:8.53
+T	cd	34:6.12 40:3.50 68:3.44 282:9.04
+T	cdc	15:2.81 238:9.13 332:7.81
+T	cdn	9:3.61 39:3.19 73:4.70 208:8.06 358:6.67 360:4.48 367:4.16
+T	celery	31:6.01 58:2.14 86:3.32
+T	cell	207:8.76
+T	cent	48:2.63
+T	center	171:5.49
+T	central	41:2.78 143:4.13 242:3.82 255:6.75 375:4.46 442:3.80
+T	centraliz	41:3.78 99:3.84 136:3.52 142:3.35 181:5.31 315:3.99 331:6.02 364:6.66 389:3.52 407:3.67 454:6.00 455:3.37
+T	certain	24:2.36 44:5.18 236:5.55
+T	certainty	61:2.42 68:2.45
+T	certificat	445:9.52
+T	chain	34:5.07 79:5.20 96:3.96 100:2.92 106:3.04 116:7.86 147:7.01 233:4.49 300:8.38 368:3.80
+T	challeng	433:5.03
+T	chanc	98:2.79
+T	chang	1:0.19 2:0.28 3:0.21 4:0.11 5:0.28 6:0.27 7:0.30 8:0.18 10:0.26 11:0.28 12:0.11 13:0.31 14:0.25 15:0.35 16:0.20 18:0.26 19:0.13 20:0.29 21:0.17 22:0.28 23:0.12 24:0.31 25:0.36 26:0.32 27:0.20 28:0.18 29:0.11 30:0.32 31:0.11 34:0.31 35:0.21 36:0.29 37:0.35 38:0.32 39:0.10 40:0.18 42:0.11 43:0.31 44:0.26 45:0.18 46:0.28 48:0.33 49:0.11 50:0.24 51:0.12 52:0.11 53:0.35 54:0.18 56:0.16 57:0.33 58:0.17 59:0.33 60:0.26 61:0.11 62:0.11 63:0.17 64:0.11 65:0.30 66:0.18 68:0.31 69:0.32 70:0.11 71:0.33 72:0.34 74:0.35 75:0.22 76:0.33 77:0.17 78:0.12 79:0.28 82:0.22 83:0.27 85:0.10 87:0.17 88:0.12 89:0.30 90:0.11 92:0.37 93:0.34 94:0.32 97:0.11 98:0.32 100:0.17 101:0.29 103:0.18 104:0.36 105:0.27 106:0.22 107:0.31 146:1.88 178:2.26 193:2.06 194:2.22 201:2.13 210:2.23 217:2.23 235:3.64 238:3.49 242:1.95 243:2.11 248:2.30 249:2.01 251:3.53 255:3.04 258:2.23 269:3.69 274:3.65 277:3.05 282:2.01 287:2.87 306:2.24 316:2.28 322:2.38 326:2.00 330:2.07 340:2.28 345:3.28 350:1.97 351:2.07 355:2.05 359:2.15 372:2.05 392:1.99 397:2.23 405:2.07 409:2.98 418:2.20 438:2.08 448:2.94 452:2.18
+T	channel	67:6.96 72:3.59 380:7.17 416:4.89 458:7.40
+T	character	12:2.30 27:4.86
+T	characterization	25:7.33
+T	charg	25:1.40 31:2.01 39:1.23 55:3.33 63:2.01 64:3.45 66:2.59 70:3.49 79:1.28 87:1.32 95:1.36 97:1.31 105:2.19
+T	chart	41:2.78
+T	chat	7:1.90 12:1.71 17:5.15 28:4.78 67:1.88 72:1.71 122:9.70
+T	cheap	3:1.60 36:1.70 59:1.70 65:1.80 78:1.76 85:1.56 90:3.67 140:4.46 224:5.25
+T	cheaper	98:2.79 124:5.13
+T	cheapest	140:4.92
+T	cheat	56:7.87
+T	check	2:0.85 3:0.47 4:0.49 5:0.33 6:0.34 12:0.31 13:0.73 14:0.54 21:0.32 22:0.74 25:0.34 26:0.88 27:0.29 28:0.33 29:0.50 30:0.33 31:0.31 32:0.32 33:0.67 34:0.89 39:0.29 40:0.33 41:0.74 42:0.32 43:0.32 44:0.50 45:0.51 46:0.51 47:0.90 48:0.59 50:0.32 52:0.61 53:0.31 54:0.32 56:0.58 58:0.49 59:0.32 60:0.32 61:0.69 62:0.50 64:0.48 65:0.52 67:0.33 68:0.33 70:0.49 71:0.74 72:0.30 74:0.63 75:0.89 76:0.32 79:0.59 80:0.31 81:0.69 82:0.75 83:0.33 85:0.65 88:0.33 90:0.50 93:0.51 97:0.73 98:0.61 100:0.60 102:0.80 103:0.97 105:0.35 135:5.01 157:2.97 213:2.92 225:4.34 237:2.77 241:2.79 243:2.75 264:4.56 282:2.61 285:2.80 326:2.60 330:4.63 332:2.77 333:2.63 335:5.14 392:2.59 413:2.97 438:4.64 440:3.73 441:2.71 448:4.36 457:2.64
+T	checker	26:5.04 59:2.18 77:2.18 131:7.11 137:7.15 153:7.04
+T	checklist	42:4.25
+T	checkout	70:2.37 87:5.12
+T	checkpoint	15:2.57 30:2.55 33:2.02 35:2.51 42:2.53 50:2.53 51:2.93 53:2.50 56:1.94 59:2.51 85:3.66 100:2.50 106:2.58 137:7.72 175:4.64 239:8.89
+T	child	42:2.04 84:2.01 94:2.03 99:2.11
+T	children	7:2.89
+T	choic	1:4.37 3:1.35 6:1.52 8:1.49 18:1.45 22:1.45 49:1.38 78:1.48 79:1.37 83:1.49 89:1.44 344:5.16 440:4.83
+T	choos	2:3.08 3:3.06 5:3.57 6:3.35 7:3.21 9:3.24 15:3.18 20:3.01 26:1.27 38:1.25 43:1.27 59:1.28 67:1.34 121:5.14 370:4.91
+T	choppy	27:6.96
+T	chord	58:2.67
+T	choreography	58:3.66 70:3.69 375:10.89
+T	chos	2:2.10 67:4.80 86:4.61
+T	chosen	23:1.59 29:1.56 32:1.57 59:1.55 73:1.56 83:3.39 85:1.42 96:1.48 102:1.63
+T	chunk	28:4.34 156:9.72 390:8.18
+T	ci	34:6.12 40:3.50 68:3.44 282:9.04
+T	circl	32:8.03
+T	circuit	18:3.89 88:3.23 95:5.85 105:3.34 109:6.11 187:4.41 209:8.04 225:6.55 279:6.42
+T	circular	13:6.60 32:7.07
+T	cit	28:7.28
+T	citation	28:5.29 157:10.90
+T	claim	31:4.00 64:1.82 66:1.99 75:1.96 86:1.85 135:8.69 219:5.25
+T	clas	22:1.51 24:4.30 27:1.34 47:2.40 77:1.48 79:1.43 90:1.51 93:4.55 97:1.47 105:1.61 132:3.76 293:4.06 295:4.44 310:4.09 321:4.52 324:4.09 357:3.90
+T	class	79:5.03 90:2.44 292:4.83 305:4.10 307:4.30 309:4.89
+T	classical	165:5.55
+T	classifier	3:7.26
+T	claud	12:7.18 59:2.39
+T	clean	24:2.03 25:1.40 32:2.54 33:3.78 40:1.38 42:1.33 48:2.00 66:1.39 71:1.33 77:3.59 79:1.28 81:1.37 90:1.35 171:7.84 254:3.99 334:4.15 343:4.39 348:3.89
+T	cleanup	29:2.64 39:3.07 42:2.65 50:2.65 51:2.77 52:1.72 102:3.34 257:10.33
+T	clear	5:1.11 7:1.16 8:1.14 10:1.23 11:1.25 13:1.23 19:2.93 21:1.08 36:1.09 42:1.10 45:1.13 58:2.31 59:1.09 68:1.11 71:2.33 93:1.15 95:1.73 99:1.14 103:2.37 169:4.08 225:4.00 259:4.15 336:4.38 343:4.21 387:4.08
+T	clerk	60:4.28
+T	click	27:2.43 28:1.76 38:1.66 40:1.77 51:3.76 70:1.68 83:1.77
+T	client	4:2.66 5:2.82 6:1.01 8:1.51 12:1.98 37:2.23 43:0.94 49:1.43 54:2.33 55:1.01 56:2.76 62:1.48 64:2.72 69:2.82 70:0.94 73:1.48 81:0.98 82:0.99 90:2.58 95:0.97 99:1.51 102:1.53 103:1.50 105:1.02 168:2.66 181:2.27 198:2.44 210:2.57 216:3.38 223:3.89 228:2.41 295:2.83 309:2.75 310:2.60 323:2.80 352:4.58 362:3.46 371:2.43 374:3.53 376:4.57 382:2.37 383:2.53 387:2.51 392:4.05 396:2.41 402:2.51 406:2.48 407:2.56 416:2.60 431:2.41 433:2.26 434:4.50 445:4.00 449:2.48
+T	clip	39:2.52
+T	clock	8:2.11 25:2.14 35:2.01 97:3.12
+T	clon	100:7.37
+T	clos	9:0.92 21:1.96 22:2.19 28:1.65 36:0.85 45:1.65 48:1.28 52:1.63 56:0.79 58:1.59 59:1.61 60:1.33 61:1.62 65:1.87 67:0.89 71:0.85 73:1.62 74:1.38 81:1.64 82:1.66 83:1.66 84:2.35 85:0.78 87:0.84 94:1.61 95:1.35 99:0.88 104:0.89 196:4.67 399:4.79 440:8.62
+T	cloud	4:1.77 17:4.75 63:1.74 68:3.87 78:1.85 89:1.80 199:5.45 244:7.77
+T	cloudflar	208:7.51 461:7.59
+T	cloudfront	208:8.29
+T	cluster	9:2.20 44:2.06 85:1.86 89:2.04 158:7.59 212:7.11 296:4.84
+T	cms	148:8.37
+T	co	231:5.85
+T	coalesc	183:7.34 421:7.42 427:7.00
+T	coars	200:7.63 303:4.88
+T	cod	1:0.52 2:1.04 3:0.43 4:0.45 5:0.47 8:0.48 9:0.76 12:1.26 13:1.29 14:1.44 15:0.47 16:1.35 18:0.47 20:1.08 21:1.40 22:1.22 24:1.44 25:1.45 26:1.37 27:0.82 32:0.72 34:1.00 38:0.97 40:1.40 45:1.37 47:0.74 49:1.34 53:0.98 54:1.07 55:1.24 59:0.98 61:0.46 62:1.18 65:0.74 68:1.43 74:0.49 77:1.43 78:0.48 79:0.44 82:0.48 83:1.15 87:1.21 93:1.20 94:1.27 97:1.35 98:0.73 101:0.50 103:1.19 105:1.36 106:0.90 107:0.88 144:2.36 148:3.97 155:3.58 157:2.58 171:2.41 175:3.77 180:2.17 191:2.43 195:2.46 203:2.36 285:2.43 288:4.61 295:2.76 302:2.38 310:2.53 329:2.27 345:2.31 348:2.23 353:4.52 359:2.42 362:2.48 365:2.21 384:2.36 407:2.49 424:2.44 433:4.72 435:4.13 441:2.35 456:3.85 459:2.33 460:4.09 462:2.41
+T	codebas	13:4.96 14:2.25 21:2.01 26:5.70 170:5.64 203:4.88
+T	codex	59:2.72
+T	coherenc	122:4.46 145:4.81
+T	coherent	156:5.13
+T	cohesiv	169:5.58
+T	cold	85:6.99
+T	collaboration	43:4.20 295:6.29
+T	collaborativ	43:7.18 255:8.85
+T	collaps	421:5.70
+T	colleagu	17:4.36 43:2.01 71:2.03 77:2.02 315:6.19
+T	collect	33:5.00 41:4.73 48:2.11 143:4.57 388:4.89 427:4.31
+T	collection	23:2.26 27:2.04 37:2.27 41:2.25 44:1.45 56:2.08 77:2.21 83:2.29 85:2.07 99:2.28 186:4.17 257:6.36 265:6.88 313:4.66 338:6.70 430:3.70
+T	collector	99:4.36 331:8.69
+T	column	6:1.16 10:1.23 15:1.13 30:3.18 31:1.06 34:1.13 46:1.13 48:3.18 54:1.10 57:1.11 58:1.07 63:1.66 64:1.05 69:1.13 70:1.08 71:1.69 77:3.39 82:1.14 107:3.27 240:4.68 243:4.35 246:8.02 269:4.12
+T	com	15:1.09 21:1.05 29:1.06 32:2.28 33:1.03 37:1.10 45:1.10 46:2.31 56:2.17 65:2.34 73:2.28 74:1.12 75:1.09 77:1.05 90:1.08 96:1.01 98:1.08 104:1.70 106:1.10 343:5.22 435:5.19
+T	combin	18:2.45 20:2.18 293:4.87 350:4.27 423:4.25
+T	combination	4:2.37 53:2.37
+T	comfort	104:2.86
+T	command	5:2.77 12:2.36 20:2.28 25:1.35 26:1.27 32:1.29 44:1.30 48:1.93 56:2.31 57:1.31 59:4.04 89:1.29 90:1.30 93:2.06 173:8.62 300:7.54 301:8.91
+T	comment	43:1.69 54:1.71 67:1.79 74:2.76 77:1.69 92:1.81 104:1.78
+T	commercial	3:7.06
+T	commit	11:2.25 26:1.08 30:1.72 32:1.10 36:1.69 39:1.97 51:1.16 54:1.10 57:2.90 65:1.77 67:2.14 70:3.12 72:2.74 75:1.13 82:1.14 88:1.74 93:1.76 97:1.68 107:1.10 197:3.95 256:3.60 273:6.76 277:6.06 278:3.62 326:3.52 397:7.47 418:3.87
+T	commitment	273:8.85
+T	common	1:1.29 2:0.60 3:0.59 4:0.96 6:0.67 8:0.65 9:0.68 12:1.50 15:0.65 18:0.64 19:0.72 24:0.61 27:0.56 28:0.65 32:0.63 33:0.61 34:0.65 40:0.65 41:0.64 43:0.62 45:0.65 48:0.94 50:0.97 52:0.63 54:0.63 55:0.67 57:0.64 60:0.64 64:0.60 71:0.63 75:0.65 79:0.60 84:0.62 90:0.64 92:0.66 93:0.66 94:0.63 95:0.64 104:0.66 105:0.68 201:7.26 322:5.17 323:5.26
+T	communicat	294:5.03 401:5.06
+T	communication	112:6.16 141:4.08 177:4.13 306:4.21 384:3.94 415:6.32
+T	commutativ	242:8.20
+T	company	3:1.53 5:3.50 6:1.73 53:3.95 60:1.65 62:2.53 75:4.02 98:1.66 453:7.47
+T	compar	3:3.70 25:1.51 33:2.17 39:2.08 41:1.46 66:1.50 76:3.32 78:3.81 96:1.36 97:1.41 98:1.46 125:4.08 196:4.04 204:3.96 256:3.86 264:4.40 351:3.90
+T	comparison	33:1.85 48:1.83 57:3.65 78:1.96 83:1.98 351:8.48
+T	compartmentalization	207:9.40
+T	compatibl	19:2.33 37:2.10 38:1.98 102:2.14 292:6.05
+T	compensat	197:5.79
+T	compet	31:4.13 258:4.84 377:8.14 410:4.35
+T	compil	45:2.82 115:5.03
+T	compilation	115:8.22
+T	compiler	77:2.71 115:8.22
+T	complaint	41:2.78
+T	complet	2:1.08 15:1.16 24:1.10 30:1.15 35:1.12 39:1.04 42:1.75 44:1.14 47:1.19 52:1.14 53:2.12 70:1.73 75:1.16 78:1.16 84:1.12 89:1.13 90:2.43 99:1.17 175:4.39 178:4.65 198:4.35 349:4.55
+T	completion	110:4.72 128:7.18
+T	complex	116:3.90 143:3.82 145:3.74 147:3.80 253:3.92 299:4.25 309:4.32
+T	complexity	450:5.13
+T	complianc	235:5.61
+T	compliant	159:5.44
+T	component	7:4.82 8:3.95 20:5.46 93:5.69 176:5.29 177:3.05 184:3.38 188:3.13 189:4.74 207:3.06 231:3.16 232:2.99 262:2.96 295:3.40 337:4.60 354:5.98 355:5.50 356:5.02 357:2.99 362:5.85 401:3.02 424:5.29
+T	compos	185:5.30 362:5.14
+T	composabl	187:5.25 357:9.34
+T	composit	6:3.30 46:3.94 69:3.93 80:3.10 240:9.52
+T	composition	305:7.02 354:4.55 357:7.30
+T	compound	240:8.90
+T	compres	53:7.17
+T	compress	122:4.46 358:4.69
+T	compression	40:2.84 119:10.68
+T	compromis	8:2.84 451:4.96
+T	comput	36:2.40 39:2.22 118:4.06 210:4.58 253:4.44 288:4.48
+T	computation	116:4.41 118:4.06 239:4.78 367:4.16
+T	computer	20:1.98 46:2.27
+T	concatenat	240:8.90
+T	concentric	171:9.28
+T	concept	307:4.88 327:5.11
+T	concern	67:2.86 184:5.67 231:5.30
+T	concret	292:5.11 305:4.33 310:4.89
+T	concurrency	44:2.37 51:2.02 53:2.33 56:1.81 57:2.38 58:2.32 63:2.31 71:2.35 74:2.01 76:2.37 79:2.29 86:1.88 90:1.26 92:2.44 104:2.42 256:7.76 258:6.71 274:4.32 294:7.68 308:4.11
+T	concurrent	46:2.83 126:6.95 234:4.02 256:4.02 294:4.23 379:3.85
+T	condensation	119:8.46
+T	condition	24:1.76 30:2.82 71:4.73 79:5.37 87:1.78 93:1.89 113:4.89
+T	conditional	44:2.06 70:2.00 75:2.09 76:2.05 234:7.13 285:4.69 311:4.84
+T	conferenc	20:2.47
+T	confidenc	126:5.28
+T	confident	3:2.06 12:2.09 28:2.26
+T	config	9:3.97 65:4.72 203:10.43
+T	configur	4:2.70
+T	configurabl	227:5.03 285:5.03
+T	configuration	26:2.37 76:6.36 203:8.18 286:4.26 288:6.96 299:4.81
+T	confirm	15:1.67 40:1.69 43:1.61 53:1.60 71:1.62 74:1.72 89:1.63 98:1.66 260:4.41 373:4.01 386:4.49 394:4.51 414:4.46
+T	confirmation	24:2.36 50:3.74 317:5.47
+T	conflict	24:1.59 44:1.65 51:1.73 64:1.55 76:1.64 93:3.18 101:1.75 104:4.46 242:7.12 256:4.22 274:4.53 275:6.89
+T	conform	159:5.44
+T	conformant	130:4.94
+T	confus	57:2.78
+T	connect	4:1.77 5:2.82 12:4.06 38:4.35 62:2.80 96:1.71 337:4.53 342:4.92 446:8.59
+T	connection	4:1.11 9:2.25 12:1.08 32:1.14 39:2.51 43:2.60 44:1.14 55:1.83 56:2.89 71:1.12 72:3.36 74:1.83 80:1.11 81:2.64 95:1.78 97:1.11 102:1.19 104:3.50 172:6.76 291:3.53 308:3.30 334:5.66 370:3.31 388:3.55 402:3.42 406:3.38 416:3.55 445:3.58 457:3.20 458:4.72
+T	connectivity	193:5.30
+T	connector	15:3.81 28:2.48
+T	consensu	44:2.77 260:8.85
+T	consider	2:1.94 5:2.07 16:2.40 101:2.19
+T	consistency	57:3.78 74:6.03 179:6.97 197:4.41 263:8.23 278:4.04 296:7.20
+T	consistent	44:3.77 54:5.90 129:3.78 179:6.45 210:7.20 272:4.19 347:4.11
+T	consol	68:4.29
+T	consolidation	111:4.74
+T	constant	32:2.43 78:2.48 379:5.06
+T	constituent	327:5.64
+T	constitutional	117:10.16
+T	constrain	159:10.01
+T	constraint	22:1.82 51:1.91 71:3.40 75:1.85 97:2.76 103:2.84
+T	construct	161:4.60
+T	construction	299:6.01
+T	constructor	305:8.16 310:8.03
+T	consum	456:5.70
+T	consumabl	132:5.33
+T	consumer	2:2.43 23:1.67 31:2.46 37:2.58 51:2.64 70:1.60 97:2.49 105:2.67 132:2.78 202:2.82 205:3.01 238:2.65 243:4.48 309:3.19 314:4.37 332:5.47 371:2.82 372:3.83 377:5.80 378:5.76 383:2.94 385:5.06 389:2.85 398:2.91 405:2.78 431:2.80 449:2.88 453:4.46
+T	contact	37:2.10 44:4.37 50:3.86 67:2.13
+T	contain	40:1.61 59:3.58 61:1.56 77:1.54 82:1.62 87:1.54 96:1.48 98:1.59 107:1.57 302:4.60 354:4.55 442:4.21
+T	container	9:6.46 17:3.42 97:5.91 231:6.72 283:7.28 287:3.76 303:3.80 305:7.64 364:5.91 365:5.82
+T	containerization	9:3.35 17:3.17 34:3.23 97:3.12 283:9.63
+T	containment	356:8.62
+T	content	8:2.20 14:1.53 20:2.79 28:1.42 34:2.19 36:1.37 39:2.48 40:1.43 47:1.45 57:1.40 61:2.15 64:2.06 119:3.62 134:6.24 135:3.60 156:5.67 208:6.89 241:7.27 365:3.45 436:6.40
+T	context	12:3.98 14:2.50 18:2.34 19:2.56 24:2.27 32:2.32 52:1.51 55:1.58 59:2.30 99:2.38 111:2.91 114:3.11 118:6.17 119:6.76 120:6.87 122:5.41 127:5.59 141:5.72 169:6.44 214:3.36 297:5.35 463:3.19
+T	contextual	119:7.67 462:7.81
+T	continu	15:1.42 33:1.34 38:1.34 42:1.38 50:1.38 63:3.14 83:1.43 84:1.37 86:1.34 87:1.37 99:1.43 100:2.93 129:3.78 239:4.56 361:4.13 372:4.02 380:4.06
+T	continuou	85:3.95 121:7.17 146:6.13 232:4.21 282:8.00 286:6.47
+T	continuous	146:3.68 202:4.13 286:4.06 308:4.11 463:3.97
+T	contract	2:1.34 5:1.41 6:1.98 14:1.51 16:1.58 18:1.94 20:1.60 21:1.38 34:1.74 37:2.32 42:0.90 48:2.50 52:0.91 53:1.90 54:1.71 65:1.76 73:0.90 77:1.38 83:1.43 87:1.38 92:0.95 94:1.92 97:1.38 101:1.79 105:1.48 107:1.93 169:3.81 243:7.33 251:6.93 303:3.68 332:7.03 372:6.23 384:3.68 392:6.90
+T	contractor	16:3.23
+T	contradict	260:5.79
+T	contributor	34:2.82
+T	control	5:1.24 6:1.28 9:0.85 36:0.78 38:1.66 39:1.61 44:1.51 48:1.65 51:1.28 53:1.48 56:1.15 57:1.51 58:1.47 59:2.18 60:0.80 63:1.47 71:1.49 74:1.28 75:0.81 76:1.50 77:1.21 79:1.46 82:2.37 85:1.75 86:1.19 88:0.82 90:0.80 92:1.55 96:0.75 97:1.67 104:1.54 113:4.23 136:2.85 144:4.45 161:2.40 196:5.25 205:5.32 224:4.62 256:4.76 258:4.60 305:4.34 318:3.16 363:2.73 382:2.76 431:2.80 432:5.39 437:4.35 449:2.88 450:4.95 454:2.90 458:4.57
+T	controll	60:5.89 288:4.48 334:6.85 340:4.68 411:4.20
+T	controllability	147:5.38
+T	controller	22:6.17 44:2.06 58:1.99 76:5.96 160:6.02 180:3.50 181:5.82 183:6.13 188:7.49 196:6.10 315:6.46
+T	convention	54:2.75
+T	convergenc	179:5.30
+T	convergent	242:8.20
+T	conversation	67:3.86 96:5.43 122:9.04 211:7.73
+T	conversational	122:4.46 136:4.95
+T	convert	39:7.67 295:6.29
+T	cooki	62:2.76 455:9.08
+T	cooperativ	56:2.52
+T	coordinat	197:4.41 222:4.46 230:4.37 274:4.32 320:4.51
+T	coordination	315:6.19
+T	coordinator	44:2.77 143:6.83 274:7.00 315:7.32 375:4.68
+T	copi	30:1.58 33:1.51 39:1.43 62:2.42 65:1.64 82:1.62 87:1.54 94:1.55 100:1.53
+T	copy	1:0.79 2:0.66 4:0.68 7:1.12 9:0.75 10:1.42 12:0.66 14:2.21 15:1.34 16:1.22 18:1.49 24:1.06 25:0.73 29:1.88 30:2.13 33:0.67 34:0.72 36:1.48 43:0.69 44:2.06 48:1.04 49:0.67 53:2.08 54:0.70 56:0.64 57:1.62 59:0.69 67:0.73 68:1.09 76:1.32 79:1.04 80:0.68 81:0.71 86:0.67 89:0.70 102:0.73 204:4.37 220:3.43 221:3.46 229:3.30 242:4.14 245:3.10 246:4.40 248:3.46 261:3.28 263:3.27 267:3.20 287:3.12 418:3.32 420:3.33
+T	cor	4:3.58 21:1.89 40:5.08 45:3.69 54:1.91 182:4.04 187:4.09 194:5.46 195:5.40 300:6.30 437:7.40 461:5.91
+T	corpora	123:7.94
+T	corpu	161:7.82
+T	correct	13:1.23 15:2.56 20:0.99 25:1.76 35:2.33 36:1.09 48:2.02 51:2.60 52:1.11 55:1.16 56:1.01 72:2.28 75:2.37 76:2.54 78:2.38 92:1.16 99:1.14 100:1.68 106:2.39 114:6.12 155:5.59 167:3.55 246:3.73 269:3.52 361:3.70 376:3.60 462:3.75
+T	correction	33:1.85 38:2.89 47:3.07 58:1.86 98:1.94 155:10.01
+T	correlat	341:5.44
+T	correlation	4:3.21 41:3.27 49:2.56 55:2.77 58:2.60 92:2.76 99:4.92 211:9.06 347:4.55 400:7.21
+T	correspond	125:5.58
+T	corruption	48:3.76 78:3.23 103:3.21 105:4.04 297:9.38
+T	cost	3:0.82 5:0.89 9:1.95 17:1.88 25:0.92 35:1.34 38:2.55 39:1.95 48:0.84 52:0.88 55:2.72 59:1.65 64:0.84 66:2.83 68:0.89 69:1.39 70:0.86 73:1.36 75:0.90 78:0.90 84:0.87 85:2.24 86:1.63 95:0.90 99:0.91 100:1.86 109:6.41 118:3.11 119:3.25 128:2.88 130:3.03 140:4.97 142:3.19 245:3.25 338:3.26 349:3.49 424:3.42
+T	cot	116:8.64
+T	could	23:1.59 26:1.53 29:1.56 44:1.57 49:1.50 59:1.55 68:1.58 97:1.53 98:1.59
+T	count	4:0.56 5:0.58 6:0.60 9:0.61 10:0.64 12:0.54 15:0.90 17:0.57 18:0.58 20:0.51 23:0.58 29:0.57 35:0.87 36:0.56 37:0.59 39:0.52 46:0.59 47:0.60 48:0.54 49:0.55 50:0.57 51:1.52 53:0.56 55:0.60 56:0.52 58:0.86 60:0.58 66:0.59 68:0.58 71:0.57 72:0.54 73:1.39 74:0.60 78:0.90 80:0.87 81:0.58 82:0.59 89:0.57 94:0.88 96:0.54 98:0.58 99:0.59 100:0.56 239:5.05 246:4.62 403:5.00
+T	counter	6:2.16 58:1.99 73:5.63 90:2.06 234:7.65 246:7.79
+T	country	48:2.31 87:7.28
+T	coupl	174:3.92 189:4.15 309:4.48 315:4.53 316:4.28 401:4.08
+T	cours	100:2.70
+T	cover	1:1.57 19:1.58 20:1.25 22:1.40 25:1.45 64:2.87 73:1.39 77:2.12 81:2.99 93:1.45 95:1.42 99:1.43 432:5.55
+T	coverag	2:7.84
+T	cpp	132:9.16
+T	cpu	132:5.33
+T	cqr	173:9.48
+T	crash	5:0.67 11:0.75 15:0.68 18:0.67 21:1.01 22:0.67 30:1.54 31:1.59 32:0.67 35:0.65 36:0.66 42:1.53 44:1.03 45:1.70 50:1.41 51:1.91 54:0.66 57:1.54 63:2.01 64:0.99 66:0.69 67:0.69 70:1.01 73:0.66 75:0.68 76:1.69 81:1.43 84:1.40 86:1.00 88:1.05 89:0.66 90:0.67 92:0.70 94:0.66 99:1.05 100:0.65 107:0.67 175:6.79 195:4.10 219:4.24 277:4.26 356:4.02 373:3.84
+T	crawlabl	198:5.44
+T	crawler	8:2.84
+T	crdt	43:6.76 104:3.86 242:8.20
+T	creat	6:2.38 10:1.07 26:0.93 29:0.95 37:1.51 46:0.98 48:0.91 51:1.01 53:0.93 55:1.01 57:2.04 58:0.93 60:0.96 62:0.96 64:2.68 71:0.95 76:2.03 82:1.52 86:2.39 97:0.94 99:0.98 100:1.46 103:0.97 106:0.99 257:3.70 270:3.55 275:6.15 292:5.34 305:3.40 310:3.84 317:3.62 325:3.62 369:3.59
+T	creation	6:2.56 76:2.42 270:5.36
+T	credential	65:2.31 88:2.27 94:6.54 431:7.33 434:8.00 447:8.21 454:7.45
+T	credit	75:2.81 205:8.83
+T	criteria	131:4.44 138:4.57 153:4.35
+T	critic	131:9.10
+T	critical	90:6.36 137:4.81 261:5.08
+T	critiqu	117:7.27 131:6.73 153:8.08 155:3.98
+T	cron	86:7.14 404:10.09
+T	cros	111:4.88 150:6.15 186:3.49 231:3.58 253:3.40 301:3.70 306:3.53 318:3.70 340:3.58 437:5.53 438:6.11 462:5.28
+T	cross	24:2.36 99:2.50
+T	cryptographic	241:5.01 433:4.56
+T	csp	436:10.12
+T	csr	352:8.46
+T	csrf	4:3.36 60:3.44 62:3.42 438:9.18
+T	css	27:7.49
+T	csv	50:7.82
+T	cull	387:8.69
+T	curat	120:4.50 129:4.19 250:4.35
+T	curation	120:8.48
+T	currency	87:8.59
+T	current	1:1.51 6:1.41 7:1.41 15:1.37 21:1.32 36:2.05 52:2.08 61:1.34 82:1.39 89:1.33 90:1.35 101:1.44 107:1.34 226:4.58 234:4.22 248:4.73 409:4.48
+T	cursor	6:2.77 30:3.27 43:1.69 46:3.30 54:2.65 69:5.26 88:1.76 313:8.42 379:9.31
+T	custom	357:8.64
+T	customer	5:0.51 6:0.53 9:0.54 11:0.57 12:0.75 17:0.50 22:0.51 23:0.79 24:0.49 25:0.80 34:0.52 37:0.79 38:0.49 41:0.51 42:1.48 45:1.46 46:1.08 48:0.48 51:0.53 52:1.61 53:0.49 54:0.50 55:1.53 58:0.49 60:1.61 62:0.50 63:0.75 64:0.75 65:0.98 66:1.55 70:1.34 71:0.50 73:0.50 77:0.50 78:0.51 79:1.04 80:1.31 82:0.97 83:0.80 85:1.28 86:0.48 87:1.22 88:1.63 89:0.50 92:1.25 94:1.27 95:0.51 97:0.49 106:1.24 266:6.97 453:4.57 459:4.50
+T	customiz	324:5.79
+T	cut	12:1.48 25:1.64 44:1.57 46:3.85 47:3.68 81:3.37 93:4.16 96:1.48 99:1.61 166:4.37 231:4.46 301:4.61 318:4.61 370:4.13
+T	cycl	32:7.23 113:7.45 153:4.35 368:4.21
+T	cyclic	32:7.23
+T	cypres	333:8.37
+T	daemon	84:7.19
+T	dai	29:3.15 35:2.01 66:2.12 101:2.19
+T	damag	10:2.15 36:1.90 44:1.93 48:3.98 98:1.94
+T	dark	83:7.30
+T	dash	370:8.55
+T	dashboard	52:2.22 72:2.09 80:6.52 338:8.48
+T	dat	1:2.27 2:1.27 15:1.37 18:1.35 37:2.11 42:2.06 46:1.37 53:3.88 54:3.26 57:3.52 80:2.81 87:2.83 90:1.35
+T	data	1:0.53 2:0.46 3:0.86 4:0.87 5:0.82 7:0.91 8:0.50 10:0.98 12:0.57 15:0.99 17:0.79 18:0.93 20:0.85 21:0.94 22:0.49 25:0.61 26:0.58 29:0.91 30:0.82 33:0.98 35:0.98 36:0.94 37:0.49 38:0.65 40:0.68 41:0.67 42:0.93 44:0.72 46:0.60 47:0.88 48:0.99 50:0.48 52:0.97 53:0.92 54:0.72 55:0.97 57:0.59 59:0.31 60:0.67 61:0.96 62:0.31 64:0.30 65:0.33 68:0.49 72:0.64 74:0.33 75:0.49 76:0.31 77:0.48 78:0.60 79:0.78 80:0.79 82:0.32 83:0.49 85:0.28 87:0.71 88:0.32 89:0.96 92:0.50 97:0.79 99:0.32 101:0.86 103:0.99 104:0.77 106:0.68 107:0.76 123:3.10 125:1.71 128:1.44 134:1.63 151:1.70 161:3.36 169:1.71 174:2.82 176:2.53 179:1.63 184:1.92 188:1.78 192:1.57 193:1.63 197:1.78 201:1.68 202:3.15 212:1.61 217:1.76 237:1.69 238:3.09 242:3.36 243:3.15 244:3.21 245:1.63 246:2.64 247:2.60 248:1.82 249:1.59 250:3.17 251:1.61 252:1.72 253:1.70 254:1.61 258:1.76 259:2.89 262:1.68 264:2.77 265:1.74 268:2.90 269:1.58 271:1.72 272:1.69 277:1.79 278:1.63 293:1.77 297:1.73 302:3.21 303:2.96 307:1.65 314:1.60 326:1.58 368:3.14 374:1.79 379:1.55 383:1.73 393:1.73 415:1.70 416:1.78 418:2.37 420:2.89 427:1.57 430:1.55 441:1.64 459:2.81 462:2.32
+T	databas	1:0.81 2:1.19 5:0.48 6:1.27 9:1.06 10:1.50 12:0.45 13:0.53 15:1.36 17:0.74 18:1.53 19:0.81 21:0.47 22:1.42 23:0.75 25:0.50 28:0.92 29:1.40 30:1.02 31:1.38 34:0.75 36:0.73 42:1.21 43:0.47 44:1.02 46:1.48 48:0.71 49:0.88 51:0.50 52:0.90 53:1.00 57:1.41 64:0.45 65:0.50 68:1.34 69:0.75 71:0.47 74:1.27 75:0.75 77:1.20 78:0.75 79:0.45 80:1.46 81:0.49 89:1.33 90:0.48 95:0.49 97:1.46 103:0.91 104:0.50 107:1.40 171:2.61 172:4.50 174:4.86 190:2.61 192:4.67 201:5.34 238:2.41 240:2.78 244:5.10 245:4.56 247:5.01 259:4.16 261:2.66 266:4.25 267:2.60 268:4.20 271:2.66 273:2.75 275:2.61 293:2.74 337:4.36 386:2.80 393:2.68 397:2.72 407:2.71 452:4.45
+T	dataloader	427:9.82
+T	dataset	3:4.00 33:6.82 98:3.45 123:7.88 129:3.97 161:3.68 243:8.20
+T	datastor	172:5.76
+T	day	6:1.16 14:1.21 15:1.73 21:1.08 26:2.32 29:2.08 35:3.50 39:1.01 41:1.11 43:1.08 48:1.05 50:1.10 63:2.04 80:1.07 87:1.08 93:1.15 97:1.08 98:1.12 101:1.18 350:8.11 451:4.50
+T	dbt	35:7.18 249:7.57 269:7.55
+T	ddd	169:6.62 296:6.71 306:6.73 307:6.50 327:6.66
+T	dead	17:2.15 18:1.02 23:1.58 31:2.11 42:1.56 44:1.02 48:1.86 49:1.51 50:1.91 51:1.63 53:1.88 57:1.57 58:1.53 70:1.54 72:0.95 75:1.59 77:2.86 86:2.11 88:1.94 99:1.04 101:2.98 103:1.58 336:8.16 380:9.69
+T	deadlin	44:2.44 95:2.47 233:9.29 334:4.93
+T	debounc	421:10.83
+T	debug	1:3.11 155:6.91 164:4.25 235:4.74
+T	decentraliz	174:7.71 375:8.07
+T	decid	1:1.75 2:1.99 3:1.73 4:1.63 5:1.79 6:1.69 7:1.69 8:1.67 9:1.71 10:1.75 11:1.88 12:1.60 13:2.04 14:1.73 16:1.79 17:1.65 18:1.65 19:1.76 20:1.55 21:1.63 22:1.65 25:1.69 32:1.65 41:1.89 49:1.61 56:1.38 63:1.61 73:1.78 74:0.81 82:1.68 87:0.76 89:0.77 166:3.43 218:3.50 234:3.16 242:3.00 255:3.46 269:3.08 319:3.10 349:3.41 351:3.19 387:3.34 432:3.32 440:3.19 452:3.36
+T	decimal	87:2.71
+T	decision	1:2.93 3:1.90 5:1.31 13:2.18 46:1.33 48:1.23 59:1.28 63:1.25 67:1.34 72:1.22 76:1.29 79:1.23 99:1.33 110:3.81 137:3.88 260:4.24 273:4.24 329:8.18 330:5.41
+T	declar	20:1.98 76:5.38 103:4.23 196:4.67 424:4.71 441:4.53
+T	declarativ	286:7.32 288:6.96 311:4.58 383:4.50
+T	decod	159:8.57
+T	decompos	116:4.04 135:3.86 143:3.96 145:3.88 147:3.94 185:4.28
+T	decontamination	161:4.60
+T	decoration	301:6.05
+T	decorativ	27:5.52
+T	decorator	304:10.18
+T	decoupl	11:7.51 131:2.95 177:3.17 265:3.18 285:3.12 300:3.30 303:3.02 305:2.88 306:3.23 310:3.25 313:3.58 341:3.05 360:5.26 371:3.04 389:3.07 398:3.13 410:2.89
+T	decreas	212:4.76 420:5.16
+T	dedicat	335:4.79 374:5.28
+T	deduplicat	183:8.69
+T	deduplication	385:8.12
+T	deep	21:2.17 69:4.24 103:2.25
+T	deepen	90:2.77
+T	default	5:0.89 6:1.72 11:0.99 23:1.38 26:0.86 29:0.88 31:0.85 32:0.88 40:1.40 48:1.31 50:0.88 51:0.93 54:1.67 59:1.35 62:0.88 65:1.41 72:0.83 81:1.38 83:0.91 90:1.37 92:0.93 94:0.87 95:0.90 96:0.83 97:0.86 99:0.91 103:0.90 440:9.02 443:7.71
+T	defer	324:5.79
+T	deficit	216:8.59
+T	defin	1:2.49 5:2.23 82:3.51 169:3.27 182:3.35 194:3.33 206:3.41 288:3.28 310:3.39 311:3.35 315:3.62 316:3.43 320:3.46 323:3.64 324:3.39 354:3.15 401:3.27
+T	definition	5:2.45 80:2.36 384:5.38
+T	degrad	218:8.90
+T	degradation	4:3.38 38:2.73 49:2.70 95:3.47 96:2.67 100:3.38 218:8.05 356:4.64
+T	delay	15:1.24 23:1.23 31:1.16 32:1.87 40:1.92 56:1.75 57:1.22 63:1.17 72:1.14 74:1.27 75:1.24 76:1.21 80:1.18 88:1.91 89:1.21 96:2.20 216:4.37 261:4.48 343:4.60 421:7.53
+T	delegat	82:5.97 112:3.48 143:3.59 145:3.51 199:3.99 262:3.62 320:3.92 322:4.05 446:3.48 448:3.66
+T	delegation	136:6.87 147:6.81 160:4.30 448:6.90
+T	delet	8:0.80 10:0.87 15:1.98 17:0.77 21:0.76 23:1.21 28:0.79 29:2.27 30:0.78 31:0.74 32:0.77 35:0.76 36:1.96 42:2.41 43:1.18 44:0.78 47:0.81 48:0.74 53:1.76 57:2.13 59:1.18 65:0.81 68:1.97 74:0.81 77:2.27 78:1.67 79:0.74 82:0.80 83:0.80 87:0.76 102:0.81 104:1.91 257:6.91 271:9.55
+T	deletion	10:2.15 25:2.00 28:4.13 42:5.02 68:1.94 245:4.81 271:9.16
+T	deliberat	107:2.76 165:5.55
+T	deliver	32:1.92 39:5.25 51:2.02 64:3.97 106:5.49 120:3.90 198:3.98 202:3.96 379:3.70 389:4.00 458:4.15
+T	delivery	31:2.35 39:3.18 51:3.06 64:2.32 70:2.38 75:2.46 88:4.01 94:1.55 106:1.61 171:3.54 208:6.50 281:5.58 282:5.38 286:5.47 360:3.61 373:6.55 389:3.52 399:5.64 412:5.69
+T	demand	87:2.17 90:2.22 237:7.28 424:8.53
+T	demo	115:5.03
+T	demonstration	127:4.79 167:4.72
+T	denormaliz	246:8.59
+T	denormalization	15:3.81 80:3.68 246:9.26
+T	dens	125:7.89 423:8.67 430:4.27
+T	depend	1:1.24 2:1.64 13:3.25 17:1.10 22:1.11 24:1.07 25:1.15 29:1.10 32:1.71 35:1.08 41:1.11 45:1.13 46:1.13 61:1.10 69:1.13 88:1.13 97:1.08 103:1.12 104:1.14 312:5.64
+T	dependency	1:3.78 2:1.92 11:2.20 13:3.52 20:1.16 24:2.40 25:2.51 32:3.90 34:1.33 55:2.53 93:2.06 95:3.91 97:2.42 101:3.86 171:5.98 184:4.03 209:3.63 218:6.14 226:3.69 233:3.79 305:6.11 309:3.94 316:3.77 340:3.77
+T	dependent	316:8.90
+T	deploy	9:1.22 14:1.25 19:2.59 24:1.10 30:1.15 31:1.09 32:1.14 34:2.45 40:2.46 42:1.75 50:2.61 63:2.57 65:2.21 78:1.16 81:3.32 83:2.92 101:1.22 107:3.18 146:5.88 185:4.28 230:4.19 231:4.28 279:6.16 332:4.02
+T	deployability	174:5.36
+T	deployabl	19:3.13 186:5.16 190:7.81
+T	deployment	34:3.97 40:2.20 67:1.44 68:2.16 76:1.39 77:2.12 81:2.66 83:2.20 85:1.99 88:1.43 98:2.17 101:2.27 152:3.08 189:3.39 203:3.22 279:5.45 280:6.49 281:5.58 282:5.90 285:3.32 286:5.96 288:3.36 289:5.27 290:5.79 334:3.25
+T	deprecat	37:6.58 101:6.51 303:8.53
+T	deprecation	101:4.49
+T	depth	69:5.94 154:5.44
+T	deriv	36:4.22
+T	derivation	116:5.52
+T	describ	25:1.40 28:1.37 30:1.35 32:1.34 39:1.23 47:1.40 56:1.94 64:1.27 68:3.27 80:1.31 96:1.26 101:1.44 104:1.39 176:5.29 272:4.64 392:4.33
+T	description	54:5.90 60:2.44 277:4.65 311:4.58 392:6.64 424:4.46
+T	descriptiv	269:4.67 401:5.06
+T	design	28:2.82 120:6.70 193:6.19 329:6.11 355:7.45 365:7.74 392:6.08
+T	designat	296:5.73
+T	designer	20:2.47
+T	desir	76:4.26 127:4.46 196:7.30 286:4.50
+T	desktop	84:7.54
+T	destination	250:5.15
+T	destroy	20:1.84 29:4.70 59:2.02 92:4.48
+T	desync	56:7.02
+T	detail	7:2.76 36:1.70 37:2.71 49:4.29 54:2.65 103:2.70 371:4.91 396:8.32
+T	detect	3:2.57 155:3.65 156:3.75 256:3.86 274:4.15 335:3.86 451:3.63
+T	detection	3:3.00 96:5.54 98:3.91 106:4.43 135:6.95 146:7.57 166:8.27 225:6.55 288:4.28
+T	determin	310:5.25 327:5.11
+T	deterministic	33:4.09 56:3.19 83:4.78 155:3.98 284:7.32 344:7.02 381:7.66
+T	develop	16:3.23 185:5.85
+T	developer	4:2.11 8:1.43 9:1.49 16:1.63 19:1.58 20:1.25 24:1.35 25:1.45 26:1.36 46:1.42 52:1.39 101:1.49
+T	development	2:2.85 65:4.95 79:1.83 83:3.04 101:3.13 348:8.15 350:8.11
+T	devic	3:2.66 21:1.78 27:3.63 84:1.78 102:3.94 104:4.24 193:4.04 363:3.99 399:4.32 463:3.97
+T	di	305:9.83
+T	diagnos	155:8.18
+T	diarization	100:4.20 158:9.58
+T	dic	99:2.84
+T	did	14:1.99 16:2.12 26:1.77 60:1.82 92:3.96 98:4.89
+T	die	31:3.34 44:3.87 50:1.80 63:1.74 86:1.74 106:1.87
+T	died	63:2.34 86:3.64
+T	dif	351:8.48
+T	differ	2:1.32 5:1.40 8:1.43 20:1.25 23:1.41 28:1.42 34:1.42 65:3.79 66:1.44 88:1.43 93:1.45 106:1.43 289:5.73
+T	differenc	14:1.72 25:4.36 27:1.40 53:3.57 57:1.58 76:3.61 78:3.01 83:1.61 97:1.53 196:5.01 264:5.45
+T	different	4:1.90 5:1.42 8:1.28 10:1.91 12:0.63 14:1.33 16:0.78 19:1.36 22:0.67 24:0.65 28:1.05 38:0.64 43:0.65 44:0.67 46:0.68 47:0.69 49:0.99 54:1.74 55:1.45 56:0.96 58:1.77 59:0.66 64:0.63 65:1.56 68:1.26 72:0.63 73:1.03 75:0.68 78:1.28 82:0.69 83:1.05 85:0.60 87:0.65 93:0.69 94:0.66 97:0.65 98:1.43 103:0.68 295:4.80 299:4.59 336:4.56 344:4.34 405:4.06
+T	difficult	21:2.71
+T	digest	67:6.44 106:6.43
+T	dimension	269:9.16 272:8.41
+T	dimensional	272:10.04
+T	direct	11:3.67 32:2.79 38:1.17 39:1.75 50:1.86 60:1.22 65:1.27 66:1.26 67:1.26 69:1.24 80:1.84 82:1.92 94:1.20 97:1.19 100:1.84 102:2.63 127:3.86 167:6.13 190:4.02 315:4.53 382:6.68 415:4.04
+T	direction	5:2.23 21:3.37 32:2.21 368:8.89
+T	directiv	167:5.20
+T	directory	407:8.78
+T	disabl	62:2.21 64:2.09 75:2.26
+T	disagre	10:2.47 43:2.17 89:2.20
+T	disappear	3:0.94 23:1.03 29:1.00 37:1.04 44:1.02 45:1.04 48:2.68 49:1.51 53:0.99 55:1.07 63:0.97 69:1.04 71:2.32 79:0.96 83:1.60 85:0.92 88:1.04 89:1.01 95:2.17 98:1.02 104:1.05 107:1.01
+T	disaster	29:7.21 245:8.46
+T	discard	69:2.82
+T	disconnect	72:2.60 193:8.46
+T	discount	79:2.62
+T	discover	112:4.20 152:4.12 256:4.22 407:4.55
+T	discoverabl	447:8.95
+T	discovery	230:5.19 407:7.96
+T	discret	322:6.12
+T	disk	15:2.09 17:2.05 39:1.87 46:2.10
+T	dismiss	62:2.76
+T	dispatch	126:5.96 163:3.65 308:3.80 364:3.67 368:3.52 410:3.64 427:3.60
+T	dispatcher	308:8.53
+T	display	356:5.49
+T	distanc	125:5.58
+T	distant	7:4.43
+T	distill	128:8.66
+T	distillation	3:4.04 124:10.19 128:9.30
+T	distinct	173:5.79
+T	distribut	19:3.20 30:1.83 35:2.19 36:1.80 41:1.83 44:3.08 46:1.85 63:1.76 64:1.74 68:2.23 73:2.22 75:1.84 76:1.81 86:1.76 89:1.81 96:2.14 99:2.26 126:2.80 179:2.82 197:5.04 202:2.87 209:2.99 211:2.86 212:5.40 213:5.54 214:5.47 268:3.06 270:4.52 273:4.70 307:2.86 347:2.86 385:2.61 401:2.96 404:4.61 410:4.42 442:2.65
+T	distribution	124:4.65 223:7.85
+T	disturb	80:2.36 97:5.11
+T	divergenc	179:5.30
+T	divers	383:5.64
+T	diversity	161:4.60
+T	divid	14:1.80 21:3.46 24:3.43 66:2.61 73:1.63 78:1.68 85:1.49 89:3.48 353:4.69 378:4.98
+T	dizzy	27:2.46
+T	django	6:1.36 11:1.46 22:2.01 25:1.35 30:1.31 49:1.23 50:1.29 60:2.01 62:1.29 82:1.34 92:1.36 97:1.27 101:1.39 102:1.35
+T	dlq	380:8.48
+T	doc	12:6.25 43:6.33
+T	docker	17:2.76 283:9.02
+T	dockerfil	283:9.02
+T	dockeriz	283:9.02
+T	document	1:1.57 10:3.78 13:1.56 17:2.96 24:1.35 28:4.40 43:4.11 53:1.36 57:1.40 71:1.37 72:1.31 78:1.42 133:3.45 144:6.28 150:3.17 156:3.50 247:7.54 255:3.95 267:3.73 329:5.70
+T	documentation	4:1.47 8:2.38 11:1.70 37:1.54 46:1.54 68:1.52 70:1.47 86:1.45 105:1.61 392:5.13
+T	dogpil	419:8.44
+T	doing	64:5.70
+T	dollar	87:2.71
+T	dom	352:5.30
+T	domain	11:3.47 22:3.19 32:3.88 103:3.92 129:4.99 154:3.05 169:3.13 178:3.27 189:5.28 265:4.33 293:3.23 296:3.22 297:3.17 303:3.02 306:5.95 307:6.21 320:4.46 327:3.17 393:3.17 447:3.32
+T	don	6:1.65 31:1.50 44:1.57 49:1.50 58:4.42 64:1.48 81:1.60 86:1.51 90:1.58 441:8.50
+T	door	56:2.52
+T	doubl	35:1.88 64:4.94 70:2.92 86:1.85 90:1.93 239:5.42 248:8.11
+T	down	5:0.96 7:1.00 12:0.90 13:1.07 15:2.22 17:0.96 18:0.96 19:1.09 27:2.22 29:0.95 30:1.49 34:0.98 70:0.94 73:1.48 76:1.48 80:0.93 81:0.98 83:0.99 86:0.92 88:0.98 89:1.47 94:0.95 95:2.59 100:0.94 233:4.97 243:4.60 244:4.60
+T	download	27:3.44 40:2.50 339:5.01 353:4.69
+T	downstream	164:3.84 172:4.39 202:4.13 227:4.23 238:3.87
+T	downtim	86:2.34 94:5.88 251:7.67 280:4.60 334:7.81
+T	downward	184:6.26
+T	draft	43:2.17 61:2.20 64:2.09
+T	drain	27:5.17 81:3.22 89:2.04 334:9.24
+T	draw	8:1.87 20:4.21 21:1.78 27:4.21 43:2.76 123:3.46 312:4.13 361:3.96 408:4.24
+T	drawn	27:2.17
+T	drift	48:5.71 68:5.81 76:5.79 288:5.61
+T	drill	7:7.34
+T	driv	2:5.70 113:4.14 164:4.25 333:4.40
+T	driven	2:3.97 11:3.26 37:3.02 97:2.92 105:3.13 114:6.05 161:5.73 177:6.86 182:4.19 332:7.53 348:6.58
+T	driver	84:4.21
+T	drop	9:1.30 23:3.19 30:1.22 36:1.20 43:1.19 48:1.15 57:1.22 72:1.14 76:1.21 77:1.85 81:3.57 95:1.23 99:1.25 102:1.26 103:1.90 107:3.07 146:4.83
+T	dry	14:7.45
+T	dspy	115:8.22
+T	dto	303:8.53
+T	dual	30:3.90 70:5.33 78:4.41 107:4.36 131:6.73 238:4.06 248:7.64 280:6.85
+T	dub	100:8.53
+T	duck	100:4.20 298:11.12
+T	due	42:2.41 88:2.49
+T	dump	29:2.74 245:8.46
+T	duplex	416:5.79
+T	duplicat	14:4.28 30:1.46 44:1.45 51:3.85 64:3.82 69:3.82 71:1.43 74:1.52 86:2.17 103:1.47 107:1.45 246:7.26 275:7.84 385:4.16
+T	dur	6:0.88 19:0.95 23:1.80 29:0.83 30:0.84 34:0.86 41:0.84 42:0.83 45:0.86 53:0.82 56:0.77 57:0.84 60:0.84 65:0.88 67:0.87 70:1.27 72:0.79 76:0.84 83:0.86 84:0.82 85:0.76 88:0.86 89:1.78 93:0.87 94:0.83 95:1.94 96:0.79 101:0.90 107:2.25 193:4.04 226:4.37 248:4.51 274:4.32 291:4.39
+T	durabl	42:2.96 58:2.90 63:5.32 89:3.62 106:3.04 175:8.22 273:4.63 277:4.65 404:4.46
+T	dwh	244:8.57
+T	dynamic	120:3.76 136:3.86 316:4.13 353:5.89 360:3.96 454:3.92
+T	dynamical	304:5.71 352:4.81
+T	e2e	333:8.37
+T	each	1:0.27 2:0.39 4:0.33 7:0.37 8:0.43 9:0.17 10:0.18 11:0.40 12:0.23 13:0.45 14:0.26 15:0.16 16:0.33 17:0.16 18:0.45 19:0.32 20:0.28 21:0.30 22:0.16 24:0.40 25:0.37 27:0.14 28:0.16 29:0.16 30:0.37 32:0.47 33:0.41 34:0.25 35:0.38 39:0.37 40:0.16 41:0.30 42:0.16 43:0.30 44:0.16 45:0.25 46:0.25 48:0.33 50:0.16 51:0.42 52:0.42 53:0.24 54:0.24 55:0.41 56:0.35 57:0.16 58:0.40 60:0.16 63:0.24 64:0.23 65:0.37 66:0.43 67:0.31 68:0.34 69:0.16 71:0.38 72:0.33 73:0.36 75:0.37 76:0.38 77:0.16 79:0.36 80:0.38 82:0.41 83:0.39 85:0.23 86:0.38 87:0.33 88:0.16 89:0.16 90:0.16 92:0.17 93:0.25 94:0.33 95:0.16 96:0.29 97:0.40 98:0.39 99:0.25 100:0.24 101:0.17 104:0.16 105:0.17 107:0.16 123:1.39 135:1.55 139:1.47 140:1.44 145:1.56 147:1.58 148:1.53 150:1.36 156:1.51 158:1.75 169:1.64 173:1.70 174:1.57 176:1.84 180:1.46 181:1.49 186:1.67 190:1.61 192:1.51 198:1.60 200:1.54 204:1.59 216:1.61 217:1.68 225:1.61 241:1.62 244:1.60 247:1.56 254:1.54 255:1.70 258:1.68 259:1.67 266:2.09 269:1.51 270:1.57 273:1.70 277:1.71 282:1.52 284:1.57 290:1.79 293:2.29 300:1.73 308:1.58 323:1.83 325:1.61 326:1.51 329:1.52 332:1.61 342:1.71 345:1.55 349:1.67 358:1.52 370:1.59 374:1.71 375:1.72 376:1.55 377:1.77 378:1.61 386:1.73 387:1.64 394:1.74 398:1.64 401:1.64 403:1.74 404:1.64 433:1.48 440:1.57 443:1.57 452:1.65 458:1.67
+T	ear	30:1.52 36:1.48 58:1.46 69:1.54 73:1.50 79:1.43 90:3.21 92:1.58 96:1.41 100:1.47 224:5.25 350:4.58
+T	earlier	53:2.00 69:2.10 72:1.93 89:2.04 217:5.19 391:4.91
+T	easier	24:2.36 98:2.46
+T	easiest	13:3.09
+T	easy	20:3.85 27:1.71 78:1.96 79:3.98 97:1.88
+T	ecs	20:7.17 176:9.20
+T	eda	177:8.73
+T	edg	69:2.49 99:2.50 208:7.84 228:6.80 371:6.83 421:7.02
+T	edit	7:1.12 16:1.25 21:1.05 24:1.62 28:2.49 30:1.67 31:1.03 43:3.43 53:1.04 57:2.89 59:1.06 68:2.48 71:3.08 72:1.58 78:1.10 79:1.96 82:1.11 92:2.93 104:1.11 107:1.66 255:9.48
+T	editor	7:2.01 20:1.72 40:1.98 43:3.59 77:1.89
+T	effect	22:1.77 23:1.16 24:1.10 27:3.40 31:1.09 32:1.14 50:1.13 63:1.09 64:2.55 70:1.11 72:1.07 73:1.13 75:1.16 86:1.09 93:1.18 95:1.16 104:1.18 105:1.22 306:4.87 336:5.05 357:4.67
+T	effectiv	52:2.76 421:5.70
+T	efficient	129:8.16
+T	effort	90:2.44 94:2.40
+T	egres	457:8.39
+T	either	2:1.49 20:1.41 24:1.52 29:1.56 31:1.50 45:1.60 48:3.25 86:2.35 89:1.56 300:4.97 319:7.64 343:4.87
+T	ejection	95:4.32 225:9.26
+T	elaps	421:5.70
+T	elastic	204:8.55
+T	elasticsearch	10:6.60 57:6.55
+T	elect	44:6.72
+T	election	44:4.18 76:3.42 86:3.78 89:2.79 90:1.82 104:2.88 222:10.89
+T	element	27:3.44 313:5.38 361:4.57 369:4.57
+T	elevenlab	100:2.70
+T	elicit	116:5.52
+T	eliminat	141:3.42 172:3.53 199:3.68 238:3.11 280:3.33 294:3.40 317:3.35 327:3.45 340:3.58 383:3.45 454:3.40 463:3.19
+T	elk	331:8.69
+T	els	4:1.18 6:1.28 9:1.30 17:1.21 22:2.59 23:1.23 24:1.18 43:1.19 44:1.22 48:2.51 49:1.81 61:1.87 62:1.21 67:1.26 79:3.53 101:1.30
+T	elsewher	50:2.41 99:2.50
+T	elt	15:3.81 35:3.70 249:9.04
+T	email	9:1.26 11:1.32 22:1.18 23:1.19 24:1.14 25:1.22 31:1.76 49:1.12 52:1.18 62:1.81 67:3.74 70:2.19 86:1.13 87:1.79 97:1.15 103:1.19 106:1.21 412:10.13 444:9.22
+T	emb	114:5.08
+T	embed	28:4.34 125:8.43 127:4.02 156:6.87 247:6.45 430:7.67
+T	emit	130:4.17 341:4.60 347:4.55
+T	employ	138:4.91 453:4.91
+T	employe	28:2.82
+T	empty	3:1.25 8:2.12 27:1.20 29:2.06 30:1.35 32:1.34 35:1.32 48:2.00 49:2.00 53:1.31 69:1.37 94:1.33 348:5.10
+T	enabl	78:2.82 120:2.17 125:2.27 127:2.15 136:2.22 145:2.16 151:2.25 153:2.10 155:2.03 163:2.11 165:2.26 169:2.27 177:2.29 178:2.37 182:2.33 232:2.25 256:2.15 268:2.34 280:2.21 285:2.26 288:2.28 295:2.56 301:2.46 305:2.09 306:2.34 308:2.19 316:2.38 340:2.38 347:2.19 352:2.16 356:2.24 366:2.08 384:2.19 385:2.00 415:2.25 416:2.36 431:2.18 446:2.14 455:2.13
+T	encapsulat	231:4.13 301:4.27 307:3.80 315:4.37 323:4.39 354:3.80 450:3.62
+T	encod	39:7.02 430:4.27 436:4.76 462:7.28
+T	encoder	150:9.81
+T	encrypt	29:2.41 94:5.56
+T	encryption	94:5.84 415:5.01 454:5.03
+T	end	1:0.79 2:2.25 9:0.75 12:0.66 15:0.71 17:0.70 18:0.70 27:1.70 30:0.71 31:1.05 36:0.69 37:1.51 39:1.01 42:0.70 44:0.70 45:1.10 47:0.73 50:1.08 58:1.75 59:0.69 60:1.33 62:1.61 63:0.67 64:0.66 65:0.73 69:1.34 71:1.07 79:0.67 84:1.07 85:0.63 96:0.66 97:0.68 99:1.11 100:0.68 105:0.75 107:0.70 166:6.95 195:3.83 214:7.16 219:3.95 328:4.00 333:7.06 343:3.93 445:4.00
+T	endles	45:2.49 95:2.47
+T	endpoint	37:3.46 46:1.28 49:1.19 52:1.94 54:3.89 64:1.19 75:1.97 77:3.67 78:1.28 82:1.99 88:1.98 95:1.27 99:1.29 102:1.30 103:1.27 166:6.71 225:6.55 335:6.95 383:4.30 407:4.34
+T	enforc	18:2.45 22:2.44 109:2.94 142:3.19 144:3.30 159:5.25 172:3.53 189:3.47 203:3.30 296:3.51 368:3.05 411:3.22 450:3.14 459:3.26
+T	enforcement	109:6.41 431:4.28 449:6.90 455:4.18
+T	engin	8:1.62 20:4.66 56:2.26 57:1.58 63:2.89 78:1.60 79:4.15 97:2.38 106:1.61 267:8.59
+T	engineer	12:5.03 115:7.45 120:8.30
+T	enhanc	108:8.15 133:7.47
+T	enough	1:0.61 2:0.52 6:0.57 10:1.38 12:0.51 15:1.33 24:0.53 25:0.57 26:0.53 28:0.56 29:0.54 30:0.55 32:0.54 33:1.36 35:0.83 36:0.54 38:0.82 43:0.53 45:0.56 47:0.57 48:0.52 49:0.52 51:0.57 60:0.84 61:0.54 63:0.52 64:0.51 65:0.57 73:0.54 74:0.57 77:0.53 79:0.52 80:0.53 82:0.56 83:0.86 85:0.49 86:0.52 87:0.53 89:0.54 92:0.57 93:0.57 98:0.55 99:0.56 100:0.53 101:0.58 102:0.57 260:5.25 290:5.51
+T	ensur	110:3.67 174:3.78 292:4.27 321:4.52 385:3.47 429:4.02 449:3.90
+T	enter	48:1.95 92:3.29 94:2.03 103:4.40 441:4.86 462:4.98
+T	enterpris	200:7.63 453:7.75
+T	entir	327:4.50 352:4.24 356:4.39 451:3.97
+T	entity	20:5.53 133:3.57 176:6.90 296:4.04 302:6.05 307:3.80 311:4.04 408:6.25
+T	entra	62:5.87
+T	entropy	264:9.02
+T	entry	4:4.18 21:1.48 22:2.34 36:1.48 47:1.57 49:2.24 92:3.28 103:2.36 104:1.56 107:1.50 211:3.80 235:3.96 296:4.04 321:4.52 371:3.82 419:3.73 428:3.98
+T	env	94:7.20
+T	environment	34:2.10 65:6.08 68:6.17 94:4.34 203:8.33 280:7.38 282:4.14 288:4.48
+T	ephemeral	199:6.01
+T	episodic	111:4.74
+T	epoch	217:10.17
+T	equal	14:4.85 38:1.85 41:1.94 66:3.05 79:1.83 182:4.19 222:4.28 241:4.04 242:3.67 312:4.13 381:4.35
+T	equality	327:5.64
+T	err	319:8.35
+T	error	3:0.45 4:0.47 7:0.50 11:0.54 12:0.45 16:0.56 19:0.54 21:0.47 23:0.49 26:1.45 28:0.49 29:0.47 30:0.48 31:0.46 32:0.48 37:0.49 38:0.46 40:1.03 41:1.17 43:0.47 45:0.75 47:0.76 48:0.46 49:1.54 50:0.47 52:0.48 54:1.40 56:0.44 58:0.46 61:0.48 63:0.46 71:0.47 73:0.74 74:0.50 77:0.47 78:0.49 79:0.71 81:1.11 83:0.76 85:0.68 86:0.46 89:0.48 93:0.50 94:0.73 95:1.34 97:0.47 98:0.75 103:1.26 105:1.28 106:0.92 107:0.48 155:6.28 181:7.55 195:3.96 319:7.15 346:5.94 356:7.83 396:6.80
+T	esb	200:8.41
+T	escalat	140:8.84
+T	escalation	59:4.15 60:4.20 82:4.27 448:9.30
+T	eslint	26:4.19
+T	essential	58:2.67
+T	establish	31:4.13 416:5.79
+T	estimat	32:2.43 39:2.22
+T	etag	72:2.60
+T	etcd	44:2.77
+T	etl	15:5.66 35:5.60 48:3.76 50:3.86 238:4.60 250:9.16
+T	euro	48:2.31 87:3.70
+T	european	42:4.25
+T	eval	98:7.26 110:6.69 123:6.94 146:8.25 148:4.16
+T	evaluat	131:7.11 135:4.46 153:4.35
+T	evaluation	3:3.28 12:3.31 38:2.73 96:2.67 98:4.19 100:2.76 110:7.51 131:3.71 138:6.03 152:5.88 161:3.25 164:3.55 165:3.92
+T	evaluator	131:7.11 138:7.22 153:7.04
+T	even	22:1.26 31:1.20 41:1.26 42:1.24 44:1.26 50:1.24 51:3.11 69:1.28 70:2.85 75:2.69 76:1.25 84:1.23 89:1.25 96:1.18 106:2.71 263:5.06 436:5.11
+T	event	5:2.29 9:1.15 10:2.17 11:3.42 15:2.05 23:2.82 27:1.88 32:2.03 43:2.00 51:3.46 63:1.61 67:3.28 70:3.07 72:3.21 75:3.06 76:2.72 84:1.05 88:3.17 92:1.72 97:1.05 177:5.33 178:5.54 199:3.04 238:2.57 272:2.77 306:5.53 308:5.35 311:2.89 316:4.50 347:2.72 354:2.72 375:4.81 393:4.74 397:4.77 398:2.82 402:5.31 405:4.28 406:5.49 414:4.81 424:4.72 429:2.88 458:4.75
+T	eventsourc	406:9.30
+T	eventual	57:3.19 70:4.94 74:3.29 88:2.10 179:10.19
+T	ever	18:1.73 29:1.71 43:1.69 44:3.67 56:1.57 64:1.63 69:1.76 257:5.06 314:4.72
+T	every	1:0.34 2:0.34 3:0.24 4:0.16 5:0.26 6:0.17 7:0.17 8:0.26 10:0.19 12:0.30 13:0.19 15:0.36 18:0.17 21:0.16 22:0.17 24:0.31 25:0.43 26:0.16 27:0.15 28:0.26 29:0.16 30:0.26 31:0.16 32:0.17 33:0.25 34:0.17 35:0.31 36:0.25 37:0.39 38:0.40 39:0.15 40:0.26 41:0.32 42:0.47 43:0.25 45:0.17 46:0.26 48:0.30 49:0.30 50:0.26 52:0.38 53:0.45 54:0.46 55:0.27 57:0.38 58:0.40 59:0.25 60:0.17 61:0.17 63:0.16 64:0.16 65:0.39 69:0.17 70:0.38 71:0.16 72:0.25 73:0.31 77:0.16 78:0.17 79:0.25 81:0.36 82:0.32 83:0.26 85:0.24 86:0.35 87:0.25 88:0.32 89:0.26 90:0.26 92:0.27 93:0.36 94:0.31 95:0.17 97:0.38 98:0.17 99:0.46 100:0.16 101:0.27 102:0.17 103:0.36 105:0.27 107:0.31 121:2.55 146:2.17 164:2.26 166:2.57 210:2.57 211:2.42 214:2.47 235:2.52 241:2.48 248:2.66 252:2.52 259:2.55 264:2.70 278:2.38 282:2.33 331:2.51 332:2.47 339:2.48 349:2.56 350:3.71 381:2.67 392:2.30 396:2.41 418:2.55 435:2.57 451:2.23 457:2.35 459:2.40 463:2.34
+T	everybody	8:1.62 18:1.58 26:1.53 27:3.14 39:1.43 41:1.58 43:1.54 56:1.43 67:2.49 363:5.23
+T	everyday	23:2.80
+T	everyon	23:1.59 28:1.60 32:1.57 52:1.57 61:1.56 72:2.32 73:1.56 80:2.37 83:2.48 254:4.42 350:4.27 458:4.79
+T	everyth	4:0.96 8:1.01 10:1.10 13:2.97 16:1.15 19:1.12 42:2.49 45:1.01 48:0.94 49:0.94 50:0.98 53:2.63 57:0.99 67:1.02 68:0.99 78:1.55 81:1.00 84:0.97 90:2.10 100:0.96 101:1.05 104:1.02 106:1.01
+T	everywher	7:1.80 14:1.89 49:4.56 62:4.63 79:4.43 96:1.62 105:4.61
+T	evidenc	14:2.67 78:5.23 135:5.28
+T	evol	161:7.82
+T	evolution	169:5.58
+T	evolv	173:5.25 188:5.25
+T	exact	2:0.96 12:0.96 16:1.18 20:0.91 21:0.99 32:2.15 33:0.97 34:1.04 51:2.76 55:2.38 58:0.98 64:0.96 68:1.57 69:1.04 73:1.91 74:1.06 79:0.96 86:1.52 87:1.54 90:1.02 96:0.95 106:1.04 248:4.04 314:4.96 321:4.38 344:3.89 383:3.85 388:3.95 402:3.81 413:4.02
+T	exampl	2:1.98 3:1.73 5:0.96 14:1.59 23:2.05 25:1.00 33:2.55 47:1.00 49:0.91 51:1.01 52:0.96 54:0.95 56:0.88 61:0.95 65:1.00 67:0.99 74:1.54 84:0.94 86:0.92 88:0.98 89:0.95 102:1.00 103:0.97 127:6.74 130:3.95 161:3.68 167:7.24
+T	exc	73:2.42 90:2.44
+T	exceed	71:2.40 90:2.44
+T	excel	50:7.21
+T	except	26:2.69
+T	exception	13:4.92 49:7.14 181:10.44
+T	exces	224:5.79
+T	exchang	62:2.76 112:4.01 179:4.04 415:4.21 416:4.41 433:6.81
+T	exclusiv	294:5.03 364:4.72
+T	excus	26:2.69
+T	execut	2:2.30 106:3.84 113:3.24 137:3.51 145:6.75 155:5.42 175:3.64 198:3.60 253:3.68 352:3.51 385:3.26
+T	executabl	155:4.99
+T	execution	42:2.96 58:2.90 63:3.54 89:3.62 106:3.04 145:3.42 160:3.47 163:3.34 175:6.63 195:5.61 301:3.90 410:3.32 421:3.67 427:3.29 429:6.07
+T	executor	145:8.28 325:7.79
+T	executorservic	325:8.59
+T	exhaust	102:2.87 109:4.36 131:4.76
+T	exhaustion	90:2.77 207:4.79 429:4.81 449:4.67
+T	exist	3:0.74 4:0.78 15:0.81 17:0.79 19:0.90 24:1.80 27:0.71 30:1.84 31:0.76 33:0.77 37:0.81 39:0.73 40:0.82 41:0.80 45:0.81 46:0.81 57:0.80 63:1.19 64:0.75 65:0.83 67:0.82 68:1.24 69:0.81 76:1.69 79:0.76 85:0.72 87:0.78 89:1.22 101:0.85 107:0.80 196:4.04 275:4.02 295:4.61 372:3.86 436:4.13 439:3.98
+T	exit	81:2.48 99:2.50 334:5.44
+T	expand	6:2.74 14:2.08 16:2.18 18:1.95 20:2.21 34:2.40 37:2.40 53:1.90 65:2.43 77:1.91 83:1.98 87:1.91 94:2.65 101:2.47 107:2.67 251:10.15
+T	expect	25:2.22 35:1.36 38:1.34 48:1.33 49:1.33 50:1.38 58:1.35 86:1.34 87:1.37 89:1.38 98:1.41 103:1.41 295:5.32 319:4.38 413:4.97
+T	expens	104:2.86
+T	expensiv	2:1.49 17:4.11 34:1.60 35:1.54 36:4.29 53:1.53 73:1.56 92:1.65 106:1.61
+T	experienc	65:2.54 83:5.25 185:5.85
+T	experiment	51:2.91
+T	experimental	1:3.11
+T	experimentation	285:5.55
+T	expir	62:1.81 64:1.72 71:1.79 73:2.80 74:1.90 90:1.82 213:5.25 419:4.79
+T	expiry	36:4.06 62:1.92 73:2.96 82:1.98 86:1.85
+T	explain	25:1.71 40:1.69 60:1.65 66:1.70 79:1.56 82:1.69 96:1.54
+T	explainabl	73:2.75
+T	explicit	24:3.34 79:4.58 82:3.51 117:3.38 123:3.04 137:3.42 145:3.42 151:3.56 161:2.97 169:3.59 372:3.40 448:3.56
+T	explor	165:5.55
+T	expo	21:2.71
+T	export	15:2.77 29:1.43 31:2.16 42:1.44 50:3.31 53:1.41 69:1.48 74:1.52 77:2.21 80:1.41 99:2.78 367:8.37
+T	expos	57:2.45 83:2.50 313:5.38 335:4.46 383:4.76
+T	expres	14:2.43 49:2.11 82:2.28
+T	extend	45:5.97 87:5.12
+T	extension	28:2.10 29:2.03 43:2.01 45:5.55 194:9.42
+T	external	62:5.80 70:2.16 76:2.21 141:3.94 149:3.76 151:3.90 163:3.65 303:3.80 305:3.62 439:6.84
+T	externaliz	203:9.20
+T	extra	13:2.15 45:4.14 64:1.82 76:1.92 95:1.95 139:5.01
+T	extract	24:4.17 249:8.55 250:8.72 357:4.67
+T	eye	96:2.60
+T	faa	199:9.02
+T	fac	359:5.52
+T	facad	13:3.73 24:4.10 93:4.29 189:4.53 232:4.41 309:7.75 320:7.15
+T	fact	10:1.92 12:1.63 22:2.67 26:1.68 60:1.73 65:1.80 95:1.75 135:6.74 259:4.53 264:4.81 272:7.41
+T	factor	9:3.97 65:4.72 203:9.28 460:8.46
+T	factory	38:3.66 79:3.61 292:9.56 310:9.85
+T	factual	135:4.79 149:4.83
+T	fad	328:5.85
+T	fail	2:0.45 4:0.46 6:0.59 11:0.34 12:0.29 13:0.34 21:0.30 24:0.46 25:0.32 26:0.56 27:0.53 28:0.70 29:0.30 31:0.84 32:0.65 33:0.29 34:0.58 35:0.83 38:0.46 39:0.44 41:0.47 42:0.30 43:0.30 45:0.58 46:0.31 47:0.32 48:0.45 49:0.29 50:0.70 52:0.65 53:0.46 54:0.30 58:0.29 59:0.69 60:0.47 61:0.57 63:0.29 64:0.29 65:0.75 70:0.64 71:0.30 72:0.45 73:0.77 74:0.59 75:0.31 76:0.30 77:0.46 81:0.48 82:0.59 83:0.66 85:0.27 86:0.45 87:0.30 88:0.71 90:0.30 93:0.32 94:0.64 95:0.82 97:0.57 98:0.47 99:0.90 101:0.32 102:0.32 103:0.31 104:0.31 105:0.32 106:0.71 209:3.37 215:3.36 218:3.50 222:3.50 227:3.32 258:3.43 275:3.29 319:3.10 330:3.19 343:3.45 348:5.38 380:3.19 440:6.61
+T	failover	30:2.23 38:3.33 44:2.22 215:9.36
+T	failur	2:0.99 4:1.02 18:1.62 25:1.09 31:2.49 35:2.19 38:2.17 41:1.05 43:1.02 49:2.69 50:1.03 63:1.00 67:1.08 72:2.33 75:1.63 95:1.06 97:1.02 99:1.07 100:2.19 105:2.47 106:1.07 195:3.61 207:3.65 209:3.63 225:5.54 260:3.73 279:5.42 317:3.52 335:3.40 346:3.38 440:5.47
+T	fair	11:1.08 15:0.98 26:0.93 30:0.96 46:0.98 49:0.91 51:1.01 52:0.96 54:0.95 55:1.01 62:0.96 65:1.00 69:0.98 70:0.94 71:0.95 73:2.03 75:0.98 85:1.37 86:0.92 90:2.04 97:0.94 101:1.02 102:1.00 107:0.96 216:9.31 449:5.01
+T	fairnes	90:2.77
+T	faithful	135:5.28
+T	faithfulnes	135:8.44
+T	fak	75:5.96 97:6.95
+T	fall	26:1.88 31:1.84 35:1.88 79:1.83
+T	fallback	95:6.71 105:2.60 218:8.07 356:8.41
+T	fals	49:1.83 51:2.02 61:1.91 74:2.02 88:1.97
+T	fami	188:7.48 323:5.26 451:4.19
+T	family	292:6.05
+T	fan	27:1.62 34:3.91 39:3.68 58:4.35 106:3.92 126:8.77 389:4.62 398:7.89
+T	far	23:4.40 26:2.00 36:2.02 73:2.04 239:5.05 254:4.42 276:4.69
+T	fast	2:2.93 3:1.06 6:1.20 7:1.19 8:1.17 10:1.27 20:1.62 27:2.28 34:2.80 40:2.80 45:1.16 46:3.20 58:1.10 69:2.45 80:2.39 95:1.78 99:1.17 205:5.22 420:5.16
+T	fastapi	54:2.75
+T	faster	23:1.53 30:1.52 40:3.70 56:1.38 71:1.49 83:1.55 84:1.48 85:1.36 90:1.51 96:1.41 124:4.33 208:4.31 366:4.31
+T	fat	22:8.25
+T	fatal	86:2.65
+T	fatigu	67:7.32
+T	fault	27:1.62 44:2.81 48:4.08 83:2.87 84:1.78 95:4.44 177:4.30 209:6.66 226:4.37 227:7.10 356:6.57
+T	faulty	33:2.34 45:3.82
+T	fcm	399:8.76
+T	featur	1:1.42 2:0.79 3:1.98 10:0.94 14:0.92 16:0.98 17:0.84 21:1.76 24:2.28 34:1.32 37:1.32 38:2.17 40:0.86 45:2.06 55:0.88 57:0.84 58:1.26 65:1.34 66:1.33 67:0.87 77:1.57 78:1.80 83:2.57 87:1.28 93:1.82 98:1.94 101:1.65 106:1.32 107:1.29 109:3.67 180:8.64 194:4.34 285:8.59 353:3.95
+T	fed	122:4.46 325:4.95
+T	federat	439:7.77 446:8.25
+T	feed	7:2.89
+T	feedback	117:4.44 131:4.44 155:4.21
+T	feel	41:4.29
+T	fenc	31:2.58 44:3.67 50:3.24 63:2.58 66:2.73 86:2.58 89:3.24 213:5.25 217:9.43
+T	fetch	56:2.22 72:5.01 148:4.40 383:6.49 457:7.09
+T	few	2:0.65 4:0.67 9:0.73 12:0.65 14:0.75 15:0.70 17:0.68 18:0.69 23:1.07 25:1.09 28:0.70 29:0.68 32:1.45 33:0.66 35:0.67 40:0.70 41:0.69 45:0.70 48:0.65 49:0.65 52:0.68 59:1.04 60:1.06 61:0.68 67:0.71 77:0.67 79:0.65 81:1.07 82:0.70 83:1.08 88:0.70 89:0.68 90:0.69 95:0.69 100:0.67 106:0.70 115:3.84 127:6.95 200:4.01 290:4.64
+T	fewer	2:2.30 80:2.36
+T	ffmpeg	39:8.11
+T	fido2	447:8.95
+T	field	4:1.22 5:2.68 20:1.12 21:1.23 26:1.90 33:1.21 37:3.58 41:1.26 43:1.23 47:3.33 54:2.36 55:1.32 92:1.32 93:2.00 103:3.20
+T	fifo	314:8.37
+T	fig	19:4.14 78:5.23 232:10.30
+T	fight	56:3.98
+T	fil	3:1.00 5:0.69 10:1.38 12:1.85 13:1.15 20:1.89 23:0.69 24:2.10 25:1.48 26:1.43 27:0.61 28:1.07 29:1.78 32:1.45 33:1.26 35:0.67 39:1.83 40:1.68 42:1.73 45:0.70 48:1.02 50:2.06 53:0.66 54:1.05 59:2.00 61:0.68 65:1.49 68:1.94 79:0.65 84:0.67 85:1.21 93:2.13 94:1.28 98:0.69 100:0.67 102:2.20 103:1.74 132:3.26 139:3.07 208:3.13 228:3.28 329:3.17 339:3.38 353:3.17 359:5.29 382:4.50 390:3.68 392:5.81 435:3.51
+T	fill	15:1.24 17:1.21 21:1.19 30:3.53 35:2.93 36:2.56 39:1.11 45:1.24 47:1.26 49:1.16 72:1.14 73:1.21 84:1.19 90:1.22 92:1.27 102:1.26 418:5.14 419:7.65
+T	filter	7:1.64 28:1.60 48:1.49 52:3.61 54:4.45 61:2.96 69:2.47 79:1.49 80:2.37 119:3.51 134:5.61 144:5.65 181:5.46 236:7.14 240:3.88 266:3.35 457:5.56 459:3.53
+T	fin	3:5.06 22:1.82 33:5.29 43:1.78 69:1.86 128:7.68 129:8.27 130:7.62 139:6.25 186:6.70
+T	final	3:1.30 42:1.38 46:1.42 50:1.38 58:2.58 71:1.37 77:1.37 87:1.37 96:1.31 100:2.12 101:1.49 104:1.44 116:5.01 390:5.45
+T	financ	77:2.39 86:2.34
+T	find	12:0.73 13:0.87 25:0.81 26:0.76 28:0.79 30:0.78 32:1.65 33:0.75 35:0.76 38:0.75 40:1.67 41:1.66 42:0.77 46:2.14 49:0.74 50:1.19 56:0.71 59:0.76 63:0.74 64:0.73 65:1.82 66:1.81 70:0.76 75:0.79 77:1.18 78:0.79 89:0.77 93:1.68 97:1.76 98:1.89 99:2.05 102:0.81 158:5.03 257:4.71 337:4.53
+T	finish	1:0.89 26:0.78 28:0.81 31:1.19 33:0.77 42:1.22 44:0.80 45:0.81 46:0.81 48:0.76 51:0.84 55:0.84 56:0.73 57:0.80 58:1.91 63:1.90 77:0.78 78:0.81 80:0.77 81:1.84 83:0.82 84:0.78 85:1.41 86:1.19 90:1.70 96:0.75 100:0.78 102:1.27 104:0.82 106:1.26 121:4.53 166:4.58 224:4.63 258:4.58
+T	finit	20:2.05 27:2.54 45:2.77 50:2.22 58:2.68 70:2.69 71:2.21 75:2.77 79:2.65 96:2.63 102:2.80 311:9.86
+T	fir	32:2.76 113:4.44 338:4.83
+T	firewall	461:9.06
+T	first	1:0.69 3:0.38 6:0.65 8:0.95 9:0.44 15:0.64 21:0.86 23:0.41 24:0.39 25:0.65 26:0.85 27:0.58 32:0.77 33:0.39 36:0.40 37:0.42 38:0.39 39:0.37 40:1.13 42:0.40 43:0.76 44:0.41 48:0.61 49:0.39 50:0.63 52:0.41 55:0.65 56:0.37 58:0.39 60:0.41 62:0.41 64:0.60 65:0.43 68:0.41 69:0.42 72:0.74 74:0.43 77:0.93 78:0.42 79:0.60 81:0.64 83:0.64 84:0.40 85:0.37 86:0.39 87:0.62 90:0.41 92:0.65 93:0.42 96:0.60 97:0.40 100:0.62 101:0.66 104:1.13 105:0.66 106:0.64 107:0.41 118:3.04 150:2.78 180:5.31 193:6.56 220:3.50 249:5.00 273:3.46 348:6.26 353:3.10 365:4.93 383:5.23 392:5.88 424:3.34
+T	fit	1:1.46 9:1.39 10:1.45 14:1.42 16:1.51 28:2.04 31:1.24 39:2.63 43:1.27 50:1.29 62:1.29 89:2.97 100:3.37 105:1.39 132:4.06 206:4.44 259:6.68 370:4.13 388:5.96
+T	fitnes	1:2.12 2:1.86 13:2.11 14:2.08 16:2.18 18:1.95 19:2.13 24:1.89 26:2.33 32:2.37 37:2.40 40:2.41 54:2.36 93:2.00 101:2.47 330:10.20
+T	fiv	49:3.98 57:1.94 64:1.82 80:1.87 86:1.85
+T	fix	1:1.31 3:0.72 14:1.55 16:0.91 20:2.14 23:1.21 24:0.75 25:1.24 26:1.95 27:1.36 38:0.75 39:0.71 46:1.90 47:1.92 49:0.74 56:1.12 57:0.78 59:0.76 60:1.20 63:0.74 71:0.77 72:0.73 76:1.20 81:1.66 82:0.80 83:0.80 85:0.70 87:0.76 90:1.20 101:1.53 106:0.80 107:0.77 139:2.76 147:2.97 155:4.90 204:2.98 205:3.17 206:4.89 276:3.06 284:2.94 312:5.96 314:2.87 328:3.22 339:3.04 344:4.84 408:3.19 411:2.89 419:2.91 429:3.14
+T	flag	14:2.25 77:5.80 78:2.10 83:6.11 271:7.48 284:4.26 285:6.92
+T	flaky	2:7.10
+T	flap	336:9.00
+T	flat	84:2.71 133:5.06
+T	flexibl	304:6.29
+T	flight	121:7.40 334:4.60 419:7.13
+T	flipper	285:8.66
+T	flood	23:4.70 31:1.84 67:4.74 73:1.91 90:1.93
+T	flow	7:3.74 21:3.59 58:1.86 64:1.82 102:2.00 205:7.19 214:6.55 216:6.07 350:5.82 368:7.22 433:7.09 434:6.28
+T	fluent	299:8.18
+T	flutter	21:2.71
+T	flux	368:9.74
+T	focu	2:2.30 72:3.59 154:5.44
+T	focus	147:5.38
+T	folder	12:1.82 13:2.15 32:1.92 59:3.60 68:4.10 180:10.22
+T	follow	4:1.27 8:1.33 12:1.22 22:1.30 27:1.16 28:2.79 50:1.29 54:2.75 63:1.25 70:1.27 74:1.36 81:1.32 94:1.28 99:3.02 331:5.06 349:5.16
+T	forbidden	13:2.72 93:2.53
+T	forc	3:2.57 159:5.44
+T	foreign	6:2.02 22:1.93 42:2.96 87:1.89 104:1.99 297:5.64
+T	forever	31:2.01 37:2.89 40:1.38 44:1.35 58:1.30 59:1.32 63:1.29 64:1.27 70:1.31 71:1.33 80:1.31 85:1.22 86:1.29
+T	forgery	438:7.71 457:7.61
+T	forget	10:2.29 36:2.02 52:2.05 67:2.13
+T	forgot	32:2.43 52:2.43
+T	forgotten	2:1.37 6:1.52 14:1.59 21:1.42 42:3.78 43:1.42 52:1.45 78:1.48 87:1.42 94:1.43 99:1.49 459:5.33
+T	fork	1:3.11 126:8.44
+T	form	3:1.03 6:1.16 7:2.15 33:1.06 36:1.09 37:2.92 39:2.24 43:1.08 45:1.13 47:3.01 49:2.03 54:2.08 64:1.05 70:1.08 71:2.33 76:1.10 79:2.48 104:1.14 107:1.10 242:4.00 251:5.83 388:4.63 441:6.80
+T	format	1:3.34 34:1.68 38:2.47 39:1.50 50:1.63 54:4.29 101:1.75 105:1.75 120:3.90 134:3.88 181:3.70 358:3.79 359:4.04 405:3.90
+T	former	42:2.41 44:2.44 217:5.73
+T	forth	89:2.42 96:2.29
+T	forward	69:2.82 300:5.33 312:5.11
+T	found	1:0.60 4:0.52 6:0.56 9:0.57 12:0.50 13:0.59 15:0.54 17:0.53 18:0.53 20:0.47 24:0.51 26:0.80 28:0.83 29:0.53 32:0.53 35:0.52 37:0.54 39:0.48 41:0.82 42:1.00 45:0.54 47:0.55 49:0.79 50:0.53 52:0.53 53:0.80 56:0.48 57:1.01 58:0.51 60:0.53 61:0.53 63:0.51 64:0.50 68:0.53 74:0.85 78:0.54 79:0.50 80:0.52 86:0.51 87:0.52 88:0.54 89:0.53 92:0.85 96:0.50 100:0.52 104:0.55 106:0.55
+T	foundation	129:4.96
+T	four	38:2.35 41:2.45
+T	fraction	128:4.26 130:4.48
+T	fram	27:4.27 84:2.39
+T	framework	1:2.20 2:0.68 8:0.74 18:0.72 21:0.70 22:1.12 31:1.07 40:0.74 46:0.74 49:1.32 54:1.52 60:1.11 62:1.36 63:0.69 65:0.75 67:0.74 69:0.73 71:1.10 72:1.06 73:1.35 74:0.75 82:0.74 84:0.70 86:1.08 90:0.72 92:1.15 93:0.75 94:0.71 96:0.68 99:0.74 101:2.04 102:1.15 103:1.37 105:0.77 107:0.72 112:4.20 171:4.39 341:4.35 446:6.73
+T	fre	3:1.35 13:1.62 19:1.64 20:1.30 22:1.45 44:1.45 47:3.14 56:1.32 71:2.21 84:1.42 96:1.36 219:4.41 242:6.80 256:4.02 314:7.73 362:4.32
+T	freez	45:2.49 97:2.38
+T	frequency	429:5.16 449:5.01
+T	frequent	94:2.73 212:4.20 246:4.37 282:4.14 420:4.55
+T	fresh	7:4.82 15:4.41 30:2.07 80:4.30 428:5.64
+T	freshnes	76:2.75 243:4.93 261:5.08
+T	friend	42:2.74 365:8.24
+T	front	21:2.39 90:2.44 208:7.51 228:9.26
+T	frontend	4:5.70 5:3.19 7:5.71 16:2.40 185:8.38 192:6.33 360:4.28 371:6.52 374:8.10
+T	frontier	130:4.94
+T	frozen	44:2.77 146:4.83
+T	fsm	311:8.80
+T	ful	39:2.52 198:5.44
+T	full	2:2.10 7:0.93 10:0.99 15:0.90 20:0.79 21:0.87 23:2.38 28:0.90 34:0.90 35:0.87 37:0.90 39:0.81 43:0.87 48:0.84 53:2.45 57:0.89 59:0.87 60:0.89 72:0.83 76:0.88 78:0.90 82:0.91 90:1.67 93:0.92 95:1.38 99:0.91 107:0.88 136:3.86 178:4.11 211:3.80 267:6.07 402:3.94 409:3.96 416:4.09
+T	fuller	25:2.88
+T	function	1:1.28 2:1.12 5:0.76 9:1.96 11:0.85 13:1.27 14:1.51 16:1.31 18:1.17 19:1.29 22:0.76 24:2.34 25:0.79 26:1.41 32:1.61 37:1.45 38:1.14 40:1.45 45:0.77 54:1.42 55:0.79 58:0.73 60:0.76 66:0.78 77:1.59 79:1.56 81:0.77 82:0.78 84:0.74 93:2.35 101:1.49 103:0.77 106:1.19 130:6.10 163:6.16 187:3.32 199:5.52 200:3.01 218:3.35 319:2.97 326:6.09 330:5.85 357:5.33 372:3.03 421:3.27 425:6.00 427:4.75 429:5.40
+T	functional	186:5.70
+T	functionality	193:4.48 285:4.69 360:4.74
+T	further	57:1.94 64:3.97 68:1.94 75:1.96 80:1.87
+T	fus	423:5.03
+T	fusion	423:8.22
+T	gain	1:2.49 56:2.02 60:2.22
+T	gam	20:7.80 56:7.44 312:5.64
+T	gap	36:1.62 51:1.73 57:1.65 66:1.70 69:4.33 72:3.89 88:1.68 99:1.69
+T	garbag	44:2.77 257:8.69
+T	garbl	43:2.71
+T	gat	123:3.77 137:8.54 148:4.16 209:6.98
+T	gateway	4:5.88 38:5.32 55:3.09 73:4.08 102:2.00 142:10.13 371:10.14
+T	gather	126:7.65 151:5.01
+T	gav	94:5.84
+T	gdpr	42:7.22
+T	genai	142:7.59 164:7.45
+T	general	92:2.90
+T	generat	5:2.82 27:1.62 33:5.29 54:2.80 57:1.83 106:5.62 117:3.48 131:5.58 135:3.50 153:5.98 157:3.90 161:5.68 163:3.43 198:3.60 392:5.97
+T	generation	8:4.68 33:3.65 108:4.85 114:5.53 131:3.07 133:5.24 134:3.10 149:6.32 156:3.00 159:6.01 161:5.02 217:5.15 367:5.30 384:3.15 431:3.14 454:3.25
+T	generator	55:2.90 131:7.69 270:7.19 344:4.81
+T	geometric	125:5.58
+T	get	1:0.71 2:0.60 3:1.30 5:0.64 8:0.65 9:1.40 11:0.71 12:1.42 13:0.71 22:0.64 26:0.96 27:1.64 28:1.00 42:0.63 43:0.96 45:0.65 52:0.63 58:1.64 61:0.63 63:0.61 64:0.94 65:0.66 70:0.62 71:1.45 72:1.15 73:0.63 78:0.65 79:0.60 81:0.64 85:0.57 86:0.61 90:0.64 95:0.64 96:0.60 97:0.96 98:0.64 101:0.68 103:1.47 106:0.65 181:4.58 402:5.06
+T	ggml	132:8.48
+T	gguf	85:3.95 132:10.20
+T	giant	79:7.11
+T	gif	27:2.46
+T	gigabyt	103:2.80
+T	gin	57:2.78
+T	git	59:4.22 286:9.16
+T	github	34:5.84 75:2.26 88:2.27 282:7.57 350:7.47
+T	gitop	65:3.54 68:3.44 76:3.42 286:9.16
+T	giv	3:0.88 5:1.29 6:0.63 8:0.95 12:1.75 16:0.70 19:0.68 20:0.85 26:0.91 27:0.54 28:0.61 33:0.58 34:0.62 35:0.59 38:0.58 45:1.30 47:0.63 48:0.57 49:0.90 51:0.63 56:0.87 57:0.61 59:0.92 60:0.93 61:0.93 63:0.58 67:0.62 68:0.61 73:1.28 77:0.59 79:1.35 80:1.26 81:0.61 82:1.30 85:1.07 95:0.61 97:1.37 99:0.62 103:0.61 104:0.62 105:0.64 107:0.60 111:2.72 183:3.20 218:3.35 219:3.32 272:3.15 291:3.30 339:3.16 344:3.27 345:3.03 355:3.03 363:3.00 377:3.45 440:3.06 443:3.07 448:3.16
+T	given	9:4.24 28:1.96 44:1.93 63:1.85 93:2.00 157:5.33 179:4.81
+T	global	7:4.95 8:1.87 24:1.76 49:4.08 73:1.81 103:2.84 133:4.27 181:8.50 321:5.41
+T	go	7:1.41 32:1.34 33:1.29 48:1.28 49:1.28 57:1.35 61:1.34 80:1.31 81:2.88 83:1.38 84:1.32 96:1.26 101:2.19
+T	god	24:6.30 93:6.45
+T	godot	20:7.17
+T	goe	16:1.92 46:1.68 66:1.70 70:1.60 71:1.62 78:1.68 90:1.65 96:1.54 377:6.01
+T	going	34:3.93 78:4.41 89:4.35 101:2.19 404:5.58
+T	gold	123:9.14 254:7.61
+T	golden	25:7.33 287:7.17 338:7.17 351:7.17
+T	gon	10:1.75 42:2.41 46:1.61 48:1.49 51:1.65 53:1.53 56:1.43 77:1.54 104:1.63
+T	good	1:2.75 3:1.48 10:1.13 15:1.59 20:0.91 28:1.03 29:2.56 32:1.01 33:2.69 35:0.99 36:2.14 41:1.02 48:2.10 50:1.00 54:1.01 65:1.06 69:1.04 80:0.98 81:1.03 85:0.92 98:1.58 100:0.99 220:4.94 259:4.79 279:4.44
+T	googl	21:1.89 40:1.98 43:5.00 62:4.08 68:1.94 112:7.63 384:7.73
+T	goroutin	325:8.59
+T	got	239:5.98
+T	governanc	142:5.20
+T	government	17:2.76
+T	gpu	39:6.18 85:7.86 132:5.33
+T	graceful	4:2.50 9:2.19 31:2.01 38:2.02 44:2.08 49:2.00 72:1.98 81:3.88 84:2.51 95:2.56 96:1.98 99:2.12 100:2.50 218:7.61 334:8.20 356:4.39
+T	gradual	83:5.98 85:2.20 285:5.55
+T	grafana	338:8.48
+T	grain	186:7.42 200:7.11 303:4.55
+T	grammar	159:8.57
+T	grant	82:5.32 434:6.91 448:8.71 463:4.40
+T	graph	51:2.91 133:10.96
+T	graphic	20:5.59 84:2.17 85:4.46
+T	graphql	4:4.53 5:7.40 383:10.81
+T	graphrag	133:8.24
+T	green	2:1.55 13:1.83 26:1.60 35:1.61 68:2.55 97:2.49 98:1.66 105:1.75 280:9.30 348:7.51
+T	grew	43:2.71
+T	ground	135:4.22 149:7.32 155:3.98 157:7.13
+T	groundednes	135:8.44
+T	group	5:3.62 16:1.83 18:1.58 22:1.58 33:2.36 41:1.58 51:2.52 82:1.62 83:2.48 121:4.32 260:4.41 298:4.44 378:8.20 388:4.41
+T	grow	6:1.98 7:1.06 10:1.13 12:0.96 23:2.79 33:0.97 35:0.99 39:0.93 40:2.36 54:2.46 56:1.46 69:1.04 76:1.01 83:2.19 85:0.92 90:1.02 93:1.05 95:1.03 99:1.04 101:1.08 102:1.05 338:4.83 343:5.22
+T	grown	24:2.36 40:2.50
+T	growth	40:2.84 276:5.55
+T	grpc	5:8.31 384:10.23
+T	guarant	52:2.43 90:2.44 123:3.99 278:4.48 389:4.62
+T	guarante	159:4.15 179:4.04 193:4.04 373:6.42 393:4.30
+T	guard	440:5.33
+T	guardrail	28:3.02 38:3.55 59:2.94 61:2.96 106:3.04 109:7.27 134:8.28
+T	gues	103:5.92 376:4.79 403:7.19
+T	guess	6:2.56 96:2.29
+T	guessabl	6:7.35
+T	guest	61:2.75
+T	guid	5:1.08 17:1.07 18:1.08 19:1.22 26:1.05 27:0.96 35:1.05 39:0.98 54:1.07 56:1.55 68:1.08 77:1.05 79:1.02 85:0.97 93:1.11 94:1.06 96:1.01 101:1.15 104:1.11 159:7.77 355:7.65
+T	guidanc	61:2.42 89:2.42
+T	guidelin	37:2.26 54:5.79 69:2.26
+T	half	1:1.24 22:1.11 27:0.99 29:1.10 35:1.68 38:1.07 40:1.14 41:1.11 42:1.10 44:1.11 49:1.65 50:1.70 54:1.10 65:1.15 86:1.06 96:1.04 102:1.15 103:1.12 106:1.14 447:5.91
+T	halfway	24:1.99 35:3.12 63:1.97 70:4.31
+T	hallucination	106:4.36 108:4.63 135:8.27
+T	hammer	31:2.65
+T	hand	13:1.31 25:1.22 31:1.13 33:1.13 34:1.20 36:1.16 41:1.18 48:1.12 50:1.17 52:1.18 62:2.22 63:1.13 89:1.17 92:1.23 96:1.10 98:1.19 100:1.15 115:5.03
+T	handl	4:1.18 7:1.27 48:2.89 49:3.53 51:2.65 52:1.21 55:1.28 58:2.53 72:1.79 74:1.27 75:2.32 81:2.81 86:2.53 88:1.24 89:1.21 105:2.67 140:3.09 181:6.31 188:3.63 221:3.71 227:5.44 228:3.36 230:3.59 266:3.17 306:3.61 385:3.09 389:3.43
+T	handler	22:1.93 32:1.92 49:4.95 90:1.93 103:3.01 181:7.36 187:4.24 300:5.79 308:3.94 337:3.92 429:4.17
+T	handof	81:5.28 136:8.68 252:7.36 291:7.99
+T	hang	45:1.97 63:1.85 81:1.96 88:1.97 107:1.92 195:5.61
+T	hangfir	31:2.65
+T	happen	5:1.18 7:1.23 8:1.21 11:2.85 15:1.20 22:2.51 24:1.14 32:1.17 34:1.20 36:1.16 73:2.70 74:1.23 79:1.75 86:1.13 89:1.17 97:1.15 103:1.19 148:3.97 206:4.44 375:4.46 404:4.25 424:4.25
+T	hard	1:3.19 9:3.46 24:3.28 33:1.51 36:3.31 49:1.50 59:1.55 68:1.58 97:4.08 109:3.84 206:4.65 223:4.44 407:4.55
+T	harder	77:2.71
+T	harm	31:1.74 50:1.80 57:1.83 61:4.40 76:1.81 88:3.91 443:5.36
+T	harmful	38:2.35 72:2.29 152:5.15
+T	harmles	26:2.00 40:2.11 59:2.02 82:2.12
+T	hash	40:3.50 83:2.28 89:2.20 210:8.87 241:7.43 276:7.45 284:8.16
+T	hav	68:2.45 87:2.38 117:4.76 237:4.98
+T	hazard	238:5.08
+T	head	349:8.78
+T	header	12:1.94 48:1.95 64:1.94 99:3.94 437:9.02
+T	health	34:2.88 41:2.86 44:2.33 45:2.37 56:1.38 58:2.27 74:2.93 81:2.88 85:3.03 90:2.33 225:6.87 281:4.44 335:8.76 463:4.16
+T	healthy	23:1.95 41:1.94 45:1.97 58:4.98 63:1.85 335:4.79 407:5.16
+T	hear	5:3.87 18:1.83 48:3.76 67:1.88 88:1.86 96:2.67
+T	heard	89:2.42 96:5.43
+T	heart	3:2.57
+T	heartbeat	28:2.57 31:2.47 39:1.93 44:2.86 50:2.53 56:2.40 63:2.01 64:2.45 66:2.13 72:2.44 75:2.11 86:2.47 89:2.07 219:10.43
+T	heavy	18:2.23 80:2.15 84:4.66 420:5.70
+T	hedg	220:10.46
+T	held	115:4.56 219:5.25
+T	hello	96:2.60
+T	helm	279:8.41
+T	help	36:2.78 71:1.79 76:1.81 86:1.74 89:1.80 101:1.94
+T	helpdesk	17:5.87
+T	helper	9:2.20 52:2.05 63:1.97 84:5.34
+T	her	2:1.55 6:1.73 7:1.72 12:1.55 19:1.86 20:1.47 43:1.61 86:1.58
+T	herd	419:8.44
+T	heterogeneou	114:4.60 250:4.67
+T	hexagonal	97:4.19 182:10.40
+T	hid	2:1.23 12:1.22 14:1.42 26:1.27 41:1.31 42:2.75 60:1.30 64:1.23 74:3.21 78:1.32 84:1.27 85:1.86 95:2.78 97:1.27 226:5.19 363:7.61
+T	hidden	5:1.31 20:1.16 24:1.26 27:1.16 28:1.32 42:1.29 49:2.69 59:1.98 61:3.62 82:1.34 92:1.36 93:1.35 107:1.30 361:9.22
+T	hierarchical	160:8.53
+T	hierarchy	357:5.52
+T	high	3:1.53 9:3.62 13:1.83 31:1.57 48:1.56 51:1.73 84:1.61 90:1.65 137:3.88 215:6.38 270:3.92 308:3.94 384:3.94 429:4.17
+T	higher	2:2.10 20:1.98 90:2.22 179:4.81 284:4.83
+T	hint	26:7.17 399:5.67
+T	historiz	269:8.33
+T	history	16:1.92 43:2.50 44:1.65 62:1.64 80:1.60 92:4.97 93:3.56 96:3.38 122:9.53 249:4.69
+T	hit	55:2.16 64:1.94 83:3.24 102:2.14
+T	hitl	137:8.46
+T	hls	39:7.02 370:8.55
+T	hmac	413:8.93
+T	hoc	140:4.92
+T	hol	27:2.17 92:2.55
+T	hold	4:0.84 6:0.91 22:1.98 23:1.84 33:0.83 34:0.88 35:0.84 39:0.79 44:0.86 45:0.88 50:0.85 55:0.90 57:0.87 67:0.89 68:0.87 71:1.61 72:0.81 73:1.83 81:0.88 82:2.01 84:0.84 90:0.86 94:0.85 95:0.87 96:0.81 103:1.84 105:0.92 107:1.33 206:3.97 215:5.23 233:4.02 247:3.62 256:3.60 272:3.75 278:3.62 448:3.77
+T	holder	66:2.86 191:8.66
+T	holiday	17:2.76
+T	hollywood	324:8.85
+T	hom	10:2.47 56:2.02 59:2.18
+T	honest	33:5.07 85:2.20
+T	honour	90:2.77
+T	hook	45:4.24 57:2.23 59:3.38 357:9.76 397:7.98
+T	hop	99:5.31 133:4.27 214:4.64 254:7.09
+T	horizontal	9:3.35 19:3.49 23:3.92 90:3.18 184:7.46 204:6.52 212:4.01 221:7.29 268:7.21
+T	host	4:1.68 9:2.96 17:3.49 34:1.74 39:1.59 41:1.72 43:1.08 45:1.13 62:2.09 65:1.15 70:1.68 72:1.63 81:1.13 85:2.80 87:1.68 88:1.74 94:1.69 96:1.04 100:1.08 291:5.22 297:5.11
+T	hostil	39:2.22 45:2.49
+T	hot	36:5.83 261:7.36 291:7.46 419:4.46
+T	hour	15:2.57 30:1.65 42:2.52 51:1.73 72:2.42 85:2.35 100:1.60
+T	hous	340:5.85
+T	hover	27:7.73
+T	however	81:2.48 86:2.34
+T	hr	28:2.82
+T	html	8:5.98 61:3.75 198:4.60 367:4.40 462:7.28
+T	http	1:1.69 2:3.11 4:1.47 5:2.86 12:1.42 45:1.54 54:3.65 75:3.23 81:2.36 88:3.24 187:5.30 228:3.21 335:3.16 337:3.21 384:3.22 392:3.07 396:5.49 401:5.59 406:3.30 414:6.26 416:3.46 455:3.13 461:3.11
+T	hub	315:9.15
+T	hug	24:6.13 42:2.04 93:6.01 103:2.08
+T	human	3:2.40 33:2.46 47:2.62 59:3.07 61:3.48 96:2.42 98:2.56 100:3.06 117:4.44 137:8.92 138:4.57
+T	hundr	48:2.31 68:2.45
+T	hundred	20:1.84 24:1.99 86:1.97 93:4.45
+T	hung	95:2.81
+T	hurri	13:3.09
+T	hurry	32:2.76
+T	hurt	18:5.89
+T	hybrid	28:5.29 423:10.04
+T	hysteresi	89:5.20 336:9.61
+T	i18n	87:7.19 359:8.64
+T	iac	288:8.71
+T	icon	84:4.21
+T	id	4:1.83 6:3.08 33:0.95 36:1.51 41:2.10 42:0.98 47:1.57 49:1.47 51:2.32 52:2.27 53:0.96 55:1.58 58:1.48 62:2.49 63:0.95 64:2.21 69:1.55 70:1.49 75:1.00 83:1.56 89:0.98 92:2.15 99:2.93 176:4.15 211:6.78 270:7.28 284:3.53 378:5.71 386:3.90 400:4.93 439:3.60 455:3.46
+T	idempotency	64:6.25 70:6.49 385:9.70
+T	idempotent	11:1.10 15:1.24 21:0.99 23:1.24 28:1.24 30:1.23 31:1.20 35:1.21 39:0.94 42:1.22 43:1.21 44:1.23 48:1.35 50:1.22 51:1.42 57:1.23 58:1.20 63:1.20 64:1.67 66:1.25 67:1.26 70:1.36 71:1.22 72:1.18 75:1.24 76:1.38 79:0.96 81:1.02 85:0.93 86:1.47 88:1.25 95:1.24 96:1.18 100:1.21 102:1.26 104:1.26 105:1.28 106:1.25 107:1.23 385:10.52
+T	identical	86:5.75 221:4.73 280:4.35 377:4.81 425:4.68
+T	identifier	157:4.70 211:8.18 372:4.22 400:6.81
+T	identity	60:2.22 62:5.95 73:2.20 327:4.30 434:3.80 439:7.97 446:7.30 463:3.97
+T	idl	84:6.16 85:6.22 90:2.22 223:5.03 229:7.92
+T	ids	6:5.38 20:1.63 46:1.86 55:1.91 75:2.85 83:1.87 270:7.41
+T	ignor	16:1.92 25:1.71 26:1.60 41:1.65 51:1.73 65:1.71 75:1.67 103:1.67
+T	ignoranc	302:8.57
+T	iii	203:8.53
+T	imag	8:1.87 27:2.56 40:3.49 47:3.94 102:2.89 283:7.69 287:8.16 351:6.78 358:8.93
+T	immediat	198:4.93 455:4.74
+T	immutabl	34:4.34 148:3.67 178:4.11 235:3.96 287:7.20 306:4.06 327:6.62 364:3.67
+T	impersonat	60:7.24
+T	impersonation	60:6.36
+T	implement	297:5.64
+T	implementation	45:2.49 78:5.65 170:4.74 289:4.37 305:3.91 310:4.41 318:4.61
+T	implicit	463:5.20
+T	import	13:4.43 16:1.76 22:3.47 23:4.47 28:1.54 32:4.66 40:1.55 50:4.78 53:1.47 77:1.48 353:8.35
+T	important	10:1.83 17:1.64 38:1.58 41:2.55 75:1.67 99:1.69 100:1.60 103:1.67 298:4.92 329:4.38 333:4.40
+T	impossibl	368:4.99
+T	improv	3:2.06 33:5.00 40:2.28 108:4.31 153:4.35 420:4.81
+T	improvement	40:2.84
+T	inactiv	436:5.64
+T	inbox	75:5.93 386:10.90
+T	incident	65:2.54 99:2.50
+T	includ	16:1.57 25:2.92 28:1.37 54:1.34 65:1.40 68:1.35 73:1.34 74:1.41 80:1.31 87:1.32 93:1.39 94:2.84 99:1.38 263:5.58
+T	incom	75:7.28 308:4.88 386:5.33
+T	incompatibl	37:2.49 45:5.23 295:5.32 297:4.76 405:4.50
+T	incomplet	106:2.84
+T	increas	83:2.84 126:5.28
+T	increment	6:7.35
+T	incremental	232:7.86 238:6.98 281:7.87
+T	indefinit	57:2.78
+T	independenc	19:3.13 231:5.85
+T	independent	11:2.31 14:2.25 96:1.93 100:2.01 126:3.31 173:3.63 174:3.36 177:3.54 185:3.67 186:3.58 188:3.63 207:3.56 323:3.91 356:3.45 442:3.13
+T	index	6:2.33 10:3.26 15:1.47 28:2.27 42:3.32 46:4.33 57:4.56 69:3.36 77:3.05 80:3.03 89:2.23 240:8.95 267:8.21 347:4.30 430:4.04
+T	individual	427:4.63 463:4.72
+T	infer	167:5.20
+T	inferenc	85:6.99 119:4.24 140:6.49 149:4.26 162:8.61
+T	infinit	69:7.47
+T	informal	13:3.09
+T	information	68:2.78 119:4.48 120:4.50 149:4.50
+T	infrastructur	9:3.61 34:3.48 68:6.66 182:3.91 199:4.11 230:6.45 265:3.87 286:3.64 287:6.25 288:7.45 449:3.77
+T	ingest	202:5.41
+T	ingres	228:8.50
+T	inherit	94:2.73
+T	inheritanc	357:5.52
+T	initial	409:8.71
+T	initialization	321:6.41
+T	inject	436:5.64
+T	injection	2:2.23 11:2.55 24:2.79 25:2.92 32:2.84 55:2.94 59:3.92 61:3.94 93:2.40 97:2.80 152:4.67 305:9.15
+T	inlin	157:7.54 262:7.26 278:7.15
+T	input	20:0.96 21:1.05 24:1.04 25:1.71 33:1.61 35:1.05 38:1.04 39:1.55 47:1.71 48:1.97 50:1.65 56:1.92 59:1.06 61:2.02 79:2.22 83:1.10 84:1.05 93:1.71 98:1.08 103:3.01 127:3.31 134:5.74 146:3.03 152:3.23 162:3.47 188:3.63 326:3.23 376:5.72 421:5.51 425:4.94 441:5.76
+T	insert	6:3.16 31:1.39 35:1.42 42:1.44 46:1.48 51:1.52 64:2.14 71:1.43 75:1.47 86:2.17 107:1.45 137:4.81 275:8.41
+T	insid	6:1.73 7:1.72 11:2.98 13:1.20 17:1.07 27:0.96 29:1.06 40:1.10 45:2.06 58:1.04 59:1.06 60:1.08 67:1.11 74:1.12 76:1.07 77:1.05 86:1.03 89:1.07 97:1.05 103:2.30 170:6.22
+T	inspect	187:5.25 461:4.72
+T	install	9:1.85 12:1.63 17:1.72 37:2.71 45:2.71 54:1.71 99:1.77
+T	installation	19:3.13
+T	instanc	73:5.51 81:5.03 84:5.71 221:5.62 222:3.67 223:4.77 225:3.43 290:5.07 293:3.61 321:4.02 335:3.31 378:3.45 407:3.58
+T	instant	253:4.23 280:4.15 285:4.23 317:4.17 425:4.46
+T	instantiat	310:5.79
+T	instead	11:1.57 15:1.42 22:1.40 45:1.42 46:1.42 49:1.33 56:2.01 62:1.39 63:1.34 84:1.37 86:1.34 90:1.40 180:2.97 195:3.36 205:3.45 221:3.54 240:3.50 258:3.43 271:3.36 287:5.08 356:3.29 379:3.03 459:3.19
+T	instruct	161:8.60 167:4.72
+T	instruction	3:3.00 12:4.87 59:2.02 61:5.73 115:4.25 161:6.61 167:8.35
+T	instrument	341:5.44
+T	instrumentation	99:2.84 164:4.56 341:9.73
+T	insufficient	140:4.92
+T	integer	6:7.82
+T	integration	2:6.22 20:3.61 45:2.10 97:3.12 141:6.59 169:3.94 201:7.08 250:5.88 282:5.89 337:7.56 341:6.05
+T	integrity	271:5.61
+T	intelligent	142:5.20
+T	intend	25:2.53 62:2.43 351:5.33
+T	inter	112:7.63 177:5.11
+T	interact	315:6.19
+T	interaction	142:5.20
+T	interactiv	8:2.28 27:4.42 362:5.67
+T	interactivity	352:5.30
+T	interactor	326:8.33
+T	intercept	334:4.60 366:4.31 433:4.25
+T	interchangeabl	223:5.03 323:5.64
+T	interconnect	307:5.38
+T	interest	56:3.51 70:5.11 387:9.37 398:5.06
+T	interfac	11:2.04 19:2.06 38:1.75 45:2.85 78:1.85 82:1.87 170:3.31 191:2.95 192:2.72 200:2.79 243:4.55 251:2.78 265:3.01 292:3.21 295:4.90 304:3.34 309:5.62 310:3.07 318:3.21 322:3.25 323:3.31 351:2.83 354:3.95 355:2.80 401:2.96
+T	interleav	151:5.52
+T	intermediary	315:5.61 389:4.95
+T	intermediat	110:4.16 116:4.41 165:4.44 250:4.12
+T	internal	5:4.12 12:4.03 13:3.99 45:1.60 49:3.53 54:1.56 75:1.60 81:1.60 88:1.61 129:3.29 303:3.57 305:3.40 309:4.05 322:4.05 340:3.88 371:3.59 401:3.70 457:3.46
+T	internationalization	87:7.54 359:9.30
+T	internet	17:2.43 56:4.93
+T	interpolation	56:3.98 408:11.12
+T	interrupt	42:1.91 44:1.93 50:1.91 96:5.57 106:1.98
+T	interruption	85:2.20 96:2.29
+T	intersectionobserver	27:2.46
+T	interval	72:2.60 338:5.33
+T	interview	13:2.72 100:2.38
+T	introduc	232:5.01 372:4.79
+T	invalid	48:6.26 65:2.54
+T	invalidat	237:4.98
+T	invalidation	7:3.74 36:5.44 42:2.96 82:1.98 87:2.93 418:9.40
+T	invariant	296:5.73
+T	invent	47:2.88
+T	inversion	305:8.31
+T	invert	267:8.59
+T	investigation	380:5.33
+T	invocation	163:7.06 301:5.11 421:4.81
+T	invoic	4:1.88 47:2.00 66:5.09 86:3.54 87:3.59
+T	invok	151:5.01 163:4.69
+T	inward	171:5.49
+T	ioc	305:8.31
+T	ios	21:7.91
+T	ip	73:4.26
+T	irregular	9:2.96
+T	irreversibl	137:5.30
+T	isolat	182:4.19 184:4.58 207:4.15 231:4.28 294:4.06 380:3.90
+T	isolation	39:2.93 45:3.15 52:4.72 55:3.20 59:3.07 61:2.53 80:3.05 84:3.07 177:4.50 195:7.48 207:7.00 459:8.16
+T	isomorphic	198:8.57
+T	issu	36:2.18 59:2.18 94:2.19 451:4.96
+T	item	3:2.04 7:3.27 20:3.62 56:1.27 58:4.39 64:2.06 66:4.08 67:1.44 69:3.42 71:2.61 76:2.15 78:1.42 404:4.71 410:4.35 430:4.27
+T	iterat	115:4.56 131:4.76
+T	iteration	121:7.94 131:4.76
+T	iterativ	113:3.58 114:3.72 143:3.96 151:4.04 153:3.77 155:6.51
+T	iterator	69:4.34 313:9.85
+T	itself	4:1.27 10:1.45 17:1.29 18:1.30 26:1.27 48:1.23 56:1.19 59:1.98 64:1.23 73:2.75 88:1.33 89:1.29 92:1.36 99:3.02 216:4.00 219:4.24 262:4.00 279:3.84 363:3.83 452:4.10
+T	j2e	303:8.53
+T	jailbreak	61:7.22 152:5.15
+T	jam	360:8.71
+T	jamstack	8:4.37 360:10.34
+T	java	19:2.51 24:2.15 49:2.11
+T	javascript	8:4.26 40:4.26 49:2.11 198:4.35 352:4.24 353:4.14 360:7.48
+T	jitter	90:2.44 95:2.47 227:5.55
+T	job	9:0.61 11:0.64 16:0.67 22:1.40 23:1.58 24:0.56 29:1.31 30:1.46 31:1.85 34:0.59 35:1.07 38:0.55 39:1.63 41:1.09 42:1.08 44:1.63 49:0.55 50:0.88 52:1.39 53:1.06 55:1.81 57:1.22 58:1.20 63:1.05 64:1.69 65:0.60 66:0.91 67:1.47 70:0.87 71:1.21 74:0.60 75:1.09 76:0.88 77:1.68 80:1.06 82:0.59 86:1.82 88:0.59 92:0.92 93:0.59 100:1.20 101:0.61 102:0.60 106:1.10 229:4.30 263:4.25 397:4.37 404:8.23 410:7.51
+T	join	4:2.38 6:1.65 16:2.73 18:4.12 43:1.54 56:4.36 62:1.57 87:1.54 100:1.53 121:4.00 126:5.96 162:3.90 246:3.86 253:3.92 390:4.25 409:3.96
+T	journal	175:5.49
+T	journey	2:4.09 211:4.88 333:4.72
+T	js	8:6.43
+T	json	5:2.07 33:1.98 47:6.17 49:1.95 112:3.84 141:4.08 247:6.69 347:6.24 396:6.72 442:6.51
+T	jsonl	33:2.66
+T	judg	33:2.89 38:2.89 60:1.93 98:5.71 106:3.04 138:9.72 140:4.46
+T	judgement	2:0.40 4:0.41 9:0.45 10:0.47 12:0.40 16:0.49 17:0.42 18:0.42 20:0.37 22:0.42 23:0.42 25:0.44 28:0.43 29:0.41 33:0.40 39:0.38 40:0.43 41:0.42 42:0.42 43:0.41 44:0.42 47:0.44 48:0.40 49:0.40 50:0.42 53:0.41 54:0.42 55:0.44 58:0.40 60:0.42 61:0.42 63:0.40 64:0.40 66:0.43 67:0.43 68:0.42 72:0.39 74:0.44 76:0.42 77:0.41 79:0.40 80:0.41 83:0.43 84:0.41 87:0.41 89:0.42 90:0.42 92:0.44 93:0.43 94:0.41 95:0.43 98:0.42 99:0.43 104:0.43 105:0.45 106:0.43
+T	judgment	138:5.41
+T	jump	8:1.98 17:1.92 20:1.72 39:1.76 73:1.91 391:5.41
+T	jwt	62:7.58 442:10.55
+T	kafka	51:7.54 378:8.41 405:7.69
+T	keep	1:0.22 2:0.47 3:0.55 5:0.31 6:0.21 7:0.21 8:0.20 10:0.55 12:0.19 13:0.48 14:0.44 16:0.51 17:0.20 19:0.52 22:0.20 23:0.58 24:0.37 25:0.21 27:0.18 28:0.31 29:0.48 30:0.42 32:0.31 33:0.41 34:0.20 35:0.30 37:0.52 38:0.49 40:0.57 42:0.30 43:0.37 45:0.46 46:0.43 50:0.20 52:0.48 53:0.53 54:0.50 55:0.51 56:0.49 57:0.50 58:0.30 60:0.31 61:0.48 62:0.55 63:0.30 68:0.20 69:0.20 72:0.19 73:0.20 74:0.32 75:0.20 76:0.59 77:0.19 78:0.51 79:0.19 80:0.19 81:0.46 82:0.38 83:0.49 84:0.37 85:0.28 87:0.45 88:0.43 89:0.42 90:0.42 92:0.47 94:0.54 95:0.42 96:0.19 98:0.20 100:0.45 101:0.32 102:0.21 103:0.31 104:0.51 105:0.51 106:0.20 107:0.42 122:2.61 194:3.03 196:2.93 218:3.11 219:3.07 245:2.82 246:2.90 248:3.14 266:2.69 267:2.90 342:3.09 349:3.03 359:2.93 381:3.16 382:2.80 395:3.11 402:2.96 405:2.83 412:3.06
+T	kept	7:3.54 14:3.36 33:1.45 43:1.47 48:1.43 50:1.49 56:1.38 57:1.52 85:1.36 103:1.53 349:5.70
+T	ketama	210:8.80
+T	key	4:0.84 6:2.40 12:1.27 17:0.86 22:0.86 29:1.97 30:0.87 34:1.35 36:2.43 38:1.29 42:1.32 52:0.86 56:0.79 60:0.86 61:1.33 63:0.83 64:2.58 66:1.86 70:2.35 73:0.86 76:1.83 80:0.84 84:0.84 86:1.79 89:1.82 94:2.75 102:0.90 105:0.92 183:5.35 210:4.45 236:3.18 251:4.81 268:3.30 275:5.32 276:4.35 347:5.27 382:4.84 385:5.94 425:3.35 431:5.86 433:4.71 445:3.35 447:3.39
+T	keyfram	27:2.46
+T	keyset	379:8.24
+T	keyword	28:2.82 423:8.93
+T	kg	133:8.24
+T	kill	81:3.81 84:2.39 285:5.55
+T	kimball	272:8.62
+T	kind	5:1.26 8:2.71 9:2.77 10:3.65 18:1.26 20:1.12 26:1.22 29:1.24 49:1.19 54:1.25 63:1.20 82:1.29 98:1.27 103:1.27 180:4.19 259:4.79 396:4.53
+T	kit	292:8.21 355:7.65
+T	know	4:1.24 6:0.86 11:1.38 13:0.91 14:0.90 15:0.83 16:0.95 28:0.83 29:1.73 32:1.74 33:2.22 36:0.81 38:0.79 39:1.18 44:0.82 53:1.71 58:1.96 64:0.77 65:1.92 66:0.84 72:1.20 81:0.83 89:0.81 94:0.81 96:0.77 98:0.83 99:0.84 100:0.80 104:0.85 105:1.33 254:3.99 302:4.15 329:3.95 387:4.25 445:4.46
+T	knowledg	3:2.27 12:6.81 124:8.07 133:7.15 149:7.32 167:4.16
+T	known	1:0.89 5:0.80 6:0.84 9:0.85 10:0.89 15:0.81 20:0.71 35:0.78 37:0.81 38:0.77 53:0.77 57:0.80 58:0.77 62:0.79 63:0.76 64:0.75 65:0.83 72:0.75 73:0.79 77:0.78 78:1.25 82:0.82 83:0.82 85:1.14 86:0.76 92:0.83 98:0.80 103:1.71 105:0.85 107:1.23 441:4.86 461:4.72
+T	kubernet	9:5.48 16:2.12 44:1.82 76:1.81 81:1.85 85:1.64
+T	kv	118:8.97
+T	l10n	359:8.64
+T	label	3:3.00 33:5.31 37:2.10 38:1.98 148:5.20
+T	labell	158:8.97
+T	laboratory	40:2.84
+T	lack	10:2.72 43:2.38
+T	lag	23:5.40 30:2.07 36:3.85 74:5.80 263:5.58
+T	land	62:2.43 107:2.43
+T	languag	1:3.47 3:1.67 4:1.11 5:1.15 13:1.27 19:1.94 28:2.45 31:1.70 38:3.10 47:2.82 55:1.20 59:2.40 61:2.42 66:1.18 79:1.08 87:3.33 98:2.63 100:2.74 116:3.23 117:3.07 127:3.09 138:3.17 149:3.12 154:3.18 159:3.18 161:2.69 167:4.25 169:3.27 231:3.43 297:3.30 359:5.44 383:5.11
+T	laptop	68:2.07 72:4.59 104:2.13 283:6.01
+T	laravel	31:3.77 57:1.83 58:1.76 67:1.88 72:2.68 86:2.72
+T	larg	7:0.86 10:1.37 19:0.93 23:0.83 24:0.79 27:1.43 28:1.28 30:2.08 33:0.79 35:0.80 40:2.21 43:0.80 46:1.28 47:0.85 50:2.24 51:1.78 52:0.82 53:0.79 59:0.80 69:2.33 75:0.83 77:0.80 78:1.28 80:1.24 84:1.24 85:1.79 89:0.81 92:0.86 93:0.85 102:2.31 116:3.47 138:3.40 139:3.14 149:3.35 162:3.47 244:3.41 365:3.17 379:3.17 390:3.78 430:3.17
+T	larger	21:1.69 24:1.67 30:1.73 77:1.69 89:1.71 90:1.73 102:1.79 124:4.65 200:4.76
+T	largest	40:1.87 42:1.80 46:2.86 54:1.81 80:2.75 89:1.80
+T	last	6:0.93 12:0.83 15:0.90 23:0.90 29:1.66 39:0.81 43:0.87 44:0.89 46:1.39 48:1.62 53:1.34 54:0.88 58:0.85 63:1.99 65:0.92 66:0.91 69:0.90 71:1.35 75:0.90 79:0.84 80:0.86 81:0.90 89:0.88 97:0.86 101:0.94 102:0.92 104:1.91 175:4.19 229:4.30 279:4.01 402:6.62 421:4.34
+T	lat	7:1.23 15:2.52 20:1.05 30:1.18 35:3.44 36:1.16 48:1.12 56:3.31 58:1.14 63:1.76 71:1.80 75:2.73 76:1.17 84:1.15 88:1.20 96:1.10 106:1.21 403:5.91
+T	latency	90:2.77 118:3.11 119:3.25 126:3.23 147:3.30 179:3.25 212:3.22 237:3.36 238:3.11 278:3.25 317:3.35 374:3.56 420:3.49
+T	later	3:0.80 6:2.02 16:1.00 18:0.87 24:1.59 25:2.21 26:0.84 27:0.77 30:0.87 31:0.82 35:1.96 42:1.62 47:1.37 59:0.85 65:0.90 67:0.89 74:2.13 77:1.31 86:1.29 87:1.31 90:0.86 92:2.02 95:0.87 98:0.87 99:0.88 101:0.92 104:2.43 107:0.86 249:7.06 263:4.71 329:4.38
+T	latest	76:2.75 278:5.30
+T	launch	83:7.30
+T	law	29:2.20 42:2.20 52:2.22
+T	layer	1:2.05 4:2.92 5:2.30 11:2.05 13:2.04 20:2.14 21:2.55 22:3.49 38:1.82 48:2.22 49:1.16 52:2.29 78:1.91 95:1.23 103:1.90 105:2.39 111:4.39 134:2.92 141:3.07 163:2.85 170:5.06 171:3.03 174:2.95 184:5.95 212:4.64 230:3.16 250:2.84 254:5.70 265:3.12 297:5.71 302:3.00 320:5.87 420:4.84
+T	layout	68:2.78 365:8.95
+T	lazy	27:2.56 40:3.49 45:2.85 84:3.39 85:2.60 179:6.19 237:6.31 321:4.69 353:7.68 358:6.11 424:7.56
+T	lead	44:1.57 61:1.56 62:1.57 67:1.63 72:1.48 79:1.49 82:2.49 87:1.54
+T	leader	44:5.52 76:3.42 86:4.10 89:2.79 90:1.82 104:2.88 222:10.46
+T	leak	33:4.45 61:5.00 90:1.73 94:4.80 99:1.77 102:1.79 105:4.30 123:3.99 195:4.74 447:5.00
+T	leakag	134:5.30
+T	learn	1:1.69 3:1.40 21:1.48 29:1.49 33:1.45 44:1.51 54:1.50 59:1.48 61:1.50 70:3.16 127:7.71 129:6.90 167:7.07
+T	leas	28:2.57 31:2.79 39:1.93 44:3.09 50:2.53 56:2.40 63:2.01 64:2.77 66:2.13 72:2.44 75:2.11 86:2.47 89:2.53 213:7.07 219:8.68 222:7.11 454:4.44
+T	least	12:2.21 18:1.88 29:1.86 31:1.82 34:1.91 51:2.37 52:1.21 59:1.85 61:2.57 64:1.80 68:1.89 70:1.84 75:1.90 81:1.23 92:1.95 100:1.19 328:4.13 350:3.57 373:7.17 385:5.73 443:7.21 450:3.62 463:3.67
+T	leav	14:2.51 18:0.96 22:0.96 23:0.97 27:1.35 31:0.92 34:0.98 36:2.50 42:2.03 49:0.91 50:2.19 57:2.21 58:0.93 63:1.44 66:0.99 70:1.45 73:0.95 75:0.98 76:0.96 87:0.94 88:0.98 89:0.95 92:1.01 94:0.95 121:5.67
+T	left	50:1.71 56:1.57 60:2.67 67:1.79 71:1.70 73:1.71 107:1.72 233:5.88
+T	leftover	84:2.71
+T	legacy	25:6.45 78:5.96 232:5.52
+T	length	103:2.80 156:5.13
+T	les	1:1.51 24:2.03 27:2.92 32:1.34 40:3.13 73:1.34 75:1.37 78:1.37 84:1.32 92:1.41 95:1.36 96:1.26 100:1.31 139:3.67 327:4.13 353:3.79 363:3.83 388:4.24 395:5.76
+T	lesson	15:2.81
+T	let	2:0.45 11:1.22 12:0.45 13:0.53 14:0.52 18:1.17 23:0.49 26:0.89 27:0.43 28:1.03 39:0.44 40:0.49 41:0.74 43:1.33 44:1.10 45:1.40 46:0.49 47:0.76 48:0.99 49:0.46 54:0.90 56:0.97 59:1.33 60:1.31 61:1.01 62:1.02 63:0.46 64:1.14 68:0.48 69:1.17 70:0.47 71:1.01 72:0.45 75:0.49 77:0.47 80:0.46 81:0.49 82:1.03 84:1.09 86:0.72 87:0.73 88:0.49 90:0.48 92:1.04 93:0.50 96:1.07 100:0.47 102:1.18 104:1.04 105:0.51 106:0.49 168:2.81 194:2.71 201:2.60 204:2.57 205:2.74 213:2.75 222:2.78 255:2.75 270:2.55 279:2.50 305:2.44 332:3.59 339:2.62 343:2.74 377:2.86 378:2.61 382:2.51 383:2.68 403:2.81 419:2.51 434:2.37 435:2.72 445:2.78 448:2.62 453:2.57 457:3.46
+T	letter	23:1.96 31:2.31 42:1.93 47:1.31 48:2.30 49:1.87 50:2.36 51:2.02 53:2.33 57:1.95 58:1.89 70:1.90 75:1.97 88:2.41 103:1.96 380:10.69
+T	level	2:4.88 13:3.45 52:5.74 121:5.50 144:5.35 159:3.41 173:5.56 196:5.42 238:3.19 336:3.75 346:5.28 452:5.87 459:5.32
+T	lexical	423:5.03
+T	library	1:2.59 7:2.33 14:2.31 20:0.75 23:1.31 27:1.18 31:1.74 38:1.90 40:0.86 43:1.56 44:1.59 47:1.62 50:0.83 55:0.88 57:0.84 58:1.26 62:0.84 72:0.79 73:0.83 83:0.86 84:1.28 92:1.34 95:1.31 99:1.32 101:2.44 102:0.87 103:1.31 105:1.36 283:4.81 340:4.68 345:7.29 355:6.74
+T	licenc	1:3.11
+T	lifecycl	160:3.94 231:4.28 318:4.43 357:4.04 372:6.18 431:6.72
+T	lifetim	321:6.41
+T	lightest	79:5.71
+T	lightweight	294:5.55
+T	lik	6:2.93 29:1.33 30:1.35 42:1.33 47:1.40 49:1.28 57:1.35 60:1.35 68:1.35 76:2.85 78:1.37 80:1.31 84:1.32 265:5.67
+T	limit	3:0.86 4:1.09 5:0.91 9:0.63 10:0.66 12:0.55 14:0.64 15:0.92 20:0.53 23:0.92 30:0.91 35:0.58 36:0.90 38:1.08 39:0.85 40:0.60 41:0.59 50:0.90 51:0.62 53:0.57 54:0.90 56:1.29 61:0.58 62:0.91 65:0.94 66:0.61 67:0.93 69:1.36 71:1.34 73:1.77 74:0.62 75:1.12 76:0.59 80:1.23 81:1.50 85:1.57 88:0.60 90:1.58 93:0.61 102:1.45 105:0.63 107:0.59 172:2.91 205:2.91 206:4.80 212:2.65 222:2.96 225:2.76 233:2.97 268:2.91 325:2.76 328:4.50 343:2.91 349:2.88 391:4.32 395:2.96 411:2.65 428:2.85 429:2.88 434:2.52 441:2.71 449:5.20 459:2.69
+T	limiter	73:5.86 411:9.91
+T	lin	2:1.27 14:1.47 17:1.34 24:2.03 26:1.31 33:1.29 41:2.55 43:1.32 66:1.39 93:3.93 96:1.26 99:1.38 100:3.59
+T	linear	147:7.21 268:4.87 430:4.27
+T	linguistic	169:8.69
+T	link	5:1.35 6:2.16 8:2.58 24:1.30 28:3.29 33:1.29 38:1.30 39:3.41 47:1.40 61:2.07 62:3.26 67:1.39 69:1.37 157:4.70 439:8.35 444:8.75 456:7.02
+T	lint	26:7.17
+T	linter	26:7.53
+T	linux	84:5.81
+T	list	2:0.79 4:0.82 5:1.30 7:1.34 13:1.41 20:0.75 26:1.91 33:0.81 36:0.83 40:0.86 43:0.82 46:0.86 47:1.34 50:0.83 53:0.82 54:1.29 55:0.88 58:1.26 63:0.80 65:0.88 66:0.87 67:0.87 69:2.56 76:1.29 77:0.82 80:1.76 92:0.88 98:1.31 103:0.85 348:3.89 369:8.26 391:4.13 409:6.64 437:3.93
+T	listen	291:9.46
+T	listener	11:4.68 316:8.90
+T	littl	27:1.71 41:1.94 46:1.97 93:2.00 338:4.83 443:4.86
+T	liv	7:2.34 10:1.01 12:1.34 13:1.01 16:2.09 21:1.91 22:1.94 23:0.92 30:2.31 31:0.87 36:0.89 42:0.90 43:2.07 45:0.93 46:1.95 55:0.95 56:0.83 63:0.87 72:2.50 80:2.18 81:1.95 89:2.08 93:0.94 97:0.89 101:2.27 107:2.64 146:5.50 168:3.71 252:6.49 257:3.50 350:5.17 382:3.31 409:5.87 434:3.13 444:3.59 456:3.58 458:3.56
+T	livekit	96:2.60
+T	livenes	335:8.44
+T	llama	132:9.16
+T	llm	33:2.89 38:5.23 85:4.87 98:5.39 106:5.72 109:4.10 111:2.22 117:2.46 118:4.20 119:2.48 120:4.29 122:2.30 128:4.06 129:4.56 131:2.46 132:4.29 133:2.37 134:4.28 135:4.27 138:5.07 140:4.54 142:5.04 147:2.52 148:3.92 149:3.97 151:2.59 152:4.61 153:2.41 155:2.34 161:3.67 163:4.24 165:2.60
+T	load	4:1.44 5:0.98 7:0.66 9:0.68 12:0.94 15:1.21 18:0.64 19:0.72 20:0.57 21:0.62 27:0.90 31:0.61 32:1.54 35:0.62 36:0.62 39:0.58 40:1.67 43:0.62 45:1.47 46:1.00 48:1.91 50:1.89 52:0.63 56:0.58 63:0.95 64:0.60 72:1.15 73:0.63 74:1.02 77:0.62 81:1.36 83:0.65 84:0.62 85:1.28 89:1.45 90:1.82 95:0.99 104:1.01 106:1.22 204:2.61 208:2.46 212:2.53 221:3.83 223:5.20 224:5.03 225:2.64 226:2.76 227:2.68 230:2.76 237:4.96 247:2.56 249:5.18 250:4.97 262:4.14 275:2.65 335:2.55 353:4.36 358:4.36 366:2.46 367:2.51 402:2.69 420:2.75 424:4.19 427:4.00
+T	loader	262:5.47
+T	local	12:3.73 21:1.54 62:3.81 65:2.51 70:1.53 76:1.57 87:2.93 93:1.63 104:4.26 132:6.21 193:6.69 197:4.24 359:6.32 376:3.86 439:3.98
+T	localization	359:8.64
+T	locat	231:5.85
+T	location	17:2.76 407:5.70
+T	lock	30:2.41 31:1.00 35:1.95 44:3.09 58:1.01 63:1.56 64:1.90 67:1.66 68:2.40 70:1.94 71:3.05 74:1.67 75:2.42 76:1.97 79:0.99 84:1.02 86:2.49 89:1.60 97:1.02 105:2.79 107:3.00 213:8.76 256:8.29 258:8.46 314:7.62
+T	lockstep	56:7.67 381:10.92
+T	log	4:0.62 8:0.65 12:0.60 14:0.69 15:1.21 17:0.98 29:0.97 30:0.64 37:1.47 38:1.32 41:1.99 42:1.19 45:0.65 46:0.65 49:1.75 51:0.67 55:1.38 58:0.61 59:0.97 60:1.90 61:0.98 62:1.77 63:0.61 65:1.01 66:1.37 68:0.64 74:0.66 77:1.18 79:1.16 82:1.00 83:1.48 84:0.97 88:1.22 92:1.79 94:1.77 98:0.99 99:1.88 100:1.18 101:0.68 103:0.99 128:5.18 164:5.34 178:5.31 211:3.22 235:6.62 238:6.03 277:6.62 329:5.00 331:6.77 341:3.25 347:6.72 378:3.29 434:2.98
+T	logic	2:1.72 14:1.99 20:4.58 21:2.77 22:5.28 25:1.89 171:2.97 182:3.10 184:3.38 192:2.77 199:3.25 262:2.96 265:3.06 293:3.11 307:2.91 313:3.44 315:3.35 320:3.20 326:4.50 337:2.90 357:2.99 359:2.99 360:3.03 374:3.15
+T	logical	89:2.75 271:9.38 276:7.85
+T	login	2:1.37 8:2.29 12:1.37 17:1.44 18:2.25 29:2.22 39:1.32 41:1.46 60:2.74 62:4.42 84:1.42 439:6.54 443:4.08 444:7.76 447:6.82 453:7.03
+T	logina	60:2.77
+T	logit	124:8.31
+T	logout	84:2.71
+T	long	7:0.81 8:0.80 21:1.63 24:2.07 29:1.64 30:2.13 35:1.45 36:1.19 39:1.71 40:1.23 43:0.76 44:0.78 55:0.82 63:1.94 69:1.67 73:0.77 77:1.77 78:0.79 79:2.20 80:1.76 81:1.22 83:0.80 88:0.79 93:2.15 95:1.90 96:1.99 98:1.21 100:1.76 101:1.26 102:0.81 106:1.49 107:0.77 111:6.36 175:3.54 197:5.70 233:3.79 239:3.85 369:3.49 391:3.49 395:3.77 411:3.38
+T	longer	1:1.24 12:1.04 14:1.83 15:1.13 20:0.99 23:1.73 33:2.30 35:1.08 36:1.09 39:1.59 40:1.14 50:1.70 52:1.11 74:1.16 89:2.34 95:1.12 101:2.43 105:1.18 107:1.71 388:5.25
+T	look	6:1.32 9:1.19 13:0.67 14:0.66 17:1.14 18:0.61 23:0.61 27:0.54 29:0.60 32:0.60 33:0.58 35:0.92 40:0.95 41:0.61 42:0.93 43:0.92 44:0.60 46:1.15 47:0.96 48:0.90 49:0.57 54:1.71 58:1.56 59:0.92 60:1.14 61:0.60 63:0.58 64:0.57 65:0.63 67:0.62 68:0.61 69:0.62 72:0.89 75:0.61 76:1.28 77:1.45 80:0.59 82:0.62 84:0.59 86:0.58 94:0.92 98:0.61 237:7.28 351:4.50 355:4.46
+T	lookup	3:2.27 79:3.61 236:9.32
+T	loop	3:1.53 20:2.63 27:2.27 30:1.62 31:1.00 33:1.56 38:1.57 47:2.26 58:1.93 59:2.38 61:1.96 63:1.92 68:1.98 69:1.07 76:2.53 86:1.00 90:1.05 96:1.89 98:1.63 100:1.94 109:2.94 113:6.76 131:6.07 137:5.60 146:4.92 151:5.69 153:5.10 155:6.13 196:6.31 308:6.85 312:6.20 394:3.62
+T	loos	174:4.28 189:4.53 315:4.94 316:4.68
+T	lora	3:4.04 139:10.56
+T	los	5:0.76 9:0.81 11:0.85 15:0.77 17:0.75 21:0.74 23:2.08 29:0.75 30:1.74 31:1.13 37:0.77 43:1.59 44:1.61 45:0.77 50:1.60 56:1.53 57:1.92 59:1.83 60:0.76 67:1.20 71:1.60 75:2.04 77:0.74 83:0.78 84:0.74 85:1.52 86:0.73 88:1.19 93:1.64 95:0.77 101:1.66 102:0.79 104:1.86 132:3.90 223:4.06 229:4.13 260:4.24 358:3.79 373:3.84
+T	lost	7:0.88 9:0.90 10:0.94 18:0.84 23:0.85 29:1.77 31:0.80 36:0.83 42:0.83 43:2.02 44:1.30 53:1.56 56:0.77 57:0.84 58:0.81 70:2.24 71:2.19 72:2.26 75:0.85 76:0.84 86:0.80 88:0.86 89:1.78 90:0.84 94:0.83 99:0.86 103:0.85 104:1.33 105:0.90 245:4.04 386:4.49 399:4.32 402:4.25 409:4.28
+T	lot	23:2.47 93:2.53
+T	lotti	27:6.96
+T	loud	27:2.17
+T	low	3:1.69 9:4.01 13:2.03 48:1.73 51:1.91 55:1.91 139:10.03
+T	lower	32:2.05 58:1.99 98:2.07 119:4.24 179:4.24 298:4.65
+T	lucky	98:2.79
+T	lunch	71:2.73
