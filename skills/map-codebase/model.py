@@ -42,6 +42,7 @@ def prepare(M, S, stops, fs, read, anchor, say):
         if len(given) != len(set(given)): no("model", f"a folder of area {a['id']} is on two stations")
         free = [p for p in Q if "folders" not in p]
         if rest and not free: no("model", f"folders on no station: {', '.join(rest[:6])}")
+        if len(Q) > 1 and rest and free: free[0]["rest"] = rest
         for p in Q: p.setdefault("folders", rest if free and p is free[0] else [])
     used = [p["part"] for p in P]
     for k in set(used):
@@ -175,5 +176,5 @@ def place(P, O, K, B, M, no):
             if dx < cw * 1.6: g = (a["x"] + b["x"]) / 2 + off * .6; way = [A, (g, A[1]), (g, Z_[1]), Z_]
         k.update(way=[[round(u, 2), round(v, 2)] for u, v in way], ya=a["y"], yb=b["y"])
     box = [min([m["x"] - m["w"] / 2 for m in out] + [o["x"] - 7 for o in O]), min([m["z"] - m["d"] / 2 for m in out] + [o["z"] - 6 for o in O]), max([m["x"] + m["w"] / 2 for m in out] + [o["x"] + 7 for o in O]), max([m["z"] + m["d"] / 2 for m in out] + [o["z"] + 11 for o in O])]
-    keep = ("id", "n", "part", "form", "area", "topics", "folders", "whole", "x", "y", "z", "floor")
-    return {"parts": [{k: p[k] for k in keep} for p in P], "outside": [{"id": o["id"], "n": o["n"], "x": o["x"], "y": 0, "z": o["z"], "floor": True} for o in O], "links": K, "mats": out, "bus": bus, "box": box, "az": M.get("az", -.36)}
+    keep = ("id", "n", "part", "form", "area", "topics", "folders", "whole", "rest", "x", "y", "z", "floor")
+    return {"parts": [{k: p[k] for k in keep if k in p} for p in P], "outside": [{"id": o["id"], "n": o["n"], "x": o["x"], "y": 0, "z": o["z"], "floor": True} for o in O], "links": K, "mats": out, "bus": bus, "box": box, "az": M.get("az", -.36)}

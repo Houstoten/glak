@@ -141,7 +141,7 @@ def source(w, s):
         if not where or not isinstance(num, int): return say(w, "pull requests can only be checked on GitHub")
         body, d, head, done = "", "", "", set()
         found = lambda: flat(s.get("quote") or "-") in flat(body)
-        for kind in ("issues/%d" % num, *(f"{k}/{num}/comments?per_page=100&page={i}" for k in ("issues", "pulls") for i in range(1, 11))):
+        for kind in ("issues/%d" % num, *(f"{k}/{num}/comments?per_page=100&page={i}" for k in ("issues", "pulls") for i in range(1, 31))):
             if found() or kind[:6] in done: continue
             r = subprocess.run(["gh", "api", f"repos/{where}/{kind}"], capture_output=True, text=True)
             if r.returncode: done.add(kind[:6] if "?" in kind else "")
@@ -211,6 +211,8 @@ if miss:
 model = None; Y = S.get("model"); Y = load(spec.parent / Y["file"]) if Y and "file" in Y else Y
 if Y and not draft and not bad: model = scale.prepare(Y, S, stops, fs, read, anchor, say)
 elif not draft and not Y: say("map", '"model" is missing, see SKILL.md section 5')
+rest = [(p["id"], r) for p in (model or {}).get("parts", []) if (r := p.pop("rest", None))]
+if rest: warn.append('stations without "folders" get what is left of their area. Is this right? ' + "; ".join(f"{i}: {', '.join(r[:2])}{f' and {len(r) - 2} more' if len(r) > 2 else ''}" for i, r in rest))
 for x in warn: print("Note:", x)
 if bad: sys.exit(f"{len(bad)} problems:\n- " + "\n- ".join(bad))
 use = g.imports(root, fs, told, lambda n: bool(g.TESTS.search(n))); back = collections.defaultdict(list)
