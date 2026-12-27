@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "glak",
-  "version": "0.14.0",
-  "description": "Researches software architecture decisions for building new software and refactoring old code, using linked examples from real open-source projects. Returns a short decision note and changes no files.",
+  "version": "0.15.0",
+  "description": "Researches software architecture decisions for building new software and refactoring old code, using linked examples from real open-source projects. Also draws an interactive 3D map of a codebase when you ask for one.",
   "author": {
     "name": "Ivan Husarov",
     "url": "https://github.com/Houstoten"
@@ -14,14 +14,15 @@
     "architecture",
     "research",
     "refactoring",
-    "patterns"
+    "patterns",
+    "visualization"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "glak",
         "shortDescription": "Research before you build",
-        "longDescription": "Researches software architecture decisions for building new software and refactoring old code, using linked examples from real open-source projects. Returns a short decision note and changes no files.",
+        "longDescription": "Researches software architecture decisions for building new software and refactoring old code, using linked examples from real open-source projects. Also draws an interactive 3D map of a codebase when you ask for one.",
         "developerName": "Ivan Husarov",
         "category": "Productivity",
         "capabilities": [],

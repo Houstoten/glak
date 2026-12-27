@@ -17,3 +17,4 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 tests/check.py
+      - run: python3 tests/map/check.py

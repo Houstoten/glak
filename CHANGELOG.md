@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.15.0
+
+- New skill `map-codebase`: draws an interactive 3D map of a repository, only when you ask for one.
+
 ## 0.14.0
 
 First version in this repository.

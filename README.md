@@ -21,9 +21,17 @@ glak is made to take one look before the first choice that is hard to undo. It g
 - the riskiest step, to try first
 - when this advice does not fit
 
-Your agent does the building. glak changes no files.
+Your agent does the building. The research changes no files.
 
 You can read the same pages on [glak.dev](https://glak.dev).
+
+## Draw a map of your codebase
+
+Ask "draw an architecture map of this project". Your agent reads the code and builds one HTML page: a 3D model that you can turn, where each service or module is an object and the main pipelines play from start to end. Each step shows the real lines of code, and patterns link to their page on glak.dev.
+
+- Scripts check that every quoted line and function is in your code. They can't tell whether an explanation is right, so read it before you show it to others.
+- It starts only when you ask. A large repository takes long and uses many tokens.
+- It needs Python 3.9 or later and git. The page is saved outside your project, in `~/architecture-maps/`.
 
 ## Install
 
@@ -63,9 +71,10 @@ Optional: a short reminder for your `AGENTS.md` or `CLAUDE.md`. Ask your agent: 
 
 ## What it does with your code
 
-- The plugin is text files and one short shell script, [`glak.sh`](skills/research-software-architecture/glak.sh), which searches those files. You can read all of it.
-- The script uses no network and writes nothing. glak itself has no server, account or tracking.
-- For something new, your agent also does one web search for existing solutions and opens up to three pages. For other questions it does so only if you ask, or if the answer depends on a current price, version, rule or limit. It is told to use general words, never your code or names. To switch this off, write "glak: no web search" in your `CLAUDE.md` or `AGENTS.md`.
+- The plugin is text files and a few scripts. You can read all of them. glak itself has no server, account or tracking.
+- **Research:** one short shell script, [`glak.sh`](skills/research-software-architecture/glak.sh), searches the text files. It uses no network and writes nothing.
+- **Map:** the Python scripts in [`skills/map-codebase`](skills/map-codebase) read your repository and write the map. They never run your code. If a map quotes a pull request or issue as the reason for a decision, they read it with GitHub's `gh` tool. When you open the page, it loads fonts from Google and three.js from cdnjs. It contains excerpts of your code, so treat it like the code itself.
+- For research on something new, your agent also does one web search for existing solutions and opens up to three pages. For other questions it does so only if you ask, or if the answer depends on a current price, version, rule or limit. It is told to use general words, never your code or names. To switch this off, write "glak: no web search" in your `CLAUDE.md` or `AGENTS.md`.
 - Your agent processes your code as in any other session.
 
 More in [PRIVACY.md](PRIVACY.md).
@@ -73,6 +82,7 @@ More in [PRIVACY.md](PRIVACY.md).
 ## Limits
 
 - This is an early version. No person has reviewed the example pages yet. Links and quotes were checked by scripts and models.
+- The explanations in a map are written by your agent and can be wrong.
 - The pages cover common decisions, not all of them. If none fits, glak says that it has no checked example.
 - Real projects differ from yours. Each page names the differences.
 
