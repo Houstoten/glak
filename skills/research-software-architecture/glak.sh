@@ -29,7 +29,7 @@ search)
     $1 == "S" { n = split($2, x, " "); for (i = 1; i <= n; i++) stop[x[i]] = 1
       gsub(/[^a-z0-9]+/, " ", line); n = split(line, q, " "); for (i = 1; i <= n; i++) if (length(q[i]) > 1 && !(q[i] in stop)) want[stem(q[i])] = 1; next }
     $1 == "D" { kind[$2] = $3; text[$2] = $4; next }
-    $1 == "T" && ($2 in want) { m = split($3, x, " "); for (i = 1; i <= m; i++) { split(x[i], y, ":"); score[y[1]] += y[2] } }
+    $1 == "T" && ($2 in want) { m = split($3, x, " "); for (i = 1; i <= m; i++) { split(x[i], y, ":"); score[y[1]] += int(y[2] * 100 + 0.5) } }
     END {
       top("page", 5, "Pages:"); top("pattern", 3, "Patterns:")
       if (!shown) print "Nothing found. Search with other English words, or read evidence/INDEX.md." }
