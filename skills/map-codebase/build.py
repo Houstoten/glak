@@ -46,7 +46,7 @@ def anchor(w, c):
         frm = next((i for i, x in enumerate(L) if i >= frm and q in x), None)
         if frm is None: return say(w, f"not in {f}: {q!r}")
     at = [i for i, x in enumerate(L) if i >= frm and t in x]
-    if not at: return say(w, f"not in {f}: {t!r}" + (" (after the first text)" if inside else ""))
+    if not at: return say(w, f"not in {f}: {t!r}" + (f" after line {frm + 1}, where {inside[-1]!r} is" if inside else ""))
     if len(at) > 1 and not inside: return say(w, f"{t!r} is in {f} {len(at)} times, first on lines {', '.join(str(i + 1) for i in at[:4])}. Take a longer text, or name the function first: \"def name >> text\"")
     l = at[0]; n = c.get("lines", 0); out = {"s": c.get("says", ""), "f": f.rpartition("/")[2], "l": l + 1, "p": f, "u": f"{web}/blob/{sha}/{f}#L{l + 1}" if web else ""}
     if not out["s"]: say(w, f'"says" is missing for {f}')
@@ -120,7 +120,7 @@ for ai, a in enumerate(S["areas"]):
         P.append({"p": p, "deep": f.get("says", "")})
     a["packages"] = P
 # architecture, patterns and decisions: each with proof
-Z = S.get("design"); Z = json.loads((spec.parent / Z["file"]).read_text()) if Z and "file" in Z else Z
+Z = S.get("design"); Z = load(spec.parent / Z["file"]) if Z and "file" in Z else Z
 flat = lambda t: re.sub(r"[\s>*`#/]+", " ", t).strip().lower()
 def quoted(w, q, body, where):
     if not 12 <= len(q or "") <= 260: return say(w, '"quote" must have 12 to 260 characters')
@@ -139,12 +139,15 @@ def source(w, s):
     if "pull" in s:
         far = re.fullmatch(r"([\w.-]+/[\w.-]+)#(\d+)", str(s["pull"])); num = int(far[2]) if far else s["pull"]; where = far[1] if far else m[2] if m and "github" in m[1] else ""
         if not where or not isinstance(num, int): return say(w, "pull requests can only be checked on GitHub")
-        body, d, head = "", "", ""
-        for kind in ("issues/%d" % num, "issues/%d/comments?per_page=100" % num, "pulls/%d/comments?per_page=100" % num):
+        body, d, head, done = "", "", "", set()
+        found = lambda: flat(s.get("quote") or "-") in flat(body)
+        for kind in ("issues/%d" % num, *(f"{k}/{num}/comments?per_page=100&page={i}" for k in ("issues", "pulls") for i in range(1, 11))):
+            if found() or kind[:6] in done: continue
             r = subprocess.run(["gh", "api", f"repos/{where}/{kind}"], capture_output=True, text=True)
-            if r.returncode == 0:
+            if r.returncode: done.add(kind[:6] if "?" in kind else "")
+            else:
                 j = json.loads(r.stdout); d = d or (j.get("created_at", "")[:10] if isinstance(j, dict) else ""); head = head or (f"{'Pull request' if 'pull_request' in j else 'Issue'} #{num}{' in ' + where if far else ''}: {j.get('title')}" if isinstance(j, dict) else ""); body += "\n".join((x.get("title") or "") + "\n" + (x.get("body") or "") + "\n" for x in (j if isinstance(j, list) else [j]))
-                if flat(s.get("quote") or "-") in flat(body): break
+                if isinstance(j, list) and len(j) < 100: done.add(kind[:6])
         if not body: return say(w, f"#{s['pull']} can't be read with gh, so its words can't be checked. Quote a commit or a file instead")
         quoted(w, s.get("quote"), body, f"#{s['pull']}"); return {"q": s.get("quote"), "f": f"{head}, {d}", "u": f"https://github.com/{where}/issues/{num}"}
     say(w, 'a source needs "file", "commit" or "pull"')

@@ -4,7 +4,7 @@ PARTS = {
  "gate": "entry with a limited number of slots", "stages": "chambers in a row, one process with several steps", "router": "arm that points to one of several exits", "queue": "tracks with waiting jobs",
  "clock": "scheduler or timer", "loop": "event loop or update cycle", "match": "board and lens, comparing with a list or index", "dial": "classify, score or measure",
  "model": "neural network or model call", "tree": "syntax tree, component tree or graph", "mill": "compile, transform or optimize", "chip": "kernels on a processor or GPU",
- "vectors": "glass cases with points: vector store or separate stores per tenant", "database": "tables on disk", "cache": "shelves with a fast way in and out", "log": "tape: append-only log, journal or trace",
+ "vectors": "glass cases with points: vector store or separate stores per tenant", "database": "tables on disk", "cache": "drawers with a fast way in and out", "log": "tape: append-only log, journal or trace",
  "merge": "several inputs become one", "collect": "waits until all owed parts are there", "requests": "small services that answer requests", "writer": "clock, press and book: scheduled documents",
  "charts": "aggregates and statistics", "screen": "user interface or rendered output", "plugs": "adapters, drivers or plugins", "toolbox": "shared library", "checks": "build, tests and quality gates", "watch": "monitoring and operations"}
 BUS_X, X, Z, RISE = 17.5, 21, 23, 5
@@ -162,7 +162,7 @@ def place(P, O, K, B, M, no):
         for q in out[:i]:
             if abs(m["x"] - q["x"]) < (m["w"] + q["w"]) / 2 - .2 and abs(m["z"] - q["z"]) < (m["d"] + q["d"]) / 2 - .2: no("mats", f"{m['n']!r} and {q['n']!r} lie on top of each other. A mat is a rectangle around its stations: no station of another mat can stand inside it")
         for o in O:
-            if abs(o["x"] - m["x"]) < m["w"] / 2 + 5 and abs(o["z"] - m["z"]) < m["d"] / 2 + 4: no("model", f"{o['id']!r} is outside, but stands on the mat {m['n']!r}. Give it a column left or right of all stations")
+            if abs(o["x"] - m["x"]) < m["w"] / 2 + 5 and abs(o["z"] - m["z"]) < m["d"] / 2 + 4: no("model", f"{o['id']!r} is outside, but stands on the mat {m['n']!r}. Give it a free place beside the mats")
     at = {p["id"]: p for p in P + O}; G = cw / 2; lane_of = {}
     for i, k in enumerate(K):
         a, b = at[k["a"]], at[k["b"]]; j = lane_of.setdefault((a["at"][1], b["at"][1]), []); off = ((len(j) + 1) // 2) * (.9 if len(j) % 2 else -.9); off = max(-2.7, min(2.7, off)); j.append(i); s = 1 if b["x"] > a["x"] else -1; dx = abs(b["x"] - a["x"]); edge = 7.2

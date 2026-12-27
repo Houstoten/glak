@@ -30,7 +30,7 @@ If your agent does not fill in `${CLAUDE_SKILL_DIR}`, use the folder of this fil
 
 ## 2. Plan the areas
 
-- **First area: the main road.** The path that most work in this system takes from start to end, such as a request, a training step, a compile or a query. 5 to 9 topics in the order in which they happen. The first topic is where the user's code or request comes in.
+- **First area: the main road.** The path that most work in this system takes from start to end, such as a request, a training step, a compile or a query. Usually 5 to 9 topics, at most 12, in the order in which they happen. The first topic is where the user's code or request comes in.
 - **List the core pipelines now**, usually 4 to 7: all ways of work that matter, not only the main road. Look for every entry: requests, messages, jobs on a clock, commands, builds and releases. Each one needs topics that explain it, so plan the areas with them.
 - **Up to 8 further areas** for the other systems, grouped by what they do, not only by folder name. 2 to 4 topics each, one only for a very small area.
 - **Folders:** every code file must belong to a listed folder. The deepest listed folder wins, so you can list `src` and also `src/net`. Split a folder that holds more than 15% of the code. Group small ones by listing their parent. At most 26 per area. For copied outside code, say where it comes from. For code that is generated during the build, show the generator and its input.
@@ -161,7 +161,7 @@ When the areas are done, ask of each topic: which known pattern is this, and wha
 **Arrangement.** `at` is `[column, row]`. Stations in one row are at least 1 column apart, and halves are allowed. Put stations next to each other that work together, in the order of the main pipeline from left to right.
 
 - **Message broker or event log** that most services use: `bus`, a long rail with a lane for each kind of message. The stations that use it stand in the rows directly before and after its `row`. Lanes are `[name, [senders], [readers]]` with the name from the code, 2 to 18 of them. The script looks for the name or its constant in the folders of each sender and reader. If a helper elsewhere does it, prove it with a fourth value: `{"api": {"file": "...", "find": "..."}}`. A service that only creates the queue is neither sender nor reader.
-- **Layers** that call the one below: one mat for each layer, one row each, `level` from high to low, such as `{"n": "Python API", "level": 2, "stations": [...]}`. The mats become steps.
+- **Layers** that call the one below: one mat for each layer, one row each, `level` from high to low, such as `{"n": "Python API", "level": 2, "stations": [...]}`. The mats become steps. A higher mat hides the names behind it, so put the highest at the back.
 - **Separate processes, machines or programs:** one mat for each. A mat is a rectangle around its stations; it may stand beside several layers.
 - **Stages** where one result is handed to the next, as in a compiler or renderer: one or two rows in the order of the stages. Usual for libraries.
 - `outside`: what is not in this repository, such as users, clients, other systems, the code that calls a library, and where releases go. Columns left (`-1`) or right of all stations, several of them in different rows.
