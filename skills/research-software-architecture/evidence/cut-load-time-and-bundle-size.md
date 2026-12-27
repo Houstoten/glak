@@ -63,6 +63,7 @@ Written by the teams or people themselves. We checked the words, not the results
 
 ## Related pages
 - [Animate a web page without slowing it down](animate-a-web-page-without-slowing-it.md)
+- [Show a 3D scene in a web page and keep it light](show-a-3d-scene-in-a-web-page.md)
 
 ## How it fits together
 Our summary, not evidence.

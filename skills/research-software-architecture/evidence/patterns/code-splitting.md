@@ -7,6 +7,7 @@ Also called: Lazy Loading Code, Dynamic Import, Route-Based Splitting, Bundle Sp
 ## Seen in these pages
 - [Animate a web page without slowing it down](../animate-a-web-page-without-slowing-it.md): Puts the animation and its library in a separate file that loads after the content. Needed as soon as there is more than a little script.
 - [Make a web application load faster and keep it fast](../cut-load-time-and-bundle-size.md): Splits the code by route, and then large parts that open after a click. That page also covers failed files and size checks.
+- [Show a 3D scene in a web page and keep it light](../show-a-3d-scene-in-a-web-page.md): Loads the 3D library and the model after the text of the page.
 
 ## In a real project: grafana/grafana
 Grafana, a dashboard application with many pages, editors and plugins.

@@ -7,6 +7,7 @@ Also called: Screenshot Testing, Picture Comparison Tests, Visual Diff Testing, 
 ## Seen in these pages
 - [Choose a mix of unit, integration and end-to-end tests, and keep it stable and fast](../choose-a-mix-of-tests.md): Covers the look of shared components, which unit and integration tests cannot see. A person approves each new picture.
 - [Animate a web page without slowing it down](../animate-a-web-page-without-slowing-it.md): Compares one chosen frame, drawn with a fixed seed and time, and also the still version.
+- [Show a 3D scene in a web page and keep it light](../show-a-3d-scene-in-a-web-page.md): Compares pictures before and after each optimization, with a fixed time and camera.
 
 ## In a real project: element-hq/element-web
 Element, a chat application for the Matrix network that runs in the browser.

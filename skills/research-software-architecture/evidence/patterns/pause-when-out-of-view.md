@@ -6,6 +6,7 @@ Also called: Offscreen Pause, Pause in Background Tab, Visibility-Aware Animatio
 
 ## Seen in these pages
 - [Animate a web page without slowing it down](../animate-a-web-page-without-slowing-it.md): Stops the drawing loop when the animation is scrolled away or the tab is hidden, and restarts it without a jump and without undoing a pause by the visitor.
+- [Show a 3D scene in a web page and keep it light](../show-a-3d-scene-in-a-web-page.md): Stops the loop when the scene is scrolled away or the tab is hidden.
 
 ## In a real project: LottieFiles/dotlottie-web
 dotLottie, a library that draws vector animations on a canvas in web pages. The example is the case of an element that is scrolled away.

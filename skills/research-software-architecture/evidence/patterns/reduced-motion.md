@@ -6,6 +6,7 @@ Also called: prefers-reduced-motion, Pause, Stop, Hide, Motion Preference, Acces
 
 ## Seen in these pages
 - [Animate a web page without slowing it down](../animate-a-web-page-without-slowing-it.md): Shows the still version to people who asked for less movement, and gives everybody a visible button for movement that starts by itself.
+- [Show a 3D scene in a web page and keep it light](../show-a-3d-scene-in-a-web-page.md): Shows a still scene, or cuts instead of camera flights, to people who asked for less movement.
 
 ## In a real project: twbs/bootstrap
 Bootstrap, a widely used library of styles and components for web pages. The example is the carousel, a row of slides, in the code for version 6.

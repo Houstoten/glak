@@ -7,6 +7,7 @@ Also called: Responsive Images, srcset, Thumbnails, Image Resizing, Lazy Loading
 ## Seen in these pages
 - [Animate a web page without slowing it down](../animate-a-web-page-without-slowing-it.md): Delivers the still version as a small picture. It is the first thing shown and the thing shown when nothing may move.
 - [Make a web application load faster and keep it fast](../cut-load-time-and-bundle-size.md): Gives images a fitting size and reserved space, and loads only the lower ones later.
+- [Show a 3D scene in a web page and keep it light](../show-a-3d-scene-in-a-web-page.md): Delivers a still picture of the scene. It is shown first and stays if 3D is not available.
 - [Let users upload large files straight to object storage](../upload-large-files-directly-to-storage.md): Makes smaller versions in a background job after the upload has finished.
 
 ## In a real project: discourse/discourse

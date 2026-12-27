@@ -78,6 +78,7 @@ Not found: We found no company report that measured the battery use of a decorat
 - [Reduced Motion and a Pause Button](patterns/reduced-motion.md): Shows the still version to people who asked for less movement, and gives everybody a visible button for movement that starts by itself.
 
 ## Related pages
+- [Show a 3D scene in a web page and keep it light](show-a-3d-scene-in-a-web-page.md)
 - [Choose how to organise the code of a game](structure-a-game.md)
 - [Keep players in sync in a multiplayer game](keep-players-in-sync.md)
 - [Make a web application load faster and keep it fast](cut-load-time-and-bundle-size.md)

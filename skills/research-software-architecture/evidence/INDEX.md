@@ -106,6 +106,7 @@ Each line is a page with real projects, followed by the ways people ask for it. 
 - [Run background work in a desktop app](run-a-background-process-in-a-desktop-app.md): Mac or Windows app uses too much memory; tray or menu bar app; daemon or helper process; runs only while needed; allow only one instance; unload the model when idle
 - [Keep an application usable without a connection and send the changes later](work-offline-and-sync-later.md): offline mode; sync conflicts; no connection; local first; PWA
 - [Animate a web page without slowing it down](animate-a-web-page-without-slowing-it.md): animated background; ASCII art animation; hover effect; scroll animation; CSS or canvas or WebGL; animation is choppy; reduced motion; particles; Lottie; page gets slow or drains the battery
+- [Show a 3D scene in a web page and keep it light](show-a-3d-scene-in-a-web-page.md): three.js scene is slow; 3D model on a website; WebGL performance; too many draw calls; product viewer or configurator; 3D scene drains the battery; instancing or merged geometry; make a 3D visualization lightweight; 3D page crashes on phones; react three fiber performance
 
 ## Audio, images, video and games
 - [Talk with a voice assistant in real time](talk-with-a-voice-assistant-in-real-time.md): voice agent; voice bot; talk to AI; phone call assistant; speech to speech; interrupt the assistant; turn detection; voice answer takes too long

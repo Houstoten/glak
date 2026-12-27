@@ -13,6 +13,7 @@ Also called: Application Metrics, Prometheus Metrics, Monitoring, Time Series Me
 - [Remove code, jobs, endpoints and columns that look unused](../remove-code-that-looks-unused.md): Counts the uses over a long time, when single log lines are too many or are deleted too early.
 - [Roll out features gradually](../roll-out-features-gradually.md): Compares errors and response time between the old and the new way at each step.
 - [Run models on your own or rented GPUs](../run-models-on-your-own-gpus.md): Records waiting time, time to the first output, memory for running requests, refusals and finished results.
+- [Show a 3D scene in a web page and keep it light](../show-a-3d-scene-in-a-web-page.md): Reports quality level and frame time of real visitors.
 - [Trace a request across services](../trace-a-request-across-services.md): Answers questions about totals, and shows how many spans were sent or lost.
 
 ## In a real project: rust-lang/crates.io
