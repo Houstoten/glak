@@ -1,5 +1,6 @@
 ---
 name: research-software-architecture
+license: Apache-2.0
 description: "Finds how real open-source projects solved a software architecture decision and returns a short decision note with links. Use once, before the first change, when building or refactoring involves a choice that is hard to undo: how data is stored or moved, work that must not get lost or run twice, payments, login and permissions, separate data for each customer, an interface that other people or systems will use, background work between parts, splitting or joining services, the structure of a larger product, or restructuring a whole codebase. Also when you meet such a choice while working, and when the user asks how software should be designed or how others do it. Typical: \"build me a booking app with payments\", \"split this service\", \"tidy up the entire codebase\", \"should this be a queue?\", \"how does industry do it?\". Not for small tools and pages, bug fixes, small features, styling, renames, scripts, questions about what this code does, or decisions the project has already written down. Changes no files."
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**), Bash(sh ${CLAUDE_SKILL_DIR}/glak.sh:*), Bash(sh "${CLAUDE_SKILL_DIR}/glak.sh":*)
 ---

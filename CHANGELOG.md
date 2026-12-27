@@ -3,6 +3,8 @@
 ## 0.15.0
 
 - New skill `map-codebase`: draws an interactive 3D map of a repository, only when you ask for one.
+- The map scripts switch off git settings of a repository that could start a program, refuse files that often hold secrets, and check more kinds of secrets.
+- The README says that Claude Code may ask before glak runs for the first time.
 
 ## 0.14.0
 

@@ -2,7 +2,7 @@
 """Checks a map description against the code and writes the page.
 Usage: python3 -I build.py <repository> <map.json> <out.html>      (add --check to only check, --draft to check while areas are still missing, --review to print every text next to its code, --glak <folder of glak.sh> if it is not next to this skill)
 Stops with a list of problems if a quoted line is not in the code, a function name does not exist, or a folder is missing, invented or listed twice."""
-import collections, html, json, re, subprocess, sys
+import collections, html, json, re, shutil, subprocess, sys
 from pathlib import Path
 sys.dont_write_bytecode = True; sys.path.insert(0, str(Path(__file__).resolve().parent))
 import repo as g, model as scale
@@ -10,7 +10,7 @@ SITE = "https://glak.dev"  # for the links to pattern pages
 review = "--review" in sys.argv; draft = "--draft" in sys.argv; only = draft or review or "--check" in sys.argv; arg = [a for a in sys.argv[1:] if a not in ("--check", "--draft", "--review")]; glak = None
 if "--glak" in arg: i = arg.index("--glak"); glak = Path(arg[i + 1]).expanduser(); del arg[i:i + 2]
 glak = next((p for p in [glak, Path(__file__).resolve().parent.parent / "research-software-architecture"] if p and (p / "glak.sh").is_file()), None)
-root, spec = Path(arg[0]).resolve(), Path(arg[1]).resolve(); bad, warn = [], []
+root = g.start(arg[0] if len(arg) > 1 else "", __doc__); spec = Path(arg[1]).resolve(); bad, warn = [], []
 def load(p):
     try: return json.loads(p.read_text())
     except FileNotFoundError: raise SystemExit(f"{p} is missing. Write it first, or list only files that exist and check with --draft.")
@@ -22,13 +22,15 @@ fs = g.files(root); scope = S.get("scope", "").strip("/")
 if scope: fs = {n: c for n, c in fs.items() if n == scope or n.startswith(scope + "/")}
 if not fs: sys.exit("No code files here.")
 sha = g.git(root, "rev-parse", "HEAD"); day = g.git(root, "log", "-1", "--format=%cs")
-m = re.search(r"(github\.com|gitlab\.com)[:/]+([^/]+/[^/\s]+?)(?:\.git)?/?$", g.git(root, "remote", "get-url", "origin"))
+if glak and (glak.resolve() == root or root in glak.resolve().parents) and root not in Path(__file__).resolve().parents: sys.exit("--glak names a folder inside the repository. Use the installed one.")
+m = re.search(r"(github\.com|gitlab\.com)[:/]+((?!\.)[\w.-]+/(?!\.)[\w.-]+?)(?:\.git)?/?$", g.git(root, "remote", "get-url", "origin"))
 web = f"https://{m[1]}/{m[2]}" + ("/-" if "gitlab" in m[1] else "") if m and sha else ""
-SECRET = re.compile(r"(?i)-----BEGIN|AKIA[0-9A-Z]{16}|gh[pousr]_\w{20}|sk-[\w-]{20}|(password|secret|api_?key|token)\s*[:=]\s*[\"'][^\"'\s]{8,}[\"']")
+SECRET = re.compile(r"""-----BEGIN|\b(AKIA|ASIA)[0-9A-Z]{16}|gh[pousr]_\w{20}|github_pat_\w{20}|glpat-[\w-]{20}|xox[abposr]-[\w-]{10}|AIza[\w-]{35}|\b[sr]k_live_\w{16}|npm_\w{30}|\bhf_\w{30}|sk-[\w-]{20}|eyJ[\w-]{10,}\.eyJ[\w-]{10,}|://[^/\s:@"']+:[^/\s@"'${<]+@|(?i:(password|passwd|secret|api_?key|token|access_key)["']?\s*[:=]\s*["'][^"'\s]{8,}["'])|^\s*(export\s+)?[A-Z0-9_]*(PASSWORD|SECRET|TOKEN|KEY)=[^\s"'$]{8,}|(?i:bearer\s+[\w.-]{20,})""", re.M)
+CLOSED = re.compile(r"(?i)(^|/)(\.git/|\.env(?!\.(example|sample|template)$)[^/]*$|id_(rsa|dsa|ecdsa|ed25519)$|\.netrc$|\.npmrc$|\.pypirc$|[^/]*\.(pem|key|p12|pfx|keystore)$)")
 texts = {}
 def read(f):
     if f not in texts:
-        p = (root / f).resolve(); texts[f] = p.read_text(errors="replace") if root in p.parents and p.is_file() else None
+        p = (root / f).resolve(); ok = root in p.parents and p.is_file() and not CLOSED.search(f) and not CLOSED.search(p.relative_to(root).as_posix()); texts[f] = p.read_text(errors="replace") if ok else None
     return texts[f]
 def words(w, o, k, most, need=True):
     v = o.get(k)
@@ -39,7 +41,7 @@ def words(w, o, k, most, need=True):
 names_ = []
 def anchor(w, c):
     f, t = c.get("file", ""), c.get("find", ""); body = read(f)
-    if body is None: return say(w, f"no such file: {f}")
+    if body is None: return say(w, f"no such file, or one that often holds secrets: {f}")
     L = body.split("\n"); *inside, t = [x.strip() for x in t.split(" >> ")]; frm = 0
     if not t: return say(w, f'"find" is empty for {f}')
     for q in inside:
@@ -124,6 +126,7 @@ Z = S.get("design"); Z = load(spec.parent / Z["file"]) if Z and "file" in Z else
 flat = lambda t: re.sub(r"[\s>*`#/]+", " ", t).strip().lower()
 def quoted(w, q, body, where):
     if not 12 <= len(q or "") <= 260: return say(w, '"quote" must have 12 to 260 characters')
+    if SECRET.search(q): return say(w, f"the quote from {where} looks like it holds a secret")
     if flat(q) not in flat(body): say(w, f"these words are not in {where}: {q!r}")
 def source(w, s):
     if "file" in s:
@@ -137,8 +140,9 @@ def source(w, s):
         if not full: return say(w, f"no such commit: {c}")
         quoted(w, s.get("quote"), rest[11:], f"the message of commit {c}"); return {"q": s.get("quote"), "f": f"Commit {c[:9]}, {rest[:10]}", "u": f"{web}/commit/{full}" if web else ""}
     if "pull" in s:
-        far = re.fullmatch(r"([\w.-]+/[\w.-]+)#(\d+)", str(s["pull"])); num = int(far[2]) if far else s["pull"]; where = far[1] if far else m[2] if m and "github" in m[1] else ""
+        far = re.fullmatch(r"((?!\.)[\w.-]+/(?!\.)[\w.-]+)#(\d+)", str(s["pull"])); num = int(far[2]) if far else s["pull"]; where = far[1] if far else m[2] if m and "github" in m[1] else ""
         if not where or not isinstance(num, int): return say(w, "pull requests can only be checked on GitHub")
+        if not shutil.which("gh"): return say(w, f"#{s['pull']} needs GitHub's gh tool, which is missing. Quote a commit or a file instead")
         body, d, head, done = "", "", "", set()
         found = lambda: flat(s.get("quote") or "-") in flat(body)
         for kind in ("issues/%d" % num, *(f"{k}/{num}/comments?per_page=100&page={i}" for k in ("issues", "pulls") for i in range(1, 31))):
@@ -243,8 +247,8 @@ if review:
 if only: print("Everything fits. " + line); sys.exit()
 page = Path(__file__).resolve().with_name("model.html").read_text()
 S["sub"] = S.get("sub") or (f"Architecture of {scope}" if scope else "Architecture of the whole repository")
-page = page.replace("@SITE@", SITE)
-for k in ("title", "search", "name", "sub"): page = page.replace(f"@{k.upper()}@", html.escape(S[k]))
-if model: model["sub"] = "Scale model of " + (scope or "the whole repository"); page = page.replace("/*MODEL*/null", json.dumps(model, ensure_ascii=False).replace("</", "<\\/").replace("<!--", "\\u003c!--"))
-page = page.replace("/*DATA*/null", json.dumps(D, ensure_ascii=False).replace("</", "<\\/").replace("<!--", "\\u003c!--"))
+js = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/").replace("<!--", "\\u003c!--")
+if model: model["sub"] = "Scale model of " + (scope or "the whole repository")
+put = {"@SITE@": SITE, "/*DATA*/null": js(D), "/*MODEL*/null": js(model), **{f"@{k.upper()}@": html.escape(S[k]) for k in ("title", "search", "name", "sub")}}
+page = re.sub("|".join(map(re.escape, put)), lambda m: put[m[0]], page)  # in one pass, so that inserted text is never searched again
 out = Path(arg[2]).resolve(); out.parent.mkdir(parents=True, exist_ok=True); out.write_text(page); print(f"{line}, {len(page) // 1024} KB\n{out}")

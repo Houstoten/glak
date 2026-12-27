@@ -24,8 +24,13 @@
         "shortDescription": "Research before you build",
         "longDescription": "Researches software architecture decisions for building new software and refactoring old code, using linked examples from real open-source projects. Also draws an interactive 3D map of a codebase when you ask for one.",
         "developerName": "Ivan Husarov",
-        "category": "Productivity",
+        "category": "Developer Tools",
         "capabilities": [],
+        "defaultPrompt": [
+          "Build me a booking app with payments",
+          "Should this be a queue?",
+          "Draw an architecture map of this project"
+        ],
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png",
         "websiteURL": "https://glak.dev",

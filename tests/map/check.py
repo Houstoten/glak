@@ -15,3 +15,4 @@ with tempfile.TemporaryDirectory() as t:
         assert text.startswith("<!DOCTYPE html>") and "/*MODEL*/null" not in text and "/*DATA*/null" not in text, "the page is not complete"
     run(skill / "scan.py", Path(t) / "r0")
     run(here / "broken.py", t, skill)
+    (Path(t) / "hostile").mkdir(); run(here / "hostile.py", Path(t) / "hostile", skill, Path(t) / "m0/map.json", Path(t) / "r0")

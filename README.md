@@ -1,7 +1,4 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" alt="glak. Architecture research for your coding agent." width="100%">
-</picture>
+![glak. Architecture research for your coding agent.](assets/banner.svg)
 
 # glak
 
@@ -52,12 +49,14 @@ codex plugin add glak@glak
 In most other agents that read skills, with Node.js installed:
 
 ```
-npx skills add Houstoten/glak
+npx skills add Houstoten/glak --global
 ```
 
 This installer is made by Vercel and counts installations. `DISABLE_TELEMETRY=1` in front of the command switches that off.
 
-Start a new session afterwards.
+Start a new session afterwards. The first time, Claude Code may ask whether glak may run. Allow it, or glak can't look anything up. For runs without a person, such as `claude -p`, add `--allowedTools "Skill(glak:research-software-architecture)"`.
+
+How to update or remove it: [install guide](https://glak.dev/install.md).
 
 glak was tested with Claude Code. Other agents that read skills can load it, but nobody has measured there when it starts or how good its notes are.
 

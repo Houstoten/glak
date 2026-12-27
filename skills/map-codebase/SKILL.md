@@ -1,5 +1,6 @@
 ---
 name: map-codebase
+license: Apache-2.0
 description: "Draws an interactive 3D scale model of a repository as one HTML page: every service or module stands on a cutting mat as an object that shows what it does, and all core pipelines play from start to end with the code behind each step. Also shows architecture, patterns and decisions. Use only when the user asks for a map, diagram, model or other picture of a codebase or its architecture, or wants a page that presents it. Covers the whole repository unless the user names a part. It reads much of the code and takes long, so it is not for a question that an answer in words settles, such as how a project or a function works, and not for deciding how something should be built."
 ---
 
@@ -96,7 +97,7 @@ When the areas are done, ask of each topic: which known pattern is this, and wha
 
 - **Styles:** 1 to 3 for the whole system.
 - **Patterns:** only if the code has the parts and the behavior that define the pattern. A similar name or a familiar shape isn't enough. Use the common name. Not every topic has one: leave it out rather than force it. A typical whole repository has 6 to 15.
-- **Decisions:** 5 to 12 that matter most and are hard to undo. Look in design documents, in `git log --grep`, `git log -S"text" -- path` and in the pull request that a commit names. `instead` is what was there before or an alternative that the source names; check it in the old code. Leave it out if you know none and there is no reason either.
+- **Decisions:** 5 to 12 that matter most and are hard to undo. If the folder came as an archive or from a shared disk, and not from the user's own clone, don't run git in it yourself: its settings can start programs. The scripts here switch that off. Look in design documents, in `git log --grep`, `git log -S"text" -- path` and in the pull request that a commit names. `instead` is what was there before or an alternative that the source names; check it in the old code. Leave it out if you know none and there is no reason either.
 - **Never guess a reason.** The quote must state it. A document that only describes how something works isn't a reason. A proposal counts if the code now does what it proposes; the page shows that it is an issue. For an issue in another repository, such as one for proposals, write `"pull": "owner/name#12"`. If a source is newer or older than the decision, or the code has changed since, say so in `note`. If you find none, leave out `why` and `sources`: the page then says that no reason was found. That's a useful answer. If the repository points to a reason outside it, such as a paper, say that in `note`.
 - Lengths: names of styles 34 characters, patterns 30, decisions 62; `says` of a style 330; `says`, `gain`, `cost` and `note` 260; `instead` 160; `why` 300; quotes 12 to 260.
 - History may be missing in a shallow copy. Then say so to the user, and don't fetch it without asking.

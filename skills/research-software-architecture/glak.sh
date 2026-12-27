@@ -4,7 +4,7 @@
 #   sh glak.sh view ID [ID...]                           the short part of each page, or a pattern card
 #   sh glak.sh full ID                                   a whole page
 #   sh glak.sh agents-line                               the optional text for AGENTS.md; prints it, adds nothing
-dir=$(cd "$(dirname "$0")" && pwd)/evidence
+dir=$(CDPATH= cd -- "$(dirname "$0")" && pwd)/evidence
 find_file() {
   case $1 in *[!a-z0-9-]*|'') echo "Not an id: $1" >&2; return 1;; esac
   for f in "$dir/$1.md" "$dir/patterns/$1.md"; do [ -f "$f" ] && { echo "$f"; return 0; }; done
