@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img src="assets/banner-light.svg" alt="glak. Architecture research for your coding agent." width="100%">
+</picture>
+
 # glak
 
 glak researches architecture decisions for your coding agent, using linked examples from real open-source projects.
