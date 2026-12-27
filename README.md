@@ -73,7 +73,7 @@ More in [PRIVACY.md](PRIVACY.md).
 
 That is the most useful thing you can report: [open an issue](https://github.com/Houstoten/glak/issues). Say what you asked, what glak recommended, and why it did not fit. Leave out private code and names. For security problems, see [SECURITY.md](SECURITY.md).
 
-The pages are generated, so please report a mistake instead of sending a change to a page.
+The pages are generated, so please report a mistake instead of sending a change to a page. [CONTRIBUTING.md](CONTRIBUTING.md) shows what is where.
 
 ## License
 
