@@ -50,17 +50,17 @@ codex plugin marketplace add Houstoten/glak
 codex plugin add glak@glak
 ```
 
-In most other agents that read skills, with Node.js installed:
+In most other agents that read skills, paste this line into the agent:
 
 ```
-npx skills add Houstoten/glak --global
+Set up glak for me: fetch and follow https://glak.dev/install.md
 ```
 
-This installer is made by Vercel and counts installations. `DISABLE_TELEMETRY=1` in front of the command switches that off.
+The [install guide](https://glak.dev/install.md) also has the command, if you prefer to type it yourself.
 
 Start a new session afterwards. The first time, Claude Code may ask whether glak may run. Allow it, or glak can't look anything up. For runs without a person, such as `claude -p`, add `--allowedTools "Skill(glak:research-software-architecture)"`.
 
-How to update or remove it: [install guide](https://glak.dev/install.md).
+The guide also says how to update or remove glak.
 
 glak was tested with Claude Code. Other agents that read skills can load it, but nobody has measured there when it starts or how good its notes are.
 
