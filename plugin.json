@@ -7,7 +7,7 @@
     "name": "Ivan Husarov",
     "url": "https://github.com/Houstoten"
   },
-  "homepage": "https://github.com/Houstoten/glak",
+  "homepage": "https://glak.dev",
   "repository": "https://github.com/Houstoten/glak",
   "license": "Apache-2.0",
   "keywords": [
@@ -27,7 +27,7 @@
         "capabilities": [],
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png",
-        "websiteURL": "https://github.com/Houstoten/glak",
+        "websiteURL": "https://glak.dev",
         "supportURL": "https://github.com/Houstoten/glak/issues",
         "privacyPolicyURL": "https://github.com/Houstoten/glak/blob/main/PRIVACY.md"
       }

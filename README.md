@@ -23,6 +23,8 @@ glak is made to take one look before the first choice that is hard to undo. It g
 
 Your agent does the building. glak changes no files.
 
+You can read the same pages on [glak.dev](https://glak.dev).
+
 ## Install
 
 In Claude Code, type:
