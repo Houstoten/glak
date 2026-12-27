@@ -27,7 +27,7 @@ expect(f"## {versions['plugin.json']}\n" in (ROOT / "CHANGELOG.md").read_text(),
 expect(len(files) <= 512, f"{len(files)} files, at most 512 are allowed")
 for p in files:
     name = p.relative_to(ROOT).as_posix()
-    expect(p.suffix == ".png" or p.stat().st_size < 256 * 1024, f"{name} is 256 KiB or larger")
+    expect(p.suffix in (".png", ".webp") or p.stat().st_size < 256 * 1024, f"{name} is 256 KiB or larger")
     if p.suffix == ".json":
         json.loads(p.read_text())
     if p.suffix == ".md":

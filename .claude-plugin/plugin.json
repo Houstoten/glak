@@ -1,6 +1,6 @@
 {
   "name": "glak",
-  "version": "0.15.0",
+  "version": "0.15.1",
   "description": "Researches software architecture decisions for building new software and refactoring old code, using linked examples from real open-source projects. Also draws an interactive 3D map of a codebase when you ask for one.",
   "author": {
     "name": "Ivan Husarov",
@@ -16,7 +16,7 @@
   ],
   "repository": "https://github.com/Houstoten/glak",
   "homepage": "https://glak.dev",
-  "icon": "./assets/icon.png",
+  "icon": ".claude-plugin/icon.png",
   "documentationUrl": "https://github.com/Houstoten/glak#readme",
   "supportUrl": "https://github.com/Houstoten/glak/issues",
   "privacyPolicyUrl": "https://github.com/Houstoten/glak/blob/main/PRIVACY.md"

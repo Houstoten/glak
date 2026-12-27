@@ -24,6 +24,10 @@ You can read the same pages on [glak.dev](https://glak.dev).
 
 ## Draw a map of your codebase
 
+[![React as a 3D model: dark mats with small machines, joined by cables](assets/map-react.webp)](https://claude.ai/artifact/7zqrqcwc6XY83TX7Kmbpct#react)
+
+See finished maps of [Temporal, React, PyTorch, vLLM and Huey](https://claude.ai/artifact/7zqrqcwc6XY83TX7Kmbpct).
+
 Ask "draw an architecture map of this project". Your agent reads the code and builds one HTML page: a 3D model that you can turn, where each service or module is an object and the main pipelines play from start to end. Each step shows the real lines of code, and patterns link to their page on glak.dev.
 
 - Scripts check that every quoted line and function is in your code. They can't tell whether an explanation is right, so read it before you show it to others.

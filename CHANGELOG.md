@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.1
+
+- The README shows finished 3D maps and links to them.
+- The privacy text says what the website counts. The plugin itself still counts nothing.
+- The icon moved to the place that the Claude directory asks for.
+
 ## 0.15.0
 
 - New skill `map-codebase`: draws an interactive 3D map of a repository, only when you ask for one.
