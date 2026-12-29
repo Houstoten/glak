@@ -1,0 +1,14 @@
+{
+  "groupings": [
+    {
+      "title": "Architecture research",
+      "description": "Finds how real open-source projects solved a decision, before you build or refactor.",
+      "skills": ["research-software-architecture"]
+    },
+    {
+      "title": "Codebase maps",
+      "description": "Draws your repository as a 3D model, with the real code behind each step.",
+      "skills": ["map-codebase"]
+    }
+  ]
+}
