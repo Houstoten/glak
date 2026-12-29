@@ -197,3 +197,5 @@ It stops when a quote or function is not in the code, or when a folder is missin
 Look up the serious findings yourself. Then apply the list with `python3 -I "${CLAUDE_SKILL_DIR}/fix.py" <folder> findings.json`, do the rest by hand and build again. If you can't start one, tell the user that nobody else has checked the texts.
 
 Open the page if you can look at pages, play every pipeline once and look from several sides. Publish the page only if the user asks for it. As a Claude artifact, declare the capability `downloads: true` for it, or the two save buttons stay hidden. Then give the user the path, and say in a few lines what the areas are, what you left out and what you are not sure about.
+
+The page has a small link "Made with glak" at the top, and the pictures it saves carry the same words. Tell the user this in the same message, and that you can leave it out. If the user doesn't want it, now or in the first request, build with `--no-credit`.

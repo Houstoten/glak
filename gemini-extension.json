@@ -1,5 +1,5 @@
 {
   "name": "glak",
-  "version": "0.15.1",
+  "version": "0.15.2",
   "description": "Researches software architecture decisions for building new software and refactoring old code, using linked examples from real open-source projects. Also draws an interactive 3D map of a codebase when you ask for one."
 }

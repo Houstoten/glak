@@ -13,6 +13,9 @@ with tempfile.TemporaryDirectory() as t:
         run(skill / "build.py", Path(t) / f"r{k}", Path(t) / f"m{k}/map.json", page)
         text = page.read_text()
         assert text.startswith("<!DOCTYPE html>") and "/*MODEL*/null" not in text and "/*DATA*/null" not in text, "the page is not complete"
+        assert text.count('id="made"') == 1, "the credit is missing"
+        run(skill / "build.py", Path(t) / f"r{k}", Path(t) / f"m{k}/map.json", page, "--no-credit")
+        assert 'id="made"' not in page.read_text(), "--no-credit left the credit in the page"
     run(skill / "scan.py", Path(t) / "r0")
     run(here / "broken.py", t, skill)
     (Path(t) / "hostile").mkdir(); run(here / "hostile.py", Path(t) / "hostile", skill, Path(t) / "m0/map.json", Path(t) / "r0")

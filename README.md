@@ -32,6 +32,7 @@ Ask "draw an architecture map of this project". Your agent reads the code and bu
 
 - Scripts check that every quoted line and function is in your code. They can't tell whether an explanation is right, so read it before you show it to others.
 - It starts only when you ask. A large repository takes long and uses many tokens.
+- The page and the pictures it saves carry a small "Made with glak" link or mark. Say "without the glak credit" and your agent leaves it out.
 - It needs Python 3.9 or later and git. The page is saved outside your project, in `~/architecture-maps/`.
 
 ## Install

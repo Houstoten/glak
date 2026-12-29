@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.15.2
+
+- Maps can be built without the "Made with glak" link and picture mark: say "without the glak credit".
+- The README and the map skill now say that maps carry this credit.
+
 ## 0.15.1
 
 - The README shows finished 3D maps and links to them.

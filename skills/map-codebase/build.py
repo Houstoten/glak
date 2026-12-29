@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Checks a map description against the code and writes the page.
-Usage: python3 -I build.py <repository> <map.json> <out.html>      (add --check to only check, --draft to check while areas are still missing, --review to print every text next to its code, --glak <folder of glak.sh> if it is not next to this skill)
+Usage: python3 -I build.py <repository> <map.json> <out.html>      (add --check to only check, --draft to check while areas are still missing, --review to print every text next to its code, --glak <folder of glak.sh> if it is not next to this skill, --no-credit to leave out the link "Made with glak" on the page and in its pictures)
 Stops with a list of problems if a quoted line is not in the code, a function name does not exist, or a folder is missing, invented or listed twice."""
 import collections, html, json, re, shutil, subprocess, sys
 from pathlib import Path
 sys.dont_write_bytecode = True; sys.path.insert(0, str(Path(__file__).resolve().parent))
 import repo as g, model as scale
 SITE = "https://glak.dev"  # for the links to pattern pages
-review = "--review" in sys.argv; draft = "--draft" in sys.argv; only = draft or review or "--check" in sys.argv; arg = [a for a in sys.argv[1:] if a not in ("--check", "--draft", "--review")]; glak = None
+review = "--review" in sys.argv; draft = "--draft" in sys.argv; only = draft or review or "--check" in sys.argv; arg = [a for a in sys.argv[1:] if a not in ("--check", "--draft", "--review", "--no-credit")]; glak = None
 if "--glak" in arg: i = arg.index("--glak"); glak = Path(arg[i + 1]).expanduser(); del arg[i:i + 2]
 glak = next((p for p in [glak, Path(__file__).resolve().parent.parent / "research-software-architecture"] if p and (p / "glak.sh").is_file()), None)
 root = g.start(arg[0] if len(arg) > 1 else "", __doc__); spec = Path(arg[1]).resolve(); bad, warn = [], []
@@ -246,6 +246,9 @@ if review:
     for k in (model or {}).get("links", []): print(f"\n== cable {k['a']} to {k['b']}: {k['n']}\n" + near(k["code"]))
 if only: print("Everything fits. " + line); sys.exit()
 page = Path(__file__).resolve().with_name("model.html").read_text()
+if "--no-credit" in sys.argv:
+    page, n = re.subn(r'<a id="made".*?</a>', "", page, flags=re.S)  # the picture takes its mark from this link, so it has none then either
+    if n != 1: raise SystemExit("The link 'Made with glak' was not found in model.html.")
 S["sub"] = S.get("sub") or (f"Architecture of {scope}" if scope else "Architecture of the whole repository")
 js = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/").replace("<!--", "\\u003c!--")
 if model: model["sub"] = "Scale model of " + (scope or "the whole repository")
